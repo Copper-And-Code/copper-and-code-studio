@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from test_ftp_server_example import micropython_os, micropython_time
+from test_ftp_server_example import _without_sockets, micropython_os, micropython_time
 
 PROJECT = Path(__file__).parents[1] / "examples" / "photo-frame" / "project.json"
 
@@ -111,3 +111,12 @@ def test_safe_names():
     module = load_module()
     assert module.safe_name("Beach Day.bin") == "beachday.bin" and module.safe_name("IMG_2024-01.BIN") == "img_2024-01.bin"
     assert module.safe_name("../..") is None and module.safe_name("x" * 60 + ".bin") == "x" * 40 + ".bin"
+
+
+def test_without_sockets_the_module_loads_and_the_server_does_not_start(tmp_path, monkeypatch):
+    module = _without_sockets(monkeypatch, load_module)
+    assert module.socket is None
+    server = module.Server(folder=str(tmp_path / "photos"), pin="4821", port=0, language="en")
+    with pytest.raises(OSError):
+        server.start()
+    assert server._listener is None

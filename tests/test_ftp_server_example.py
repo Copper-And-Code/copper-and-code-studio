@@ -135,3 +135,30 @@ def _lines(ftp, command):
     lines = []
     ftp.retrlines(command, lines.append)
     return lines
+
+
+def _without_sockets(monkeypatch, load):
+    """The module as the WebAssembly runtime of the browser loads it: with no socket module."""
+    import builtins
+
+    real_import = builtins.__import__
+
+    def no_socket(name, *args, **kwargs):
+        if name == "socket":
+            raise ImportError("no module named 'socket'")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_socket)
+    try:
+        return load()
+    finally:
+        monkeypatch.setattr(builtins, "__import__", real_import)
+
+
+def test_without_sockets_the_module_loads_and_the_server_does_not_start(tmp_path, monkeypatch):
+    module = _without_sockets(monkeypatch, load_server)
+    assert module.socket is None
+    server = module.Server(root=str(tmp_path), user="mpy", password="secret", port=0)
+    with pytest.raises(OSError):
+        server.start()
+    assert not server.running()

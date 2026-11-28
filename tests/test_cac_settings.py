@@ -16,6 +16,9 @@ def settings(tmp_path, monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.time = FakeTime()
+    # The file next to the program, as on a PC, on any platform: under Pyodide sys.platform is
+    # "emscripten" and path() would answer the board's /cac_settings.json.
+    monkeypatch.setattr(module, "path", lambda: "cac_settings.json")
     return module
 
 

@@ -131,3 +131,64 @@ def test_a_program_without_pages_builds_for_the_browser(tmp_path):
         (tmp_path / "other" ).mkdir()
         (tmp_path / "other" / "main.py").write_text("", encoding="utf-8")
         build_program_web(tmp_path / "other" / "main.py", tmp_path / "dist")
+
+
+HOSTED_FRAME = """<!DOCTYPE html><html><body>
+<canvas id="canvas" width="320" height="240"></canvas><div id="status"></div>
+<script type="module">
+window.addEventListener("message", async ({ data }) => {
+    const blob = (text) => URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+    window.lmsFiles = async (name) => {
+        if (!(name in data.files)) throw new Error("no file " + name);
+        return data.files[name];
+    };
+    window.lmsRuntime = { module: await import(blob(data.micropython)), wasm: data.wasm };
+    await import(blob(data.loader));
+}, { once: true });
+</script></body></html>"""
+
+HOST_PAGE = """<!DOCTYPE html><html><body>
+<iframe id="game" sandbox="allow-scripts" width="340" height="300"></iframe>
+<script type="module">
+const bytes = async (name) => new Uint8Array(await (await fetch(name)).arrayBuffer());
+const text = async (name) => (await fetch(name)).text();
+const names = await (await fetch("game/files.json")).json();
+const files = { "game/files.json": await bytes("game/files.json") };
+for (const name of names) files["game/" + name] = await bytes("game/" + name);
+const message = { files, micropython: await text("micropython.mjs"), wasm: await bytes("micropython.wasm"), loader: await text("lms_web.js") };
+const frame = document.getElementById("game");
+frame.addEventListener("load", () => frame.contentWindow.postMessage(message, "*"), { once: true });
+frame.srcdoc = %s;
+</script></body></html>"""
+
+
+@needs_web_runtime
+@pytest.mark.skipif(not CHROME, reason="headless Chromium not available")
+def test_a_game_runs_in_a_sandboxed_frame_from_the_files_its_page_hands_over(tmp_path):
+    import json
+
+    sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
+    folder = web.build_web(project(), tmp_path)
+    (folder / "host.html").write_text(HOST_PAGE % json.dumps(HOSTED_FRAME).replace("</", "<\\/"), encoding="utf-8")
+    server, url = web.serve(folder)
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(executable_path=CHROME[-1], headless=True, args=["--no-sandbox"])
+            page = browser.new_page()
+            errors = []
+            page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+            page.goto(url + "host.html")
+            game = next(f for f in page.frames if f != page.main_frame)
+            assert game.evaluate("origin") == "null"        # opaque: nothing of the page within reach
+            game.wait_for_function("() => window.lms && window.lms.running", timeout=60000)
+            page.wait_for_timeout(1500)
+            shot = tmp_path / "shot.png"
+            page.screenshot(path=str(shot))
+            browser.close()
+    finally:
+        server.shutdown()
+    from PySide6.QtGui import QImage
+
+    image = QImage(str(shot))
+    red = sum(1 for x in range(0, image.width(), 4) for y in range(0, image.height(), 4) if image.pixelColor(x, y).red() > 200 and image.pixelColor(x, y).green() < 60)
+    assert red > 1000, f"the canvas does not show the red background of the game; errors: {errors}"

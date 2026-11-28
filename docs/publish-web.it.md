@@ -155,3 +155,14 @@ Gli stessi passi valgono altrove:
 - **Altri hosting con Apache o LiteSpeed**, come Aruba, SiteGround o OVH: copia le cartelle via File Manager o FTP. Il `.htaccess` incluso dovrebbe funzionare; se il gioco non parte, controlla i tipi MIME come nella sezione 5.
 - **GitHub Pages, Netlify, Cloudflare Pages**: riconoscono già `.wasm` e `.mjs`, e il file `.htaccess` viene ignorato. Basta caricare le cartelle, o trascinarle nella pagina di upload di Netlify.
 - **Nginx su un tuo server**: `.htaccess` non conta. Controlla che `/etc/nginx/mime.types` contenga `application/wasm wasm;` e `text/javascript js mjs;`.
+
+## 7. Un gioco dentro una tua pagina
+
+Un gioco arriva a JavaScript con il modulo `js` di MicroPython, quindi può fare tutto ciò che può fare la sua pagina. Per far girare dentro un tuo sito un gioco che non hai scritto tu, mettilo in un frame isolato, `<iframe sandbox="allow-scripts">`: il gioco ha un'origine sua e non arriva a nulla di ciò che il tuo sito tiene nel browser.
+
+Un frame così non può scaricare i file della cartella, quindi la pagina glieli può passare prima di caricare `lms_web.js`:
+
+- `window.lmsFiles(name)` restituisce, anche come promessa, i byte di un file, con il nome con cui il loader lo scaricherebbe: `game/files.json`, `game/main.mpy`… Per un programma senza pagine, `lms_program.js` chiede allo stesso modo i file `system/…` e quelli sotto la sua cartella `data-flash`.
+- `window.lmsRuntime = { module, wasm }`: il modulo di `micropython.mjs`, già importato, e i byte di `micropython.wasm`.
+
+Senza questi, i loader scaricano i file come su qualsiasi hosting statico. In `tests/test_web.py` c'è un esempio funzionante di pagina ospite con il suo frame.

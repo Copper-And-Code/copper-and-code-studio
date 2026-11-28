@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- **A game in a sandboxed frame of a page of your own.** `lms_web.js` and `lms_program.js` take their files and MicroPython from the page when it offers them (`window.lmsFiles(name)`, `window.lmsRuntime`), and fetch them as before otherwise: a frame with `sandbox="allow-scripts"` and nothing next to it runs the game ([publishing guide](docs/publish-web.md#7-a-game-inside-a-page-of-your-own)). Asked by the web IDE.
+
+### Fixed
+
+- **FTP Server and Photo Frame start in the browser.** They imported `socket`, which the WebAssembly runtime does not have, and stopped there; now they start without the server, as they already did without `network`.
+- **The tests of `cac_settings` pass on any platform**, Pyodide included: the fixture says where the file is.
+
 ## 0.9.1 — 2026-11-28
 
 Profiles for the other boards of the board repository, whose test with the IDE is in progress, and the website with the new examples. The Windows package is that of 0.9.0.
