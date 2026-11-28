@@ -49,6 +49,8 @@ There is also an installer (`Copper_and_Code_Studio-<version>-Setup-win64.exe`) 
 
 The IDE starts in English and is also available in Italian: **Settings → Language**. The theme follows the system, light or dark.
 
+**Settings → Text Size…** sets two sizes. **Code**, 8 to 24 points, 10 by default: the code editors and the terminals, at once; Ctrl+wheel in an editor changes it too. **Interface**, 90% to 150% of the system font: menus, panels and dialogs, from the next start. The canvas of the designer keeps the fonts of the project, and printing its own size.
+
 ## 2. Your first project in five minutes
 
 Let us build a page with a button that counts taps.

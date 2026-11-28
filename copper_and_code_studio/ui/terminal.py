@@ -1,11 +1,12 @@
 """The terminal widget of the Device Console: draws a vt.Screen and turns keys into bytes."""
 
 from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QColor, QFont, QFontDatabase, QFontMetrics, QGuiApplication, QPainter
+from PySide6.QtGui import QAction, QColor, QFont, QFontMetrics, QGuiApplication, QPainter
 from PySide6.QtWidgets import QAbstractScrollArea, QMenu
 
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.vt import DEFAULT_BG, DEFAULT_FG, Screen, palette
+from copper_and_code_studio.ui import fonts
 
 REPAINT_MS = 16  # output is drawn at most this often, not at every byte
 
@@ -50,7 +51,7 @@ class TerminalView(QAbstractScrollArea):
         self.input_enabled = False
         self._selection = None  # (anchor, end) as (row, column), rows counted from the first of the history
         self._carriage = False  # the last character of the output was a CR
-        self.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+        fonts.follow(self, fonts.terminal_font)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setAttribute(Qt.WA_InputMethodEnabled, True)
         self.viewport().setCursor(Qt.IBeamCursor)

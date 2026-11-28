@@ -3,7 +3,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QKeyEvent
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit, QPushButton, QSplitter, QTextEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
@@ -14,15 +14,14 @@ from copper_and_code_studio.core.events import PAGE_EVENTS, default_event, event
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.modules import set_module_source
 from copper_and_code_studio.gen.gen_python import page_constant
+from copper_and_code_studio.ui import fonts
 from copper_and_code_studio.ui.theme import code_colors, error_color
 from copper_and_code_studio.gen.project_gen import generate_project
 
 
-def monospace_font():
-    font = QFont()
-    font.setFamilies(["Cascadia Mono", "Consolas", "Monospace"])
-    font.setPointSize(10)
-    return font
+def monospace_font(size=None):
+    """The font of the code, at the size chosen in Settings → Text Size unless one is given."""
+    return fonts.code_font(size)
 
 
 class LineNumberArea(QWidget):
@@ -130,9 +129,9 @@ class SuggestionList(QListWidget):
 class CodeEditor(QPlainTextEdit):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setFont(monospace_font())
-        self.setTabStopDistance(4 * self.fontMetrics().horizontalAdvance(" "))
         self.line_area = LineNumberArea(self)
+        fonts.follow(self, monospace_font)
+        self.setTabStopDistance(4 * self.fontMetrics().horizontalAdvance(" "))
         self.blockCountChanged.connect(self.update_line_number_width)
         self.updateRequest.connect(self.update_line_number_area)
         self.update_line_number_width()
@@ -176,6 +175,27 @@ class CodeEditor(QPlainTextEdit):
             top = bottom
             bottom = top + round(self.blockBoundingRect(block).height())
             number += 1
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.FontChange:
+            # The style of the theme gives the viewport a font of its own, so it does not follow:
+            # the placeholder and the line numbers are drawn with it.
+            self.viewport().setFont(self.font())
+            self.line_area.setFont(self.font())
+            self.setTabStopDistance(4 * self.fontMetrics().horizontalAdvance(" "))
+            self.update_line_number_width()
+
+    def wheelEvent(self, event):
+        # Ctrl+wheel changes the size of the code, as in most editors; it is kept in Settings.
+        if event.modifiers() & Qt.ControlModifier:
+            steps = event.angleDelta().y() // 120
+            current = fonts.current()
+            if steps and current is not None:
+                current.set_sizes(code=current.code_size() + steps)
+            event.accept()
+            return
+        super().wheelEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent):
         if event.key() == Qt.Key_Space and event.modifiers() & Qt.ControlModifier:
@@ -377,7 +397,7 @@ class CodePanel(QWidget):
         selectors.addWidget(self.procedure_combo, 1)
         layout.addLayout(selectors)
         self.signature = QLabel()
-        self.signature.setFont(monospace_font())
+        fonts.follow(self.signature, monospace_font)
         self.signature.setStyleSheet("background: palette(alternate-base); padding: 5px")
         layout.addWidget(self.signature)
         # While the app runs the code is read-only: it must be said here, where one tries to type.

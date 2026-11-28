@@ -49,6 +49,8 @@ Esiste anche un installer (`Copper_and_Code_Studio-<versione>-Setup-win64.exe`) 
 
 L'IDE parte in inglese ed è disponibile anche in italiano: **Settings → Language**, poi **Impostazioni → Lingua**. Il tema segue quello del sistema, chiaro o scuro.
 
+**Impostazioni → Dimensione del testo…** imposta due dimensioni. **Codice**, da 8 a 24 punti, 10 per default: gli editor del codice e i terminali, subito; in un editor la cambia anche Ctrl+rotella. **Interfaccia**, dal 90% al 150% del font del sistema: menu, pannelli e dialoghi, dal prossimo avvio. Il canvas del designer mantiene i font del progetto, e la stampa la sua dimensione.
+
 ## 2. Il primo progetto in cinque minuti
 
 Costruiamo una pagina con un pulsante che conta i tocchi.

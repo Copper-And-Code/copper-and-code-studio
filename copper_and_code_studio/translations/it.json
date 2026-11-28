@@ -765,5 +765,11 @@
   "Widgets": "Widget",
   "Files of the board": "File della board",
   "Files of the PC": "File del PC",
-  "Terminal": "Terminale"
+  "Terminal": "Terminale",
+  "Text Size…": "Dimensione del testo…",
+  "Text Size": "Dimensione del testo",
+  "Interface": "Interfaccia",
+  "Defaults": "Predefiniti",
+  "Code: the code editors and the terminals, at once; Ctrl+wheel in an editor changes it too. Interface: menus, panels and dialogs, as a share of the system font, from the next start. The canvas of the designer keeps the fonts of the project.": "Codice: gli editor del codice e i terminali, subito; in un editor lo cambia anche Ctrl+rotella. Interfaccia: menu, pannelli e dialoghi, in proporzione al font del sistema, dal prossimo avvio. Il canvas del designer mantiene i font del progetto.",
+  "The interface changes size when the IDE starts again.": "L'interfaccia cambia dimensione al prossimo avvio dell'IDE."
 }

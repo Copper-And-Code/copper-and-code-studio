@@ -40,6 +40,21 @@ def default_language():
 
 
 @pytest.fixture(autouse=True)
+def default_text_sizes():
+    """A test that changes the text sizes leaves the defaults for the next one."""
+    yield
+    try:
+        from PySide6.QtWidgets import QApplication
+
+        from copper_and_code_studio.ui import fonts
+    except ImportError:
+        return
+    app = QApplication.instance()
+    if app is not None and app.findChild(fonts.Fonts) is not None:
+        fonts.install(app).set_sizes(code=fonts.CODE_DEFAULT, interface=fonts.INTERFACE_DEFAULT)
+
+
+@pytest.fixture(autouse=True)
 def no_blocking_question(monkeypatch):
     """A failed test can leave a window with unsaved changes: closing it must not wait for an answer."""
     try:

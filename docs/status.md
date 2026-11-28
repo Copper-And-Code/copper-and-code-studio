@@ -28,6 +28,7 @@ below as an open question, not as a formality.
 |---|---|---|---|---|
 | Designer, properties, undo | yes | yes | author's use | other users |
 | Code editor, handlers, Python modules | yes | yes | ESP32-4848S040 (modules) | |
+| Text size of the code and of the interface (added on 28 November 2026) | yes | | | used by a person. The suite of every dialog passed with the interface at 150%, in English and Italian, after the Project Settings dialog was made narrower; the main window at 150% was looked at in pictures only |
 | Simulator on the PC | yes | yes | author's use | |
 | Files, commands and the network on the PC ([page](pc-programs.md)) | | | the examples, on the Linux runtime; the modules listed from each runtime, Windows under Wine | a real Windows |
 | MicroPython generation, upload as bytecode | yes: Upload and Run of an example on a virtual board, through the real `mpremote` | | ESP32-4848S040, STM32H7_CORE, Waveshare RP2350 | |

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **Settings → Text Size…**: the size of the code, 8 to 24 points, in the code editors and the terminals at once, also with Ctrl+wheel in an editor; and the size of the interface, 90% to 150% of the system font, from the next start. The canvas of the designer keeps the fonts of the project.
+
 ## 0.9.2 — 2026-11-28
 
 For the IDE in the browser: a game runs in a sandboxed frame with the files its page hands over, and FTP Server and Photo Frame start in the browser. The Windows package is that of 0.9.0.

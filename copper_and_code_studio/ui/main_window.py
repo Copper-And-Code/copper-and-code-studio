@@ -30,7 +30,7 @@ from copper_and_code_studio.ui.main_tree import ProjectTreeMixin
 from copper_and_code_studio.ui.main_files import DEFAULTS_KEY, FilesMixin
 from copper_and_code_studio.ui.main_resolution import ResolutionMixin
 from copper_and_code_studio.ui.main_run import RunMixin
-from copper_and_code_studio.ui import theme
+from copper_and_code_studio.ui import fonts, theme
 
 
 
@@ -49,6 +49,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, Res
         super().__init__()
         install_gc_guard()
         theme.install(QApplication.instance()).changed.connect(self._theme_changed)
+        fonts.install(QApplication.instance())  # the text sizes of Settings → Text Size
         self.setContentsMargins(*theme.frame_margins(QApplication.platformName()))
         self.settings = adopt_old_settings()
         install_qt_translation(set_language(self.settings.value("language", DEFAULT_LANGUAGE)))
@@ -186,6 +187,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, Res
         self.autostart_install_action = QAction(tr("Install Autostart…"), self, triggered=self.install_autostart)
         self.autostart_remove_action = QAction(tr("Remove Autostart…"), self, triggered=self.remove_autostart)
         self.blocks_action = QAction(tr("Manage Blocks…"), self, triggered=self.manage_blocks)
+        self.text_size_action = QAction(tr("Text Size…"), self, triggered=self.choose_text_size)
         self.print_action = QAction(tr("Print Sources…"), self, shortcut=QKeySequence.Print, triggered=self.print_sources)
         self.website_action = QAction(tr("Online Documentation"), self, shortcut=QKeySequence.HelpContents, triggered=self.open_website)
         self.about_action = QAction(tr("About Copper and Code Studio"), self, triggered=self.show_about)
@@ -240,6 +242,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, Res
         settings_menu = self.menuBar().addMenu(tr("Settings"))
         settings_menu.addAction(self.mcp_action)
         settings_menu.addAction(self.blocks_action)
+        settings_menu.addAction(self.text_size_action)
         self.language_menu = settings_menu.addMenu(tr("Language"))
         for code, label in (("it", "Italiano"), ("en", "English")):
             action = self.language_menu.addAction(label, lambda checked=False, value=code: self.change_language(value))
@@ -611,6 +614,11 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, Res
         zoom = view.transform().m11() * factor
         if 0.5 <= zoom <= 4:
             view.scale(factor, factor)
+
+    def choose_text_size(self):
+        from copper_and_code_studio.ui.text_size import TextSizeDialog
+
+        TextSizeDialog(self).exec()
 
     def manage_blocks(self):
         from copper_and_code_studio.ui.blocks_manager import BlocksDialog

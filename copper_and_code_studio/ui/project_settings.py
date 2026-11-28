@@ -7,6 +7,14 @@ from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.ui.resolution import COMMON_SIZES, board_name
 
 
+def _narrow(combo, characters=36):
+    """Long names of boards would make the dialog wider than a screen once the interface is
+    large: the field shows the start of a name, the open list shows them whole."""
+    combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+    combo.setMinimumContentsLength(characters)
+    combo.view().setMinimumWidth(combo.view().sizeHintForColumn(0) + 24)
+
+
 class ProjectSettingsDialog(QDialog):
     def __init__(self, project, profiles, parent=None):
         super().__init__(parent)
@@ -23,6 +31,7 @@ class ProjectSettingsDialog(QDialog):
             label = f"{size[0]}×{size[1]}" + (f" — {', '.join(boards[size])}" if size in boards else "")
             self.preset.addItem(label, size)
         self.preset.activated.connect(self._preset_selected)
+        _narrow(self.preset)
         form.addRow(tr("Preset"), self.preset)
         self.width = QSpinBox(minimum=1, maximum=10000, value=project.display.width)
         self.height = QSpinBox(minimum=1, maximum=10000, value=project.display.height)
@@ -41,6 +50,7 @@ class ProjectSettingsDialog(QDialog):
         for profile in profiles:
             self.profile.addItem(profile["name"], profile)
         self.profile.activated.connect(self._profile_selected)
+        _narrow(self.profile)
         form.addRow(tr("Board Profile"), self.profile)
         layout.addLayout(form)
         self.info = QLabel()
