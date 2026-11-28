@@ -1,6 +1,6 @@
 # Status: what is verified, and how
 
-Version 0.9.1 is published as a GitHub release, with an AppImage for Linux and the kit of the
+Version 0.9.2 is published as a GitHub release, with an AppImage for Linux and the kit of the
 ESP32-4848S040; the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
 checked from what has only been written.
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.2 — 2026-11-28
+
+For the IDE in the browser: a game runs in a sandboxed frame with the files its page hands over, and FTP Server and Photo Frame start in the browser. The Windows package is that of 0.9.0.
+
 ### Added
 
 - **A game in a sandboxed frame of a page of your own.** `lms_web.js` and `lms_program.js` take their files and MicroPython from the page when it offers them (`window.lmsFiles(name)`, `window.lmsRuntime`), and fetch them as before otherwise: a frame with `sandbox="allow-scripts"` and nothing next to it runs the game ([publishing guide](docs/publish-web.md#7-a-game-inside-a-page-of-your-own)). Asked by the web IDE.
