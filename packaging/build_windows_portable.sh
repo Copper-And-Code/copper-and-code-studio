@@ -21,7 +21,12 @@ if [ ! -f "$VC_REDIST" ]; then
 fi
 if ! compgen -G "$WHEELS/qtawesome-*.whl" >/dev/null; then
     "$HOST_PYTHON" -m pip download --dest "$WHEELS" --only-binary=:all: --platform win_amd64 \
-        --python-version 3.12 --implementation cp --abi cp312 PySide6==6.12.0 mpremote==1.29.0 pyserial==3.5 qtawesome==1.4.2
+        --python-version 3.12 --implementation cp --abi cp312 PySide6==6.12.0 mpremote==1.29.0 pyserial==3.5 qtawesome==1.4.2 intelhex==2.3.0
+fi
+if ! compgen -G "$WHEELS/esptool-*.whl" >/dev/null; then
+    # esptool is published only as source: pure Python, so a wheel built here serves Windows too.
+    # --no-deps: Install Firmware needs only esptool itself, pyserial and intelhex.
+    "$HOST_PYTHON" -m pip wheel --no-deps --wheel-dir "$WHEELS" esptool==4.14.0
 fi
 if ! command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1; then
     export PATH="$ROOT/cache/w0-mingw/sysroot/usr/bin:$PATH"

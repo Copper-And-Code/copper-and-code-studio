@@ -336,7 +336,7 @@ The shell of `examples/shell` runs this way with its two editors, in the simulat
 
 The [board guide](boards.md) explains everything in detail; here is the essential path.
 
-1. Connect the board by USB. It needs a MicroPython firmware with LVGL and the display driver; the requirements of each board are in the guide.
+1. Connect the board by USB. It needs a MicroPython firmware with LVGL and the display driver: **Device → Install Firmware…** writes it. The requirements of each board are in the guide.
 2. In the selector next to **Start** choose the board. The project resolution becomes that of the board, and the IDE asks how to adapt the widgets, as in [section 7](#7-resolution).
 3. Press **F5**: if there is only one serial port it is used, otherwise the IDE asks once. The app is uploaded and run; what the board prints appears in **Device Console**.
 4. **Shift+F5** stops the app. **Disconnect** in the status bar frees the port for other programs.
@@ -356,6 +356,7 @@ Other entries of the **Device** menu:
 - **Run File on Board…** types at the board's prompt the line that runs a file of the board, such as `/flash/shell.py`, from its folder, or any line of Python. The program reads its keys from **Device Console**, as from PuTTY.
 - **Device Information**: firmware, LVGL version, memory, touch and compatibility with the profile.
 - **Install Autostart…**: the app starts on its own when the board powers up. **Remove Autostart…** restores the earlier launcher, saved by the IDE.
+- **Install Firmware…** writes MicroPython with LVGL to the board, with esptool, dfu-util or a copy to its drive, from a release of the board repository or a file: see [Installing the firmware](boards.md#installing-the-firmware).
 - **Manage Board Profiles…**: profiles describe display, touch, buzzer and requirements of each board. **Import…** adds a board from a `.json` file and **Export…** writes one: see [Board definitions from a file](boards.md#board-definitions-from-a-file).
 
 Each project has its own identifier, so on the board it goes to a separate folder and does not overwrite other apps, even with the same name.

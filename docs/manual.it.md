@@ -336,7 +336,7 @@ La shell di `examples/shell` gira così, con i suoi due editor, nel simulatore, 
 
 La [guida alle board](boards.it.md) spiega tutto nel dettaglio; qui il percorso essenziale.
 
-1. Collega la board via USB. Serve un firmware MicroPython con LVGL e il driver del display; i requisiti di ogni board sono nella guida.
+1. Collega la board via USB. Serve un firmware MicroPython con LVGL e il driver del display: **Dispositivo → Installa firmware…** lo scrive. I requisiti di ogni board sono nella guida.
 2. Nel selettore accanto ad **Avvia** scegli la board. La risoluzione del progetto diventa quella della board, e l'IDE chiede come adattare i widget, come in [sezione 7](#7-risoluzione).
 3. Premi **F5**: se c'è una sola porta seriale viene usata, altrimenti te la chiede una volta. L'app viene caricata ed eseguita; ciò che la board stampa compare in **Console dispositivo**.
 4. **Shift+F5** ferma l'app. **Disconnetti** nella barra di stato libera la porta per altri programmi.
@@ -356,6 +356,7 @@ Altre voci del menu **Dispositivo**:
 - **Esegui file sulla board…** scrive al prompt della board la riga che esegue un file della board, come `/flash/shell.py`, dalla sua cartella, o una qualsiasi riga di Python. Il programma legge i tasti da **Console dispositivo**, come da PuTTY.
 - **Informazioni dispositivo**: firmware, versione di LVGL, memoria, touch e compatibilità con il profilo.
 - **Installa avvio automatico…**: l'app parte da sola all'accensione della board. **Rimuovi avvio automatico…** ripristina il lanciatore di prima, salvato dall'IDE.
+- **Installa firmware…** scrive MicroPython con LVGL sulla board, con esptool, dfu-util o una copia sulla sua unità, da una release del repository delle board o da un file: vedi [Installare il firmware](boards.it.md#installare-il-firmware).
 - **Gestisci profili board…**: i profili descrivono display, touch, buzzer e requisiti di ogni board. **Importa…** aggiunge una board da un file `.json` ed **Esporta…** ne scrive una: vedi [Board definitions from a file](boards.md#board-definitions-from-a-file).
 
 Ogni progetto ha un identificativo suo, quindi sulla board finisce in una cartella separata e non sovrascrive altre app, anche se hanno lo stesso nome.

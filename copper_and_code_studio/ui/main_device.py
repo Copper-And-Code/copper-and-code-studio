@@ -7,10 +7,12 @@ from PySide6.QtWidgets import QDialog, QDockWidget, QInputDialog, QMessageBox
 from copper_and_code_studio.build.compiler import traceback_errors
 from copper_and_code_studio.core.boards import portable_profile
 from copper_and_code_studio.core.i18n import device_error_text, tr
+from copper_and_code_studio.device import firmware
 from copper_and_code_studio.device.service import DeviceError
 from copper_and_code_studio.gen import live
 from copper_and_code_studio.ui.device_files import UploadFilesDialog, protected_targets, run_line, shadowed_modules
 from copper_and_code_studio.ui.device_panel import DeviceWorker, SelectDeviceDialog, UploadProgress
+from copper_and_code_studio.ui.firmware_dialog import InstallFirmwareDialog
 
 
 LIVE_DELAY_MS = 500
@@ -129,6 +131,7 @@ class DeviceMixin:
         self.upload_files_action.setEnabled(not busy and board)
         self.run_file_action.setEnabled(not busy and board)
         self.device_info_action.setEnabled(not busy and connected)
+        self.install_firmware_action.setEnabled(not busy)
         self.device_restart_action.setEnabled(not busy and connected)
         self.autostart_install_action.setEnabled(not busy and connected)
         self.autostart_remove_action.setEnabled(not busy and connected)
@@ -455,3 +458,21 @@ class DeviceMixin:
         if answer != QMessageBox.Yes:
             return False
         return self._device_task(lambda: self.device.remove_autostart(project), lambda result: self.statusBar().showMessage(tr("Autostart removed"), 5000))
+
+    def _release_port_for_firmware(self):
+        """A firmware tool needs the port: the IDE closes its connection to the board."""
+        if self.device.port:
+            self.device.disconnect()
+            self.device_app_active = False
+            self._device_info = None
+            self._update_device_actions()
+
+    def install_firmware(self):
+        if self._worker is not None:
+            return False
+        boards = [(profile["id"], profile["name"]) for profile in self.profile_store.profiles() if firmware.plan_for(profile["id"])]
+        current = self.document.project.board["id"] if self.document.project.board else None
+        ports = {profile_id: self._port_for(profile_id) for profile_id, _name in boards}
+        dialog = InstallFirmwareDialog(boards, current, ports, self._release_port_for_firmware, self)
+        dialog.exec()
+        return True

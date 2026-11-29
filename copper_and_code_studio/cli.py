@@ -160,6 +160,11 @@ def main(argv: list[str] | None = None) -> int:
         sys.argv = [sys.argv[0], *arguments[1:]]
         runpy.run_module("mpremote", run_name="__main__")
         return 0
+    if arguments[:1] == ["_esptool"]:   # Device → Install Firmware runs esptool so, from the package too
+        import esptool
+        sys.argv = [sys.argv[0], *arguments[1:]]
+        esptool._main()      # esptool's own entry point: its messages and exit codes for its errors
+        return 0
     language_parser = argparse.ArgumentParser(add_help=False)
     language_parser.add_argument("--language", choices=tuple(LANGUAGES), default=DEFAULT_LANGUAGE)
     language_args, _remaining = language_parser.parse_known_args(arguments)

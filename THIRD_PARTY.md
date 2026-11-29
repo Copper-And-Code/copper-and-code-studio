@@ -10,6 +10,8 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 - **PyDevices lvgl-micropython / lvgl-bindings**: MIT, <https://github.com/PyDevices/lvgl-micropython> and <https://github.com/PyDevices/lvgl-bindings>.
 - **mpremote**: MIT, <https://github.com/micropython/micropython>.
 - **pyserial**: BSD-3-Clause, <https://github.com/pyserial/pyserial>.
+- **esptool**: GPL-2.0-or-later, <https://github.com/espressif/esptool>; IDE only, for Device → Install Firmware on the ESP32. Text in `packaging/licenses/GPL-2.0.txt`.
+- **intelhex**: BSD-3-Clause, <https://github.com/python-intelhex/intelhex>; needed by esptool.
 - **QtAwesome and QtPy**: MIT, <https://github.com/spyder-ide/qtawesome> and <https://github.com/spyder-ide/qtpy>.
 - **Material Design Icons 6.9.96**: Apache-2.0, <https://pictogrammers.com/library/mdi/>; IDE only. Only this font is packaged, not the others shipped with QtAwesome.
 - **MinGW-w64 / GCC runtime**: <https://mingw-w64.org> and GCC Runtime Library Exception, <https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html>.

@@ -20,6 +20,8 @@ https://github.com/PyDevices/lvgl-micropython
 https://github.com/PyDevices/lvgl-bindings
 mpremote: MIT, https://github.com/micropython/micropython
 pyserial: BSD-3-Clause, https://github.com/pyserial/pyserial
+esptool: GPL-2.0-or-later, https://github.com/espressif/esptool ; text in licenses/GPL-2.0.txt ; used by Device > Install Firmware
+intelhex: BSD-3-Clause, https://github.com/python-intelhex/intelhex ; text in licenses/intelhex.txt
 QtAwesome and QtPy: MIT, https://github.com/spyder-ide/qtawesome and https://github.com/spyder-ide/qtpy ; texts in licenses/QtAwesome.txt and licenses/QtPy.txt
 Material Design Icons 6.9.96 (font only): Apache-2.0, https://pictogrammers.com/library/mdi/ ; text in licenses/MaterialDesignIcons.txt
 SDL2: zlib, https://www.libsdl.org

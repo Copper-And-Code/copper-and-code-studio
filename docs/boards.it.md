@@ -4,7 +4,7 @@
 
 ### Prerequisiti e primo avvio
 
-Il primo profilo è **Waveshare RP2350-Touch-LCD-4**: pannello ST7701S 480×480, UI LVGL 240×240 RGB565, touch GT911 e scala hardware 2×. Serve un firmware MicroPython con LVGL e i moduli `display_driver`, `rgbpanel` e `gt911` già installati. Copiare i file su una MicroPython generica non installa LVGL o i driver. L'IDE non aggiorna né sostituisce il firmware e non modifica `boot.py`.
+Il primo profilo è **Waveshare RP2350-Touch-LCD-4**: pannello ST7701S 480×480, UI LVGL 240×240 RGB565, touch GT911 e scala hardware 2×. Serve un firmware MicroPython con LVGL e i moduli `display_driver`, `rgbpanel` e `gt911` già installati. Copiare i file su una MicroPython generica non installa LVGL o i driver: **Dispositivo → Installa firmware…** scrive il firmware del [repository delle board](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), vedi [Installare il firmware](#installare-il-firmware). Caricare un'app non modifica `boot.py`.
 
 1. Nel selettore accanto ad **Avvia** scegli la board. Il profilo e la risoluzione 240×240 vengono applicati al progetto in un'unica operazione annullabile; posizioni, dimensioni e font dei widget si adattano alla nuova risoluzione, ogni asse per conto suo, e vengono segnalati i widget che restano fuori area. I punti del widget Line non vengono scalati.
 2. Premi **Avvia** (F5): se c'è una sola porta seriale viene usata, altrimenti ti viene chiesta una volta. La scelta è una preferenza locale per ogni board e non viene salvata nel progetto; **Cambia porta…** la modifica. Il codice C si ottiene da **Progetto → Esporta codice C…** e non si può caricare su una board.
@@ -39,6 +39,23 @@ Questi profili sono nell'IDE per le altre board del [repository delle board](htt
 Il profilo **ESP32-4848S040 (480×480)** usa la risoluzione nativa 480×480 RGB565, touch GT911 e scala 1×. Richiede MicroPython 1.29 o successivo, LVGL 9.5 o successivo e i moduli `display_driver` e `gt911`. Il driver del display integra il supporto al pannello: il modulo separato `rgbpanel` non è richiesto. La connessione USB seriale usa `mpremote`, normalmente su `/dev/ttyUSB0`; le app vengono installate in `/lms_apps/` senza modificare `boot.py` o `main.py`.
 
 Su questa board un'app installata si può avviare anche da un menu: la home del repository delle board ([`examples/home`](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/examples/home)) avvia all'accensione l'app scelta nella pagina Start di Settings, Forecast finché non se ne sceglie un'altra, oppure una shell sul display, dove un tocco apre un menu delle app elencate in `/sd/home.json`, con cartelle come Games. Ogni app ha un pulsante home che torna al menu, nascosto finché non lo si tira giù dal bordo superiore, così non copre niente dell'app. Gli esempi Settings, Forecast, Clock, FTP Server e Photo Frame di Studio sono scritti per questo menu: legge le reti WiFi, la luminosità e la lingua che Settings tiene in `cac_settings.json`. L'[esempio Settings](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/settings) mostra le righe di `home.json` per loro.
+
+### Installare il firmware
+
+**Dispositivo → Installa firmware…** scrive MicroPython con LVGL su una board. Il firmware viene dalla release v0.1.8 del [repository delle board](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.8), scaricato una volta sola e controllato con il `SHA256SUMS` di quella release, oppure da un file che scegli tu, di cui si controlla l'intestazione prima di scrivere qualsiasi cosa. La finestra chiede conferma prima di scrivere e mostra cosa stampa lo strumento.
+
+| Board | Strumento | Come ci arriva la board |
+|---|---|---|
+| ESP32-4848S040 | esptool, incluso nell'IDE, attraverso la porta seriale | esptool riavvia da solo la board nel bootloader; se non risponde, tieni premuto BOOT, premi RESET, lascia BOOT |
+| STM32H7_CORE V1.0 e V1.3, DEV190806042, FK743M5-XIH6 | dfu-util, un programma del sistema, attraverso la USB della board | **Riavvia nel bootloader** da un firmware del repository delle board acceso, oppure tieni premuto BOOT0, premi e lascia RESET, lascia BOOT0; dopo la scrittura premi RESET |
+| Waveshare RP2350-Touch-LCD-4 | una copia del file `.uf2` sull'unità chiamata RP2350 | **Riavvia nel bootloader**, oppure tieni premuto BOOT e premi RESET; la board si riavvia da sola |
+
+La STM32F769I-DISCO non ha ancora un firmware nelle release.
+
+- **Cosa resta.** Sulla ESP32 i file sulla board restano, a meno di spuntare **Prima cancella tutta la flash**: spuntalo su una board che aveva un altro firmware, altrimenti può fermarsi all'avvio con "The filesystem appears to be corrupted". Il DFU scrive solo la flash interna dello STM32, quindi `/flash` tiene i suoi file; anche la RP2350 li tiene.
+- **dfu-util** non fa parte dell'IDE: `sudo apt install dfu-util` su Debian e Ubuntu, che installa anche la regola udev; il tuo utente deve essere nel gruppo `plugdev`. Su Windows la board in modalità DFU ha bisogno del driver WinUSB, da installare con [Zadig](https://zadig.akeo.ie), e `dfu-util.exe` deve essere nel `PATH`.
+- **La porta seriale.** Prima che uno strumento la apra, l'IDE chiude la propria connessione alla board.
+- Le procedure vengono dal repository delle board: [DFU](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/flash-dfu.md), [ESP32-4848S040](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/esp32-4848s040.md). L'installazione dall'IDE non è ancora stata provata su una board: la [pagina dello stato](status.md) dirà quando lo sarà.
 
 ### Modifica dal vivo
 

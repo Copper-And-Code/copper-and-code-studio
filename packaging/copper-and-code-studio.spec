@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 root = Path(SPECPATH).parent
 
@@ -41,8 +41,8 @@ analysis = Analysis(
     [str(root / "packaging/launcher.py")],
     pathex=[str(root)],
     binaries=[],
-    datas=datas,
-    hiddenimports=collect_submodules("mpremote") + collect_submodules("qtawesome"),
+    datas=datas + collect_data_files("esptool"),  # the stub flashers esptool sends to the chip
+    hiddenimports=collect_submodules("mpremote") + collect_submodules("qtawesome") + collect_submodules("esptool"),  # esptool: Device → Install Firmware
     hookspath=[],
     runtime_hooks=[],
     excludes=["pytest", "hypothesis"],

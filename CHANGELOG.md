@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Device → Install Firmware…** writes MicroPython with LVGL to a board: with esptool, which now comes with the IDE, on the ESP32-4848S040; with dfu-util of the system on the STM32H743 boards; by copying the `.uf2` file to the drive of the RP2350. The firmware is that of the release v0.1.8 of the board repository, downloaded once and checked against its checksums, or a file you choose. Not tried on a board yet ([guide](docs/boards.md#installing-the-firmware)).
+
 ## 0.9.3 — 2026-11-29
 
 The size of the text, in Settings. The Windows package is that of 0.9.0.

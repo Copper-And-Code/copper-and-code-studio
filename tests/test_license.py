@@ -53,7 +53,7 @@ def test_third_party_license_texts_are_shipped():
     assert set(embedded) == {"LVGL.txt", "MicroPython.txt", "SDL2.txt", "lvgl-bindings.txt", "lvgl-micropython.txt"}
     assert all(len(text) > 500 for text in embedded.values())
     packaged = {path.name for path in (ROOT / "packaging/licenses").iterdir()}
-    assert packaged == {"LGPL-2.1.txt", "LGPL-3.0.txt", "MaterialDesignIcons.txt", "Python-PSF.txt", "QtAwesome.txt", "QtPy.txt", "pyserial.txt"}
+    assert packaged == {"LGPL-2.1.txt", "LGPL-3.0.txt", "MaterialDesignIcons.txt", "Python-PSF.txt", "QtAwesome.txt", "QtPy.txt", "pyserial.txt", "GPL-2.0.txt", "intelhex.txt"}
 
 
 def test_packages_include_the_license_folders():
