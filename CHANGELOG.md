@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.3 — 2026-11-29
+
+The size of the text, in Settings. The Windows package is that of 0.9.0.
 
 ### Added
 
