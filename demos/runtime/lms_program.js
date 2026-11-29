@@ -3,10 +3,12 @@
 // Start of a program without pages in the browser: MicroPython in WebAssembly, LVGL on the canvas,
 // the keys of the page as the board's serial port. The page says where things are:
 // <main data-flash="flash/" data-width="1024" data-height="600" data-board="…" data-entry="shell.py">
-import "./micropython.mjs";
+// A page that hosts the game itself, for example in a sandboxed frame with no files next to it, can
+// hand them over: window.lmsFiles(name) returns the bytes of a file, named as this script would
+// fetch it, and window.lmsRuntime = { module, wasm } holds the module of micropython.mjs and the
+// bytes of micropython.wasm. Without them the files are fetched as on a static host.
 
 const SYSTEM = ["display_driver.py", "lms_sandbox.py", "lms_web_boot.py"];
-const runtime = new URL(".", import.meta.url);
 const main = document.querySelector("main[data-flash]");
 const status = document.getElementById("status");
 const canvas = document.getElementById("canvas");
@@ -74,10 +76,27 @@ function output(line) {
     console.log(line);
 }
 
-async function fetchBytes(url) {
+// The files of the runtime (system/…) are next to this script, those of the program (data-flash)
+// are named from the page.
+async function fileBytes(name, runtime = false) {
+    if (window.lmsFiles) {
+        return new Uint8Array(await window.lmsFiles(name));
+    }
+    const url = runtime ? new URL(name, import.meta.url) : name;
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`${url}: ${response.status}`);
+    if (!response.ok) throw new Error(`${name}: ${response.status}`);
     return new Uint8Array(await response.arrayBuffer());
+}
+
+// MicroPython: the one the page hands over, or micropython.mjs next to this script.
+async function startMicroPython(options) {
+    const hosted = window.lmsRuntime;
+    if (!hosted) {
+        await import("./micropython.mjs");
+        return loadMicroPython(options);
+    }
+    const wasm = URL.createObjectURL(new Blob([hosted.wasm], { type: "application/wasm" }));
+    return hosted.module.loadMicroPython({ ...options, url: wasm });
 }
 
 function makeFolders(FS, path) {
@@ -99,19 +118,19 @@ async function run(code, Module) {
 
 async function start() {
     show("Loading…");
-    const mp = await loadMicroPython({ pystack: 64 * 1024, heapsize: 32 * 1024 * 1024, stdout: output, stderr: output });
+    const mp = await startMicroPython({ pystack: 64 * 1024, heapsize: 32 * 1024 * 1024, stdout: output, stderr: output });
     const Module = mp._module;
     Module.canvas = canvas;
     for (const name of SYSTEM) {
-        mp.FS.writeFile("/" + name, await fetchBytes(new URL("system/" + name, runtime)));
+        mp.FS.writeFile("/" + name, await fileBytes("system/" + name, true));
     }
     const { width, height, board, entry, flash } = main.dataset;
     mp.FS.writeFile("/lms_board.py", `WIDTH = ${Number(width)}\nHEIGHT = ${Number(height)}\nBOARD = ${JSON.stringify(board)}\nENTRY = ${JSON.stringify(entry)}\n`);
     mp.FS.mkdir("/flash");
-    const files = await (await fetch(flash + "files.json")).json();
+    const files = JSON.parse(new TextDecoder().decode(await fileBytes(flash + "files.json")));
     for (const name of files) {
         makeFolders(mp.FS, "/flash/" + name);
-        mp.FS.writeFile("/flash/" + name, await fetchBytes(flash + name));
+        mp.FS.writeFile("/flash/" + name, await fileBytes(flash + name));
     }
     show("Type on the keyboard; on a phone, touch the screen first.");
     window.lms.running = true;

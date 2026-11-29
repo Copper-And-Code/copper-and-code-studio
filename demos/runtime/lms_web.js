@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Nunzio Raciti
 // Start of a Copper and Code Studio game in the browser: MicroPython in WebAssembly, LVGL draws on the canvas.
-import "./micropython.mjs";
+// A page that hosts the game itself, for example in a sandboxed frame with no files next to it, can
+// hand them over: window.lmsFiles(name) returns the bytes of a file, named as this script would
+// fetch it, and window.lmsRuntime = { module, wasm } holds the module of micropython.mjs and the
+// bytes of micropython.wasm. Without them the files are fetched as on a static host.
 
 const TONE = "\x1bLVSIM_TONE ";
 const status = document.getElementById("status");
@@ -61,6 +64,26 @@ window.addEventListener("pointerdown", () => {
     }
 }, { once: true });
 
+// MicroPython: the one the page hands over, or micropython.mjs next to this script.
+async function startMicroPython(options) {
+    const hosted = window.lmsRuntime;
+    if (!hosted) {
+        await import("./micropython.mjs");
+        return loadMicroPython(options);
+    }
+    const wasm = URL.createObjectURL(new Blob([hosted.wasm], { type: "application/wasm" }));
+    return hosted.module.loadMicroPython({ ...options, url: wasm });
+}
+
+async function fileBytes(name) {
+    if (window.lmsFiles) {
+        return new Uint8Array(await window.lmsFiles(name));
+    }
+    const response = await fetch(name);
+    if (!response.ok) throw new Error(`${name}: ${response.status}`);
+    return new Uint8Array(await response.arrayBuffer());
+}
+
 async function run(code, Module) {
     const length = Module.lengthBytesUTF8(code);
     const source = Module._malloc(length + 1);
@@ -73,7 +96,7 @@ async function run(code, Module) {
 
 async function start() {
     show("Loading…");
-    const mp = await loadMicroPython({
+    const mp = await startMicroPython({
         pystack: 64 * 1024,
         heapsize: 24 * 1024 * 1024,
         stdout: output,
@@ -81,10 +104,9 @@ async function start() {
     });
     const Module = mp._module;
     Module.canvas = canvas;
-    const files = await (await fetch("game/files.json")).json();
+    const files = JSON.parse(new TextDecoder().decode(await fileBytes("game/files.json")));
     for (const name of files) {
-        const response = await fetch("game/" + name);
-        mp.FS.writeFile("/" + name, new Uint8Array(await response.arrayBuffer()));
+        mp.FS.writeFile("/" + name, await fileBytes("game/" + name));
     }
     show("");
     window.lms.running = true;

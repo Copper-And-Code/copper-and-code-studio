@@ -614,6 +614,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-a-game-inside-a-page-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. A game inside a page of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1286,6 +1297,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-a-game-inside-a-page-of-your-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. A game inside a page of your own
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1447,6 +1469,14 @@ MicroPython and LVGL run in the browser, so on a weak phone a game with many mov
 <li><strong>GitHub Pages, Netlify, Cloudflare Pages</strong>: they already know <code>.wasm</code> and <code>.mjs</code>, and the <code>.htaccess</code> file is ignored. Just upload the folders, or drag them onto the Netlify upload page.</li>
 <li><strong>Nginx on your own server</strong>: <code>.htaccess</code> does not count. Check that <code>/etc/nginx/mime.types</code> holds <code>application/wasm wasm;</code> and <code>text/javascript js mjs;</code>.</li>
 </ul>
+<h2 id="7-a-game-inside-a-page-of-your-own">7. A game inside a page of your own<a class="headerlink" href="#7-a-game-inside-a-page-of-your-own" title="Permanent link">&para;</a></h2>
+<p>A game reaches JavaScript through MicroPython's <code>js</code> module, so it can do whatever its page can do. To run a game you did not write inside a site of yours, put it in a sandboxed frame, <code>&lt;iframe sandbox="allow-scripts"&gt;</code>: the game gets an origin of its own and nothing of your site's storage within reach.</p>
+<p>Such a frame cannot fetch the files of the folder, so the page can hand them over before it loads <code>lms_web.js</code>:</p>
+<ul>
+<li><code>window.lmsFiles(name)</code> returns, or resolves to, the bytes of a file, named as the loader would fetch it: <code>game/files.json</code>, <code>game/main.mpy</code>… For a program without pages, <code>lms_program.js</code> asks the same for <code>system/…</code> and for the files under its <code>data-flash</code> folder.</li>
+<li><code>window.lmsRuntime = { module, wasm }</code>: the module of <code>micropython.mjs</code>, already imported, and the bytes of <code>micropython.wasm</code>.</li>
+</ul>
+<p>Without them the loaders fetch the files as on any static host. <code>tests/test_web.py</code> has a working example of a host page and its frame.</p>
 
 
 
