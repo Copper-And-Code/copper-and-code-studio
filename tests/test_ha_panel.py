@@ -433,3 +433,38 @@ def test_cards_are_put_in_order_and_the_order_is_kept():
     ]
     report = play(Project.load(PROJECT), 0, steps)
     assert report["passed"], (report["failure"], report["console"])
+
+
+def test_the_energy_of_today_from_a_meter_that_counts_up():
+    today = entities()["today"]
+    assert today(100.0, None, 20000) == (0.0, [20000, 100.0])                 # first seen: from now
+    assert today(101.5, [20000, 100.0], 20000) == (1.5, [20000, 100.0])
+    assert today(103.0, [20000, 100.0], 20001) == (0.0, [20001, 103.0])       # a new day
+    assert today(2.0, [20001, 103.0], 20001) == (0.0, [20001, 2.0])           # the meter went back
+    assert today(None, [20001, 2.0], 20001) == (None, [20001, 2.0]) and today(5.0, None, None) == (None, None)
+
+
+@needs_runtime
+def test_the_board_works_out_the_energy_of_today_and_keeps_it():
+    own = [["sensor.meter_power", "power", "power_now", {"history": True}], ["sensor.meter_energy", "energy", "used_today", {"daily": True}]]
+    midnight = 20000 * 86400 - 3600                                            # in a time zone one hour east
+    steps = [
+        {"action": "wait", "ms": 100},
+        {"action": "exec", "code": f"cac_settings.set_section('ha_panel', {{'entities': {own!r}}})\nha_app.server.stop()\nha_app.start(ui)\n"
+                                   "ha_app.demo = False\nha_app._utc_offset = 3600\nimport time\n"
+                                   f"ha_app.server.time = ({midnight + 600}, time.ticks_ms())\n"
+                                   "ha_app._received('sensor.meter_energy', 'friendly_name')('Meter')\n"
+                                   "ha_app._received('sensor.meter_power', 'friendly_name')('Channel 1')\n"
+                                   "ha_app._received('sensor.meter_energy', '')('1762.8')"},
+        {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ui.used_today.get_text() == '0.0 kWh' and ha_app.ui.used_today_caption.get_text() == 'METER TODAY'"},
+        {"action": "assert", "expr": "ha_app.ui.power_now_caption.get_text() == 'CHANNEL 1'"},
+        {"action": "exec", "code": "ha_app._received('sensor.meter_energy', '')('1765.3')"},
+        {"action": "assert", "expr": "ha_app.ui.used_today.get_text() == '2.5 kWh'"},
+        {"action": "assert", "expr": "cac_settings.section('ha_panel')['daily'] == {'sensor.meter_energy': [20000, 1762.8]}"},
+        {"action": "exec", "code": f"ha_app.server.time = ({midnight + 86400 + 60}, time.ticks_ms())\nha_app.show('sensor.meter_energy')"},
+        {"action": "assert", "expr": "ha_app.ui.used_today.get_text() == '0.0 kWh'"},
+        {"action": "assert", "expr": "cac_settings.section('ha_panel')['daily'] == {'sensor.meter_energy': [20001, 1765.3]}"},
+    ]
+    report = play(Project.load(PROJECT), 0, steps)
+    assert report["passed"], (report["failure"], report["console"])

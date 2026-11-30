@@ -8,8 +8,12 @@ A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in five tabs:
 - **Climate**: a card for each room, with its temperature and humidity;
 - **Weather**: the conditions now, from a weather entity, and five days of forecast, asked with
   the action `weather.get_forecasts` every 30 minutes;
-- **Energy**: the power used and produced now, the power used in the last hour as a chart (a
-  point a minute, kept by the board), and the energy used and produced today.
+- **Energy**: two powers now (used and produced, or two channels of a meter), the first one in
+  the last hour as a chart (a point a minute, kept by the board), and two energies of today. The
+  captions are the names of the entities in Home Assistant. For a meter that only counts up, the
+  option `daily` makes the board work out the energy since midnight: it keeps the meter at
+  midnight in `cac_settings.json`. The day is that of Home Assistant's standard time, so in
+  summer it starts at 1:00; the first day counts from when the board first sees the meter.
 
 The lists of lights, plugs and rooms scroll, and the app makes their cards from `ha_entities`: one
 line there is one card. The names come from Home Assistant (`friendly_name`), and whether a light
