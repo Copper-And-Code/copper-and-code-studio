@@ -55,6 +55,11 @@ server.button("act", "Act", lambda e, v: say("ACTION", server.action("light.turn
 server.button("bump", "Bump", lambda e, v: temperature.set(temperature.state + 1))
 server.button("later", "Later", lambda e, v: server.watch("weather.home", lambda value: say("HA weather.home -", value)))
 server.button("stop", "Stop", lambda e, v: (server.stop(), say("STOPPED")))
+server.button("ask", "Ask", lambda e, v: say("ASKED", server.action("weather.get_forecasts", {"entity_id": "weather.home", "type": "daily"},
+                                                                     on_response=lambda ok, text: say("RESPONSE", ok, text))))
+server.service("tone", (("frequency", "int"), ("label", "string"), ("loud", "bool"), ("gain", "float")),
+               lambda frequency, label, loud, gain: say("SERVICE", frequency, label, loud, "%.2f" % gain))
+server.service("broken", (), lambda: 1 / 0)
 server.watch("sun.sun", lambda value: say("HA sun.sun -", value))
 server.watch("sun.sun", lambda value: say("HA sun.sun elevation", value), attribute="elevation")
 

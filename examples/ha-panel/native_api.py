@@ -15,6 +15,10 @@
 #   server.start()
 #   server.poll(budget_ms=5)     # from a timer, every 20 ms: it never blocks the screen
 #   server.action("light.turn_on", {"entity_id": "light.kitchen"})
+#   server.action("weather.get_forecasts", {"entity_id": "weather.home", "type": "daily"},
+#                 on_response=lambda ok, text: ...)          # text: the response as JSON
+#   server.service("play_tone", (("frequency", "int"),), lambda frequency: ...)
+#       # an action of the board: in Home Assistant, esphome.<name>_play_tone
 #
 # Plaintext frames only, without encryption: anyone on the network can connect to the port, read
 # the entities of the board and command them. Home Assistant itself is not reachable through it.
@@ -29,7 +33,7 @@ try:
 except ImportError:     # the simulator in a browser has none: the app runs, without the server
     socket = None
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 API_VERSION = (1, 10)
 PORT = 6053
@@ -49,6 +53,10 @@ SUBSCRIBE_STATES = 20
 SUBSCRIBE_ACTIONS, ACTION_REQUEST = 34, 35
 GET_TIME_REQUEST, GET_TIME_RESPONSE = 36, 37
 SUBSCRIBE_HA_STATES, SUBSCRIBE_HA_STATE, HA_STATE = 38, 39, 40
+LIST_SERVICE, EXECUTE_SERVICE = 41, 42
+ACTION_RESPONSE = 130
+ARGUMENT_TYPES = {"bool": 0, "int": 1, "float": 2, "string": 3}
+MAX_PENDING = 8            # actions waiting for their response; the oldest is forgotten
 
 COLOR_MODE_ON_OFF, COLOR_MODE_BRIGHTNESS = 1, 3
 
@@ -375,6 +383,43 @@ class Light(Entity):
         return change
 
 
+class Service:
+    """An action of the board that Home Assistant can perform: esphome.<device name>_<name>,
+    with typed arguments. Home Assistant calls callback(**arguments)."""
+
+    def __init__(self, name, arguments, callback):
+        for _name, kind in arguments:
+            if kind not in ARGUMENT_TYPES:
+                raise ValueError("argument type " + kind)
+        self.name = name
+        self.arguments = tuple(arguments)
+        self.callback = callback
+        self.key = key_of("service:" + name)
+
+    def description(self):
+        return _bytes(1, self.name) + _fixed32(2, self.key) + b"".join(
+            _bytes(3, _bytes(1, name) + _uint(2, ARGUMENT_TYPES[kind])) for name, kind in self.arguments)
+
+    def run(self, raw_arguments):
+        values = {}
+        for (name, kind), raw in zip(self.arguments, raw_arguments + [b""] * len(self.arguments)):
+            fields = decode(raw)
+            if kind == "bool":
+                values[name] = bool(_first(fields, 1))
+            elif kind == "int":
+                if 5 in fields:                                     # sint32
+                    number = _first(fields, 5)
+                    values[name] = (number >> 1) ^ -(number & 1)
+                else:                                               # int32, of old clients
+                    number = _first(fields, 2)
+                    values[name] = number - (1 << 64) if number >= 1 << 63 else number
+            elif kind == "float":
+                values[name] = _as_float(_first(fields, 3))
+            else:
+                values[name] = _text(fields, 4)
+        self.callback(**values)
+
+
 # ---- The connection with one client ----
 
 class _Client:
@@ -415,6 +460,9 @@ class Server:
         self.entities = []
         self._by_key = {}
         self._watches = []            # (entity_id, attribute, callback)
+        self.services = []
+        self._pending = []            # (call id, callback) of actions waiting for a response
+        self._call_id = 0
         self.ha = {}                  # (entity_id, attribute) → last state received
         self.clients = []
         self.listener = None
@@ -456,6 +504,13 @@ class Server:
     def button(self, object_id, name, on_press, icon="", device_class=""):
         return self._add(Button, object_id, name, on_command=on_press, icon=icon, device_class=device_class)
 
+    def service(self, name, arguments, callback):
+        """An action of the board for Home Assistant; arguments: ((name, "bool" | "int" | "float" |
+        "string"), ...)."""
+        service = Service(name, arguments, callback)
+        self.services.append(service)
+        return service
+
     # Home Assistant from the board
 
     def watch(self, entity_id, callback, attribute=""):
@@ -469,16 +524,24 @@ class Server:
             if client.ha_states:
                 self._send(client, SUBSCRIBE_HA_STATE, _bytes(1, entity_id) + _bytes(2, attribute))
 
-    def action(self, name, data=None):
+    def action(self, name, data=None, on_response=None):
         """Ask Home Assistant to perform an action, such as "light.turn_on" with {"entity_id": …}.
         False when no client takes actions. Home Assistant performs it only if the device's options
-        allow it."""
+        allow it. With on_response, one client is asked, and on_response(success, text) receives
+        the response as JSON text, or the error."""
         body = _bytes(1, name) + b"".join(_bytes(2, _bytes(1, str(key)) + _bytes(2, str(value))) for key, value in (data or {}).items())
+        if on_response is not None:
+            self._call_id = self._call_id % 0xFFFFFFFF + 1
+            body += _uint(6, self._call_id) + _bool(7, True)
         sent = False
         for client in self.clients:
             if client.actions:
                 self._send(client, ACTION_REQUEST, body)
                 sent = True
+                if on_response is not None:
+                    self._pending.append((self._call_id, on_response))
+                    del self._pending[:-MAX_PENDING]
+                    break
         return sent
 
     @property
@@ -601,6 +664,8 @@ class Server:
         elif kind == LIST_ENTITIES_REQUEST:
             for entity in self.entities:
                 self._send(client, entity.LIST, entity.description())
+            for service in self.services:
+                self._send(client, LIST_SERVICE, service.description())
             self._send(client, LIST_ENTITIES_DONE)
         elif kind == SUBSCRIBE_STATES:
             client.states = True
@@ -624,6 +689,24 @@ class Server:
             self.timezone = _text(fields, 2)
             if self.on_time:
                 self.on_time(self.time[0], self.timezone)
+        elif kind == EXECUTE_SERVICE:
+            key = _first(fields, 1)
+            for service in self.services:
+                if service.key == key:
+                    try:
+                        service.run(fields.get(2, []))
+                    except Exception as error:      # a fault of the app must not drop the client
+                        self.note("action %s failed: %r" % (service.name, error))
+        elif kind == ACTION_RESPONSE:
+            call_id = _first(fields, 1)
+            for index, (pending_id, callback) in enumerate(self._pending):
+                if pending_id == call_id:
+                    del self._pending[index]
+                    if _first(fields, 2):
+                        callback(True, bytes(_first(fields, 4, b"")).decode())
+                    else:
+                        callback(False, _text(fields, 3))
+                    break
         else:
             entity = None
             if 1 in fields:

@@ -87,6 +87,9 @@ alto e casetta.
   sono inventati. I tasti in basso aprono le sue pagine.
 - **Server FTP**: per chi vuole copiare file tra un computer e lo schermo. Mostra un indirizzo,
   un utente e una password da scrivere in un programma come FileZilla, sulla stessa rete WiFi.
+- **Pannello HA**: per chi ha Home Assistant: luci, prese, stanze, meteo ed energia della casa
+  sullo schermo. Prima Home Assistant deve aggiungere lo schermo (ESPHome, con l'indirizzo che lo
+  schermo mostra), e qualcuno deve scegliere quali luci e prese mostrare.
 
 ## Se qualcosa non va
 

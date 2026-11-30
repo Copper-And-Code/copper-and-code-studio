@@ -85,6 +85,9 @@ the top edge and the home button.
   made up. The buttons at the bottom open its pages.
 - **FTP Server**: for those who want to copy files between a computer and the screen. It shows an
   address, a user and a password to type into a program such as FileZilla, on the same WiFi.
+- **HA Panel**: for those who have Home Assistant: lights, plugs, rooms, weather and energy of the
+  house on the screen. Home Assistant has to add the screen first (ESPHome, by the address the
+  screen shows), and someone has to set which lights and plugs it shows.
 
 ## If something goes wrong
 

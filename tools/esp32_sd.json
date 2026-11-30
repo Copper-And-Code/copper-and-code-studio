@@ -35,6 +35,7 @@
     {"name": "EIM-01", "example": "eim-01-480"},
     {"name": "FTP Server", "example": "ftp-server", "name_it": "Server FTP"},
     {"name": "Photo Frame", "example": "photo-frame", "name_it": "Cornice"},
+    {"name": "HA Panel", "example": "ha-panel", "name_it": "Pannello HA"},
     {"name": "Games", "name_it": "Giochi", "apps": [
       {"name": "Snake", "program": "examples/snake.py"},
       {"name": "Breakout", "program": "examples/breakout.py"},

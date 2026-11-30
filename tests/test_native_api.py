@@ -197,7 +197,7 @@ def test_home_assistant_sees_the_device_and_each_kind_of_entity(board):
     kinds = {object_id: type(entity).__name__ for object_id, entity in found.items()}
     assert kinds == {"relay": "SwitchInfo", "lamp": "LightInfo", "temperature": "SensorInfo", "door": "BinarySensorInfo", "page": "TextSensorInfo",
                      "volume": "NumberInfo", "mode": "SelectInfo", "report": "ButtonInfo", "act": "ButtonInfo", "bump": "ButtonInfo", "later": "ButtonInfo",
-                     "stop": "ButtonInfo"}
+                     "stop": "ButtonInfo", "ask": "ButtonInfo"}
     assert all(entity.key == key_of(object_id) for object_id, entity in found.items())
     assert (found["temperature"].unit_of_measurement, found["temperature"].accuracy_decimals, found["temperature"].device_class) == ("°C", 1, "temperature")
     assert (found["volume"].min_value, found["volume"].max_value, found["volume"].step) == (0, 100, 5)
@@ -229,6 +229,52 @@ def test_states_go_out_and_commands_come_in(board):
     assert states[key_of("relay")].state is True and states[key_of("lamp")].state is True
     assert states[key_of("lamp")].brightness == pytest.approx(0.5) and states[key_of("volume")].state == 55
     assert states[key_of("mode")].state == "night" and states[key_of("temperature")].state == pytest.approx(22.5)
+
+
+def test_actions_of_the_board_reach_the_app_with_their_arguments(board):
+    async def scenario(client):
+        _entities, services = await client.list_entities_services()
+        found = {service.name: service for service in services}
+        await client.execute_service(found["tone"], {"frequency": -440, "label": "ding", "loud": True, "gain": 0.5})
+        await client.execute_service(found["broken"], {})
+        await client.execute_service(found["tone"], {"frequency": 880, "label": "", "loud": False, "gain": 0})
+        await asyncio.sleep(0.3)
+        return found
+
+    found = with_client(board, scenario)
+    assert set(found) == {"tone", "broken"} and found["tone"].key == key_of("service:tone")
+    assert [(arg.name, int(arg.type)) for arg in found["tone"].args] == [("frequency", 1), ("label", 3), ("loud", 0), ("gain", 2)]
+    assert board.wait("SERVICE") == "SERVICE -440 ding True 0.50"
+    assert board.wait("NOTE action broken failed") .startswith("NOTE action broken failed: ZeroDivisionError")
+    assert board.wait("SERVICE") == "SERVICE 880  False 0.00"            # the client was not dropped
+
+
+def test_an_action_with_a_response(board):
+    async def scenario(client):
+        calls = []
+
+        def on_call(call):
+            calls.append(call)
+            client.send_homeassistant_action_response(999, True, "", b"{}")    # nobody asked: ignored
+            if len(calls) == 1:
+                client.send_homeassistant_action_response(call.call_id, True, "", b'{"weather.home": {"forecast": []}}')
+            else:
+                client.send_homeassistant_action_response(call.call_id, False, "no weather.home")
+        client.subscribe_home_assistant_states_and_services(lambda state: None, on_call, lambda entity_id, attribute: None)
+        await asyncio.sleep(0.3)
+        client.button_command(key_of("ask"))
+        await asyncio.sleep(0.3)
+        client.button_command(key_of("ask"))
+        await asyncio.sleep(0.3)
+        return calls
+
+    calls = with_client(board, scenario)
+    assert [(call.service, dict(call.data), call.wants_response) for call in calls] == [
+        ("weather.get_forecasts", {"entity_id": "weather.home", "type": "daily"}, True)] * 2
+    assert calls[0].call_id != calls[1].call_id and calls[0].call_id > 0
+    assert board.wait("ASKED") == "ASKED True"
+    assert board.wait("RESPONSE") == 'RESPONSE True {"weather.home": {"forecast": []}}'
+    assert board.wait("RESPONSE") == "RESPONSE False no weather.home"
 
 
 def test_states_of_home_assistant_its_actions_and_its_time(board):

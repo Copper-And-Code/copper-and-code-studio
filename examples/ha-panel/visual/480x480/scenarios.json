@@ -1,0 +1,118 @@
+{
+  "scenarios": [
+    {
+      "name": "tabs",
+      "page": "Panel",
+      "seed": 0,
+      "steps": [
+        {
+          "action": "wait",
+          "ms": 200
+        },
+        {
+          "action": "screenshot",
+          "label": "lights"
+        },
+        {
+          "action": "tap",
+          "x": 420,
+          "y": 267
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "assert",
+          "expr": "ha_app.ui.light2_state.get_text() == 'On  50%'"
+        },
+        {
+          "action": "tap",
+          "widget": "tab_plugs"
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "tap",
+          "x": 420,
+          "y": 245
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "screenshot",
+          "label": "confirm"
+        },
+        {
+          "action": "tap",
+          "x": 325,
+          "y": 285
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "assert",
+          "expr": "ha_app.ui.plug2_state.get_text() == 'On'"
+        },
+        {
+          "action": "screenshot",
+          "label": "plugs"
+        },
+        {
+          "action": "tap",
+          "widget": "tab_climate"
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "assert",
+          "expr": "ha_app.tab == 2"
+        },
+        {
+          "action": "screenshot",
+          "label": "climate"
+        },
+        {
+          "action": "tap",
+          "widget": "tab_weather"
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "assert",
+          "expr": "ha_app.ui.day1_name.get_text() == 'Tue'"
+        },
+        {
+          "action": "screenshot",
+          "label": "weather"
+        },
+        {
+          "action": "tap",
+          "widget": "tab_energy"
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "assert",
+          "expr": "ha_app.ui.power_now.get_text() == '640 W'"
+        },
+        {
+          "action": "screenshot",
+          "label": "energy"
+        }
+      ]
+    }
+  ]
+}
