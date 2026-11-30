@@ -18,6 +18,8 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 - **Python**: PSF License, <https://docs.python.org/3/license.html>.
 - **Microsoft Visual C++ 2015-2022 Redistributable**: app-local runtime in the portable package, <https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist>.
 
+For the tests only, not in the packages: **aioesphomeapi**, MIT, <https://github.com/esphome/aioesphomeapi>, the client library of Home Assistant, which checks `examples/ha-panel/native_api.py`; the message definitions of that module were read from it.
+
 MSYS2 and w64devkit are detected but neither included nor installed automatically. Pinned versions are in `docs/target.md` and `pyproject.toml`.
 
 Full texts are in `packaging/licenses/` and `copper_and_code_studio/gen/output/licenses/`. The latter are also copied into executables built with the IDE, because those contain LVGL, MicroPython and SDL2. A single-file executable links SDL2 statically and carries the same texts inside, printed by `--licenses`.
