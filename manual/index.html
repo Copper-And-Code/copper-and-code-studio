@@ -994,6 +994,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home Assistant panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2359,7 +2387,7 @@
 <h2 id="10-working-with-a-board">10. Working with a board<a class="headerlink" href="#10-working-with-a-board" title="Permanent link">&para;</a></h2>
 <p>The <a href="../boards/">board guide</a> explains everything in detail; here is the essential path.</p>
 <ol>
-<li>Connect the board by USB. It needs a MicroPython firmware with LVGL and the display driver; the requirements of each board are in the guide.</li>
+<li>Connect the board by USB. It needs a MicroPython firmware with LVGL and the display driver: <strong>Device → Install Firmware…</strong> writes it. The requirements of each board are in the guide.</li>
 <li>In the selector next to <strong>Start</strong> choose the board. The project resolution becomes that of the board, and the IDE asks how to adapt the widgets, as in <a href="#7-resolution">section 7</a>.</li>
 <li>Press <strong>F5</strong>: if there is only one serial port it is used, otherwise the IDE asks once. The app is uploaded and run; what the board prints appears in <strong>Device Console</strong>.</li>
 <li><strong>Shift+F5</strong> stops the app. <strong>Disconnect</strong> in the status bar frees the port for other programs.</li>
@@ -2379,6 +2407,7 @@
 <li><strong>Run File on Board…</strong> types at the board's prompt the line that runs a file of the board, such as <code>/flash/shell.py</code>, from its folder, or any line of Python. The program reads its keys from <strong>Device Console</strong>, as from PuTTY.</li>
 <li><strong>Device Information</strong>: firmware, LVGL version, memory, touch and compatibility with the profile.</li>
 <li><strong>Install Autostart…</strong>: the app starts on its own when the board powers up. <strong>Remove Autostart…</strong> restores the earlier launcher, saved by the IDE.</li>
+<li><strong>Install Firmware…</strong> writes MicroPython with LVGL to the board, with esptool, dfu-util or a copy to its drive, from a release of the board repository or a file: see <a href="../boards/#installing-the-firmware">Installing the firmware</a>.</li>
 <li><strong>Manage Board Profiles…</strong>: profiles describe display, touch, buzzer and requirements of each board. <strong>Import…</strong> adds a board from a <code>.json</code> file and <strong>Export…</strong> writes one: see <a href="../boards/#board-definitions-from-a-file">Board definitions from a file</a>.</li>
 </ul>
 <p>Each project has its own identifier, so on the board it goes to a separate folder and does not overwrite other apps, even with the same name.</p>

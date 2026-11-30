@@ -526,6 +526,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installing-the-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing the firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#live-editing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -615,6 +626,34 @@
     
   
     Publishing on the web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home Assistant panel
   
 
     
@@ -1231,6 +1270,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installing-the-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing the firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#live-editing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1316,7 +1366,7 @@
 <h1 id="micropython-boards">MicroPython boards<a class="headerlink" href="#micropython-boards" title="Permanent link">&para;</a></h1>
 <p><a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/boards.it.md">Italiano</a></p>
 <h3 id="requirements-and-first-run">Requirements and first run<a class="headerlink" href="#requirements-and-first-run" title="Permanent link">&para;</a></h3>
-<p>The first profile is <strong>Waveshare RP2350-Touch-LCD-4</strong>: 480×480 ST7701S panel, 240×240 RGB565 LVGL UI, GT911 touch and 2× hardware scaling. You need a MicroPython firmware with LVGL and the <code>display_driver</code>, <code>rgbpanel</code> and <code>gt911</code> modules already installed. Copying files to generic MicroPython does not install LVGL or its drivers. The IDE does not flash firmware or modify <code>boot.py</code>.</p>
+<p>The first profile is <strong>Waveshare RP2350-Touch-LCD-4</strong>: 480×480 ST7701S panel, 240×240 RGB565 LVGL UI, GT911 touch and 2× hardware scaling. You need a MicroPython firmware with LVGL and the <code>display_driver</code>, <code>rgbpanel</code> and <code>gt911</code> modules already installed. Copying files to generic MicroPython does not install LVGL or its drivers: <strong>Device → Install Firmware…</strong> writes the firmware of the <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards">board repository</a>, see <a href="#installing-the-firmware">Installing the firmware</a>. Uploading an app does not modify <code>boot.py</code>.</p>
 <ol>
 <li>Pick the board in the selector next to <strong>Run</strong>. Its profile and the 240×240 resolution are applied to the project as one undoable operation; widget positions, sizes and fonts scale to the new resolution, each axis on its own, and widgets that remain out of bounds are reported. The points of a Line widget do not scale.</li>
 <li>Press <strong>Run</strong> (F5): a single serial port is used automatically, otherwise you are asked once. The choice is a local per-board preference and is not saved in the project; <strong>Change Port…</strong> updates it. C code is available through <strong>Project → Export C Code…</strong> and cannot be uploaded to a board.</li>
@@ -1341,6 +1391,41 @@
 <h3 id="esp32-4848s040">ESP32-4848S040<a class="headerlink" href="#esp32-4848s040" title="Permanent link">&para;</a></h3>
 <p>The <strong>ESP32-4848S040 (480×480)</strong> profile uses native 480×480 RGB565 resolution, GT911 touch and 1× scaling. It requires MicroPython 1.29 or later, LVGL 9.5 or later, and the <code>display_driver</code> and <code>gt911</code> modules. Panel support is integrated into the display driver: a separate <code>rgbpanel</code> module is not required. The USB serial connection uses <code>mpremote</code>, normally on <code>/dev/ttyUSB0</code>; applications are installed under <code>/lms_apps/</code> without modifying <code>boot.py</code> or <code>main.py</code>.</p>
 <p>On this board an installed app can also be started from a menu: the home of the board repository (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/examples/home"><code>examples/home</code></a>) starts at power-on the app chosen on the Start page of Settings, Forecast until another is chosen, or else a shell on the display, where a tap opens a menu of apps listed in <code>/sd/home.json</code>, with folders such as Games. Each app has a home button that goes back to the menu, hidden until a pull down from the top edge, so that it covers nothing of the app. The Studio's examples Settings, Forecast, Clock, FTP Server and Photo Frame are written for it: the menu reads the WiFi networks, the brightness and the language that Settings keeps in <code>cac_settings.json</code>. The <a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/settings">Settings example</a> shows the lines of <code>home.json</code> for them.</p>
+<h3 id="installing-the-firmware">Installing the firmware<a class="headerlink" href="#installing-the-firmware" title="Permanent link">&para;</a></h3>
+<p><strong>Device → Install Firmware…</strong> writes MicroPython with LVGL to a board. The firmware comes from the release v0.1.8 of the <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.8">board repository</a>, downloaded once and checked against the <code>SHA256SUMS</code> of that release, or from a file you choose, whose header is checked before anything is written. The dialog asks before writing and shows what the tool prints.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Tool</th>
+<th>How the board gets there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32-4848S040</td>
+<td>esptool, which comes with the IDE, over the serial port</td>
+<td>esptool restarts the board in its bootloader by itself; if it does not answer, hold BOOT, press RESET, release BOOT</td>
+</tr>
+<tr>
+<td>STM32H7_CORE V1.0 and V1.3, DEV190806042, FK743M5-XIH6</td>
+<td>dfu-util, a program of the system, over the board's own USB</td>
+<td><strong>Restart in Bootloader</strong> from a running firmware of the board repository, or hold BOOT0, press and release RESET, release BOOT0; after writing, press RESET</td>
+</tr>
+<tr>
+<td>Waveshare RP2350-Touch-LCD-4</td>
+<td>a copy of the <code>.uf2</code> file to the drive named RP2350</td>
+<td><strong>Restart in Bootloader</strong>, or hold BOOT and press RESET; the board restarts by itself</td>
+</tr>
+</tbody>
+</table>
+<p>The STM32F769I-DISCO has no firmware in the releases yet.</p>
+<ul>
+<li><strong>What is kept.</strong> On the ESP32 the files on the board are kept unless <strong>Erase the whole flash first</strong> is ticked: tick it on a board that had another firmware, otherwise it can stop at boot with "The filesystem appears to be corrupted". DFU writes only the internal flash of the STM32, so <code>/flash</code> keeps its files; the RP2350 keeps them too.</li>
+<li><strong>dfu-util</strong> is not part of the IDE: <code>sudo apt install dfu-util</code> on Debian and Ubuntu, which also installs the udev rule; your user must be in the <code>plugdev</code> group. On Windows the board in DFU mode needs the WinUSB driver, installed with <a href="https://zadig.akeo.ie">Zadig</a>, and <code>dfu-util.exe</code> must be on the <code>PATH</code>.</li>
+<li><strong>The serial port.</strong> Before a tool opens it, the IDE closes its own connection to the board.</li>
+<li>The procedures come from the board repository: <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/flash-dfu.md">DFU</a>, <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/esp32-4848s040.md">ESP32-4848S040</a>. Installing from the IDE has not been tried on a board yet: the <a href="../status/">status page</a> will say when it is.</li>
+</ul>
 <h3 id="live-editing">Live editing<a class="headerlink" href="#live-editing" title="Permanent link">&para;</a></h3>
 <p>While an application started from the IDE is running, <strong>Device → Live Editing</strong> sends design changes to the board about half a second after the last edit, with no restart. It rebuilds all pages off screen, shows the page open in the designer, and then deletes the old ones. Python module state survives, but widget state such as a typed text or a slider position returns to the design values. Code, Buzzer or Timer changes are not sent: the status bar asks you to press F5.</p>
 <h3 id="console-stop-and-autostart">Console, Stop and autostart<a class="headerlink" href="#console-stop-and-autostart" title="Permanent link">&para;</a></h3>

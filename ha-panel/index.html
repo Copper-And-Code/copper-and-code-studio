@@ -1,0 +1,1996 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A visual GUI builder for MicroPython and LVGL — formerly LVGL MPY Studio">
+      
+      
+      
+        <link rel="canonical" href="https://copper-and-code.github.io/copper-and-code-studio/ha-panel/">
+      
+      
+        <link rel="prev" href="../publish-web/">
+      
+      
+        <link rel="next" href="../blocks/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Home Assistant panel - Copper and Code Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ha-panel-a-home-assistant-wall-panel-in-micropython" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Copper and Code Studio" class="md-header__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Copper and Code Studio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home Assistant panel
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Copper and Code Studio" class="md-nav__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../images/logo.svg" alt="logo">
+
+    </a>
+    Copper and Code Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chromebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a Chromebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pc-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files, commands and the network on the PC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing on the web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home Assistant panel
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home Assistant panel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-sd-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The SD card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The WiFi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-start-the-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Start the panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-add-it-to-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Add it to Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-your-entities-ha_paneljson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Your entities: ha_panel.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-sounds-in-your-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sounds in your automations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with-an-ai-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With an AI agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is verified
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is verified">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#still-to-be-tried-on-a-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still to be tried on a board
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-and-licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names and licences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From a prompt to an app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code-studio-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IDE in the browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About the project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-was-built/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it was built
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renamed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The new name
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is verified
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it is tested
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-eim-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case study EIM-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-shows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it shows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-sd-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The SD card
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The WiFi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-start-the-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Start the panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-add-it-to-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Add it to Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-your-entities-ha_paneljson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Your entities: ha_panel.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-sounds-in-your-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sounds in your automations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#with-an-ai-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With an AI agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is verified
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What is verified">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#still-to-be-tried-on-a-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still to be tried on a board
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#names-and-licences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names and licences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ha-panel-a-home-assistant-wall-panel-in-micropython">HA Panel: a Home Assistant wall panel in MicroPython<a class="headerlink" href="#ha-panel-a-home-assistant-wall-panel-in-micropython" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.it.md">Italiano</a> ·
+<a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.de.md">Deutsch</a></p>
+<p>HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
+panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
+then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
+and plays sounds that your automations ask for.</p>
+<p>The panel is not ESPHome firmware. It is a MicroPython app made with
+<a href="../">Copper and Code Studio</a>: the screen is designed and simulated on the PC, and a small
+module, <code>native_api</code>, <strong>speaks the ESPHome native API</strong>, the protocol Home Assistant uses with
+ESPHome devices. You can change the panel in Python, try it in the simulator without a board,
+and let an AI agent build it with you through the <a href="../mcp/">MCP server</a> of Studio.</p>
+<div class="admonition note">
+<p class="admonition-title">A personal project</p>
+<p>HA Panel and <code>native_api</code> are a personal project, <strong>not affiliated with ESPHome, Nabu Casa
+or Home Assistant</strong>. The message definitions come from the client library
+<a href="https://github.com/esphome/aioesphomeapi">aioesphomeapi</a> (MIT); nothing comes from the
+ESPHome firmware.</p>
+</div>
+<p><img alt="The Lights tab of HA Panel" src="../images/ha-panel-lights.png" width="360" /></p>
+<p><a href="../demos/ha-panel/">Try it in your browser</a>, with invented values, or watch it built and run on
+the <a href="../videos/">Videos page</a>. The project is in
+<a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel"><code>examples/ha-panel</code></a>.</p>
+<h2 id="what-it-shows">What it shows<a class="headerlink" href="#what-it-shows" title="Permanent link">&para;</a></h2>
+<p>Five tabs, at the top of the screen. A status line says whether Home Assistant is connected.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Lights" src="../images/ha-panel-lights.png" width="240" /></td>
+<td><strong>Lights.</strong> A card for each light, with its name from Home Assistant, its state, a switch, and a brightness slider when the light has one (Home Assistant says so in <code>supported_color_modes</code>). The list scrolls.</td>
+</tr>
+<tr>
+<td><img alt="Plugs" src="../images/ha-panel-plugs.png" width="240" /></td>
+<td><strong>Plugs.</strong> A card for each plug or relay. A tap does not switch it at once: it asks first.</td>
+</tr>
+<tr>
+<td><img alt="The question of a plug" src="../images/ha-panel-confirm.png" width="240" /></td>
+<td><strong>The question.</strong> <em>Turn off Washing machine?</em> Cancel, or Turn off. Without an answer the question goes away after 10 seconds and nothing happens: a modem or a UPS is not switched off by a brush of the hand.</td>
+</tr>
+<tr>
+<td><img alt="Climate" src="../images/ha-panel-climate.png" width="240" /></td>
+<td><strong>Climate.</strong> A card for each room: temperature and humidity, from any two sensors.</td>
+</tr>
+<tr>
+<td><img alt="Weather" src="../images/ha-panel-weather.png" width="240" /></td>
+<td><strong>Weather.</strong> The conditions now, from a <code>weather</code> entity, and five days of forecast. The panel asks Home Assistant for them with the action <code>weather.get_forecasts</code> when it connects and every 30 minutes. A day shows the chance of rain, or the rain in mm when the weather service gives only that (met.no, the default of Home Assistant).</td>
+</tr>
+<tr>
+<td><img alt="Energy" src="../images/ha-panel-energy.png" width="240" /></td>
+<td><strong>Energy.</strong> Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself.</td>
+</tr>
+<tr>
+<td><img alt="The order of the cards" src="../images/ha-panel-order.png" width="240" /></td>
+<td><strong>The order of the cards.</strong> A long press on a light or a plug shows arrows; <strong>Done</strong> keeps the new order on the board.</td>
+</tr>
+</tbody>
+</table>
+<p>When the connection is lost the panel keeps the last values, dimmed, and a tap only says that
+Home Assistant is not linked. Home Assistant connects again by itself.</p>
+<p>The panel is in English or Italian, the language chosen in the Settings app of the board.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>      Home Assistant                                        the board (ESP32-4848S040)
+┌──────────────────────┐   ESPHome native API, TCP 6053   ┌──────────────────────────────┐
+│ ESPHome integration  │─────────────────────────────────►│ native_api   (the server)    │
+│                      │◄─────────────────────────────────│ ha_app       (the panel)     │
+│ entities, actions,   │  states of your entities         │ ha_entities  (what it shows) │
+│ automations          │  actions: light.turn_on, ...     │ ha_sound     (the speaker)   │
+└──────────────────────┘  the board's own entities        └──────────────────────────────┘
+</code></pre></div>
+<p>The board is the server and Home Assistant the client, as with ESPHome. Through that one
+connection two things happen.</p>
+<p><strong>Home Assistant's entities on the board.</strong> The panel asks Home Assistant for the states of the
+entities it shows (and of attributes such as <code>brightness</code> or <code>friendly_name</code>), and receives every
+change. A tap asks Home Assistant to perform an action, such as <code>light.turn_on</code> or
+<code>switch.turn_off</code>; the switch then follows the state Home Assistant sends back. Home Assistant
+performs actions only for a device whose options allow it.</p>
+<p><strong>The board's own entities in Home Assistant.</strong> Home Assistant sees, on the device's page:</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backlight (light)</td>
+<td>The brightness of the screen, for a dimmer panel at night.</td>
+</tr>
+<tr>
+<td>Page (select)</td>
+<td>The tab shown: Lights, Plugs, Climate, Weather, Energy.</td>
+</tr>
+<tr>
+<td>Next page (button)</td>
+<td>The next tab.</td>
+</tr>
+<tr>
+<td>Volume (number)</td>
+<td>0 to 100; 0 is silence.</td>
+</tr>
+<tr>
+<td>Touch sounds (switch)</td>
+<td>A click at each tap.</td>
+</tr>
+<tr>
+<td>Chime (button)</td>
+<td>Plays a chime.</td>
+</tr>
+</tbody>
+</table>
+<p>and three <strong>actions of the board</strong>, for scripts and automations, named after the device
+(<code>copper-panel</code> by default):</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>esphome.copper_panel_play_sound</code></td>
+<td><code>name</code>: <code>chime</code>, <code>doorbell</code>, <code>notify</code>, <code>alarm</code> or <code>error</code></td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_play_tone</code></td>
+<td><code>frequency</code> (Hz), <code>duration_ms</code> (up to 5000)</td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_stop_sound</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><code>native_api</code> is plain MicroPython: sockets, a small protocol-buffer codec written by hand, at most
+two clients, no threads. It is polled from the screen's timer every 20 ms, for at most 5 ms each
+time, so the screen keeps its pace. The connection is <strong>plaintext</strong>: see <a href="#security">Security</a>.</p>
+<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
+<ul>
+<li>An <strong>ESP32-4848S040</strong> (480×480, ESP32-S3), with an SD card. It is the only board with WiFi that
+  Studio supports today; a 1024×600 version for an STM32H743 board is planned.</li>
+<li><strong>Home Assistant</strong> with the <strong>ESPHome</strong> integration (it is built in).</li>
+<li><strong>Copper and Code Studio</strong>, to install the firmware and to change the panel, or the ready-made
+  kit of the ESP32-4848S040 from the <a href="https://github.com/Copper-And-Code/copper-and-code-studio/releases">releases</a>.</li>
+</ul>
+<h2 id="step-by-step">Step by step<a class="headerlink" href="#step-by-step" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-firmware">1. The firmware<a class="headerlink" href="#1-the-firmware" title="Permanent link">&para;</a></h3>
+<p>In Studio: <strong>Device → Install Firmware…</strong>, board ESP32-4848S040. It writes MicroPython with LVGL
+to the board with esptool, which comes with Studio. See <a href="../boards/#installing-the-firmware">Boards</a>.</p>
+<h3 id="2-the-sd-card">2. The SD card<a class="headerlink" href="#2-the-sd-card" title="Permanent link">&para;</a></h3>
+<p>The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
+<code>tools/esp32_sd.py</code> writes them, with the card in the PC's reader or through the board:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/esp32_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;a<span class="w"> </span>copy<span class="w"> </span>of<span class="w"> </span>copper-and-code-mcu-boards&gt;
+</code></pre></div>
+<p>It writes only what is missing or different, and never touches your files on the card.</p>
+<h3 id="3-the-wifi">3. The WiFi<a class="headerlink" href="#3-the-wifi" title="Permanent link">&para;</a></h3>
+<p>Start <strong>Settings</strong> from the board's menu and save your WiFi network. The panel connects to the
+strongest access point with that name.</p>
+<div class="admonition warning">
+<p class="admonition-title">Two networks with one name</p>
+<p>If a phone hotspot or a router in another mode broadcasts the same network name, the board
+may join it and get an address Home Assistant cannot reach. It happened while this panel was
+tried: the status line showed an address of another network. Switch the other one off, or
+give it another name.</p>
+</div>
+<h3 id="4-start-the-panel">4. Start the panel<a class="headerlink" href="#4-start-the-panel" title="Permanent link">&para;</a></h3>
+<p>Touch the screen to open the menu and choose <strong>HA Panel</strong>. The status line shows <em>Waiting for
+Home Assistant</em> and the address of the board. (Settings can also make it the app of power-on.)</p>
+<h3 id="5-add-it-to-home-assistant">5. Add it to Home Assistant<a class="headerlink" href="#5-add-it-to-home-assistant" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Settings → Devices &amp; services → Add integration → ESPHome</strong>.</li>
+<li>Host: the address on the screen; port <strong>6053</strong>; no encryption key.</li>
+<li>On the new device, <strong>Configure</strong>, and allow the device to <strong>perform Home Assistant actions</strong>.
+   Without it Home Assistant ignores the taps of the panel and sends no forecast, and it reports
+   a repair: <em>"… is not permitted to perform Home Assistant actions"</em>.</li>
+</ol>
+<p>The status line turns green: <em>Home Assistant</em>.</p>
+<h3 id="6-your-entities-ha_paneljson">6. Your entities: <code>ha_panel.json</code><a class="headerlink" href="#6-your-entities-ha_paneljson" title="Permanent link">&para;</a></h3>
+<p>The panel shows invented entities until you tell it yours, in <strong><code>ha_panel.json</code> at the top of the
+SD card</strong>. Write it on the PC with the card in its reader; an update of the app does not touch
+it. Every key may be left out:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"living-room-panel"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lights"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"light.kitchen"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light.hall"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hall"</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"plugs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"switch.tv"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"switch.fan"</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirm"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"rooms"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Kitchen"</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.kitchen_temperature"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"humidity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.kitchen_humidity"</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"weather"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather.home"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.house_power"</span><span class="p">,</span><span class="w"> </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.solar_power"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"energy"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.house_energy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.solar_energy"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>friendly_name</code></td>
+<td>The device in Home Assistant; <code>name</code> is also the prefix of its actions.</td>
+</tr>
+<tr>
+<td><code>lights</code>, <code>plugs</code></td>
+<td>Cards, in this order. An item is an entity id, or an object with <code>entity</code> and options: <code>name</code> (instead of Home Assistant's), <code>confirm</code> (a plug asks unless <code>false</code>).</td>
+</tr>
+<tr>
+<td><code>rooms</code></td>
+<td><code>name</code>, <code>temperature</code>, <code>humidity</code>.</td>
+</tr>
+<tr>
+<td><code>weather</code></td>
+<td>A <code>weather.*</code> entity.</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td>Up to two sensors in W or kW; <code>history</code> draws the last hour.</td>
+</tr>
+<tr>
+<td><code>energy</code></td>
+<td>Up to two sensors in kWh; <code>daily</code> for a meter that only counts up.</td>
+</tr>
+</tbody>
+</table>
+<p>The entity ids are in Home Assistant under <strong>Settings → Devices &amp; services → Entities</strong>, or
+<strong>Developer tools → States</strong>. An entity that does not exist shows <em>Unavailable</em> or <code>--</code>. A file
+that is not right is named on the status line, with the first problem, and what can be read of it
+is used.</p>
+<h3 id="7-sounds-in-your-automations">7. Sounds in your automations<a class="headerlink" href="#7-sounds-in-your-automations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># A doorbell on the panel</span>
+<span class="nt">automation</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="s">"Doorbell</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">panel"</span>
+<span class="w">    </span><span class="nt">triggers</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">trigger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">state</span>
+<span class="w">        </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">binary_sensor.doorbell</span>
+<span class="w">        </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">"on"</span>
+<span class="w">    </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_play_sound</span>
+<span class="w">        </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">doorbell</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># A tone, and the panel dimmed at night</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_play_tone</span>
+<span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">frequency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">880</span>
+<span class="w">    </span><span class="nt">duration_ms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">400</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">light.turn_on</span>
+<span class="w">  </span><span class="nt">target</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">light.copper_panel_backlight</span>
+<span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">brightness_pct</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+</code></pre></div>
+<p>The entity ids of the board's own entities depend on the device's name in Home Assistant: check
+them on the device's page.</p>
+<h2 id="with-an-ai-agent">With an AI agent<a class="headerlink" href="#with-an-ai-agent" title="Permanent link">&para;</a></h2>
+<p>HA Panel was built by an AI agent, and the same way of working is open to you. Two MCP servers
+make it possible.</p>
+<p><strong>The MCP server of Studio</strong> (<a href="../mcp/">guide</a>) gives the agent the IDE's hands: it reads and
+changes the project, writes the Python modules, renders the pages with the real LVGL, runs the
+app in the simulator and plays touches with assertions, records visual tests, measures flash and
+RAM, and uploads to a board. The agent does not guess what the screen looks like: it sees it.</p>
+<p><strong>On the side of Home Assistant</strong>, an agent reads the entities, their names, ids, states and
+device classes, either through Home Assistant's own <strong>MCP Server</strong> integration, which shows it the
+entities you expose to it, or through a skill or a tool of the agent that reads Home Assistant's
+API with a token. That is the part a person finds tedious, finding forty entity ids in a long
+list, and the part an agent does well.</p>
+<p>Put together, a request such as</p>
+<blockquote>
+<p><em>Read my lights, plugs, temperature and humidity sensors, weather and energy meters from Home
+Assistant. Leave out the cameras and the batteries. Write the <code>ha_panel.json</code> of my wall panel,
+try it in the simulator, and tell me which entities are unavailable.</em></p>
+</blockquote>
+<p>becomes a panel with your entities, checked in the simulator before it reaches the wall. The agent
+can also change the panel itself: a new tab, another layout, a 1024×600 screen. Every change goes
+through the simulator and the tests first.</p>
+<div class="admonition warning">
+<p class="admonition-title">Keep the agent to reading</p>
+<p>An agent connected to Home Assistant can usually also <em>control</em> what you expose to it. Ask it
+to read only, expose only what the panel needs, and do the actions yourself. That is how
+this panel was built: the agent never switched anything in the house; the owner did every
+tap.</p>
+</div>
+<p><strong>How this panel was made.</strong> An AI agent (Claude Code) wrote <code>native_api</code>, the panel and the
+tests through the MCP server of Studio, from a plan written with the author and over many of the
+author's requests, in about a day. The author gathered the entity ids of the home from Home
+Assistant with an AI assistant; they are on the author's board only, never in the repository. The
+author tried everything on that board and Home Assistant, and asked for each change: the scrolling lists,
+the question of the plugs, the order of the cards, the names from Home Assistant, the energy of
+today.</p>
+<p><img alt="The panel running in the simulator of Studio" src="../images/ha-panel-ide.png" /></p>
+<p><em>The panel running in the simulator of Studio, from the video of this example (the balloon is part
+of the video).</em></p>
+<h2 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h2>
+<p>Version 1 is <strong>plaintext, without encryption</strong>. Anyone on your home network can connect to port
+6053, read what the panel shows, command the panel's own entities (backlight, page, sound) and
+play sounds with its actions. They <strong>cannot</strong> make Home Assistant act: Home Assistant performs
+actions only through its own connection, for the device whose options allow it. No token and no
+Home Assistant password is on the board. Use it on your own network. Encryption (the Noise
+protocol of ESPHome) is studied, not promised.</p>
+<h2 id="what-is-verified">What is verified<a class="headerlink" href="#what-is-verified" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The protocol</td>
+<td>18 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory.</td>
+</tr>
+<tr>
+<td>The panel</td>
+<td>14 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
+</tr>
+<tr>
+<td>On a board</td>
+<td>30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md">The log</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="still-to-be-tried-on-a-board">Still to be tried on a board<a class="headerlink" href="#still-to-be-tried-on-a-board" title="Permanent link">&para;</a></h3>
+<p>These checks are planned and <strong>not done yet</strong>; until they are, read the panel as a working
+prototype, not as a device for every wall:</p>
+<ul>
+<li><strong>30 minutes</strong> with the WiFi switched off and on, and with Home Assistant restarted once: does
+  the panel come back by itself?</li>
+<li>The memory after 30 minutes, and after a day.</li>
+<li>The time the screen stops when Home Assistant connects: 0.7 s was measured before the change
+  that spreads that work over several polls; the new figure is not measured yet.</li>
+<li>The frame rate with Home Assistant connected, compared with none.</li>
+<li>The energy of today over a whole day, across midnight.</li>
+<li><code>ha_panel.json</code> on a real card (tried in the simulator; the author's board still uses the
+  older list in <code>cac_settings.json</code>).</li>
+</ul>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>One board today: the ESP32-4848S040. A 1024×600 layout for an STM32H743 board, with Ethernet or
+  a network accessory, is the next step; it reuses <code>ha_entities</code> and <code>native_api</code>.</li>
+<li>No encryption and no discovery: Home Assistant adds the board by its address.</li>
+<li>Up to two powers and two energies; the cards of lights, plugs and rooms are as many as you list.</li>
+<li>The day of the energy follows Home Assistant's standard time, so in summer it starts at 1:00.
+  The first day counts from when the board first sees the meter.</li>
+<li>The fonts of the board have no accented letters: the Italian texts are written without them.</li>
+</ul>
+<h2 id="names-and-licences">Names and licences<a class="headerlink" href="#names-and-licences" title="Permanent link">&para;</a></h2>
+<p><code>native_api</code> and the example are MIT. They speak the ESPHome native API; they are not ESPHome and
+not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
+with this panel are its own, not ESPHome's or Home Assistant's.</p>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>examples/ha-panel/project.json</code></td>
+<td>The project: the page, the code and the Python modules.</td>
+</tr>
+<tr>
+<td><code>examples/ha-panel/native_api.py</code></td>
+<td>The protocol, also as a file, to reuse in other MicroPython apps.</td>
+</tr>
+<tr>
+<td><code>examples/ha-panel/README.md</code></td>
+<td>The short version of this page.</td>
+</tr>
+<tr>
+<td><code>tests/test_native_api.py</code>, <code>tests/test_ha_panel.py</code></td>
+<td>The tests.</td>
+</tr>
+<tr>
+<td><code>tools/esp32_sd.py</code>, <code>tools/esp32_sd.json</code></td>
+<td>The SD card of the board, the panel in its menu.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.tracking", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
