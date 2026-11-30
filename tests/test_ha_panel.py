@@ -104,7 +104,7 @@ def test_every_text_of_the_panel_has_an_italian_translation():
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "t" and isinstance(node.args[0], ast.Constant)}
     designed = {widget["props"]["text"] for widget in project["pages"][0]["widgets"] if widget["props"].get("text")}
     assert used - set(italian) == set()
-    assert designed - set(italian) == {"--", "1 kW"}
+    assert designed - set(italian) == {"--"}
     words = set(entities()["CONDITIONS"].values()) | {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
     assert words - set(italian) == set()
 
