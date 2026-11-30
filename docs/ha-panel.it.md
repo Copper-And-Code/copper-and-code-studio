@@ -216,9 +216,11 @@ progetto, scrive i moduli Python, disegna le pagine con il vero LVGL, fa girare 
 simulatore e ci gioca con tocchi e verifiche, registra i test visivi, misura flash e RAM, e carica
 sulla board. L'agente non tira a indovinare com'è lo schermo: lo vede.
 
-**L'integrazione MCP Server di Home Assistant** permette a un agente di leggere le entità che gli
-esponi: nomi, id, stati, classi dei dispositivi. È la parte noiosa per una persona, trovare
-quaranta id in un lungo elenco, e quella in cui un agente è bravo.
+**Dal lato di Home Assistant** un agente legge le entità, con nomi, id, stati e classi dei
+dispositivi, attraverso l'integrazione **MCP Server** di Home Assistant, che gli mostra le entità
+che gli esponi, oppure con una skill o uno strumento dell'agente che legge l'API di Home Assistant
+con un token. È la parte noiosa per una persona, trovare quaranta id in un lungo elenco, e quella
+in cui un agente è bravo.
 
 Messi insieme, una richiesta come
 

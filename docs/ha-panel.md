@@ -217,9 +217,11 @@ changes the project, writes the Python modules, renders the pages with the real 
 app in the simulator and plays touches with assertions, records visual tests, measures flash and
 RAM, and uploads to a board. The agent does not guess what the screen looks like: it sees it.
 
-**Home Assistant's own MCP Server integration** lets an agent read the entities you expose to it:
-names, ids, states, device classes. That is the part a person finds tedious, finding forty entity
-ids in a long list, and the part an agent does well.
+**On the side of Home Assistant**, an agent reads the entities, their names, ids, states and
+device classes, either through Home Assistant's own **MCP Server** integration, which shows it the
+entities you expose to it, or through a skill or a tool of the agent that reads Home Assistant's
+API with a token. That is the part a person finds tedious, finding forty entity ids in a long
+list, and the part an agent does well.
 
 Put together, a request such as
 

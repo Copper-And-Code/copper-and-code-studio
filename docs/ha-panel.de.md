@@ -234,10 +234,11 @@ LVGL, lässt die App im Simulator laufen und spielt Berührungen mit Prüfungen 
 Tests auf, misst Flash und RAM und lädt auf ein Board. Der Agent muss nicht raten, wie der
 Bildschirm aussieht: Er sieht ihn.
 
-**Die Integration „MCP Server“ von Home Assistant** erlaubt einem Agenten, die Entitäten zu lesen,
-die du ihm freigibst: Namen, IDs, Zustände, Geräteklassen. Für einen Menschen ist das der mühsame
-Teil, vierzig Entitäts-IDs in einer langen Liste zu finden, und genau der Teil, den ein Agent gut
-kann.
+**Auf der Seite von Home Assistant** liest ein Agent die Entitäten mit Namen, IDs, Zuständen und
+Geräteklassen, entweder über die Integration **„MCP Server“** von Home Assistant, die ihm die
+freigegebenen Entitäten zeigt, oder über einen Skill oder ein Werkzeug des Agenten, das die API
+von Home Assistant mit einem Token liest. Für einen Menschen ist das der mühsame Teil, vierzig
+Entitäts-IDs in einer langen Liste zu finden, und genau der Teil, den ein Agent gut kann.
 
 Zusammen wird aus einer Bitte wie
 
