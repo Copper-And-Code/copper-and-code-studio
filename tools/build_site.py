@@ -38,6 +38,7 @@ VIDEOS = (
     ("block-drop", "Block Drop", "A falling-block game for the 480×480 ESP32 screen: the keys call the general code, which turns and drops the pieces; in the simulator the keys are touched."),
     ("crossword", "Crossword", "A new puzzle every time, built from a list of words with their clues: a touch on the grid finds the square, the keyboard types, Reveal fills in a word, and the language button starts a puzzle in Italian."),
     ("clock", "Clock", "An analog clock drawn by the code: each hand is an LVGL line moved by a timer. In the simulator the time is the PC's."),
+    ("ha-panel", "HA Panel", "A Home Assistant wall panel: lights, plugs, rooms, weather and energy in five tabs. In the simulator the values are invented; on the board the panel is a device of Home Assistant."),
 )
 README_GIF = ("eim-01-short", "eim-01-short.gif")
 SHOWREEL = "build/showreel"

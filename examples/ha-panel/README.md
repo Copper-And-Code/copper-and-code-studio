@@ -59,12 +59,33 @@ The entity ids in `ha_entities` are invented (`light.living_room`, `switch.washi
 Settings, Devices & services, Entities. An entity that Home Assistant does not have shows
 *Unavailable* or `--`.
 
-A board can keep its own list instead, without changing the app: in `cac_settings.json`, section
-`ha_panel`, key `entities`, a list of `[entity id, kind]` (lights and plugs) or `[entity id, kind,
-prefix, options]` (rooms: `["sensor.kitchen_temperature", "temperature", "room1_temp", {"room":
-"Kitchen"}]` and `["sensor.kitchen_humidity", "humidity", "room1_hum", {}]`). The kinds listed
-there replace the same kinds of `ha_entities`, and an update of the app on the card leaves them
-alone. The order of the cards is kept there too.
+A board keeps its own list in **`ha_panel.json` on the SD card**, written on a PC with the card in
+its reader, or by an AI agent through the MCP server of Studio. An update of the app on the card leaves it alone. Every
+key may be left out, and its tab keeps the examples:
+
+```json
+{
+  "name": "living-room-panel",
+  "lights": ["light.kitchen", {"entity": "light.hall", "name": "Hall"}],
+  "plugs": ["switch.tv", {"entity": "switch.fan", "confirm": false}],
+  "rooms": [{"name": "Kitchen", "temperature": "sensor.kitchen_temperature",
+             "humidity": "sensor.kitchen_humidity"}],
+  "weather": "weather.home",
+  "power": [{"entity": "sensor.house_power", "history": true}, "sensor.solar_power"],
+  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"]
+}
+```
+
+- `name` is the device name in Home Assistant, and the prefix of the board's actions
+  (`esphome.living_room_panel_play_sound`); `friendly_name` is the name shown.
+- `lights` and `plugs` are cards in this order; the long press and the arrows write the new order
+  back to the file. A plug asks before it is switched unless `"confirm": false`.
+- `power` and `energy` take two entities each; `"daily": true` is for a meter that only counts up.
+- A file that is not right is named on the status line for a few seconds, with the first problem;
+  what can be read of it is used.
+
+Without the file, the section `ha_panel` of `cac_settings.json` can hold the same list, as
+`"entities": [[entity id, kind, prefix, options], ...]`, the way the first boards were set up.
 
 | Module | What it does |
 |---|---|
@@ -74,9 +95,9 @@ alone. The order of the cards is kept there too.
 | `native_api` | the server: the protocol, the board's entities, `watch()` and `action()` |
 | `cac_settings` | the shared settings of the examples, as in [Settings](../settings/README.md) |
 
-`cac_settings.json`, section `ha_panel`, can hold `name` (the device name in Home Assistant,
-`copper-panel` by default) and `friendly_name`. The backlight starts from the brightness of the
-Display page of Settings.
+The device is called `copper-panel` unless `ha_panel.json` names it. The backlight starts from the
+brightness of the Display page of Settings; the volume, the touch sounds and the energy at midnight
+are kept in `cac_settings.json`, section `ha_panel`.
 
 When the connection is lost the panel keeps the last values, dimmed, and a tap only says that Home
 Assistant is not linked. Home Assistant connects again by itself.

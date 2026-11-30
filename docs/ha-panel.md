@@ -1,0 +1,309 @@
+# HA Panel: a Home Assistant wall panel in MicroPython
+
+[Italiano](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.it.md) ·
+[Deutsch](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.de.md)
+
+HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
+panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
+then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
+and plays sounds that your automations ask for.
+
+The panel is not ESPHome firmware. It is a MicroPython app made with
+[Copper and Code Studio](index.md): the screen is designed and simulated on the PC, and a small
+module, `native_api`, **speaks the ESPHome native API**, the protocol Home Assistant uses with
+ESPHome devices. You can change the panel in Python, try it in the simulator without a board,
+and let an AI agent build it with you through the [MCP server](mcp.md) of Studio.
+
+!!! note "A personal project"
+    HA Panel and `native_api` are a personal project, **not affiliated with ESPHome, Nabu Casa
+    or Home Assistant**. The message definitions come from the client library
+    [aioesphomeapi](https://github.com/esphome/aioesphomeapi) (MIT); nothing comes from the
+    ESPHome firmware.
+
+![The Lights tab of HA Panel](images/ha-panel-lights.png){ width="360" }
+
+[Try it in your browser](../demos/ha-panel/), with invented values, or watch it built and run on
+the [Videos page](videos.md). The project is in
+[`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
+
+## What it shows
+
+Five tabs, at the top of the screen. A status line says whether Home Assistant is connected.
+
+| | |
+|---|---|
+| ![Lights](images/ha-panel-lights.png){ width="240" } | **Lights.** A card for each light, with its name from Home Assistant, its state, a switch, and a brightness slider when the light has one (Home Assistant says so in `supported_color_modes`). The list scrolls. |
+| ![Plugs](images/ha-panel-plugs.png){ width="240" } | **Plugs.** A card for each plug or relay. A tap does not switch it at once: it asks first. |
+| ![The question of a plug](images/ha-panel-confirm.png){ width="240" } | **The question.** *Turn off Washing machine?* Cancel, or Turn off. Without an answer the question goes away after 10 seconds and nothing happens: a modem or a UPS is not switched off by a brush of the hand. |
+| ![Climate](images/ha-panel-climate.png){ width="240" } | **Climate.** A card for each room: temperature and humidity, from any two sensors. |
+| ![Weather](images/ha-panel-weather.png){ width="240" } | **Weather.** The conditions now, from a `weather` entity, and five days of forecast. The panel asks Home Assistant for them with the action `weather.get_forecasts` when it connects and every 30 minutes. A day shows the chance of rain, or the rain in mm when the weather service gives only that (met.no, the default of Home Assistant). |
+| ![Energy](images/ha-panel-energy.png){ width="240" } | **Energy.** Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself. |
+| ![The order of the cards](images/ha-panel-order.png){ width="240" } | **The order of the cards.** A long press on a light or a plug shows arrows; **Done** keeps the new order on the board. |
+
+When the connection is lost the panel keeps the last values, dimmed, and a tap only says that
+Home Assistant is not linked. Home Assistant connects again by itself.
+
+The panel is in English or Italian, the language chosen in the Settings app of the board.
+
+## How it works
+
+```
+      Home Assistant                                        the board (ESP32-4848S040)
+┌──────────────────────┐   ESPHome native API, TCP 6053   ┌──────────────────────────────┐
+│ ESPHome integration  │─────────────────────────────────►│ native_api   (the server)    │
+│                      │◄─────────────────────────────────│ ha_app       (the panel)     │
+│ entities, actions,   │  states of your entities         │ ha_entities  (what it shows) │
+│ automations          │  actions: light.turn_on, ...     │ ha_sound     (the speaker)   │
+└──────────────────────┘  the board's own entities        └──────────────────────────────┘
+```
+
+The board is the server and Home Assistant the client, as with ESPHome. Through that one
+connection two things happen.
+
+**Home Assistant's entities on the board.** The panel asks Home Assistant for the states of the
+entities it shows (and of attributes such as `brightness` or `friendly_name`), and receives every
+change. A tap asks Home Assistant to perform an action, such as `light.turn_on` or
+`switch.turn_off`; the switch then follows the state Home Assistant sends back. Home Assistant
+performs actions only for a device whose options allow it.
+
+**The board's own entities in Home Assistant.** Home Assistant sees, on the device's page:
+
+| Entity | What it does |
+|---|---|
+| Backlight (light) | The brightness of the screen, for a dimmer panel at night. |
+| Page (select) | The tab shown: Lights, Plugs, Climate, Weather, Energy. |
+| Next page (button) | The next tab. |
+| Volume (number) | 0 to 100; 0 is silence. |
+| Touch sounds (switch) | A click at each tap. |
+| Chime (button) | Plays a chime. |
+
+and three **actions of the board**, for scripts and automations, named after the device
+(`copper-panel` by default):
+
+| Action | Data |
+|---|---|
+| `esphome.copper_panel_play_sound` | `name`: `chime`, `doorbell`, `notify`, `alarm` or `error` |
+| `esphome.copper_panel_play_tone` | `frequency` (Hz), `duration_ms` (up to 5000) |
+| `esphome.copper_panel_stop_sound` | none |
+
+`native_api` is plain MicroPython: sockets, a small protocol-buffer codec written by hand, at most
+two clients, no threads. It is polled from the screen's timer every 20 ms, for at most 5 ms each
+time, so the screen keeps its pace. The connection is **plaintext**: see [Security](#security).
+
+## What you need
+
+- An **ESP32-4848S040** (480×480, ESP32-S3), with an SD card. It is the only board with WiFi that
+  Studio supports today; a 1024×600 version for an STM32H743 board is planned.
+- **Home Assistant** with the **ESPHome** integration (it is built in).
+- **Copper and Code Studio**, to install the firmware and to change the panel, or the ready-made
+  kit of the ESP32-4848S040 from the [releases](https://github.com/Copper-And-Code/copper-and-code-studio/releases).
+
+## Step by step
+
+### 1. The firmware
+
+In Studio: **Device → Install Firmware…**, board ESP32-4848S040. It writes MicroPython with LVGL
+to the board with esptool, which comes with Studio. See [Boards](boards.md#installing-the-firmware).
+
+### 2. The SD card
+
+The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
+`tools/esp32_sd.py` writes them, with the card in the PC's reader or through the board:
+
+```bash
+python tools/esp32_sd.py --port /dev/ttyUSB0 --boards <a copy of copper-and-code-mcu-boards>
+```
+
+It writes only what is missing or different, and never touches your files on the card.
+
+### 3. The WiFi
+
+Start **Settings** from the board's menu and save your WiFi network. The panel connects to the
+strongest access point with that name.
+
+!!! warning "Two networks with one name"
+    If a phone hotspot or a router in another mode broadcasts the same network name, the board
+    may join it and get an address Home Assistant cannot reach. It happened while this panel was
+    tried: the status line showed an address of another network. Switch the other one off, or
+    give it another name.
+
+### 4. Start the panel
+
+Touch the screen to open the menu and choose **HA Panel**. The status line shows *Waiting for
+Home Assistant* and the address of the board. (Settings can also make it the app of power-on.)
+
+### 5. Add it to Home Assistant
+
+1. **Settings → Devices & services → Add integration → ESPHome**.
+2. Host: the address on the screen; port **6053**; no encryption key.
+3. On the new device, **Configure**, and allow the device to **perform Home Assistant actions**.
+   Without it Home Assistant ignores the taps of the panel and sends no forecast, and it reports
+   a repair: *"… is not permitted to perform Home Assistant actions"*.
+
+The status line turns green: *Home Assistant*.
+
+### 6. Your entities: `ha_panel.json`
+
+The panel shows invented entities until you tell it yours, in **`ha_panel.json` at the top of the
+SD card**. Write it on the PC with the card in its reader; an update of the app does not touch
+it. Every key may be left out:
+
+```json
+{
+  "name": "living-room-panel",
+  "lights": ["light.kitchen", {"entity": "light.hall", "name": "Hall"}],
+  "plugs": ["switch.tv", {"entity": "switch.fan", "confirm": false}],
+  "rooms": [{"name": "Kitchen", "temperature": "sensor.kitchen_temperature",
+             "humidity": "sensor.kitchen_humidity"}],
+  "weather": "weather.home",
+  "power": [{"entity": "sensor.house_power", "history": true}, "sensor.solar_power"],
+  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"]
+}
+```
+
+| Key | |
+|---|---|
+| `name`, `friendly_name` | The device in Home Assistant; `name` is also the prefix of its actions. |
+| `lights`, `plugs` | Cards, in this order. An item is an entity id, or an object with `entity` and options: `name` (instead of Home Assistant's), `confirm` (a plug asks unless `false`). |
+| `rooms` | `name`, `temperature`, `humidity`. |
+| `weather` | A `weather.*` entity. |
+| `power` | Up to two sensors in W or kW; `history` draws the last hour. |
+| `energy` | Up to two sensors in kWh; `daily` for a meter that only counts up. |
+
+The entity ids are in Home Assistant under **Settings → Devices & services → Entities**, or
+**Developer tools → States**. An entity that does not exist shows *Unavailable* or `--`. A file
+that is not right is named on the status line, with the first problem, and what can be read of it
+is used.
+
+### 7. Sounds in your automations
+
+```yaml
+# A doorbell on the panel
+automation:
+  - alias: "Doorbell on the wall panel"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.doorbell
+        to: "on"
+    actions:
+      - action: esphome.copper_panel_play_sound
+        data:
+          name: doorbell
+```
+
+```yaml
+# A tone, and the panel dimmed at night
+- action: esphome.copper_panel_play_tone
+  data:
+    frequency: 880
+    duration_ms: 400
+- action: light.turn_on
+  target:
+    entity_id: light.copper_panel_backlight
+  data:
+    brightness_pct: 20
+```
+
+The entity ids of the board's own entities depend on the device's name in Home Assistant: check
+them on the device's page.
+
+## With an AI agent
+
+HA Panel was built by an AI agent, and the same way of working is open to you. Two MCP servers
+make it possible.
+
+**The MCP server of Studio** ([guide](mcp.md)) gives the agent the IDE's hands: it reads and
+changes the project, writes the Python modules, renders the pages with the real LVGL, runs the
+app in the simulator and plays touches with assertions, records visual tests, measures flash and
+RAM, and uploads to a board. The agent does not guess what the screen looks like: it sees it.
+
+**Home Assistant's own MCP Server integration** lets an agent read the entities you expose to it:
+names, ids, states, device classes. That is the part a person finds tedious, finding forty entity
+ids in a long list, and the part an agent does well.
+
+Put together, a request such as
+
+> *Read my lights, plugs, temperature and humidity sensors, weather and energy meters from Home
+> Assistant. Leave out the cameras and the batteries. Write the `ha_panel.json` of my wall panel,
+> try it in the simulator, and tell me which entities are unavailable.*
+
+becomes a panel with your entities, checked in the simulator before it reaches the wall. The agent
+can also change the panel itself: a new tab, another layout, a 1024×600 screen. Every change goes
+through the simulator and the tests first.
+
+!!! warning "Keep the agent to reading"
+    An agent connected to Home Assistant can usually also *control* what you expose to it. Ask it
+    to read only, expose only what the panel needs, and do the actions yourself. That is how
+    this panel was built: the agent never switched anything in the house; the owner did every
+    tap.
+
+**How this panel was made.** An AI agent (Claude Code) wrote `native_api`, the panel and the
+tests through the MCP server of Studio, from a plan written with the author and over many of the
+author's requests, in about a day. The author gathered the entity ids of the home from Home
+Assistant with an AI assistant; they are on the author's board only, never in the repository. The
+author tried everything on that board and Home Assistant, and asked for each change: the scrolling lists,
+the question of the plugs, the order of the cards, the names from Home Assistant, the energy of
+today.
+
+![The panel running in the simulator of Studio](images/ha-panel-ide.png)
+
+*The panel running in the simulator of Studio, from the video of this example (the balloon is part
+of the video).*
+
+## Security
+
+Version 1 is **plaintext, without encryption**. Anyone on your home network can connect to port
+6053, read what the panel shows, command the panel's own entities (backlight, page, sound) and
+play sounds with its actions. They **cannot** make Home Assistant act: Home Assistant performs
+actions only through its own connection, for the device whose options allow it. No token and no
+Home Assistant password is on the board. Use it on your own network. Encryption (the Noise
+protocol of ESPHome) is studied, not promised.
+
+## What is verified
+
+| | How |
+|---|---|
+| The protocol | 18 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory. |
+| The panel | 14 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it; every control of the demo; the pictures of the tabs compared pixel by pixel. |
+| On a board | 30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md). |
+
+### Still to be tried on a board
+
+These checks are planned and **not done yet**; until they are, read the panel as a working
+prototype, not as a device for every wall:
+
+- **30 minutes** with the WiFi switched off and on, and with Home Assistant restarted once: does
+  the panel come back by itself?
+- The memory after 30 minutes, and after a day.
+- The time the screen stops when Home Assistant connects: 0.7 s was measured before the change
+  that spreads that work over several polls; the new figure is not measured yet.
+- The frame rate with Home Assistant connected, compared with none.
+- The energy of today over a whole day, across midnight.
+- `ha_panel.json` on a real card (tried in the simulator; the author's board still uses the
+  older list in `cac_settings.json`).
+
+## Limits
+
+- One board today: the ESP32-4848S040. A 1024×600 layout for an STM32H743 board, with Ethernet or
+  a network accessory, is the next step; it reuses `ha_entities` and `native_api`.
+- No encryption and no discovery: Home Assistant adds the board by its address.
+- Up to two powers and two energies; the cards of lights, plugs and rooms are as many as you list.
+- The day of the energy follows Home Assistant's standard time, so in summer it starts at 1:00.
+  The first day counts from when the board first sees the meter.
+- The fonts of the board have no accented letters: the Italian texts are written without them.
+
+## Names and licences
+
+`native_api` and the example are MIT. They speak the ESPHome native API; they are not ESPHome and
+not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
+with this panel are its own, not ESPHome's or Home Assistant's.
+
+## Files
+
+| File | |
+|---|---|
+| `examples/ha-panel/project.json` | The project: the page, the code and the Python modules. |
+| `examples/ha-panel/native_api.py` | The protocol, also as a file, to reuse in other MicroPython apps. |
+| `examples/ha-panel/README.md` | The short version of this page. |
+| `tests/test_native_api.py`, `tests/test_ha_panel.py` | The tests. |
+| `tools/esp32_sd.py`, `tools/esp32_sd.json` | The SD card of the board, the panel in its menu. |

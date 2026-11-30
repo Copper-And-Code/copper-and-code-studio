@@ -30,6 +30,7 @@ Queste pagine sono in inglese.
 | [Come è stato costruito](docs/how-it-was-built.md) | Un ingegnere che dirige agenti AI: chi ha fatto cosa, il metodo, e perché la storia comincia dalla 0.5.0. |
 | [Cosa è verificato](docs/status.md) | Ogni area rispetto a test, collaudo automatico e board vere; difetti noti; cosa manca. |
 | [Caso d'uso](docs/case-study-eim-01.md) | Un monitor industriale di 5 pagine e 256 widget, costruito da un agente AI a partire da un prompt attraverso il server MCP, con i suoi limiti dichiarati. |
+| [Pannello per Home Assistant](docs/ha-panel.it.md) | Un pannello a muro che Home Assistant aggiunge come dispositivo: MicroPython che parla la ESPHome native API, costruito da un agente AI attraverso il server MCP, provato su una board. Anche in [inglese](docs/ha-panel.md) e [tedesco](docs/ha-panel.de.md). |
 | [Decisioni](docs/decisions.md) | Il registro datato di cosa è stato scelto e perché. |
 
 ## Cosa fa

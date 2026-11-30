@@ -585,7 +585,10 @@ class Server:
         start = _now_ms()
         self._accept()
         for client in list(self.clients):
-            self._read(client)
+            if client.input:                    # what the last poll left: first
+                self._work(client, start, budget_ms)
+            if client in self.clients and (not client.input or _since(start) < budget_ms):
+                self._read(client, start, budget_ms)
             if client in self.clients:
                 self._flush(client)
             if client in self.clients and _since(client.heard) > SILENCE_MS:
@@ -609,7 +612,7 @@ class Server:
         self.clients.append(_Client(sock, address))
         self.note("client connected")
 
-    def _read(self, client):
+    def _read(self, client, start, budget_ms):
         try:
             data = client.sock.recv(READ_SIZE)
         except OSError as error:
@@ -621,13 +624,20 @@ class Server:
             return
         client.heard = _now_ms()
         client.input += data
+        self._work(client, start, budget_ms)
+
+    def _work(self, client, start, budget_ms):
         try:
-            self._frames(client)
+            self._frames(client, start, budget_ms)
         except (ValueError, IndexError, KeyError, UnicodeError) as error:
             self._drop(client, "malformed: %s" % error)
 
-    def _frames(self, client):
-        while client.input and client in self.clients:
+    def _frames(self, client, start, budget_ms):
+        """The complete frames of the input, until the budget of the poll is spent: the rest waits
+        for the next poll, so that a burst (Home Assistant connecting) never holds the screen. One
+        frame at least, so that every poll moves on."""
+        handled = 0
+        while client.input and client in self.clients and (not handled or _since(start) < budget_ms):
             data = client.input
             if data[0] != 0:
                 raise ValueError("not a plaintext frame")
@@ -645,6 +655,7 @@ class Server:
             payload = data[index:index + size]
             client.input = data[index + size:]
             self._handle(client, kind, decode(payload))
+            handled += 1
 
     def _handle(self, client, kind, fields):
         if kind == HELLO_REQUEST:

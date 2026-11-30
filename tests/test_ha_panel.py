@@ -456,6 +456,7 @@ def test_the_board_works_out_the_energy_of_today_and_keeps_it():
                                    "ha_app._received('sensor.meter_energy', 'friendly_name')('Meter')\n"
                                    "ha_app._received('sensor.meter_power', 'friendly_name')('Channel 1')\n"
                                    "ha_app._received('sensor.meter_energy', '')('1762.8')"},
+        {"action": "assert", "expr": "ha_app._daily_changed and 'daily' not in cac_settings.section('ha_panel')"},     # not in the poll
         {"action": "wait", "ms": 100},
         {"action": "assert", "expr": "ha_app.ui.used_today.get_text() == '0.0 kWh' and ha_app.ui.used_today_caption.get_text() == 'METER TODAY'"},
         {"action": "assert", "expr": "ha_app.ui.power_now_caption.get_text() == 'CHANNEL 1'"},
@@ -464,7 +465,52 @@ def test_the_board_works_out_the_energy_of_today_and_keeps_it():
         {"action": "assert", "expr": "cac_settings.section('ha_panel')['daily'] == {'sensor.meter_energy': [20000, 1762.8]}"},
         {"action": "exec", "code": f"ha_app.server.time = ({midnight + 86400 + 60}, time.ticks_ms())\nha_app.show('sensor.meter_energy')"},
         {"action": "assert", "expr": "ha_app.ui.used_today.get_text() == '0.0 kWh'"},
+        {"action": "wait", "ms": 100},
         {"action": "assert", "expr": "cac_settings.section('ha_panel')['daily'] == {'sensor.meter_energy': [20001, 1765.3]}"},
+    ]
+    report = play(Project.load(PROJECT), 0, steps)
+    assert report["passed"], (report["failure"], report["console"])
+
+
+def test_the_file_of_a_board_names_its_entities():
+    data = entities()
+    entries, problems = data["from_config"]({
+        "lights": ["light.a", {"entity": "light.b", "name": "B"}, 3], "plugs": [{"entity": "switch.c", "confirm": False}],
+        "rooms": [{"name": "K", "temperature": "sensor.t", "humidity": "sensor.h"}, {"name": "X", "humidity": "sensor.h2"}, {"name": "Y"}],
+        "weather": "weather.w", "power": ["sensor.p", "sensor.q"], "energy": [{"entity": "sensor.e", "daily": True}, "sensor.f", "sensor.g"]})
+    assert entries == [
+        ["light.a", "light", "", {}], ["light.b", "light", "", {"name": "B"}], ["switch.c", "switch", "", {"confirm": False}],
+        ["sensor.t", "temperature", "room1_temp", {"room": "K"}], ["sensor.h", "humidity", "room1_hum", {}],
+        ["sensor.h2", "humidity", "room2_hum", {"room": "X"}], ["weather.w", "weather", "weather", {"days": 5}],
+        ["sensor.p", "power", "power_now", {"history": True}], ["sensor.q", "power", "solar_now", {}],
+        ["sensor.e", "energy", "used_today", {"daily": True}], ["sensor.f", "energy", "made_today", {}]]
+    assert problems == ["lights: 3", "rooms: {'name': 'Y'}", "energy: at most 2"]
+    assert data["from_config"]([]) == ([], ["not an object"]) and data["from_config"]({}) == ([], [])
+    assert data["in_order"]({"lights": ["light.a", {"entity": "light.b"}, "light.c"]}, "lights", ["light.c", "light.a", "light.b"]) == [
+        "light.c", "light.a", {"entity": "light.b"}]
+
+
+@needs_runtime
+def test_the_panel_reads_its_file_and_keeps_the_order_in_it():
+    own = {"name": "hall-panel", "lights": ["light.one", {"entity": "light.two", "name": "Second"}], "plugs": ["switch.one"],
+           "rooms": [{"name": "Attic", "temperature": "sensor.attic_t", "humidity": "sensor.attic_h"}]}
+    lights = "[entry[0] for entry in ha_app.entities if entry[1] == 'light']"
+    steps = [
+        {"action": "wait", "ms": 100},
+        {"action": "exec", "code": f"import json\njson.dump({own!r}, open('ha_panel.json', 'w'))\nha_app.server.stop()\nha_app.start(ui)\nha_app.demo = False\nha_app.show_all()"},
+        {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": f"{lights} == ['light.one', 'light.two'] and ha_app.config_source == 'file'"},
+        {"action": "assert", "expr": "ha_app.ui.light2_name.get_text() == 'Second' and ha_app.ui.room1_name.get_text() == 'Attic'"},
+        {"action": "assert", "expr": "ha_app.server.name == 'hall-panel' and ha_app.ui.climate_tab.get_child_count() == 1"},
+        {"action": "press", "x": 150, "y": 160}, {"action": "wait", "ms": 700}, {"action": "release", "x": 150, "y": 160},
+        {"action": "wait", "ms": 100}, {"action": "tap", "x": 412, "y": 152}, {"action": "wait", "ms": 100},
+        {"action": "tap", "x": 399, "y": 28}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "json.load(open('ha_panel.json'))['lights'] == [{'entity': 'light.two', 'name': 'Second'}, 'light.one']"},
+        {"action": "assert", "expr": "'entities' not in cac_settings.section('ha_panel')"},
+        {"action": "exec", "code": "open('ha_panel.json', 'w').write('{\"lights\": [')\nha_app.server.stop()\nha_app.start(ui)"},
+        {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ui.status.get_text().startswith('ha_panel.json:') and ha_app.config_source == ''"},
+        {"action": "assert", "expr": f"{lights} == ['light.living_room', 'light.kitchen', 'light.hall']"},
     ]
     report = play(Project.load(PROJECT), 0, steps)
     assert report["passed"], (report["failure"], report["console"])

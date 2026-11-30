@@ -1,0 +1,10 @@
+{
+  "id": "ha-panel",
+  "name": "HA Panel",
+  "description": "A wall panel for Home Assistant: lights, plugs, rooms, weather and energy in five tabs, with invented values here; on the board it is a device that Home Assistant adds, over the ESPHome native API.",
+  "kind": "application",
+  "page": null,
+  "prompt": null,
+  "prompt_note": "An AI agent (Claude Code) built it through the MCP server of the IDE and checked it with the simulator, from a plan written with the author and over many requests of the author; there is no single prompt, and the plan is not published.",
+  "order": 150
+}

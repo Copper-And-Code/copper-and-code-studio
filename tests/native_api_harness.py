@@ -2,7 +2,7 @@
 # examples/ha-panel/native_api.py with one entity of each kind. Each thing that happens is printed
 # on one line, for the test to read.
 #
-#   lvsim-runtime native_api_harness.py PORT [SILENCE_MS]
+#   lvsim-runtime native_api_harness.py PORT [SILENCE_MS [BUDGET_MS]]
 import gc
 import json
 import sys
@@ -13,6 +13,7 @@ import native_api
 port = int(sys.argv[1])
 if len(sys.argv) > 2:
     native_api.SILENCE_MS = int(sys.argv[2])
+BUDGET_MS = int(sys.argv[3]) if len(sys.argv) > 3 else 5
 
 
 def say(*parts):
@@ -66,5 +67,5 @@ server.watch("sun.sun", lambda value: say("HA sun.sun elevation", value), attrib
 server.start()
 say("READY")
 while True:
-    server.poll(5)
+    server.poll(BUDGET_MS)
     time.sleep_ms(2)

@@ -231,6 +231,20 @@ def test_states_go_out_and_commands_come_in(board):
     assert states[key_of("mode")].state == "night" and states[key_of("temperature")].state == pytest.approx(22.5)
 
 
+def test_a_burst_is_spread_over_several_polls_and_all_of_it_answered():
+    """With no time to spend, each poll handles one frame: 50 pings in one write, then a press,
+    are all answered, in order, without dropping the client."""
+    burst = Board("90000", "0")
+    try:
+        with socket.create_connection(("127.0.0.1", burst.port), timeout=5) as sock:
+            sock.sendall(HELLO + PING * 50 + press("report"))
+            frames = read_frames(sock, 51)
+            assert [kind for kind, _payload in frames] == [2] + [8] * 50
+            assert burst.wait("REPORT").split()[3] == "1"                    # still connected
+    finally:
+        burst.close()
+
+
 def test_actions_of_the_board_reach_the_app_with_their_arguments(board):
     async def scenario(client):
         _entities, services = await client.list_entities_services()
