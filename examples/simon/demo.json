@@ -2,6 +2,7 @@
   "id": "simon",
   "name": "Simon",
   "description": "Watch the four coloured pads and repeat an increasingly long sequence, with visual and audible cues.",
+  "description_it": "Guarda i quattro tasti colorati e ripeti una sequenza sempre più lunga, con segnali visivi e sonori.",
   "kind": "game",
   "page": null,
   "prompt": "Implement the Simon game using the LVGL MCP server.",

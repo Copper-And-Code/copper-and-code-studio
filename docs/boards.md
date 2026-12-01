@@ -1,6 +1,6 @@
 # MicroPython boards
 
-[Italiano](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/boards.it.md)
+[Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/boards/)
 
 ### Requirements and first run
 

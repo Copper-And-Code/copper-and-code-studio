@@ -125,6 +125,12 @@ tools/esp32_kit.py --boards ~/copper-and-code-mcu-boards dist/esp32-4848s040-kit
 
 Inside, under one folder: `firmware/`, the firmware of the board, downloaded from the release of the board repository that the `"kit"` section of `tools/esp32_sd.json` names and checked against that release's `SHA256SUMS` (`--firmware` gives a file already downloaded); `flash/`, the files of the flash (`main.py` of the home, `boot.py` and `cac_settings.py` of Settings, and the shell for a board with no card); `sd/`, the card as `tools/esp32_sd.py` writes it, with an empty `photos` folder. The texts come from `tools/esp32_kit/`: `README.md` and `LEGGIMI.md` say how to put the kit on a board, `GUIDE.md` and `GUIDA.md` how to use the board, for whoever receives it. The same sources give the same zip, byte for byte.
 
+## The website in two languages
+
+The site is in English and Italian, with [mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n): the Italian version of `docs/<page>.md` is `docs/<page>.it.md`, and it is served under `it/`. The pages for whoever uses Studio are translated: the home, Getting started, the manual, the Chromebook, the PC programs, the boards, publishing on the web and the Home Assistant panel; `tools/build_site.py` writes the Italian gallery and Videos page, from `description_it` of each `demo.json` and the Italian texts of its `VIDEOS`. The other pages stay in English: in the Italian site they show the English text under a note that says so. The German guide of the Home Assistant panel is `docs/ha-panel-de.md`, a page of the English site.
+
+When an English page changes, change its translation in the same commit. A test compares the headings and the code blocks of each translation with its English page, so a section added to one and not the other fails it. Inside a translation, link the pages with their English names (`manual.md`): the plugin points them at the page of the same language. Raw HTML links and links to the demos are not rewritten: from an Italian page the demos are at `../demos/<id>/`, one folder further up. Links between the languages, such as the line "Italiano" at the top of a page, use the full address of the site, so that they work on GitHub as well.
+
 ## Videos
 
 `tools/showreel` makes the videos of the website: it drives the real IDE offscreen through a storyboard and encodes the frames with `ffmpeg`. See `tools/showreel/README.md`.

@@ -2,6 +2,7 @@
   "id": "crossword",
   "name": "Crossword",
   "description": "A new crossword every time, built on the board from a list of words with their clues, in English or Italian.",
+  "description_it": "Un cruciverba nuovo ogni volta, costruito sulla board da un elenco di parole con le definizioni, in inglese o in italiano.",
   "kind": "game",
   "page": null,
   "prompt": null,

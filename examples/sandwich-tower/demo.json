@@ -2,6 +2,7 @@
   "id": "sandwich-tower",
   "name": "Sandwich Tower",
   "description": "A chef runs on four floors and steps on the layers of the sandwiches to drop them onto the plates, chased by a chili, an olive and a gherkin.",
+  "description_it": "Un cuoco corre su quattro piani e calpesta gli strati dei panini per farli cadere sui piatti, inseguito da un peperoncino, un'oliva e un cetriolino.",
   "kind": "game",
   "page": null,
   "prompt": null,

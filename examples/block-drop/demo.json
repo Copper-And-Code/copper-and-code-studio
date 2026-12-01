@@ -2,6 +2,7 @@
   "id": "block-drop",
   "name": "Block Drop",
   "description": "A falling-block puzzle: move and turn the pieces to fill whole rows, faster at every level, with a shadow where the piece lands.",
+  "description_it": "Un rompicapo di blocchi che cadono: sposta e gira i pezzi per riempire righe intere, più veloce a ogni livello, con un'ombra dove il pezzo atterra.",
   "kind": "game",
   "page": null,
   "prompt": null,

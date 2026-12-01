@@ -1,6 +1,6 @@
 # HA Panel: un pannello a muro per Home Assistant in MicroPython
 
-[English](ha-panel.md) · [Deutsch](ha-panel.de.md)
+[English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
 <p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
 
@@ -119,7 +119,7 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 ### 1. Il firmware
 
 In Studio: **Dispositivo → Installa firmware…**, board ESP32-4848S040. Scrive MicroPython con LVGL
-sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/boards.it.md).
+sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](boards.it.md).
 
 ### 2. La scheda SD
 

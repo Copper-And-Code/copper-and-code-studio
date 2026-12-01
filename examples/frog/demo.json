@@ -2,6 +2,7 @@
   "id": "frog",
   "name": "Frog",
   "description": "At night a frog crosses a path and a pond to catch three fireflies, dodging insects and mowers and riding the water lilies.",
+  "description_it": "Di notte una rana attraversa un sentiero e uno stagno per prendere tre lucciole, schivando insetti e tosaerba e saltando sulle ninfee.",
   "kind": "game",
   "page": null,
   "prompt": null,

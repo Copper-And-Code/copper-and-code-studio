@@ -15,6 +15,7 @@ Create `examples/<id>/demo.json` next to the project:
   "id": "example",
   "name": "Example",
   "description": "One or two sentences that say what the visitor can do.",
+  "description_it": "The same sentences in Italian, for the Italian gallery.",
   "kind": "game",
   "page": null,
   "prompt": "The original prompt, if an AI agent created this demo.",
@@ -24,6 +25,7 @@ Create `examples/<id>/demo.json` next to the project:
 ```
 
 - `id` must match the folder name.
+- `description_it` is optional: without it the Italian gallery shows the English description.
 - `kind` is `game`, `application` or `program`.
 - `page` is the page used for the thumbnail, or `null` for the initial page.
 - `order` is a unique integer that controls the gallery order.

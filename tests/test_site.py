@@ -109,3 +109,26 @@ def test_gallery_and_demos_in_chromium_under_a_subpath(built_site, tmp_path):
             browser.close()
     finally:
         server.shutdown()
+
+
+def outline(path):
+    """The headings levels and the code blocks of a page, in order: what a translation must keep."""
+    parts, fenced = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith("```"):
+            if not fenced:
+                parts.append("code")
+            fenced = not fenced
+        elif not fenced and line.startswith("#"):
+            parts.append(line.split(" ", 1)[0])
+    return parts
+
+
+def test_translations_keep_the_outline_of_the_english_page():
+    """A section added to an English page and not to its translation shows up here."""
+    docs = ROOT / "docs"
+    pairs = [(path, docs / (path.name.split(".")[0] + ".md")) for path in docs.glob("*.it.md")]
+    pairs.append((docs / "ha-panel-de.md", docs / "ha-panel.md"))
+    assert len(pairs) >= 8
+    for translated, english in pairs:
+        assert outline(translated) == outline(english), f"{translated.name} does not follow {english.name}"

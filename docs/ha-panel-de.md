@@ -1,6 +1,6 @@
 # HA Panel: ein Wandpanel für Home Assistant in MicroPython
 
-[English](ha-panel.md) · [Italiano](ha-panel.it.md)
+[English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/)
 
 <p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Der Code</a></p>
 

@@ -2,7 +2,7 @@
 
 Copper and Code Studio è un ambiente visuale per creare interfacce grafiche con [LVGL](https://lvgl.io) e MicroPython, nello stile di Visual Basic: disegni le pagine trascinando i controlli, scrivi poche righe di Python per i loro eventi e provi tutto in un simulatore che usa lo stesso LVGL della board. Quando sei pronto carichi l'app su una board, ne crei un eseguibile da mandare agli altri o ne esporti il codice.
 
-Questo manuale descrive la versione 0.4 ed è disponibile anche [in inglese](manual.md). Per i dettagli sulle board vedi la [guida alle board](boards.it.md), per gli agenti AI la [guida al server MCP](mcp.md).
+Questo manuale descrive la versione 0.4 ed è disponibile anche [in inglese](https://copper-and-code.github.io/copper-and-code-studio/manual/). Per i dettagli sulle board vedi la [guida alle board](boards.it.md), per gli agenti AI la [guida al server MCP](mcp.md).
 
 ## Indice
 

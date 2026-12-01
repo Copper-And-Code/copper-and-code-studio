@@ -25,7 +25,7 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 > and an encrypted connection. MicroPython speaking the ESPHome native API, built by an AI agent
 > through the MCP server, tried on a board with a real Home Assistant: a working prototype.
 >
-> [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/ha-panel.it/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel.de/)
+> [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
 > **Status: 0.9.3 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
 
@@ -37,7 +37,7 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 | [How it was built](docs/how-it-was-built.md) | One engineer directing AI agents: who did what, the method, and why the history starts at 0.5.0. |
 | [What is verified](docs/status.md) | Each area against tests, self-test and real boards; known defects; what is missing. |
 | [Case study](docs/case-study-eim-01.md) | An industrial monitor of 5 pages and 256 widgets, built by an AI agent from a prompt through the MCP server, with its limits stated. |
-| [Home Assistant panel](docs/ha-panel.md) | A wall panel that Home Assistant adds as a device: MicroPython speaking the ESPHome native API, built by an AI agent through the MCP server, tried on a board. In [Italian](docs/ha-panel.it.md) and [German](docs/ha-panel.de.md). |
+| [Home Assistant panel](docs/ha-panel.md) | A wall panel that Home Assistant adds as a device: MicroPython speaking the ESPHome native API, built by an AI agent through the MCP server, tried on a board. In [Italian](docs/ha-panel.it.md) and [German](docs/ha-panel-de.md). |
 | [Decisions](docs/decisions.md) | The dated record of what was chosen and why. |
 
 ## What it does

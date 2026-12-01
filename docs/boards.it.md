@@ -1,6 +1,6 @@
 # Board MicroPython
 
-[English](boards.md)
+[English](https://copper-and-code.github.io/copper-and-code-studio/boards/)
 
 ### Prerequisiti e primo avvio
 
@@ -90,6 +90,42 @@ Ctrl+C durante un comando non interattivo restituisce il codice 130. Nella REPL 
 ### Lingua e profili
 
 **Impostazioni → Lingua** cambia immediatamente italiano/inglese e salva la preferenza senza modificare il progetto. **Dispositivo → Gestisci profili board…** permette nuovo, modifica, duplicazione, eliminazione e ripristino. Le modifiche diventano persistenti solo con **Applica**. Modificare un profilo incluso crea una personalizzazione nella configurazione utente; eliminarlo lo nasconde. I progetti mantengono la propria copia e vengono aggiornati solo tramite **Aggiorna profilo del progetto**, con undo.
+
+### Definizioni di board da un file
+
+Una board che l'IDE non porta con sé si aggiunge da un file, senza cambiare l'IDE. Il file è una definizione di board `.json` con gli stessi campi dei profili in `copper_and_code_studio/boards/` (`schemaVersion` 1), al massimo 64 KiB, in UTF-8.
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "my_board_320x240",
+  "revision": 1,
+  "name": "My board (320×240)",
+  "adapter": "my_board",
+  "firmware": {"microPython": "1.29.0", "lvgl": "9.5.0", "modules": ["lvgl", "display_driver"]},
+  "physicalWidth": 320, "physicalHeight": 240, "logicalWidth": 320, "logicalHeight": 240, "scale": 1,
+  "colorFormat": "RGB565",
+  "fonts": [14, 16, 24],
+  "orientations": [0],
+  "config": {"driver": "display_driver", "buffers": "driver", "eventLoop": "driver", "appRoot": "/lms_apps", "mainPath": "/main.py"}
+}
+```
+
+`adapter` dà il nome alla parte firmware della board. Un adapter per cui l'IDE non ha codice è accettato se è un identificatore (`a-z`, `0-9` e `_`, fino a 64 caratteri): la board allora deve avere i moduli di `firmware.modules` e il formato colore del profilo, e l'IDE la raggiunge con `mpremote`, come tutte le board tranne la STM32 su UART. Il firmware deve fornire `display_driver` come le board incluse.
+
+- **Dispositivo → Gestisci profili board… → Importa…** legge il file e mostra la board come *Importato*; **Applica** la tiene. Una board con l'id di una inclusa è rifiutata; una con l'id di una board già importata la sostituisce dopo una domanda. **Esporta…** scrive la board scelta in un file che si reimporta come la stessa board. **Elimina** toglie una board importata; una inclusa viene nascosta e si può ripristinare.
+- Dalla riga di comando:
+
+  ```bash
+  copper-and-code-studio board list
+  copper-and-code-studio board import my_board.json            # --replace per sostituire una board importata con lo stesso id
+  copper-and-code-studio board export my_board_320x240 copy.json
+  copper-and-code-studio board delete my_board_320x240
+  ```
+
+- Per gli agenti, gli strumenti MCP `import_board` e `delete_board`; `list_boards` mostra le board importate con `"origin": "imported"`, e `set_board` le seleziona.
+
+Le board importate stanno in `board-profiles.json`, nella cartella delle impostazioni (`~/.config/copper-and-code-studio/` o `XDG_CONFIG_HOME`). Un progetto tiene una sua copia della board: si apre e funziona anche dopo che la board è stata eliminata, o su un computer dove non è mai stata importata, e il pannello Output lo dice.
 
 ### Font
 

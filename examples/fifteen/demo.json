@@ -2,6 +2,7 @@
   "id": "fifteen",
   "name": "Fifteen",
   "description": "A sliding puzzle with fifteen tiles and one gap. Choose a shuffle level, then put the tiles back in order.",
+  "description_it": "Il gioco del quindici: quindici tessere e un buco. Scegli quanto mescolare, poi rimetti le tessere in ordine.",
   "kind": "game",
   "page": null,
   "prompt": "Implement the fifteen puzzle using the LVGL MCP server.",

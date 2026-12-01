@@ -28,17 +28,29 @@ ROOT = Path(__file__).parents[1]
 REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-studio"
 FIELDS = {"id", "name", "description", "kind", "page", "prompt", "prompt_note", "order"}
 PROGRAM_FIELDS = FIELDS | {"entry"}  # a program without pages: the file to run, in the same folder
+OPTIONAL_FIELDS = {"description_it"}  # the description in Italian, for the Italian gallery; English when missing
+# The languages of the site besides English, as mkdocs-static-i18n builds them: each in a folder of its own.
+LANGUAGES = ("it",)
+# Pages of the site that moved: old path -> new path, both relative to the site; each gets a page that redirects.
+MOVED = {"ha-panel.it/": "it/ha-panel/", "ha-panel.de/": "ha-panel-de/"}
 
 
-# The videos of the Videos page, made by tools/showreel into build/showreel/<id>/; the README shows README_GIF.
+# The videos of the Videos page, (id, title, text, text in Italian), made by tools/showreel into build/showreel/<id>/; the README shows README_GIF.
 VIDEOS = (
-    ("eim-01", "EIM-01 industrial monitor", "Five pages and 256 widgets on an STM32H7 board at 1024×600: a property changed, a handler written from the Events tab, the general code, then the app touched in the simulator."),
-    ("weather", "Weather", "A forecast for a 480×480 ESP32 screen, with images, a Python module and a settings page; in the simulator the cities change and the switch moves to °F."),
-    ("snake", "Snake", "A game: a timer moves the snake and touches turn it. The run is played with taps on the simulator screen."),
-    ("block-drop", "Block Drop", "A falling-block game for the 480×480 ESP32 screen: the keys call the general code, which turns and drops the pieces; in the simulator the keys are touched."),
-    ("crossword", "Crossword", "A new puzzle every time, built from a list of words with their clues: a touch on the grid finds the square, the keyboard types, Reveal fills in a word, and the language button starts a puzzle in Italian."),
-    ("clock", "Clock", "An analog clock drawn by the code: each hand is an LVGL line moved by a timer. In the simulator the time is the PC's."),
-    ("ha-panel", "HA Panel", "A Home Assistant wall panel: lights, plugs, rooms, weather and energy in five tabs. In the simulator the values are invented; on the board the panel is a device of Home Assistant."),
+    ("eim-01", "EIM-01 industrial monitor", "Five pages and 256 widgets on an STM32H7 board at 1024×600: a property changed, a handler written from the Events tab, the general code, then the app touched in the simulator.",
+     "Cinque pagine e 256 widget su una board STM32H7 a 1024×600: una proprietà cambiata, un gestore scritto dalla scheda Eventi, il codice generale, poi l'app toccata nel simulatore."),
+    ("weather", "Weather", "A forecast for a 480×480 ESP32 screen, with images, a Python module and a settings page; in the simulator the cities change and the switch moves to °F.",
+     "Le previsioni per uno schermo ESP32 480×480, con immagini, un modulo Python e una pagina di impostazioni; nel simulatore cambiano le città e l'interruttore passa a °F."),
+    ("snake", "Snake", "A game: a timer moves the snake and touches turn it. The run is played with taps on the simulator screen.",
+     "Un gioco: un timer muove il serpente e i tocchi lo fanno girare. La partita è giocata con tocchi sullo schermo del simulatore."),
+    ("block-drop", "Block Drop", "A falling-block game for the 480×480 ESP32 screen: the keys call the general code, which turns and drops the pieces; in the simulator the keys are touched.",
+     "Un gioco di blocchi che cadono per lo schermo ESP32 480×480: i tasti chiamano il codice generale, che gira e lascia cadere i pezzi; nel simulatore i tasti vengono toccati."),
+    ("crossword", "Crossword", "A new puzzle every time, built from a list of words with their clues: a touch on the grid finds the square, the keyboard types, Reveal fills in a word, and the language button starts a puzzle in Italian.",
+     "Un cruciverba nuovo ogni volta, costruito da un elenco di parole con le definizioni: un tocco sulla griglia trova la casella, la tastiera scrive, Reveal completa una parola, e il pulsante della lingua avvia un cruciverba in italiano."),
+    ("clock", "Clock", "An analog clock drawn by the code: each hand is an LVGL line moved by a timer. In the simulator the time is the PC's.",
+     "Un orologio analogico disegnato dal codice: ogni lancetta è una linea LVGL mossa da un timer. Nel simulatore l'ora è quella del PC."),
+    ("ha-panel", "HA Panel", "A Home Assistant wall panel: lights, plugs, rooms, weather and energy in five tabs. In the simulator the values are invented; on the board the panel is a device of Home Assistant.",
+     "Un pannello a muro per Home Assistant: luci, prese, stanze, meteo ed energia in cinque schede. Nel simulatore i valori sono inventati; sulla board il pannello è un dispositivo di Home Assistant."),
 )
 README_GIF = ("eim-01-short", "eim-01-short.gif")
 SHOWREEL = "build/showreel"
@@ -61,11 +73,11 @@ def load_demos(root=ROOT):
     for metadata_path in sorted((root / "examples").glob("*/demo.json")):
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         expected = PROGRAM_FIELDS if metadata.get("kind") == "program" else FIELDS
-        if set(metadata) != expected:
-            raise ValueError(f"{metadata_path}: expected fields {sorted(expected)}")
+        if not expected <= set(metadata) <= expected | OPTIONAL_FIELDS:
+            raise ValueError(f"{metadata_path}: expected fields {sorted(expected)}, and optionally {sorted(OPTIONAL_FIELDS)}")
         if metadata["id"] != metadata_path.parent.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", metadata["id"]):
             raise ValueError(f"{metadata_path}: id must be a URL-safe name matching its folder")
-        for field in ("name", "description"):
+        for field in ("name", "description", *sorted(OPTIONAL_FIELDS & set(metadata))):
             if not isinstance(metadata[field], str) or not metadata[field].strip():
                 raise ValueError(f"{metadata_path}: {field} must be a non-empty string")
         if metadata["kind"] not in ("game", "application", "program"):
@@ -187,33 +199,73 @@ def save_thumbnail(rgb, width, height, path):
             raise RuntimeError(f"Could not write thumbnail {path}")
 
 
-def size_text(value):
-    return "Not measured" if value is None else f"{value / 1024:.1f} KiB"
+# The words of the generated pages, in English and in the languages of LANGUAGES.
+WORDS = {
+    "en": {
+        "gallery_title": "Browser demos",
+        "gallery_intro": "These applications and games run locally in your browser on one shared WebAssembly runtime. The flash and RAM figures are measured by the IDE; RAM is a 64-bit simulator estimate and overestimates 32-bit boards.\n\nThe demos made of pages are projects in the `examples/` folder of the repository: open their `project.json` in the IDE on the PC, or choose them from **File → Open Example** in [the IDE in the browser](https://copper-and-code.github.io/copper-and-code-studio-web/), which is experimental.",
+        "initial_page": "initial page", "type": "Type", "resolution": "Resolution", "not_measured": "Not measured",
+        "play": "Play", "source": "Source project", "prompt": "Creation prompt",
+        "kinds": {"game": "Game", "application": "Application", "program": "Program"},
+        "videos_title": "Videos",
+        "videos_intro": "Short videos of the IDE building an example and running it. Each is a scripted replay: "
+                        "[a tool of the repository](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/tools/showreel) "
+                        "drives the real IDE, adds the widgets, types the code and plays touches in the simulator. "
+                        "The design part is sped up; the run is in real time. They are not recordings of a person at work.",
+        "try_it": "Try it in your browser",
+    },
+    "it": {
+        "gallery_title": "Demo nel browser",
+        "gallery_intro": "Queste applicazioni e questi giochi girano nel tuo browser, su un unico runtime WebAssembly condiviso. Le cifre di flash e RAM sono misurate dall'IDE; la RAM è una stima del simulatore a 64 bit e sovrastima le board a 32 bit.\n\nLe demo fatte di pagine sono progetti nella cartella `examples/` del repository: apri il loro `project.json` nell'IDE sul PC, oppure sceglile da **File → Open Example** nell'[IDE nel browser](https://copper-and-code.github.io/copper-and-code-studio-web/), che è sperimentale. Le descrizioni sono in italiano; i prompt sono quelli scritti, in inglese.",
+        "initial_page": "pagina iniziale", "type": "Tipo", "resolution": "Risoluzione", "not_measured": "Non misurata",
+        "play": "Gioca", "source": "Progetto sorgente", "prompt": "Prompt di creazione",
+        "kinds": {"game": "Gioco", "application": "Applicazione", "program": "Programma"},
+        "videos_title": "Video",
+        "videos_intro": "Brevi video dell'IDE che costruisce un esempio e lo esegue. Ognuno è una replica scritta: "
+                        "[uno strumento del repository](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/tools/showreel) "
+                        "guida il vero IDE, aggiunge i widget, scrive il codice e tocca lo schermo del simulatore. "
+                        "La parte di disegno è accelerata; l'esecuzione è in tempo reale. Non sono registrazioni di una persona al lavoro.",
+        "try_it": "Provalo nel browser",
+    },
+}
 
 
-def gallery(demos):
+def to_root(language):
+    """The way from a generated page of the language (demos/ or videos/) to the root of the site."""
+    return "../" if language == "en" else "../../"
+
+
+def size_text(value, language="en"):
+    return WORDS[language]["not_measured"] if value is None else f"{value / 1024:.1f} KiB"
+
+
+def gallery(demos, language="en"):
+    words = WORDS[language]
+    # The demos are built once, in demos/ at the root; the gallery of another language is one folder deeper.
+    base = "" if language == "en" else "../../demos/"
     cards = []
     for metadata, project, budget in demos:
         identifier = metadata["id"]
+        description = metadata.get(f"description_{language}", metadata["description"])
         prompt = metadata["prompt"] or metadata["prompt_note"]
         note = f'<p>{html.escape(metadata["prompt_note"])}</p>' if metadata["prompt"] and metadata["prompt_note"] else ""
         cards.append(f'''<article class="demo-card" id="{identifier}">
-<a href="{identifier}/"><img class="demo-thumbnail" src="{identifier}/thumbnail.png" alt="{html.escape(metadata['name'], quote=True)} initial page"></a>
+<a href="{base}{identifier}/"><img class="demo-thumbnail" src="{base}{identifier}/thumbnail.png" alt="{html.escape(metadata['name'], quote=True)} {words["initial_page"]}"></a>
 <h2>{html.escape(metadata["name"])}</h2>
-<p>{html.escape(metadata["description"])}</p>
+<p>{html.escape(description)}</p>
 <dl class="demo-facts">
-<dt>Type</dt><dd>{metadata["kind"].capitalize()}</dd>
-<dt>Resolution</dt><dd>{project.display.width} × {project.display.height}</dd>
-<dt>Flash</dt><dd>{size_text(budget["flash"])}</dd>
-<dt>RAM</dt><dd>{size_text(budget["ram"])}</dd>
+<dt>{words["type"]}</dt><dd>{words["kinds"][metadata["kind"]]}</dd>
+<dt>{words["resolution"]}</dt><dd>{project.display.width} × {project.display.height}</dd>
+<dt>Flash</dt><dd>{size_text(budget["flash"], language)}</dd>
+<dt>RAM</dt><dd>{size_text(budget["ram"], language)}</dd>
 </dl>
 <div class="demo-actions">
-<a class="md-button md-button--primary" href="{identifier}/">Play</a>
-<a class="md-button" href="{REPOSITORY}/tree/main/examples/{identifier}">Source project</a>
+<a class="md-button md-button--primary" href="{base}{identifier}/">{words["play"]}</a>
+<a class="md-button" href="{REPOSITORY}/tree/main/examples/{identifier}">{words["source"]}</a>
 </div>
-<details><summary>Creation prompt</summary><p class="demo-prompt">{html.escape(prompt)}</p>{note}</details>
+<details><summary>{words["prompt"]}</summary><p class="demo-prompt">{html.escape(prompt)}</p>{note}</details>
 </article>''')
-    return "# Browser demos\n\nThese applications and games run locally in your browser on one shared WebAssembly runtime. The flash and RAM figures are measured by the IDE; RAM is a 64-bit simulator estimate and overestimates 32-bit boards.\n\nThe demos made of pages are projects in the `examples/` folder of the repository: open their `project.json` in the IDE on the PC, or choose them from **File → Open Example** in [the IDE in the browser](https://copper-and-code.github.io/copper-and-code-studio-web/), which is experimental.\n\n" + '<div class="demo-grid">\n' + "\n".join(cards) + "\n</div>\n"
+    return f"# {words['gallery_title']}\n\n{words['gallery_intro']}\n\n" + '<div class="demo-grid">\n' + "\n".join(cards) + "\n</div>\n"
 
 
 def demo_page(metadata, project):
@@ -297,7 +349,7 @@ def program_demo_page(metadata, program):
 def showreel_files(root):
     """The video files of the Videos page, (source, name in the site), or the list of what is missing."""
     files, missing = [], []
-    for identifier, _title, _text in VIDEOS:
+    for identifier, *_texts in VIDEOS:
         for name in (f"{identifier}.mp4", f"{identifier}.webm", f"{identifier}-poster.png"):
             files.append((root / SHOWREEL / identifier / name, name))
     files.append((root / SHOWREEL / README_GIF[0] / README_GIF[1], README_GIF[1]))
@@ -305,23 +357,70 @@ def showreel_files(root):
     return files, missing
 
 
-def videos_page(demo_ids):
-    parts = ["# Videos\n",
-             "Short videos of the IDE building an example and running it. Each is a scripted replay: "
-             "[a tool of the repository](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/tools/showreel) "
-             "drives the real IDE, adds the widgets, types the code and plays touches in the simulator. "
-             "The design part is sped up; the run is in real time. They are not recordings of a person at work.\n"]
-    for identifier, title, text in VIDEOS:
-        demo = f" [Try it in your browser](../demos/{identifier}/)." if identifier in demo_ids else ""
+def videos_page(demo_ids, language="en"):
+    words = WORDS[language]
+    root = to_root(language)
+    parts = [f"# {words['videos_title']}\n", words["videos_intro"] + "\n"]
+    for identifier, title, text, text_it in VIDEOS:
+        text = text_it if language == "it" else text
+        demo = f" [{words['try_it']}]({root}demos/{identifier}/)." if identifier in demo_ids else ""
         parts.append(f"## {title}\n\n"
-                     f'<video controls preload="none" playsinline width="100%" poster="../{MEDIA}/{identifier}-poster.png">\n'
-                     f'<source src="../{MEDIA}/{identifier}.webm" type="video/webm">\n'
-                     f'<source src="../{MEDIA}/{identifier}.mp4" type="video/mp4">\n'
+                     f'<video controls preload="none" playsinline width="100%" poster="{root}{MEDIA}/{identifier}-poster.png">\n'
+                     f'<source src="{root}{MEDIA}/{identifier}.webm" type="video/webm">\n'
+                     f'<source src="{root}{MEDIA}/{identifier}.mp4" type="video/mp4">\n'
                      f"</video>\n\n{text}{demo}\n")
     return "\n".join(parts)
 
 
-def build_documentation(root, output, gallery_markdown, videos=None):
+def suffix(language):
+    """The ending of a page of the language in docs/, as mkdocs-static-i18n reads it: demos.md, demos.it.md."""
+    return ".md" if language == "en" else f".{language}.md"
+
+
+def redirect_page(target):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved</title>
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{target}">
+</head>
+<body><p>This page moved: <a href="{target}">{target}</a></p></body>
+</html>
+'''
+
+
+UNTRANSLATED = {
+    "it": '!!! note "In inglese"\n    Questa pagina non è ancora tradotta in italiano: segue il testo inglese.\n',
+}
+
+
+def nav_pages(nav):
+    """The Markdown pages named in the nav of mkdocs.yml."""
+    for entry in nav:
+        for value in (entry.values() if isinstance(entry, dict) else [entry]):
+            if isinstance(value, list):
+                yield from nav_pages(value)
+            elif isinstance(value, str) and value.endswith(".md"):
+                yield value
+
+
+def mark_untranslated(docs, pages, language):
+    """Give each page of the nav without a translation one made of the English text under a note,
+    so that the site in that language says the page is in English."""
+    for name in pages:
+        english, translated = docs / name, docs / (name[:-3] + suffix(language))
+        if translated.exists() or not english.exists():
+            continue
+        text = english.read_text(encoding="utf-8")
+        title, _, rest = text.partition("\n") if text.startswith("# ") else ("", "", text)
+        translated.write_text(f"{title}\n\n{UNTRANSLATED[language]}\n{rest}", encoding="utf-8", newline="\n")
+
+
+def build_documentation(root, output, galleries, videos=None):
+    """Build the pages with mkdocs. galleries maps each language to its gallery page; videos is
+    (pages by language, video files), or None when the videos were not made, and a short page says so."""
     import yaml
 
     with tempfile.TemporaryDirectory(prefix="site-docs-", dir=root / "build") as temporary:
@@ -329,16 +428,20 @@ def build_documentation(root, output, gallery_markdown, videos=None):
         docs = temporary / "docs"
         shutil.copytree(root / "docs", docs)
         shutil.copy2(root / "CHANGELOG.md", temporary / "CHANGELOG.md")
-        (docs / "demos.md").write_text(gallery_markdown, encoding="utf-8", newline="\n")
+        for language, markdown in galleries.items():
+            (docs / f"demos{suffix(language)}").write_text(markdown, encoding="utf-8", newline="\n")
         config = yaml.safe_load((root / "mkdocs.yml").read_text(encoding="utf-8"))
         if videos:
-            markdown, files = videos
-            (docs / "videos.md").write_text(markdown, encoding="utf-8", newline="\n")
+            pages, files = videos
             (docs / MEDIA).mkdir(parents=True)
             for source, name in files:
                 shutil.copy2(source, docs / MEDIA / name)
         else:
-            config["nav"] = [entry for entry in config["nav"] if entry != {"Videos": "videos.md"}]
+            pages = {"en": "# Videos\n\nThe videos are not in this build of the site: make them with tools/showreel first.\n"}
+        for language, markdown in pages.items():
+            (docs / f"videos{suffix(language)}").write_text(markdown, encoding="utf-8", newline="\n")
+        for language in LANGUAGES:
+            mark_untranslated(docs, nav_pages(config["nav"]), language)
         config["docs_dir"] = str(docs)
         config["site_dir"] = str(output)
         config_path = temporary / "mkdocs.yml"
@@ -346,8 +449,20 @@ def build_documentation(root, output, gallery_markdown, videos=None):
         environment = os.environ.copy()
         environment["NO_MKDOCS_2_WARNING"] = "1"
         subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict", "--config-file", str(config_path)], cwd=root, env=environment, check=True)
-    not_found = output / "404.html"
-    not_found.write_text(not_found.read_text(encoding="utf-8").replace("/copper-and-code-studio/", "./"), encoding="utf-8", newline="\n")
+    # The language switcher of the home pages links by absolute path; the site can live under any path.
+    site_path = urlsplit(config["site_url"]).path
+    for page in output.rglob("index.html"):
+        text = page.read_text(encoding="utf-8")
+        if f'href="{site_path}' in text:
+            up = "../" * (len(page.relative_to(output).parts) - 1) or "./"
+            page.write_text(text.replace(f'href="{site_path}', f'href="{up}'), encoding="utf-8", newline="\n")
+    for not_found in [output / "404.html", *(output / language / "404.html" for language in LANGUAGES)]:
+        if not_found.is_file():
+            not_found.write_text(not_found.read_text(encoding="utf-8").replace("/copper-and-code-studio/", "./"), encoding="utf-8", newline="\n")
+    for old, new in MOVED.items():
+        page = output / old / "index.html"
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(redirect_page("../" * old.count("/") + new), encoding="utf-8", newline="\n")
 
 
 class Links(HTMLParser):
@@ -442,8 +557,10 @@ def main():
     files, missing = showreel_files(root)
     if missing:
         warnings.append("Videos page left out, missing: " + ", ".join(missing) + "; make them with python -m tools.showreel (see tools/showreel/README.md)")
-    videos = None if missing else (videos_page({metadata["id"] for metadata, _project, _budget in built}), files)
-    build_documentation(root, output, gallery(built), videos)
+    languages = ("en", *LANGUAGES)
+    demo_ids = {metadata["id"] for metadata, _project, _budget in built}
+    videos = None if missing else ({language: videos_page(demo_ids, language) for language in languages}, files)
+    build_documentation(root, output, {language: gallery(built, language) for language in languages}, videos)
     shutil.copytree(staging / "demos", output / "demos", dirs_exist_ok=True)
     (output / ".nojekyll").write_bytes(b"")
     check_internal_links(output)

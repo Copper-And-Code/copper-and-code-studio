@@ -20,7 +20,7 @@ prototype, with what is still to be tried written down.
 [Read the guide](ha-panel.md){ .md-button .md-button--primary }
 [Try it in your browser](demos/ha-panel/){ .md-button }
 
-Also in [Italiano](ha-panel.it.md) · [Deutsch](ha-panel.de.md)
+Also in [Deutsch](ha-panel-de.md)
 
 </div>
 <div class="home-feature-image" markdown>
@@ -58,6 +58,7 @@ Install the IDE, create the first project, and learn how to publish it.
 Try applications and games built with Copper and Code Studio, running on a shared WebAssembly runtime.
 
 [Open the gallery](demos.md){ .md-button .md-button--primary }
+[Watch the videos](videos.md){ .md-button }
 
 </div>
 <div class="home-card" markdown>

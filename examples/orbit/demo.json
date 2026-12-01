@@ -2,6 +2,7 @@
   "id": "orbit",
   "name": "Orbit",
   "description": "Drag the ship along the bottom of the screen; it fires by itself at a swarm of drones that changes shape at every wave.",
+  "description_it": "Trascina la navicella lungo il fondo dello schermo; spara da sola a uno sciame di droni che cambia forma a ogni ondata.",
   "kind": "game",
   "page": null,
   "prompt": null,

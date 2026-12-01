@@ -6,10 +6,6 @@ repo_url: ""
 docs_dir: docs
 site_dir: build/site
 exclude_docs: |
-  *.it.md
-  *.de.md
-  !ha-panel.it.md
-  !ha-panel.de.md
   development.md
   packaging.md
   plugins-plan.md
@@ -46,6 +42,47 @@ theme:
 plugins:
   - search
   - include-markdown
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: it
+          name: Italiano
+          build: true
+          site_description: Un costruttore visuale di interfacce grafiche per MicroPython e LVGL, prima LVGL MPY Studio
+          nav_translations:
+            Home: Home
+            Getting started: Per iniziare
+            User guide: Guida
+            User manual: Manuale utente
+            Running on a Chromebook: Su un Chromebook
+            Files, commands and the network on the PC: File, comandi e rete sul PC
+            Boards: Board
+            Publishing on the web: Pubblicare sul web
+            Home Assistant panel: Pannello per Home Assistant
+            Extending: Estendere
+            Writing a block: Scrivere un blocco
+            MCP server: Server MCP
+            From a prompt to an app: Da un prompt a un'app
+            Adding a demo: Aggiungere una demo
+            Demos: Demo
+            Videos: Video
+            IDE in the browser: IDE nel browser
+            About the project: Il progetto
+            The stack: Lo stack
+            How it was built: Come è stato costruito
+            The new name: Il nuovo nome
+            What is verified: Cosa è verificato
+            How it is tested: Come è testato
+            Case study EIM-01: Caso di studio EIM-01
+            Decisions: Decisioni
+            Changelog: Changelog
 
 markdown_extensions:
   - admonition

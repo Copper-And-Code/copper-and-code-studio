@@ -1,6 +1,6 @@
 # Pubblicare i giochi sul web
 
-[English](publish-web.md)
+[English](https://copper-and-code.github.io/copper-and-code-studio/publish-web/)
 
 Questa guida spiega come mettere online uno o più giochi creati con Copper and Code Studio, in modo che chiunque possa giocarli dal browser con un link, anche da telefono. L'esempio usa **Hostinger**, ma i passi valgono per qualsiasi hosting web: si tratta solo di copiare file.
 

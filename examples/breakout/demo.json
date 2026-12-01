@@ -2,6 +2,7 @@
   "id": "breakout",
   "name": "Breakout",
   "description": "Move the paddle, launch the ball, and clear the coloured bricks without running out of lives.",
+  "description_it": "Muovi la racchetta, lancia la pallina e abbatti i mattoncini colorati prima di finire le vite.",
   "kind": "game",
   "page": null,
   "prompt": "Implement the Breakout game using the LVGL MCP server.",

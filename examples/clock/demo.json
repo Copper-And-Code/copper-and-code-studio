@@ -2,6 +2,7 @@
   "id": "clock",
   "name": "Clock",
   "description": "An analog clock with a dark face, a thin orange second hand and the date; on the board it turns dark red at night and takes the time from the network.",
+  "description_it": "Un orologio analogico con il quadrante scuro, una sottile lancetta arancione dei secondi e la data; sulla board di notte diventa rosso scuro e prende l'ora dalla rete.",
   "kind": "application",
   "page": null,
   "prompt": null,
