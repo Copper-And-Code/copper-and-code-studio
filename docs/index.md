@@ -4,6 +4,32 @@
 
 Copper and Code Studio is a desktop IDE for building graphical interfaces with LVGL 9.5 and MicroPython. Design pages visually, write event handlers in Python, and run the application in a simulator that uses the real LVGL library.
 
+<div class="home-feature" markdown>
+<div class="home-feature-text" markdown>
+
+## A Home Assistant wall panel
+
+**HA Panel** turns a 4-inch ESP32 touch screen into a device that Home Assistant adds like any
+ESPHome device: lights, plugs, rooms, weather and energy in tabs, notices with answers that go
+back to your automations, sounds, and an encrypted connection. It is MicroPython, speaking the
+ESPHome native API, and it was built by an AI agent through the MCP server of Studio.
+
+Tried on a board with a real Home Assistant, including a WiFi outage and a restart: a working
+prototype, with what is still to be tried written down.
+
+[Read the guide](ha-panel.md){ .md-button .md-button--primary }
+[Try it in your browser](demos/ha-panel/){ .md-button }
+
+Also in [Italiano](ha-panel.it.md) · [Deutsch](ha-panel.de.md)
+
+</div>
+<div class="home-feature-image" markdown>
+
+![A notice of HA Panel over the screen, with two answers](images/ha-panel-notice.png)
+
+</div>
+</div>
+
 The same project can be uploaded to a supported board, exported as portable C sources, built as a standalone application, or published in the browser through WebAssembly. AI agents can perform the complete workflow through the MCP server.
 
 On the PC the same MicroPython is a program of the operating system: an application can run commands, read and write files, open sockets and call C libraries. See [Files, commands and the network on the PC](pc-programs.md).

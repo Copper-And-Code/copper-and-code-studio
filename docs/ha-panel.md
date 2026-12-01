@@ -1,7 +1,8 @@
 # HA Panel: a Home Assistant wall panel in MicroPython
 
-[Italiano](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.it.md) ·
-[Deutsch](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/ha-panel.de.md)
+[Italiano](ha-panel.it.md) · [Deutsch](ha-panel.de.md)
+
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
 
 HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from

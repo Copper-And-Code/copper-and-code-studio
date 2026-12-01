@@ -2,6 +2,8 @@
 
 [English](ha-panel.md) · [Italiano](ha-panel.it.md)
 
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Der Code</a></p>
+
 *Diese Übersetzung wurde mit einem KI-Assistenten erstellt und noch nicht von Muttersprachlern
 geprüft. Im Zweifel gilt die [englische Fassung](ha-panel.md).*
 
@@ -23,12 +25,12 @@ Studio bauen lassen.
 > der Client-Bibliothek [aioesphomeapi](https://github.com/esphome/aioesphomeapi) (MIT); nichts
 > stammt aus der ESPHome-Firmware.
 
-<img src="images/ha-panel-lights.png" width="360" alt="Der Tab Lights von HA Panel">
+![Der Tab Lights von HA Panel](images/ha-panel-lights.png)
 
 [Im Browser ausprobieren](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/),
 mit erfundenen Werten, oder auf der
 [Video-Seite](https://copper-and-code.github.io/copper-and-code-studio/videos/) zusehen, wie es
-gebaut wird und läuft. Das Projekt liegt in [`examples/ha-panel`](../examples/ha-panel).
+gebaut wird und läuft. Das Projekt liegt in [`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
 
 ## Was es zeigt
 
@@ -37,16 +39,16 @@ Texte auf dem Bildschirm sind englisch oder italienisch (siehe unten).
 
 | | |
 |---|---|
-| <img src="images/ha-panel-lights.png" width="240" alt="Lights"> | **Lights (Lichter).** Eine Karte pro Licht, mit dem Namen aus Home Assistant, dem Zustand, einem Schalter und einem Helligkeitsregler, wenn das Licht dimmbar ist (Home Assistant meldet das in `supported_color_modes`). Die Liste lässt sich scrollen. |
-| <img src="images/ha-panel-plugs.png" width="240" alt="Plugs"> | **Plugs (Steckdosen).** Eine Karte pro Steckdose oder Relais. Eine Berührung schaltet nicht sofort: Das Panel fragt erst. |
-| <img src="images/ha-panel-confirm.png" width="240" alt="Die Rückfrage einer Steckdose"> | **Die Rückfrage.** *Turn off Washing machine?* Cancel oder Turn off. Ohne Antwort verschwindet die Frage nach 10 Sekunden und nichts passiert: Ein Router oder eine USV wird nicht aus Versehen ausgeschaltet. |
-| <img src="images/ha-panel-climate.png" width="240" alt="Climate"> | **Climate (Klima).** Eine Karte pro Raum: Temperatur und Luftfeuchtigkeit, aus beliebigen zwei Sensoren. |
-| <img src="images/ha-panel-weather.png" width="240" alt="Weather"> | **Weather (Wetter).** Das aktuelle Wetter aus einer `weather`-Entität und eine Vorhersage für fünf Tage. Das Panel fragt sie mit der Aktion `weather.get_forecasts` beim Verbinden und alle 30 Minuten bei Home Assistant ab. Ein Tag zeigt die Regenwahrscheinlichkeit oder die Regenmenge in mm, wenn der Wetterdienst nur diese liefert (met.no, der Standard von Home Assistant). |
-| <img src="images/ha-panel-energy.png" width="240" alt="Energy"> | **Energy (Energie).** Zwei aktuelle Leistungen (Haus und Solar oder zwei Kanäle eines Zählers), die erste zusätzlich als Diagramm der letzten Stunde, und zwei Energiewerte von heute. Bei einem Zähler, der nur hochzählt (die meisten), rechnet das Board die Energie seit Mitternacht selbst aus. |
-| <img src="images/ha-panel-order.png" width="240" alt="Die Reihenfolge der Karten"> | **Die Reihenfolge der Karten.** Langes Drücken auf ein Licht oder eine Steckdose zeigt Pfeile; **Done** speichert die neue Reihenfolge auf dem Board. |
-| <img src="images/ha-panel-alerts.png" width="240" alt="Alerts"> | **Alerts (Hinweise).** Die Hinweise, die Home Assistant schickt: Symbol, Titel, Uhrzeit und Text, die ungelesenen in der Farbe ihrer Stufe markiert, ihre Zahl auf dem Tab. Eine Berührung öffnet einen erneut; **Clear all** leert die Liste. Die letzten 20 bleiben auf der SD-Karte. Siehe [Hinweise](#8-hinweise). |
-| <img src="images/ha-panel-notice.png" width="240" alt="Ein Hinweis über dem Bildschirm"> | **Ein Hinweis über dem Bildschirm.** Die Farbe seiner Stufe (info, warning, alarm), ein großes Symbol, der Titel, der Text, **OK** und bis zu zwei Antworten. Eine Antwort geht als Ereignis an Home Assistant zurück. Ein Alarm ertönt alle 10 s erneut, bis jemand antwortet. |
-| <img src="images/ha-panel-qr.png" width="240" alt="Ein QR-Code"> | **Ein QR-Code** über den ganzen Bildschirm: das WLAN für Gäste, ein Link. |
+| ![Lights](images/ha-panel-lights.png) | **Lights (Lichter).** Eine Karte pro Licht, mit dem Namen aus Home Assistant, dem Zustand, einem Schalter und einem Helligkeitsregler, wenn das Licht dimmbar ist (Home Assistant meldet das in `supported_color_modes`). Die Liste lässt sich scrollen. |
+| ![Plugs](images/ha-panel-plugs.png) | **Plugs (Steckdosen).** Eine Karte pro Steckdose oder Relais. Eine Berührung schaltet nicht sofort: Das Panel fragt erst. |
+| ![Die Rückfrage einer Steckdose](images/ha-panel-confirm.png) | **Die Rückfrage.** *Turn off Washing machine?* Cancel oder Turn off. Ohne Antwort verschwindet die Frage nach 10 Sekunden und nichts passiert: Ein Router oder eine USV wird nicht aus Versehen ausgeschaltet. |
+| ![Climate](images/ha-panel-climate.png) | **Climate (Klima).** Eine Karte pro Raum: Temperatur und Luftfeuchtigkeit, aus beliebigen zwei Sensoren. |
+| ![Weather](images/ha-panel-weather.png) | **Weather (Wetter).** Das aktuelle Wetter aus einer `weather`-Entität und eine Vorhersage für fünf Tage. Das Panel fragt sie mit der Aktion `weather.get_forecasts` beim Verbinden und alle 30 Minuten bei Home Assistant ab. Ein Tag zeigt die Regenwahrscheinlichkeit oder die Regenmenge in mm, wenn der Wetterdienst nur diese liefert (met.no, der Standard von Home Assistant). |
+| ![Energy](images/ha-panel-energy.png) | **Energy (Energie).** Zwei aktuelle Leistungen (Haus und Solar oder zwei Kanäle eines Zählers), die erste zusätzlich als Diagramm der letzten Stunde, und zwei Energiewerte von heute. Bei einem Zähler, der nur hochzählt (die meisten), rechnet das Board die Energie seit Mitternacht selbst aus. |
+| ![Die Reihenfolge der Karten](images/ha-panel-order.png) | **Die Reihenfolge der Karten.** Langes Drücken auf ein Licht oder eine Steckdose zeigt Pfeile; **Done** speichert die neue Reihenfolge auf dem Board. |
+| ![Alerts](images/ha-panel-alerts.png) | **Alerts (Hinweise).** Die Hinweise, die Home Assistant schickt: Symbol, Titel, Uhrzeit und Text, die ungelesenen in der Farbe ihrer Stufe markiert, ihre Zahl auf dem Tab. Eine Berührung öffnet einen erneut; **Clear all** leert die Liste. Die letzten 20 bleiben auf der SD-Karte. Siehe [Hinweise](#8-hinweise). |
+| ![Ein Hinweis über dem Bildschirm](images/ha-panel-notice.png) | **Ein Hinweis über dem Bildschirm.** Die Farbe seiner Stufe (info, warning, alarm), ein großes Symbol, der Titel, der Text, **OK** und bis zu zwei Antworten. Eine Antwort geht als Ereignis an Home Assistant zurück. Ein Alarm ertönt alle 10 s erneut, bis jemand antwortet. |
+| ![Ein QR-Code](images/ha-panel-qr.png) | **Ein QR-Code** über den ganzen Bildschirm: das WLAN für Gäste, ein Link. |
 
 Geht die Verbindung verloren, behält das Panel die letzten Werte, abgedunkelt, und eine Berührung
 meldet nur, dass Home Assistant nicht verbunden ist. Home Assistant verbindet sich von selbst
@@ -162,7 +164,7 @@ beim Einschalten festlegen.)
 
 1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → ESPHome**.
 2. Host: die Adresse auf dem Bildschirm; Port **6053**; der Schlüssel aus `ha_panel.json`, wenn
-   du dem Board einen gegeben hast (siehe [Verschlüsselung](#verschlüsselung)), sonst keiner.
+   du dem Board einen gegeben hast (siehe [Verschlüsselung](#verschluesselung)), sonst keiner.
 3. Beim neuen Gerät **Konfigurieren** und erlauben, dass das Gerät **Home-Assistant-Aktionen
    ausführen** darf. Ohne diese Option ignoriert Home Assistant die Berührungen des Panels,
    schickt keine Vorhersage und meldet eine Reparatur: *"… is not permitted to perform Home
@@ -192,7 +194,7 @@ der App lässt sie unverändert. Jeder Schlüssel darf fehlen:
 | Schlüssel | |
 |---|---|
 | `name`, `friendly_name` | Das Gerät in Home Assistant; `name` ist auch das Präfix seiner Aktionen. |
-| `encryption_key` | Ein Schlüssel aus 32 Bytes in Base64: Damit ist jede Verbindung verschlüsselt. Siehe [Verschlüsselung](#verschlüsselung). |
+| `encryption_key` | Ein Schlüssel aus 32 Bytes in Base64: Damit ist jede Verbindung verschlüsselt. Siehe [Verschlüsselung](#verschluesselung). |
 | `lights`, `plugs` | Karten in dieser Reihenfolge. Ein Eintrag ist eine Entitäts-ID oder ein Objekt mit `entity` und Optionen: `name` (statt des Namens aus Home Assistant), `confirm` (eine Steckdose fragt nach, außer bei `false`). |
 | `rooms` | `name`, `temperature`, `humidity`. |
 | `weather` | Eine `weather.*`-Entität. |
@@ -357,7 +359,7 @@ eigenen Home Assistant ausprobiert und jede Änderung selbst gewünscht: die scr
 Rückfrage der Steckdosen, die Reihenfolge der Karten, die Namen aus Home Assistant, die Energie von
 heute.
 
-<img src="images/ha-panel-ide.png" alt="Das Panel im Simulator von Studio">
+![Das Panel im Simulator von Studio](images/ha-panel-ide.png)
 
 *Das Panel im Simulator von Studio, aus dem Video dieses Beispiels (die Sprechblase gehört zum
 Video).*
@@ -374,6 +376,8 @@ So oder so kann niemand Home Assistant über das Board zu Aktionen bringen: Home
 Aktionen nur über seine eigene Verbindung aus, für das Gerät, dessen Optionen es erlauben. Auf dem
 Board liegt kein Token und kein Home-Assistant-Passwort. Der Schlüssel steht in `ha_panel.json` auf
 der SD-Karte: Wer die Karte herausnehmen kann, kann ihn lesen.
+
+<a id="verschluesselung"></a>
 
 ### Verschlüsselung
 

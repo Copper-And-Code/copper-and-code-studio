@@ -2,6 +2,8 @@
 
 [English](ha-panel.md) · [Deutsch](ha-panel.de.md)
 
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
+
 HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
 ESPHome, con il suo indirizzo, e da quel momento il pannello mostra luci, prese, stanze, meteo ed
@@ -19,12 +21,12 @@ e farlo costruire insieme a te da un agente AI attraverso il [server MCP](mcp.md
 > client [aioesphomeapi](https://github.com/esphome/aioesphomeapi) (MIT); niente viene dal
 > firmware ESPHome.
 
-<img src="images/ha-panel-lights.png" width="360" alt="La scheda Luci di HA Panel">
+![La scheda Luci di HA Panel](images/ha-panel-lights.png)
 
 [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/), con
 valori inventati, o guardalo costruire e partire nella
 [pagina dei video](https://copper-and-code.github.io/copper-and-code-studio/videos/). Il progetto
-è in [`examples/ha-panel`](../examples/ha-panel).
+è in [`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
 
 ## Cosa mostra
 
@@ -32,16 +34,16 @@ Sei schede, in alto sullo schermo. Una riga di stato dice se Home Assistant è c
 
 | | |
 |---|---|
-| <img src="images/ha-panel-lights.png" width="240" alt="Luci"> | **Luci.** Una scheda per ogni luce, con il nome preso da Home Assistant, lo stato, un interruttore e un cursore della luminosità quando la luce ce l'ha (lo dice Home Assistant, in `supported_color_modes`). La lista scorre. |
-| <img src="images/ha-panel-plugs.png" width="240" alt="Prese"> | **Prese.** Una scheda per ogni presa o relè. Un tocco non la commuta subito: prima chiede. |
-| <img src="images/ha-panel-confirm.png" width="240" alt="La domanda di una presa"> | **La domanda.** *Spegnere Lavatrice?* Annulla, o Spegni. Senza risposta la domanda sparisce dopo 10 secondi e non succede niente: un modem o un UPS non si spengono sfiorando lo schermo. |
-| <img src="images/ha-panel-climate.png" width="240" alt="Clima"> | **Clima.** Una scheda per ogni stanza: temperatura e umidità, da due sensori qualsiasi. |
-| <img src="images/ha-panel-weather.png" width="240" alt="Meteo"> | **Meteo.** Le condizioni attuali, da un'entità `weather`, e cinque giorni di previsioni. Il pannello le chiede a Home Assistant con l'azione `weather.get_forecasts` quando si collega e ogni 30 minuti. Un giorno mostra la probabilità di pioggia, o i mm di pioggia quando il servizio meteo dà solo quelli (met.no, quello predefinito di Home Assistant). |
-| <img src="images/ha-panel-energy.png" width="240" alt="Energia"> | **Energia.** Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board. |
-| <img src="images/ha-panel-order.png" width="240" alt="L'ordine delle schede"> | **L'ordine delle schede.** Una pressione lunga su una luce o una presa mostra le frecce; **Fatto** salva il nuovo ordine sulla board. |
-| <img src="images/ha-panel-alerts.png" width="240" alt="Avvisi"> | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla scheda SD. Vedi [Avvisi](#8-avvisi). |
-| <img src="images/ha-panel-notice.png" width="240" alt="Un avviso sullo schermo"> | **Un avviso sullo schermo.** Il colore del livello (info, attenzione, allarme), un'icona grande, il titolo, il messaggio, **OK** e fino a due risposte. Una risposta torna a Home Assistant come evento. Un allarme suona di nuovo ogni 10 s finché non gli si risponde. |
-| <img src="images/ha-panel-qr.png" width="240" alt="Un codice QR"> | **Un codice QR**, a tutto schermo: il WiFi degli ospiti, un link. |
+| ![Luci](images/ha-panel-lights.png) | **Luci.** Una scheda per ogni luce, con il nome preso da Home Assistant, lo stato, un interruttore e un cursore della luminosità quando la luce ce l'ha (lo dice Home Assistant, in `supported_color_modes`). La lista scorre. |
+| ![Prese](images/ha-panel-plugs.png) | **Prese.** Una scheda per ogni presa o relè. Un tocco non la commuta subito: prima chiede. |
+| ![La domanda di una presa](images/ha-panel-confirm.png) | **La domanda.** *Spegnere Lavatrice?* Annulla, o Spegni. Senza risposta la domanda sparisce dopo 10 secondi e non succede niente: un modem o un UPS non si spengono sfiorando lo schermo. |
+| ![Clima](images/ha-panel-climate.png) | **Clima.** Una scheda per ogni stanza: temperatura e umidità, da due sensori qualsiasi. |
+| ![Meteo](images/ha-panel-weather.png) | **Meteo.** Le condizioni attuali, da un'entità `weather`, e cinque giorni di previsioni. Il pannello le chiede a Home Assistant con l'azione `weather.get_forecasts` quando si collega e ogni 30 minuti. Un giorno mostra la probabilità di pioggia, o i mm di pioggia quando il servizio meteo dà solo quelli (met.no, quello predefinito di Home Assistant). |
+| ![Energia](images/ha-panel-energy.png) | **Energia.** Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board. |
+| ![L'ordine delle schede](images/ha-panel-order.png) | **L'ordine delle schede.** Una pressione lunga su una luce o una presa mostra le frecce; **Fatto** salva il nuovo ordine sulla board. |
+| ![Avvisi](images/ha-panel-alerts.png) | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla scheda SD. Vedi [Avvisi](#8-avvisi). |
+| ![Un avviso sullo schermo](images/ha-panel-notice.png) | **Un avviso sullo schermo.** Il colore del livello (info, attenzione, allarme), un'icona grande, il titolo, il messaggio, **OK** e fino a due risposte. Una risposta torna a Home Assistant come evento. Un allarme suona di nuovo ogni 10 s finché non gli si risponde. |
+| ![Un codice QR](images/ha-panel-qr.png) | **Un codice QR**, a tutto schermo: il WiFi degli ospiti, un link. |
 
 Se il collegamento cade, il pannello tiene gli ultimi valori, attenuati, e un tocco dice soltanto
 che Home Assistant non è collegato. Home Assistant si ricollega da solo.
@@ -117,7 +119,7 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 ### 1. Il firmware
 
 In Studio: **Dispositivo → Installa firmware…**, board ESP32-4848S040. Scrive MicroPython con LVGL
-sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](boards.it.md).
+sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/boards.it.md).
 
 ### 2. La scheda SD
 
@@ -336,7 +338,7 @@ provato tutto sulla sua board e con il suo Home Assistant, e ha chiesto ogni mod
 che scorrono, la domanda delle prese, l'ordine delle schede, i nomi da Home Assistant, l'energia di
 oggi.
 
-<img src="images/ha-panel-ide.png" alt="Il pannello nel simulatore di Studio">
+![Il pannello nel simulatore di Studio](images/ha-panel-ide.png)
 
 *Il pannello nel simulatore di Studio, dal video di questo esempio (il fumetto fa parte del video).*
 

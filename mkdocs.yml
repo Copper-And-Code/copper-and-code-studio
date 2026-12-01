@@ -8,6 +8,8 @@ site_dir: build/site
 exclude_docs: |
   *.it.md
   *.de.md
+  !ha-panel.it.md
+  !ha-panel.de.md
   development.md
   packaging.md
   plugins-plan.md

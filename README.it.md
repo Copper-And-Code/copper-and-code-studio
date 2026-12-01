@@ -18,6 +18,16 @@ Un IDE desktop per progettare interfacce [LVGL](https://lvgl.io) 9.5 per board M
 
 Una riproduzione automatica dell'IDE vero, accelerata: [altri video](https://copper-and-code.github.io/copper-and-code-studio/videos/).
 
+> **In evidenza: [un pannello a muro per Home Assistant](docs/ha-panel.it.md).**
+> <img src="docs/images/ha-panel-notice.png" width="200" align="right" alt="Un avviso di HA Panel sullo schermo, con due risposte">
+> Uno schermo touch da 4 pollici con ESP32 che Home Assistant aggiunge come un qualsiasi dispositivo
+> ESPHome: luci, prese, stanze, meteo ed energia in schede, avvisi con risposte che tornano alle tue
+> automazioni, suoni e collegamento cifrato. MicroPython che parla la ESPHome native API, costruito
+> da un agente AI attraverso il server MCP, provato su una board con un Home Assistant vero: un
+> prototipo che funziona.
+>
+> [Guida](https://copper-and-code.github.io/copper-and-code-studio/ha-panel.it/) · [Guarda il video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel.de/)
+
 > **Stato: 0.9.3 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove fatte da persone sono poche: molto è stato scritto e verificato dalle macchine, e poco è stato usato davvero. [Cosa è verificato, e come](docs/status.md) lo dice area per area.
 
 ## Se stai valutando questo progetto
