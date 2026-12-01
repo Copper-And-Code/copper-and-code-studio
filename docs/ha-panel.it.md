@@ -5,7 +5,8 @@
 HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
 ESPHome, con il suo indirizzo, e da quel momento il pannello mostra luci, prese, stanze, meteo ed
-energia, li comanda con un tocco e suona quando le tue automazioni lo chiedono.
+energia, li comanda con un tocco, mostra gli avvisi che mandano le tue automazioni, con risposte che
+tornano a loro, e suona.
 
 Il pannello non è un firmware ESPHome. È un'app MicroPython fatta con
 [Copper and Code Studio](index.md): lo schermo si disegna e si prova sul PC, e un piccolo modulo,
@@ -27,7 +28,7 @@ valori inventati, o guardalo costruire e partire nella
 
 ## Cosa mostra
 
-Cinque schede, in alto sullo schermo. Una riga di stato dice se Home Assistant è collegato.
+Sei schede, in alto sullo schermo. Una riga di stato dice se Home Assistant è collegato.
 
 | | |
 |---|---|
@@ -38,6 +39,9 @@ Cinque schede, in alto sullo schermo. Una riga di stato dice se Home Assistant �
 | <img src="images/ha-panel-weather.png" width="240" alt="Meteo"> | **Meteo.** Le condizioni attuali, da un'entità `weather`, e cinque giorni di previsioni. Il pannello le chiede a Home Assistant con l'azione `weather.get_forecasts` quando si collega e ogni 30 minuti. Un giorno mostra la probabilità di pioggia, o i mm di pioggia quando il servizio meteo dà solo quelli (met.no, quello predefinito di Home Assistant). |
 | <img src="images/ha-panel-energy.png" width="240" alt="Energia"> | **Energia.** Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board. |
 | <img src="images/ha-panel-order.png" width="240" alt="L'ordine delle schede"> | **L'ordine delle schede.** Una pressione lunga su una luce o una presa mostra le frecce; **Fatto** salva il nuovo ordine sulla board. |
+| <img src="images/ha-panel-alerts.png" width="240" alt="Avvisi"> | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla scheda SD. Vedi [Avvisi](#8-avvisi). |
+| <img src="images/ha-panel-notice.png" width="240" alt="Un avviso sullo schermo"> | **Un avviso sullo schermo.** Il colore del livello (info, attenzione, allarme), un'icona grande, il titolo, il messaggio, **OK** e fino a due risposte. Una risposta torna a Home Assistant come evento. Un allarme suona di nuovo ogni 10 s finché non gli si risponde. |
+| <img src="images/ha-panel-qr.png" width="240" alt="Un codice QR"> | **Un codice QR**, a tutto schermo: il WiFi degli ospiti, un link. |
 
 Se il collegamento cade, il pannello tiene gli ultimi valori, attenuati, e un tocco dice soltanto
 che Home Assistant non è collegato. Home Assistant si ricollega da solo.
@@ -70,20 +74,30 @@ un dispositivo le cui opzioni lo permettono.
 | Entità | Cosa fa |
 |---|---|
 | Backlight (luce) | La luminosità dello schermo, per un pannello più scuro di notte. |
-| Page (selezione) | La scheda mostrata: Lights, Plugs, Climate, Weather, Energy. |
+| Page (selezione) | La scheda mostrata: Lights, Plugs, Climate, Weather, Energy, Alerts. |
 | Next page (pulsante) | La scheda successiva. |
 | Volume (numero) | Da 0 a 100; 0 è silenzio. |
 | Touch sounds (interruttore) | Un clic a ogni tocco. |
 | Chime (pulsante) | Suona un chime. |
+| Unread notices (sensore) | Quanti avvisi non sono ancora letti. |
+| Last notice (testo) | Il titolo dell'ultimo avviso. |
 
-e tre **azioni della board**, per script e automazioni, con il nome del dispositivo
-(`copper-panel` se non lo cambi):
+e queste **azioni della board**, per script e automazioni, con il nome del dispositivo
+(`copper-panel` se non lo cambi). Home Assistant rende obbligatorio ogni campo dell'azione di un
+dispositivo:
 
 | Azione | Dati |
 |---|---|
+| `esphome.copper_panel_notify` | `title`, `message` |
+| `esphome.copper_panel_notify_full` | `title`, `message`, `icon`, `level`, `sound`, `popup`, `timeout`, `buttons`, `id`: vedi [Avvisi](#8-avvisi) |
+| `esphome.copper_panel_dismiss` | `id`; vuoto: tutti gli avvisi |
+| `esphome.copper_panel_show_page` | `page`: Lights, Plugs, Climate, Weather, Energy o Alerts |
+| `esphome.copper_panel_show_qr` | `text`, `title`, `timeout` (secondi; 0: fino a OK) |
 | `esphome.copper_panel_play_sound` | `name`: `chime`, `doorbell`, `notify`, `alarm` o `error` |
 | `esphome.copper_panel_play_tone` | `frequency` (Hz), `duration_ms` (fino a 5000) |
 | `esphome.copper_panel_stop_sound` | nessuno |
+
+La board manda anche un **evento**, `esphome.copper_panel_answer`, quando si risponde a un avviso.
 
 `native_api` è MicroPython semplice: socket, un piccolo codec protobuf scritto a mano, al massimo
 due client, nessun thread. Lo chiama il timer dello schermo ogni 20 ms, per al massimo 5 ms ogni
@@ -170,6 +184,7 @@ tocca. Ogni chiave si può omettere:
 | `weather` | Un'entità `weather.*`. |
 | `power` | Fino a due sensori in W o kW; `history` disegna l'ultima ora. |
 | `energy` | Fino a due sensori in kWh; `daily` per un contatore che conta solo in avanti. |
+| `quiet_hours` | `["22:00", "07:00"]`: in queste ore suonano solo gli allarmi. |
 
 Gli id delle entità sono in Home Assistant in **Impostazioni → Dispositivi e servizi → Entità**, o
 in **Strumenti per sviluppatori → Stati**. Un'entità che non esiste mostra *Non disponibile* o
@@ -207,6 +222,80 @@ automation:
 
 Gli id delle entità della board dipendono dal nome del dispositivo in Home Assistant: controllali
 nella pagina del dispositivo.
+
+### 8. Avvisi
+
+Un avviso da un'automazione qualsiasi, con l'azione breve:
+
+```yaml
+- action: esphome.copper_panel_notify
+  data:
+    title: Pacco consegnato
+    message: Un pacco nella cassetta delle lettere.
+```
+
+Con tutto (`notify_full`; Home Assistant vuole ogni campo):
+
+```yaml
+- action: esphome.copper_panel_notify_full
+  data:
+    title: Lavatrice finita
+    message: Da stendere.
+    icon: mdi:washing-machine      # un nome mdi:; uno che il pannello non ha mostra una campanella
+    level: info                    # info, warning o alarm
+    sound: ""                      # vuoto: il suono del livello; chime, doorbell, notify, alarm,
+                                   # error, none, o un WAV della scheda: sounds/<nome>.wav
+    popup: true                    # a tutto schermo
+    timeout: 0                     # secondi prima che la finestra si chiuda da sola; 0: resta
+    buttons: "Visto|Dopo"          # fino a due risposte, separate da |; vuoto: solo OK
+    id: lavatrice                  # un nome, per sostituire o togliere l'avviso dopo; può essere vuoto
+```
+
+Una risposta, e OK, mandano l'evento `esphome.copper_panel_answer` con `id`, `title`, `answer` e
+`device`. Un'automazione può usarlo:
+
+```yaml
+automation:
+  - alias: "Spegni la sirena dal pannello"
+    triggers:
+      - trigger: event
+        event_type: esphome.copper_panel_answer
+        event_data:
+          id: perdita
+          answer: Visto
+    actions:
+      - action: siren.turn_off
+        target:
+          entity_id: siren.bagno
+```
+
+Poi `esphome.copper_panel_dismiss` con `id: lavatrice` toglie l'avviso (per esempio quando si apre
+lo sportello della lavatrice), e `esphome.copper_panel_show_qr` mostra un codice:
+
+```yaml
+- action: esphome.copper_panel_show_qr
+  data:
+    text: "WIFI:T:WPA;S:Ospiti;P:la-password;;"
+    title: WiFi ospiti
+    timeout: 120
+```
+
+- **Suoni.** Info suona *notify*, warning un *chime*, alarm l'*allarme*, di nuovo ogni 10 s finché
+  non gli si risponde, per al massimo 2 minuti. Nelle `quiet_hours` di `ha_panel.json` suonano solo
+  gli allarmi. Un file WAV va in `sounds/` sulla scheda (PCM, 16 bit); un file che non c'è suona un
+  chime.
+- **Icone.** 64 icone per la casa, da Material Design Icons: `bell`, `doorbell`, `door-open`,
+  `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
+  `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
+  `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
+  `motion-sensor`, `cctv`, `pill`, `calendar` e altre: `examples/ha-panel/make_icons.py` le elenca e
+  rifà il font con altre.
+- **Lo schermo** va alla massima luminosità finché un avviso è sopra.
+- **Dopo un aggiornamento del pannello** Home Assistant può tenere i campi vecchi di un'azione nel
+  suo modulo: ricarica la pagina e, se non basta, ricarica l'integrazione ESPHome del dispositivo.
+
+I font della board non hanno lettere accentate: scrivi titoli e messaggi senza (per esempio "Lavatrice
+finita", non "È finita la lavatrice").
 
 ## Con un agente AI
 
@@ -291,10 +380,10 @@ schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi succe
 
 | | Come |
 |---|---|
-| Il protocollo | 22 test fanno girare `native_api` nel MicroPython del simulatore contro **aioesphomeapi**, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala; con una chiave, lo stesso client cifrato, un client senza chiave avvisato, un client con un'altra chiave avvisato, messaggi cifrati sbagliati, 20 ricollegamenti cifrati con la memoria che non cala. `native_noise` passa i vettori di prova di RFC 7748 e RFC 8439, e il suo handshake funziona con quello di aioesphomeapi. |
-| Il pannello | 15 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, `ha_panel.json` e l'ordine riscritto nel file, una chiave nel file che cifra e una sbagliata che ferma il server; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel. |
+| Il protocollo | 23 test fanno girare `native_api` nel MicroPython del simulatore contro **aioesphomeapi**, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, anche facoltativi, gli eventi che la board manda, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala; con una chiave, lo stesso client cifrato, un client senza chiave avvisato, un client con un'altra chiave avvisato, messaggi cifrati sbagliati, 20 ricollegamenti cifrati con la memoria che non cala. `native_noise` passa i vettori di prova di RFC 7748 e RFC 8439, e il suo handshake funziona con quello di aioesphomeapi. |
+| Il pannello | 18 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, `ha_panel.json` e l'ordine riscritto nel file, una chiave nel file che cifra e una sbagliata che ferma il server, gli avvisi (l'elenco, la finestra, le risposte, l'allarme ripetuto, la chiusura a tempo, salvati sulla scheda e riletti, tolti), le ore di silenzio, un file WAV che manca, il codice QR, le azioni e l'evento degli avvisi con il client al posto di Home Assistant; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel. |
 | Su una board | 30 novembre 2026, la ESP32-4848S040 e il Home Assistant 2026.11.3 dell'autore: 9 luci, 9 prese, 5 stanze, il meteo con le previsioni, un misuratore a due canali, l'ordine delle schede e il suono, come l'autore li ha visti e sentiti. Dal tocco al nuovo stato da Home Assistant: circa 0,2 s (il primo 1,3 s). Il timer di 20 ms dello schermo: 24 ms in media, 64 ms al massimo. 4,4 MB di memoria libera. [Il registro](log/2026-11-30-ha-panel-esp32.md). |
-| 30 minuti su una board | 1 dicembre 2026, la stessa board, con le sue entità in `ha_panel.json` sulla scheda. **WiFi spento per circa un minuto:** il pannello se n'è accorto dopo 90 s di silenzio e si è attenuato; la board è tornata sul WiFi da sola e Home Assistant si è ricollegato da solo, circa un minuto e mezzo dopo il ritorno del WiFi. **Home Assistant riavviato:** il pannello se n'è accorto subito, e Home Assistant si è ricollegato 41 s dopo. Memoria: 1,5 kB in meno dopo 30 minuti e due ricollegamenti. Il timer dello schermo: 22,7 ms in media, 38 ms al massimo, 149 ms intorno a un ricollegamento. Lo schermo si ferma al massimo 227 ms quando Home Assistant si collega (0,7 s prima della modifica che distribuisce il lavoro). Poi **cifrato**, con il Home Assistant dell'autore: un collegamento in chiaro respinto, la chiave inserita in Home Assistant, l'handshake in circa 2 s, il pannello collegato. [Il registro](log/2026-12-01-ha-panel-esp32.md). |
+| 30 minuti su una board | 1 dicembre 2026, la stessa board, con le sue entità in `ha_panel.json` sulla scheda. **WiFi spento per circa un minuto:** il pannello se n'è accorto dopo 90 s di silenzio e si è attenuato; la board è tornata sul WiFi da sola e Home Assistant si è ricollegato da solo, circa un minuto e mezzo dopo il ritorno del WiFi. **Home Assistant riavviato:** il pannello se n'è accorto subito, e Home Assistant si è ricollegato 41 s dopo. Memoria: 1,5 kB in meno dopo 30 minuti e due ricollegamenti. Il timer dello schermo: 22,7 ms in media, 38 ms al massimo, 149 ms intorno a un ricollegamento. Lo schermo si ferma al massimo 227 ms quando Home Assistant si collega (0,7 s prima della modifica che distribuisce il lavoro). Poi **cifrato**, con il Home Assistant dell'autore: un collegamento in chiaro respinto, la chiave inserita in Home Assistant, l'handshake in circa 2 s, il pannello collegato. Poi gli **avvisi** da Home Assistant: un avviso con due risposte, e l'evento della risposta ricevuto da Home Assistant; il `notify` breve. [Il registro](log/2026-12-01-ha-panel-esp32.md). |
 
 ### Ancora da provare su una board
 
@@ -325,7 +414,9 @@ un pannello a muro è stato giudicato sufficiente.)
 
 `native_api` e l'esempio sono MIT. Parlano la ESPHome native API; non sono ESPHome e non sono
 "compatibili ESPHome". Le definizioni dei messaggi vengono da aioesphomeapi (MIT). I problemi visti
-con questo pannello sono suoi, non di ESPHome o di Home Assistant.
+con questo pannello sono suoi, non di ESPHome o di Home Assistant. Le icone degli avvisi sono un
+sottoinsieme di Material Design Icons di Pictogrammers, con la licenza Apache 2.0
+(`examples/ha-panel/ICONS-LICENSE.txt`).
 
 ## File
 
@@ -334,6 +425,7 @@ con questo pannello sono suoi, non di ESPHome o di Home Assistant.
 | `examples/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
 | `examples/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
 | `examples/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
+| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
 | `examples/ha-panel/README.md` | La versione breve di questa pagina. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | I test. |
 | `tools/esp32_sd.py`, `tools/esp32_sd.json` | La scheda SD della board, il pannello nel suo menu. |

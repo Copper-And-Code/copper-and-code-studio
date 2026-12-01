@@ -6,7 +6,7 @@
 HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
 then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
-and plays sounds that your automations ask for.
+shows the notices your automations send, with answers that go back to them, and plays sounds.
 
 The panel is not ESPHome firmware. It is a MicroPython app made with
 [Copper and Code Studio](index.md): the screen is designed and simulated on the PC, and a small
@@ -28,7 +28,7 @@ the [Videos page](videos.md). The project is in
 
 ## What it shows
 
-Five tabs, at the top of the screen. A status line says whether Home Assistant is connected.
+Six tabs, at the top of the screen. A status line says whether Home Assistant is connected.
 
 | | |
 |---|---|
@@ -39,6 +39,9 @@ Five tabs, at the top of the screen. A status line says whether Home Assistant i
 | ![Weather](images/ha-panel-weather.png){ width="240" } | **Weather.** The conditions now, from a `weather` entity, and five days of forecast. The panel asks Home Assistant for them with the action `weather.get_forecasts` when it connects and every 30 minutes. A day shows the chance of rain, or the rain in mm when the weather service gives only that (met.no, the default of Home Assistant). |
 | ![Energy](images/ha-panel-energy.png){ width="240" } | **Energy.** Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself. |
 | ![The order of the cards](images/ha-panel-order.png){ width="240" } | **The order of the cards.** A long press on a light or a plug shows arrows; **Done** keeps the new order on the board. |
+| ![Alerts](images/ha-panel-alerts.png){ width="240" } | **Alerts.** The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; **Clear all** empties the list. The last 20 are kept on the SD card. See [Notices](#8-notices). |
+| ![A notice over the screen](images/ha-panel-notice.png){ width="240" } | **A notice over the screen.** The colour of its level (info, warning, alarm), a large icon, the title, the message, **OK** and up to two answers. An answer goes back to Home Assistant as an event. An alarm sounds again every 10 s until it is answered. |
+| ![A QR code](images/ha-panel-qr.png){ width="240" } | **A QR code**, over the whole screen: the WiFi of the guests, a link. |
 
 When the connection is lost the panel keeps the last values, dimmed, and a tap only says that
 Home Assistant is not linked. Home Assistant connects again by itself.
@@ -71,20 +74,29 @@ performs actions only for a device whose options allow it.
 | Entity | What it does |
 |---|---|
 | Backlight (light) | The brightness of the screen, for a dimmer panel at night. |
-| Page (select) | The tab shown: Lights, Plugs, Climate, Weather, Energy. |
+| Page (select) | The tab shown: Lights, Plugs, Climate, Weather, Energy, Alerts. |
 | Next page (button) | The next tab. |
 | Volume (number) | 0 to 100; 0 is silence. |
 | Touch sounds (switch) | A click at each tap. |
 | Chime (button) | Plays a chime. |
+| Unread notices (sensor) | How many notices are not read yet. |
+| Last notice (text sensor) | The title of the last notice. |
 
-and three **actions of the board**, for scripts and automations, named after the device
-(`copper-panel` by default):
+and these **actions of the board**, for scripts and automations, named after the device
+(`copper-panel` by default). Home Assistant makes every field of a device's action required:
 
 | Action | Data |
 |---|---|
+| `esphome.copper_panel_notify` | `title`, `message` |
+| `esphome.copper_panel_notify_full` | `title`, `message`, `icon`, `level`, `sound`, `popup`, `timeout`, `buttons`, `id`: see [Notices](#8-notices) |
+| `esphome.copper_panel_dismiss` | `id`; empty: every notice |
+| `esphome.copper_panel_show_page` | `page`: Lights, Plugs, Climate, Weather, Energy or Alerts |
+| `esphome.copper_panel_show_qr` | `text`, `title`, `timeout` (seconds; 0: until OK) |
 | `esphome.copper_panel_play_sound` | `name`: `chime`, `doorbell`, `notify`, `alarm` or `error` |
 | `esphome.copper_panel_play_tone` | `frequency` (Hz), `duration_ms` (up to 5000) |
 | `esphome.copper_panel_stop_sound` | none |
+
+The board also fires an **event**, `esphome.copper_panel_answer`, when a notice is answered.
 
 `native_api` is plain MicroPython: sockets, a small protocol-buffer codec written by hand, at most
 two clients, no threads. It is polled from the screen's timer every 20 ms, for at most 5 ms each
@@ -172,6 +184,7 @@ it. Every key may be left out:
 | `weather` | A `weather.*` entity. |
 | `power` | Up to two sensors in W or kW; `history` draws the last hour. |
 | `energy` | Up to two sensors in kWh; `daily` for a meter that only counts up. |
+| `quiet_hours` | `["22:00", "07:00"]`: in these hours only alarms sound. |
 
 The entity ids are in Home Assistant under **Settings → Devices & services → Entities**, or
 **Developer tools → States**. An entity that does not exist shows *Unavailable* or `--`. A file
@@ -209,6 +222,76 @@ automation:
 
 The entity ids of the board's own entities depend on the device's name in Home Assistant: check
 them on the device's page.
+
+### 8. Notices
+
+A notice from any automation, with the short action:
+
+```yaml
+- action: esphome.copper_panel_notify
+  data:
+    title: Parcel delivered
+    message: A parcel is in the mailbox.
+```
+
+With everything (`notify_full`; Home Assistant wants every field):
+
+```yaml
+- action: esphome.copper_panel_notify_full
+  data:
+    title: Washing machine done
+    message: Time to hang it out.
+    icon: mdi:washing-machine      # an mdi: name; one the panel does not have shows a bell
+    level: info                    # info, warning or alarm
+    sound: ""                      # empty: the sound of the level; chime, doorbell, notify, alarm,
+                                   # error, none, or a WAV file of the card: sounds/<name>.wav
+    popup: true                    # over the whole screen
+    timeout: 0                     # seconds before the window closes by itself; 0: it stays
+    buttons: "Seen|Later"          # up to two answers, separated by |; empty: OK only
+    id: washer                     # a name, to replace or dismiss the notice later; may be empty
+```
+
+An answer, and OK, fire the event `esphome.copper_panel_answer` with `id`, `title`, `answer` and
+`device`. An automation can act on it:
+
+```yaml
+automation:
+  - alias: "Stop the siren from the wall panel"
+    triggers:
+      - trigger: event
+        event_type: esphome.copper_panel_answer
+        event_data:
+          id: leak
+          answer: Seen
+    actions:
+      - action: siren.turn_off
+        target:
+          entity_id: siren.bathroom
+```
+
+Then `esphome.copper_panel_dismiss` with `id: washer` takes the notice away (for example when the
+washing machine's door opens), and `esphome.copper_panel_show_qr` shows a code:
+
+```yaml
+- action: esphome.copper_panel_show_qr
+  data:
+    text: "WIFI:T:WPA;S:Guests;P:the-password;;"
+    title: Guest WiFi
+    timeout: 120
+```
+
+- **Sounds.** Info plays *notify*, warning a *chime*, alarm the *alarm*, again every 10 s until it
+  is answered, for at most 2 minutes. In the `quiet_hours` of `ha_panel.json` only alarms sound.
+  A WAV file goes to `sounds/` on the card (PCM, 16 bit); a file that is not there plays a chime.
+- **Icons.** 64 icons for the house, from Material Design Icons: `bell`, `doorbell`, `door-open`,
+  `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
+  `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
+  `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
+  `motion-sensor`, `cctv`, `pill`, `calendar` and more: `examples/ha-panel/make_icons.py` lists
+  them, and makes the font again with others.
+- **The screen** goes to full brightness while a notice is over it.
+- **After an update of the panel**, Home Assistant may keep the old fields of an action in its
+  form: reload the page, and if that is not enough, reload the ESPHome integration of the device.
 
 ## With an AI agent
 
@@ -295,10 +378,10 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 
 | | How |
 |---|---|
-| The protocol | 22 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. `native_noise` passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi. |
-| The panel | 15 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, a key in it that encrypts and a wrong one that stops the server; every control of the demo; the pictures of the tabs compared pixel by pixel. |
+| The protocol | 23 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. `native_noise` passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi. |
+| The panel | 18 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel. |
 | On a board | 30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md). |
-| 30 minutes on a board | 1 December 2026, the same board, its entities in `ha_panel.json` on the card. **WiFi switched off for about a minute:** the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. **Home Assistant restarted:** the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then **encrypted**, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md). |
+| 30 minutes on a board | 1 December 2026, the same board, its entities in `ha_panel.json` on the card. **WiFi switched off for about a minute:** the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. **Home Assistant restarted:** the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then **encrypted**, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. Then **notices** from Home Assistant: a notice with two answers, and the answer's event received by Home Assistant; the short `notify`. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md). |
 
 ### Still to be tried on a board
 
@@ -328,7 +411,9 @@ that was judged good enough.)
 
 `native_api` and the example are MIT. They speak the ESPHome native API; they are not ESPHome and
 not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
-with this panel are its own, not ESPHome's or Home Assistant's.
+with this panel are its own, not ESPHome's or Home Assistant's. The icons of the notices are a
+subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
+(`examples/ha-panel/ICONS-LICENSE.txt`).
 
 ## Files
 
@@ -337,6 +422,7 @@ with this panel are its own, not ESPHome's or Home Assistant's.
 | `examples/ha-panel/project.json` | The project: the page, the code and the Python modules. |
 | `examples/ha-panel/native_api.py` | The protocol, also as a file, to reuse in other MicroPython apps. |
 | `examples/ha-panel/native_noise.py` | The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython. |
+| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | The icons of the notices, the script that makes them, their licence. |
 | `examples/ha-panel/README.md` | The short version of this page. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | The tests. |
 | `tools/esp32_sd.py`, `tools/esp32_sd.json` | The SD card of the board, the panel in its menu. |

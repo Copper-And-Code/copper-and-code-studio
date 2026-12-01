@@ -393,25 +393,47 @@ class Light(Entity):
 
 class Service:
     """An action of the board that Home Assistant can perform: esphome.<device name>_<name>,
-    with typed arguments. Home Assistant calls callback(**arguments)."""
+    with typed arguments. Home Assistant calls callback(**arguments).
 
-    def __init__(self, name, arguments, callback):
-        for _name, kind in arguments:
+    An argument is (name, kind) or (name, kind, options): options may give "default" (then the
+    argument is optional: Home Assistant fills it in when an automation leaves it out, and the
+    board when a client sends fewer arguments), "description" and "example", shown by Home
+    Assistant. A protocol buffer cannot tell 0, false or "" from nothing: they arrive as such."""
+
+    def __init__(self, name, arguments, callback, description=""):
+        self.arguments = []
+        for argument in arguments:
+            name_, kind = argument[0], argument[1]
+            options = argument[2] if len(argument) > 2 else {}
             if kind not in ARGUMENT_TYPES:
                 raise ValueError("argument type " + kind)
+            self.arguments.append((name_, kind, options))
         self.name = name
-        self.arguments = tuple(arguments)
         self.callback = callback
+        self.text = description
         self.key = key_of("service:" + name)
 
     def description(self):
-        return _bytes(1, self.name) + _fixed32(2, self.key) + b"".join(
-            _bytes(3, _bytes(1, name) + _uint(2, ARGUMENT_TYPES[kind])) for name, kind in self.arguments)
+        arguments = b""
+        for name, kind, options in self.arguments:
+            argument = _bytes(1, name) + _uint(2, ARGUMENT_TYPES[kind])
+            argument += _bytes(3, options.get("description", "")) + _bytes(4, str(options.get("example", "")))
+            if "default" in options:
+                default = options["default"]
+                if kind == "bool":
+                    default = "true" if default else "false"
+                argument += _bool(5, True) + _bytes(6, str(default))
+            arguments += _bytes(3, argument)
+        return _bytes(1, self.name) + _fixed32(2, self.key) + arguments + _bytes(5, self.text)
 
     def run(self, raw_arguments):
         values = {}
-        for (name, kind), raw in zip(self.arguments, raw_arguments + [b""] * len(self.arguments)):
-            fields = decode(raw)
+        raw_arguments = list(raw_arguments)
+        for index, (name, kind, options) in enumerate(self.arguments):
+            if index >= len(raw_arguments):                     # not sent at all
+                values[name] = options.get("default", {"bool": False, "int": 0, "float": 0.0}.get(kind, ""))
+                continue
+            fields = decode(raw_arguments[index])
             if kind == "bool":
                 values[name] = bool(_first(fields, 1))
             elif kind == "int":
@@ -524,10 +546,10 @@ class Server:
     def button(self, object_id, name, on_press, icon="", device_class=""):
         return self._add(Button, object_id, name, on_command=on_press, icon=icon, device_class=device_class)
 
-    def service(self, name, arguments, callback):
+    def service(self, name, arguments, callback, description=""):
         """An action of the board for Home Assistant; arguments: ((name, "bool" | "int" | "float" |
-        "string"), ...)."""
-        service = Service(name, arguments, callback)
+        "string"[, options]), ...), see Service."""
+        service = Service(name, arguments, callback, description)
         self.services.append(service)
         return service
 
@@ -562,6 +584,20 @@ class Server:
                     self._pending.append((self._call_id, on_response))
                     del self._pending[:-MAX_PENDING]
                     break
+        return sent
+
+    def event(self, name, data=None):
+        """Fire an event in Home Assistant, such as "esphome.panel_answer" with {"answer": "OK"}: an
+        automation can trigger on it. Its name must start with "esphome.". False when no client
+        takes actions."""
+        body = _bytes(1, name) + b"".join(_bytes(2, _bytes(1, str(key)) + _bytes(2, str(value))) for key, value in (data or {}).items())
+        body += _bool(5, True)
+        sent = False
+        for client in self.clients:
+            if client.actions:
+                self._send(client, ACTION_REQUEST, body)
+                sent = True
+                break                   # one Home Assistant fires it once
         return sent
 
     @property

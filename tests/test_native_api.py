@@ -198,7 +198,7 @@ def test_home_assistant_sees_the_device_and_each_kind_of_entity(board):
     kinds = {object_id: type(entity).__name__ for object_id, entity in found.items()}
     assert kinds == {"relay": "SwitchInfo", "lamp": "LightInfo", "temperature": "SensorInfo", "door": "BinarySensorInfo", "page": "TextSensorInfo",
                      "volume": "NumberInfo", "mode": "SelectInfo", "report": "ButtonInfo", "act": "ButtonInfo", "bump": "ButtonInfo", "later": "ButtonInfo",
-                     "stop": "ButtonInfo", "ask": "ButtonInfo"}
+                     "stop": "ButtonInfo", "ask": "ButtonInfo", "answer": "ButtonInfo"}
     assert all(entity.key == key_of(object_id) for object_id, entity in found.items())
     assert (found["temperature"].unit_of_measurement, found["temperature"].accuracy_decimals, found["temperature"].device_class) == ("°C", 1, "temperature")
     assert (found["volume"].min_value, found["volume"].max_value, found["volume"].step) == (0, 100, 5)
@@ -257,11 +257,39 @@ def test_actions_of_the_board_reach_the_app_with_their_arguments(board):
         return found
 
     found = with_client(board, scenario)
-    assert set(found) == {"tone", "broken"} and found["tone"].key == key_of("service:tone")
+    assert set(found) == {"tone", "broken", "notify"} and found["tone"].key == key_of("service:tone")
     assert [(arg.name, int(arg.type)) for arg in found["tone"].args] == [("frequency", 1), ("label", 3), ("loud", 0), ("gain", 2)]
     assert board.wait("SERVICE") == "SERVICE -440 ding True 0.50"
     assert board.wait("NOTE action broken failed") .startswith("NOTE action broken failed: ZeroDivisionError")
     assert board.wait("SERVICE") == "SERVICE 880  False 0.00"            # the client was not dropped
+
+
+def test_optional_arguments_take_their_defaults_and_events_reach_home_assistant(board):
+    async def scenario(client):
+        calls = []
+        client.subscribe_home_assistant_states_and_services(lambda state: None, calls.append, lambda entity_id, attribute: None)
+        _entities, services = await client.list_entities_services()
+        notify = next(service for service in services if service.name == "notify")
+        await client.execute_service(notify, {"title": "Door", "message": "Open", "level": "alarm", "timeout": 0, "popup": False})
+        await asyncio.sleep(0.3)
+        writer = client._connection                                        # fewer arguments than declared
+        writer.send_message(aioesphomeapi.api_pb2.ExecuteServiceRequest(
+            key=notify.key, args=[aioesphomeapi.api_pb2.ExecuteServiceArgument(string_="Mail"),
+                                  aioesphomeapi.api_pb2.ExecuteServiceArgument(string_="In the box")]))
+        await asyncio.sleep(0.3)
+        client.button_command(key_of("answer"))
+        await asyncio.sleep(0.3)
+        return notify, calls
+
+    notify, calls = with_client(board, scenario)
+    assert notify.description == "A notice on the panel"
+    assert [(arg.name, arg.optional, arg.default_value) for arg in notify.args] == [
+        ("title", False, ""), ("message", False, ""), ("level", True, "info"), ("timeout", True, "30"), ("popup", True, "true")]
+    assert notify.args[2].description == "info, warning or alarm" and notify.args[2].example == "warning"
+    assert board.wait("NOTIFY") == "NOTIFY Door Open alarm 0 False"
+    assert board.wait("NOTIFY") == "NOTIFY Mail In the box info 30 True"          # what was not sent: the defaults
+    assert board.wait("EVENT") == "EVENT True"
+    assert [(call.service, call.is_event, dict(call.data)) for call in calls] == [("esphome.harness_answer", True, {"id": "n1", "answer": "Seen"})]
 
 
 def test_an_action_with_a_response(board):
@@ -477,7 +505,7 @@ def test_with_the_key_everything_goes_encrypted(secret_board):
 
     info, entities, states, calls = with_client(secret_board, scenario, KEY)
     assert info.name == "harness" and info.api_encryption_supported is True
-    assert len(entities) == 13 and states[key_of("relay")].state is True
+    assert len(entities) == 14 and states[key_of("relay")].state is True
     assert secret_board.wait("SWITCH") == "SWITCH True" and secret_board.wait("SERVICE") == "SERVICE 440 secret True 1.00"
     assert secret_board.wait("HA sun.sun -") == "HA sun.sun - above_horizon"
     assert [call.service for call in calls] == ["light.turn_on"]

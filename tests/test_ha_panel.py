@@ -104,7 +104,8 @@ def test_every_text_of_the_panel_has_an_italian_translation():
     italian = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) and node.targets[0].id == "IT")
     used = {node.args[0].value for node in ast.walk(ast.parse(modules()["ha_app"]))
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "t" and isinstance(node.args[0], ast.Constant)}
-    designed = {widget["props"]["text"] for widget in project["pages"][0]["widgets"] if widget["props"].get("text")}
+    designed = {widget["props"]["text"] for widget in project["pages"][0]["widgets"]
+                if widget["props"].get("text") and widget["props"].get("font") != "ha_icons.ttf"}           # icons are not words
     assert used - set(italian) == set()
     assert designed - set(italian) == {"--"}
     words = set(entities()["CONDITIONS"].values()) | {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
@@ -295,11 +296,14 @@ def test_the_panel_follows_home_assistant_and_asks_it_for_actions():
             found, services = home.run(home.client.list_entities_services())
             assert {entity.object_id: type(entity).__name__ for entity in found} == {
                 "backlight": "LightInfo", "page": "SelectInfo", "next_page": "ButtonInfo", "volume": "NumberInfo", "touch_sounds": "SwitchInfo",
-                "chime": "ButtonInfo"}
-            assert next(entity for entity in found if entity.object_id == "page").options == ["Lights", "Plugs", "Climate", "Weather", "Energy"]
+                "chime": "ButtonInfo", "unread_notices": "SensorInfo", "last_notice": "TextSensorInfo"}
+            assert next(entity for entity in found if entity.object_id == "page").options == ["Lights", "Plugs", "Climate", "Weather", "Energy", "Alerts"]
             services = {service.name: service for service in services}
             assert {name: [arg.name for arg in service.args] for name, service in services.items()} == {
-                "play_sound": ["name"], "play_tone": ["frequency", "duration_ms"], "stop_sound": []}
+                "play_sound": ["name"], "play_tone": ["frequency", "duration_ms"], "stop_sound": [],
+                "notify": ["title", "message"],
+                "notify_full": ["title", "message", "icon", "level", "sound", "popup", "timeout", "buttons", "id"],
+                "dismiss": ["id"], "show_page": ["page"], "show_qr": ["text", "title", "timeout"]}
 
             home.subscribe()
             until(session, "ha_app.ui.status.get_text() == 'Home Assistant'")
@@ -377,6 +381,8 @@ def test_the_panel_follows_home_assistant_and_asks_it_for_actions():
             home.call(home.client.select_command, key_of("page"), "Energy")
             until(session, "ha_app.tab == 4")
             home.call(home.client.button_command, key_of("next_page"))
+            until(session, "ha_app.tab == 5")                                   # Energy, then Alerts
+            home.call(home.client.button_command, key_of("next_page"))
             until(session, "ha_app.tab == 0")
             home.call(home.client.light_command, key_of("backlight"), state=True, brightness=0.4)
             until(session, "ha_app._backlight.state['on'] and abs(ha_app._backlight.state['brightness'] - 0.4) < 0.001")    # a float32
@@ -406,7 +412,7 @@ def test_the_pages_and_the_tabs_scenario_match_their_baselines():
     project = Project.load(PROJECT)
     results = run_visual_tests(project, baseline_dir(PROJECT, project))
     assert [(result.page, result.status) for result in results if result.status != PASSED] == []
-    assert len(results) == 8
+    assert len(results) == 11
 
 
 @needs_runtime
@@ -543,3 +549,121 @@ def test_an_encryption_key_in_the_file_encrypts_and_a_wrong_one_stops_the_server
         until(session, "ha_app.ui.status.get_text().startswith('ha_panel.json:')")
         session.wait(11)                                         # after the notices, still said
         assert texts(session, "status")[0].startswith("ha_panel.json:")
+
+
+
+# ---- Notices ----
+
+NOTICE_OK = (104, 394)              # the buttons of a notice with two answers: Seen, Call me, OK
+NOTICE_SEEN = (104, 394)
+NOTICE_LAST = (380, 394)
+
+
+@needs_runtime
+def test_notices_in_the_alerts_tab_the_window_and_the_qr_code():
+    alarm = "ha_app.ha_notify.notify('Water leak', 'Under the dishwasher.', 'mdi:water-alert', 'alarm', '', True, 0, 'Seen|Call me', 'leak')"
+    steps = [
+        {"action": "wait", "ms": 200},
+        {"action": "assert", "expr": "ha_app.ui.alerts_badge.get_text() == '2' and len(ha_app.ha_notify.notices) == 3"},
+        tap("tab_alerts"), {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.tab == 5 and not ha_app.ui.alerts_tab.has_flag(lv.obj.FLAG.HIDDEN)"},
+        {"action": "assert", "expr": "ha_app.ui.alerts_tab.get_child_count() == 4 and ha_app.ui.alerts_count.get_text() == '2 unread'"},
+        # an alarm: the window, its sound, again every 10 s until it is answered
+        {"action": "exec", "code": alarm}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ha_notify._popup[1] == 'leak' and ha_app.ui.popup_title.get_text() == 'Water leak'"},
+        {"action": "assert", "expr": "[b.get_child(0).get_text() for b in ha_app.ui.popup_buttons] == ['Seen', 'Call me', 'OK']"},
+        {"action": "assert", "expr": "ha_app.ha_notify._repeat is not None and ha_app.ha_sound.playing()"},
+        {"action": "wait", "ms": 10500}, {"action": "assert", "expr": "ha_app.ha_sound.playing()"},             # again
+        {"action": "tap", "x": NOTICE_SEEN[0], "y": NOTICE_SEEN[1]}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ha_notify._popup is None and ha_app.ha_notify._repeat is None"},
+        {"action": "assert", "expr": "ha_app.ha_notify.notices[0]['read'] and ha_app.ha_notify.unread() == 2"},
+        # a tap on a card opens it; a timeout closes the window by itself
+        {"action": "tap", "x": 240, "y": 400}, {"action": "wait", "ms": 100},                                  # Front door, not read yet
+        {"action": "assert", "expr": "ha_app.ha_notify._popup is not None and ha_app.ha_notify.unread() == 1"},
+        {"action": "tap", "x": 240, "y": 394}, {"action": "wait", "ms": 100},
+        {"action": "exec", "code": "ha_app.ha_notify.notify('Mail', '', '', 'info', 'none', True, 2)"},
+        {"action": "wait", "ms": 1000}, {"action": "assert", "expr": "ha_app.ha_notify._popup is not None"},
+        {"action": "wait", "ms": 1500}, {"action": "assert", "expr": "ha_app.ha_notify._popup is None"},
+        # kept on the card: a restart reads them again
+        {"action": "wait", "ms": 100}, {"action": "exec", "code": "import json"},
+        {"action": "assert", "expr": "len(json.load(open('ha_notices.json'))) == 5"},
+        {"action": "exec", "code": "ha_app.server.stop()\nha_app.start(ui)"}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "[n['id'] for n in ha_app.ha_notify.notices][:2] == ['n5', 'leak'] and len(ha_app.ha_notify.notices) == 5"},
+        {"action": "exec", "code": "ha_app.ha_notify.dismiss('n1')\nha_app.ha_notify.notify('Next', '', '', 'info', 'none', False)"},
+        {"action": "assert", "expr": "ha_app.ha_notify.notices[0]['id'] == 'n6' and len(ha_app.ha_notify.notices) == 5"},   # not n5 again
+        # dismiss one, then all
+        {"action": "exec", "code": "ha_app.ha_notify.dismiss('leak')"},
+        {"action": "assert", "expr": "len(ha_app.ha_notify.notices) == 4"},
+        tap("tab_alerts"), {"action": "wait", "ms": 100},
+        {"action": "tap", "x": 388, "y": 140}, {"action": "wait", "ms": 100},                                  # Clear all
+        {"action": "assert", "expr": "ha_app.ha_notify.notices == [] and ha_app.ui.alerts_badge.has_flag(lv.obj.FLAG.HIDDEN)"},
+        # the QR code
+        {"action": "exec", "code": "ha_app.ha_notify.show_qr('WIFI:T:WPA;S:Guests;P:secret;;', 'Guest WiFi')"}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ui.qr_title.get_text() == 'Guest WiFi' and ha_app.ha_notify._popup is not None"},
+        {"action": "tap", "x": 240, "y": 432}, {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.ha_notify._popup is None"},
+    ]
+    report = play(Project.load(PROJECT), 0, steps)
+    assert report["passed"], (report["failure"], report["console"])
+
+
+@needs_runtime
+def test_quiet_hours_keep_all_but_alarms_silent_and_a_missing_wav_chimes():
+    steps = [
+        {"action": "wait", "ms": 100},
+        {"action": "exec", "code": "ha_app.ha_notify.quiet_hours = (22 * 60, 7 * 60)\nimport time\n"
+                                   "ha_app.server.time = (20000 * 86400 + 23 * 3600, time.ticks_ms())\nha_app._utc_offset = 0"},
+        {"action": "assert", "expr": "ha_app.ha_notify.in_quiet_hours()"},
+        {"action": "exec", "code": "ha_app.ha_sound.stop()\nha_app.ha_notify.notify('Mail', 'In the box', '', 'info', '', False)"},
+        {"action": "assert", "expr": "not ha_app.ha_sound.playing()"},
+        {"action": "exec", "code": "ha_app.ha_notify.notify('Smoke', 'Kitchen', 'fire', 'alarm', '', False)"},
+        {"action": "assert", "expr": "ha_app.ha_sound.playing()"},
+        {"action": "exec", "code": "ha_app.ha_sound.stop()\nha_app.ha_notify._repeat = None\n"
+                                   "ha_app.server.time = (20000 * 86400 + 12 * 3600, time.ticks_ms())"},
+        {"action": "assert", "expr": "not ha_app.ha_notify.in_quiet_hours()"},
+        {"action": "exec", "code": "ha_app.ha_notify.notify('Bell', '', 'doorbell', 'info', 'doorbell.wav', False)"},
+        {"action": "assert", "expr": "ha_app.ha_sound.playing() and ha_app.ha_sound._notes[0][0] == 988"},   # the chime, after its first note
+        {"action": "assert", "expr": "ha_app.clock_text() == '12:00' and ha_app.ha_notify.notices[0]['time'] == '12:00'"},
+    ]
+    report = play(Project.load(PROJECT), 0, steps)
+    assert report["passed"], (report["failure"], report["console"])
+
+
+@needs_runtime
+def test_home_assistant_sends_a_notice_and_hears_the_answer():
+    pytest.importorskip("aioesphomeapi")
+    project = Project.load(PROJECT)
+    port = free_port()
+    with Session(project, 0, clock="real") as session:
+        session.wait(0.2)
+        assert value(session, f"ha_app.listen({port})") is True
+        home = HomeAssistant(session, port)
+        try:
+            home.run(home.client.connect(login=False))
+            _found, services = home.run(home.client.list_entities_services())
+            services = {service.name: service for service in services}
+            home.subscribe()
+            until(session, "ha_app.ui.status.get_text() == 'Home Assistant'")
+            home.run(home.client.execute_service(services["notify"], {"title": "Mail", "message": "In the box"}))
+            until(session, "ha_app.ha_notify.notices and ha_app.ha_notify.notices[0]['title'] == 'Mail'")
+            assert value(session, "ha_app.ha_notify.notices[0]['level']") == "info"
+            home.run(home.client.execute_service(services["notify_full"], {
+                "title": "Front door", "message": "Open for 5 minutes", "icon": "mdi:door-open", "level": "warning", "sound": "none",
+                "popup": True, "timeout": 0, "buttons": "Close it|Leave it", "id": "door"}))
+            until(session, "ha_app.ha_notify._popup is not None and ha_app.ui.popup_title.get_text() == 'Front door'")
+            home.run(asyncio.sleep(0.3))
+            assert home.states[key_of("last_notice")].state == "Front door"
+            session.tap(104, 394)                                                    # "Close it"
+            home.run(asyncio.sleep(0.5))
+            events = [call for call in home.calls if call.is_event]
+            assert [(call.service, dict(call.data)) for call in events] == [
+                ("esphome.copper_panel_answer", {"id": "door", "title": "Front door", "answer": "Close it", "device": "copper-panel"})]
+            assert home.states[key_of("unread_notices")].state == 0                    # both shown over the screen: read
+            home.run(home.client.execute_service(services["show_page"], {"page": "weather"}))
+            until(session, "ha_app.tab == 3")
+            home.run(home.client.execute_service(services["show_qr"], {"text": "https://example.org", "title": "Link", "timeout": 0}))
+            until(session, "ha_app.ha_notify._popup is not None and ha_app.ui.qr_title.get_text() == 'Link'")
+            home.run(home.client.execute_service(services["dismiss"], {"id": ""}))
+            until(session, "ha_app.ha_notify.notices == []")
+        finally:
+            home.close()

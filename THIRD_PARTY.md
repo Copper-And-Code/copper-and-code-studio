@@ -14,6 +14,7 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 - **intelhex**: BSD-3-Clause, <https://github.com/python-intelhex/intelhex>; needed by esptool.
 - **QtAwesome and QtPy**: MIT, <https://github.com/spyder-ide/qtawesome> and <https://github.com/spyder-ide/qtpy>.
 - **Material Design Icons 6.9.96**: Apache-2.0, <https://pictogrammers.com/library/mdi/>; IDE only. Only this font is packaged, not the others shipped with QtAwesome.
+- **Material Design Icons 6.9.96, 64 icons** (`examples/ha-panel/ha_icons.ttf`, also inside its `project.json`): Apache-2.0, a subset made by `examples/ha-panel/make_icons.py`; the notice and the licence are in `examples/ha-panel/ICONS-LICENSE.txt`. The icons of the HA Panel's notices.
 - **MinGW-w64 / GCC runtime**: <https://mingw-w64.org> and GCC Runtime Library Exception, <https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html>.
 - **Python**: PSF License, <https://docs.python.org/3/license.html>.
 - **Microsoft Visual C++ 2015-2022 Redistributable**: app-local runtime in the portable package, <https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist>.

@@ -1,6 +1,6 @@
 # HA Panel
 
-A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in five tabs:
+A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in six tabs:
 
 - **Lights**: a card for each light, with a switch, and a slider when the light has a brightness;
 - **Plugs**: a card for each plug or relay, with a switch that asks first: *Turn off Heater?*,
@@ -13,7 +13,12 @@ A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in five tabs:
   captions are the names of the entities in Home Assistant. For a meter that only counts up, the
   option `daily` makes the board work out the energy since midnight: it keeps the meter at
   midnight in `cac_settings.json`. The day is that of Home Assistant's standard time, so in
-  summer it starts at 1:00; the first day counts from when the board first sees the meter.
+  summer it starts at 1:00; the first day counts from when the board first sees the meter;
+- **Alerts**: the notices Home Assistant sends, with an icon, a level (info, warning, alarm), a
+  sound and up to two answers; the important ones over the whole screen. An answer fires the event
+  `esphome.copper_panel_answer`; an alarm sounds again every 10 s until it is answered; in the
+  `quiet_hours` of `ha_panel.json` only alarms sound. The last 20 are kept on the card
+  (`ha_notices.json`). Home Assistant can also show a QR code over the screen.
 
 The lists of lights, plugs and rooms scroll, and the app makes their cards from `ha_entities`: one
 line there is one card. The names come from Home Assistant (`friendly_name`), and whether a light
@@ -33,7 +38,11 @@ back. Home Assistant also sees and drives the board:
   `esphome.copper_panel_play_sound` with `name` (`chime`, `doorbell`, `notify`, `alarm`, `error`),
   `esphome.copper_panel_play_tone` with `frequency` and `duration_ms`, and
   `esphome.copper_panel_stop_sound`. The prefix is the device name. The volume and the touch
-  sounds are kept in `cac_settings.json`.
+  sounds are kept in `cac_settings.json`;
+- the notices: `esphome.copper_panel_notify` (`title`, `message`), `notify_full` (also `icon`,
+  `level`, `sound`, `popup`, `timeout`, `buttons`, `id`: Home Assistant wants every field),
+  `dismiss`, `show_page` and `show_qr`, and the sensors **Unread notices** and **Last notice**.
+  See [the guide](../../docs/ha-panel.md#8-notices) for examples.
 
 *A personal project, not affiliated with ESPHome or Home Assistant.* The module `native_api` speaks
 the ESPHome native API, the protocol Home Assistant uses with ESPHome devices, but it is not
@@ -92,6 +101,7 @@ Without the file, the section `ha_panel` of `cac_settings.json` can hold the sam
 | `ha_entities` | only data: which entity each widget shows, its kind, the demo values |
 | `ha_app` | the panel: tabs, states on the widgets, taps to actions, the forecast, the chart, the board's own entities |
 | `ha_sound` | the sounds, a note at a time from the timer: the speaker of the ESP32-4848S040 with its volume, the Buzzer component elsewhere |
+| `ha_notify` | the notices: the Alerts tab, the window over the screen, the QR code, their sounds, kept on the card |
 | `native_api` | the server: the protocol, the board's entities, `watch()` and `action()` |
 | `native_noise` | the encryption: X25519, ChaCha20-Poly1305 and the Noise handshake |
 | `cac_settings` | the shared settings of the examples, as in [Settings](../settings/README.md) |
@@ -126,3 +136,7 @@ the board keeps the last hour only in memory. The backlight turned off from Home
 off until Home Assistant turns it on again.
 
 The panel is in English or Italian, the language chosen on the Display page of Settings.
+
+The icons of the notices (`ha_icons.ttf`, 64 icons of Material Design Icons by Pictogrammers) are
+under the Apache License 2.0, not MIT: see `ICONS-LICENSE.txt`. `make_icons.py` makes the font again
+with other icons.

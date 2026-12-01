@@ -63,6 +63,12 @@ server.button("ask", "Ask", lambda e, v: say("ASKED", server.action("weather.get
 server.service("tone", (("frequency", "int"), ("label", "string"), ("loud", "bool"), ("gain", "float")),
                lambda frequency, label, loud, gain: say("SERVICE", frequency, label, loud, "%.2f" % gain))
 server.service("broken", (), lambda: 1 / 0)
+server.service("notify", (("title", "string"), ("message", "string"),
+                          ("level", "string", {"default": "info", "description": "info, warning or alarm", "example": "warning"}),
+                          ("timeout", "int", {"default": 30}), ("popup", "bool", {"default": True})),
+               lambda title, message, level, timeout, popup: say("NOTIFY", title, message, level, timeout, popup),
+               description="A notice on the panel")
+server.button("answer", "Answer", lambda e, v: say("EVENT", server.event("esphome.harness_answer", {"id": "n1", "answer": "Seen"})))
 server.watch("sun.sun", lambda value: say("HA sun.sun -", value))
 server.watch("sun.sun", lambda value: say("HA sun.sun elevation", value), attribute="elevation")
 
