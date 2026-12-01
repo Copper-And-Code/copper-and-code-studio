@@ -286,23 +286,21 @@ Verschlüsselung (das Noise-Protokoll von ESPHome) wird untersucht, ist aber nic
 | Das Protokoll | 18 Tests lassen `native_api` im MicroPython des Simulators gegen **aioesphomeapi** laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust. |
 | Das Panel | 14 Tests steuern das Panel im Simulator, mit demselben Client anstelle von Home Assistant: Zustände erreichen die Widgets, Berührungen werden zu Aktionen, die Entitäten des Boards folgen Befehlen, die Vorhersage wird abgefragt und angezeigt, die Energie von heute über Mitternacht, der Ton, `ha_panel.json` und die dorthin zurückgeschriebene Reihenfolge; jedes Bedienelement der Demo; die Bilder der Tabs Pixel für Pixel verglichen. |
 | Auf einem Board | 30. November 2026, das ESP32-4848S040 und Home Assistant 2026.11.3 des Autors: 9 Lichter, 9 Steckdosen, 5 Räume, das Wetter mit Vorhersage, ein Zweikanal-Zähler, die Reihenfolge der Karten und der Ton, so wie der Autor sie gesehen und gehört hat. Von der Berührung bis zum neuen Zustand aus Home Assistant: etwa 0,2 s (die erste 1,3 s). Der 20-ms-Timer des Bildschirms: im Mittel 24 ms, höchstens 64 ms. 4,4 MB freier Speicher. [Das Protokoll](log/2026-11-30-ha-panel-esp32.md) (englisch). |
+| 30 Minuten auf einem Board | 1. Dezember 2026, dasselbe Board, seine Entitäten in `ha_panel.json` auf der Karte. **WLAN etwa eine Minute aus:** Das Panel bemerkte es nach 90 s Stille und wurde abgedunkelt; das Board verband sich von selbst wieder mit dem WLAN, und Home Assistant verband sich von selbst wieder, etwa anderthalb Minuten nachdem das WLAN zurück war. **Home Assistant neu gestartet:** Das Panel bemerkte es sofort, Home Assistant verband sich 41 s später wieder. Speicher: 1,5 kB weniger nach 30 Minuten und zwei Neuverbindungen. Der Timer des Bildschirms: im Mittel 22,7 ms, höchstens 38 ms, 149 ms um eine Neuverbindung herum. Der Bildschirm steht höchstens 227 ms, wenn sich Home Assistant verbindet (0,7 s vor der Änderung, die die Arbeit verteilt). [Das Protokoll](log/2026-12-01-ha-panel-esp32.md) (englisch). |
 
 ### Noch auf einem Board zu prüfen
 
-Diese Prüfungen sind geplant und **noch nicht gemacht**; bis dahin ist das Panel ein
-funktionierender Prototyp, kein Gerät für jede Wand:
+Diese Prüfungen sind geplant und **noch nicht gemacht**; bis dahin ist das Panel ein Prototyp,
+der eine halbe Stunde lang lief, kein über Wochen erprobtes Gerät:
 
-- **30 Minuten**, mit einmal aus- und wieder eingeschaltetem WLAN und einem Neustart von Home
-  Assistant: Kommt das Panel von selbst zurück?
-- Der Speicher nach 30 Minuten und nach einem Tag.
-- Wie lange der Bildschirm steht, wenn sich Home Assistant verbindet: 0,7 s wurden vor der
-  Änderung gemessen, die diese Arbeit auf mehrere Durchläufe verteilt; der neue Wert ist noch
-  nicht gemessen.
-- Die Bildrate mit und ohne verbundenes Home Assistant.
+- Der Speicher nach einem Tag und nach einer Woche an der Wand.
 - Die Energie von heute über einen ganzen Tag, über Mitternacht hinweg.
-- `ha_panel.json` auf einer echten Karte (im Simulator geprüft; das Board des Autors nutzt noch
-  die ältere Liste in `cac_settings.json`).
+- Die Bildrate von LVGL selbst mit und ohne verbundenes Home Assistant (gemessen wurde
+  stattdessen der Timer des Bildschirms).
 
+Dazu eine Verbesserung aus den Tests: Beim Verbinden von Home Assistant zeichnet das Panel alle
+Karten auf einmal neu, daher die 227 ms. (Es braucht 90 s, um ein verschwundenes WLAN zu bemerken;
+für ein Wandpanel wurde das als ausreichend beurteilt.)
 ## Grenzen
 
 - Heute ein einziges Board: das ESP32-4848S040. Der nächste Schritt ist ein 1024×600-Layout für

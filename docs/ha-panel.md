@@ -268,22 +268,21 @@ protocol of ESPHome) is studied, not promised.
 | The protocol | 18 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory. |
 | The panel | 14 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it; every control of the demo; the pictures of the tabs compared pixel by pixel. |
 | On a board | 30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md). |
+| 30 minutes on a board | 1 December 2026, the same board, its entities in `ha_panel.json` on the card. **WiFi switched off for about a minute:** the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. **Home Assistant restarted:** the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md). |
 
 ### Still to be tried on a board
 
 These checks are planned and **not done yet**; until they are, read the panel as a working
-prototype, not as a device for every wall:
+prototype that has run for half an hour, not as a device proven over weeks:
 
-- **30 minutes** with the WiFi switched off and on, and with Home Assistant restarted once: does
-  the panel come back by itself?
-- The memory after 30 minutes, and after a day.
-- The time the screen stops when Home Assistant connects: 0.7 s was measured before the change
-  that spreads that work over several polls; the new figure is not measured yet.
-- The frame rate with Home Assistant connected, compared with none.
+- The memory after a day, and after a week on the wall.
 - The energy of today over a whole day, across midnight.
-- `ha_panel.json` on a real card (tried in the simulator; the author's board still uses the
-  older list in `cac_settings.json`).
+- The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
+  screen was measured instead).
 
+An improvement seen in the tests: the panel redraws every card at once when Home Assistant
+connects, which makes the 227 ms. (It takes 90 s to notice a WiFi that is gone; on a wall panel
+that was judged good enough.)
 ## Limits
 
 - One board today: the ESP32-4848S040. A 1024×600 layout for an STM32H743 board, with Ethernet or

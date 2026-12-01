@@ -265,22 +265,21 @@ tua rete. La crittografia (il protocollo Noise di ESPHome) è allo studio, non p
 | Il protocollo | 18 test fanno girare `native_api` nel MicroPython del simulatore contro **aioesphomeapi**, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala. |
 | Il pannello | 14 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, `ha_panel.json` e l'ordine riscritto nel file; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel. |
 | Su una board | 30 novembre 2026, la ESP32-4848S040 e il Home Assistant 2026.11.3 dell'autore: 9 luci, 9 prese, 5 stanze, il meteo con le previsioni, un misuratore a due canali, l'ordine delle schede e il suono, come l'autore li ha visti e sentiti. Dal tocco al nuovo stato da Home Assistant: circa 0,2 s (il primo 1,3 s). Il timer di 20 ms dello schermo: 24 ms in media, 64 ms al massimo. 4,4 MB di memoria libera. [Il registro](log/2026-11-30-ha-panel-esp32.md). |
+| 30 minuti su una board | 1 dicembre 2026, la stessa board, con le sue entità in `ha_panel.json` sulla scheda. **WiFi spento per circa un minuto:** il pannello se n'è accorto dopo 90 s di silenzio e si è attenuato; la board è tornata sul WiFi da sola e Home Assistant si è ricollegato da solo, circa un minuto e mezzo dopo il ritorno del WiFi. **Home Assistant riavviato:** il pannello se n'è accorto subito, e Home Assistant si è ricollegato 41 s dopo. Memoria: 1,5 kB in meno dopo 30 minuti e due ricollegamenti. Il timer dello schermo: 22,7 ms in media, 38 ms al massimo, 149 ms intorno a un ricollegamento. Lo schermo si ferma al massimo 227 ms quando Home Assistant si collega (0,7 s prima della modifica che distribuisce il lavoro). [Il registro](log/2026-12-01-ha-panel-esp32.md). |
 
 ### Ancora da provare su una board
 
 Queste prove sono previste e **non ancora fatte**; finché mancano, consideralo un prototipo che
-funziona, non un dispositivo per ogni muro:
+ha funzionato per mezz'ora, non un dispositivo provato per settimane:
 
-- **30 minuti** con il WiFi spento e riacceso, e con Home Assistant riavviato una volta: il
-  pannello si riprende da solo?
-- La memoria dopo 30 minuti, e dopo un giorno.
-- Quanto si ferma lo schermo quando Home Assistant si collega: 0,7 s misurati prima della modifica
-  che distribuisce quel lavoro su più passaggi; il valore nuovo non è ancora misurato.
-- I fotogrammi al secondo con Home Assistant collegato e senza.
+- La memoria dopo un giorno, e dopo una settimana sul muro.
 - L'energia di oggi su un giorno intero, passando la mezzanotte.
-- `ha_panel.json` su una scheda vera (provato nel simulatore; la board dell'autore usa ancora la
-  lista più vecchia in `cac_settings.json`).
+- I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
+  dello schermo).
 
+Un miglioramento emerso dalle prove: quando Home Assistant si collega il pannello ridisegna tutte
+le schede in una volta, da cui i 227 ms. (Impiega 90 s ad accorgersi che il WiFi non c'è più; per
+un pannello a muro è stato giudicato sufficiente.)
 ## Limiti
 
 - Oggi una sola board: la ESP32-4848S040. Il passo successivo è una disposizione 1024×600 per una
