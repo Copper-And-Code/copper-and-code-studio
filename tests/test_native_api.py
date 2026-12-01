@@ -2,6 +2,7 @@
 runtime of the simulator. The client is aioesphomeapi, the library Home Assistant itself uses, and
 raw sockets for what a well-behaved client never sends."""
 import asyncio
+import base64
 import os
 from pathlib import Path
 import queue
@@ -172,9 +173,9 @@ def report(board):
 
 # ---- With the client of Home Assistant ----
 
-def with_client(board, scenario):
+def with_client(board, scenario, key=None):
     async def run():
-        client = aioesphomeapi.APIClient("127.0.0.1", board.port, password=None, client_info="pytest")
+        client = aioesphomeapi.APIClient("127.0.0.1", board.port, password=None, client_info="pytest", noise_psk=key)
         await client.connect(login=False)
         try:
             return await scenario(client)
@@ -444,3 +445,103 @@ def test_the_mac_comes_from_the_interface_of_the_app_or_from_the_chip(tmp_path):
     assert lines["NIC"] == "24:0A:C4:01:02:03"
     from_chip, again = lines["CHIP"].split()
     assert from_chip == again and from_chip.startswith("02:00:") and len(from_chip) == 17     # an empty MAC falls back to the chip
+
+
+# ---- Encrypted, as Home Assistant connects to a device with an encryption key ----
+
+KEY = base64.b64encode(bytes(range(32))).decode()
+
+
+@pytest.fixture
+def secret_board():
+    running = Board("90000", "5", KEY)
+    yield running
+    running.close()
+
+
+def test_with_the_key_everything_goes_encrypted(secret_board):
+    async def scenario(client):
+        info = await client.device_info()
+        entities, services = await client.list_entities_services()
+        states, calls = {}, []
+        client.subscribe_states(lambda state: states.__setitem__(state.key, state))
+        client.subscribe_home_assistant_states_and_services(
+            lambda state: None, calls.append, lambda entity_id, attribute: client.send_home_assistant_state(entity_id, attribute, "above_horizon"))
+        await asyncio.sleep(0.3)
+        client.switch_command(key_of("relay"), True)
+        client.button_command(key_of("act"))
+        await client.execute_service(next(service for service in services if service.name == "tone"),
+                                     {"frequency": 440, "label": "secret", "loud": True, "gain": 1.0})
+        await asyncio.sleep(0.5)
+        return info, entities, states, calls
+
+    info, entities, states, calls = with_client(secret_board, scenario, KEY)
+    assert info.name == "harness" and info.api_encryption_supported is True
+    assert len(entities) == 13 and states[key_of("relay")].state is True
+    assert secret_board.wait("SWITCH") == "SWITCH True" and secret_board.wait("SERVICE") == "SERVICE 440 secret True 1.00"
+    assert secret_board.wait("HA sun.sun -") == "HA sun.sun - above_horizon"
+    assert [call.service for call in calls] == ["light.turn_on"]
+    assert secret_board.wait("NOTE encrypted connection")
+
+
+def test_without_the_key_or_with_another_the_board_says_so(secret_board):
+    with pytest.raises(aioesphomeapi.RequiresEncryptionAPIError):
+        with_client(secret_board, lambda client: asyncio.sleep(0))
+    assert secret_board.wait("NOTE client gone: plaintext client")
+    other = base64.b64encode(bytes(32)).decode()
+    with pytest.raises(aioesphomeapi.InvalidEncryptionKeyAPIError):
+        with_client(secret_board, lambda client: asyncio.sleep(0), other)
+    assert secret_board.wait("NOTE client gone: wrong encryption key")
+    info = with_client(secret_board, lambda client: client.device_info(), KEY)               # still fine after both
+    assert info.name == "harness"
+
+
+def test_encrypted_frames_that_are_wrong_drop_only_that_client(secret_board):
+    with socket.create_connection(("127.0.0.1", secret_board.port), timeout=5) as sock:
+        sock.sendall(b"\x01\x00\x00")                                                   # hello
+        assert read_noise_frames(sock, 1)[0][:1] == b"\x01"                                # server hello
+        sock.sendall(b"\x01\x00\x31\x00" + bytes(48))                                      # a first message, but not with the key
+        assert read_noise_frames(sock, 1) == [b"\x01Handshake MAC failure"]
+    with socket.create_connection(("127.0.0.1", secret_board.port), timeout=5) as sock:
+        sock.sendall(b"\x01\xff\xff" + bytes(10))                                           # a frame too large
+        assert sock.recv(10) == b""
+    with socket.create_connection(("127.0.0.1", secret_board.port), timeout=5) as sock:
+        sock.sendall(b"\x02\x00\x00")                                                    # not a frame of either kind
+        assert sock.recv(10) == b""
+    info = with_client(secret_board, lambda client: client.device_info(), KEY)
+    assert info.name == "harness"
+
+
+def test_encrypted_reconnections_keep_the_memory_flat(secret_board):
+    async def press_report(client):
+        client.button_command(key_of("report"))
+        await asyncio.sleep(0.2)
+
+    def free_after(times):
+        for _ in range(times):
+            with_client(secret_board, press_report, KEY)
+        lines = [secret_board.wait("REPORT") for _ in range(times)]
+        _label, free, slowest, _clients = lines[-1].split()
+        return int(free), int(slowest)
+
+    before, _slowest = free_after(5)
+    after, slowest = free_after(20)
+    assert after >= before - 2048, (before, after)
+    assert slowest < 200                    # the handshake is spread over the polls
+
+
+def read_noise_frames(sock, count, timeout=5):
+    sock.settimeout(timeout)
+    data, frames = b"", []
+    while len(frames) < count:
+        while len(data) >= 3 and len(data) >= 3 + ((data[1] << 8) | data[2]):
+            size = (data[1] << 8) | data[2]
+            frames.append(data[3:3 + size])
+            data = data[3 + size:]
+            if len(frames) == count:
+                return frames
+        chunk = sock.recv(4096)
+        if not chunk:
+            return frames
+        data += chunk
+    return frames

@@ -87,8 +87,8 @@ e tre **azioni della board**, per script e automazioni, con il nome del disposit
 
 `native_api` è MicroPython semplice: socket, un piccolo codec protobuf scritto a mano, al massimo
 due client, nessun thread. Lo chiama il timer dello schermo ogni 20 ms, per al massimo 5 ms ogni
-volta, così lo schermo mantiene il suo ritmo. Il collegamento è **in chiaro**: vedi
-[Sicurezza](#sicurezza).
+volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il collegamento è
+**cifrato** come con ESPHome; senza è in chiaro: vedi [Sicurezza](#sicurezza).
 
 ## Cosa serve
 
@@ -134,7 +134,8 @@ Assistant* e l'indirizzo della board. (Settings può anche farlo partire all'acc
 ### 5. Aggiungilo a Home Assistant
 
 1. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → ESPHome**.
-2. Host: l'indirizzo sullo schermo; porta **6053**; nessuna chiave di crittografia.
+2. Host: l'indirizzo sullo schermo; porta **6053**; la chiave di cifratura di `ha_panel.json`, se
+   ne hai data una alla board (vedi [Cifratura](#cifratura)), altrimenti nessuna.
 3. Sul nuovo dispositivo, **Configura**, e permetti al dispositivo di **eseguire azioni di Home
    Assistant**. Senza, Home Assistant ignora i tocchi del pannello, non manda le previsioni e
    segnala una riparazione: *"… is not permitted to perform Home Assistant actions"*.
@@ -163,6 +164,7 @@ tocca. Ogni chiave si può omettere:
 | Chiave | |
 |---|---|
 | `name`, `friendly_name` | Il dispositivo in Home Assistant; `name` è anche il prefisso delle sue azioni. |
+| `encryption_key` | Una chiave di 32 byte in base64: con questa ogni collegamento è cifrato. Vedi [Cifratura](#cifratura). |
 | `lights`, `plugs` | Schede, in questo ordine. Un elemento è un id di entità, o un oggetto con `entity` e opzioni: `name` (al posto di quello di Home Assistant), `confirm` (una presa chiede, a meno di `false`). |
 | `rooms` | `name`, `temperature`, `humidity`. |
 | `weather` | Un'entità `weather.*`. |
@@ -251,21 +253,48 @@ oggi.
 
 ## Sicurezza
 
-La versione 1 è **in chiaro, senza crittografia**. Chiunque sia sulla tua rete di casa può
+**Dai alla board una chiave di cifratura.** Con la chiave ogni collegamento è cifrato e
+autenticato, come con un dispositivo ESPHome che ne ha una, e un programma senza la chiave viene
+respinto. Senza chiave il collegamento è in chiaro: chiunque sia sulla tua rete di casa può
 collegarsi alla porta 6053, leggere ciò che il pannello mostra, comandare le entità del pannello
-(luminosità, scheda, suono) e far suonare le sue azioni. **Non** può far agire Home Assistant: Home
-Assistant esegue azioni solo attraverso il proprio collegamento, per il dispositivo le cui opzioni
-lo permettono. Sulla board non c'è nessun token e nessuna password di Home Assistant. Usalo sulla
-tua rete. La crittografia (il protocollo Noise di ESPHome) è allo studio, non promessa.
+(luminosità, scheda, suono) e far suonare le sue azioni.
+
+In entrambi i casi nessuno può far agire Home Assistant attraverso la board: Home Assistant esegue
+azioni solo attraverso il proprio collegamento, per il dispositivo le cui opzioni lo permettono.
+Sulla board non c'è nessun token e nessuna password di Home Assistant. La chiave sta in
+`ha_panel.json` sulla scheda SD: chi può estrarre la scheda può leggerla.
+
+### Cifratura
+
+Il pannello parla il protocollo Noise che Home Assistant usa con i dispositivi ESPHome cifrati,
+`Noise_NNpsk0_25519_ChaChaPoly_SHA256`. Lo fa il modulo `native_noise`, in MicroPython, scritto a
+partire dalle specifiche (X25519, RFC 7748; ChaCha20-Poly1305, RFC 8439), senza cambiare il
+firmware.
+
+1. Crea sul PC una chiave di 32 byte casuali in base64:
+
+    ```bash
+    python3 -c "import os, base64; print(base64.b64encode(os.urandom(32)).decode())"
+    ```
+
+2. Mettila in `ha_panel.json`: `"encryption_key": "…"`, e riavvia il pannello.
+3. In Home Assistant un dispositivo aggiunto senza chiave la chiede (l'integrazione ESPHome mostra
+   un avviso per riconfigurarlo o autenticarlo); un dispositivo nuovo si aggiunge con la chiave.
+
+Una chiave che non è di 32 byte in base64 non fa tornare il pannello in chiaro: il pannello non
+avvia il server, e la riga di stato dice perché.
+
+L'handshake dura circa **2 s** sulla ESP32-4848S040, una volta per ogni collegamento; intanto lo
+schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi successivi costano poco.
 
 ## Cosa è verificato
 
 | | Come |
 |---|---|
-| Il protocollo | 18 test fanno girare `native_api` nel MicroPython del simulatore contro **aioesphomeapi**, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala. |
-| Il pannello | 14 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, `ha_panel.json` e l'ordine riscritto nel file; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel. |
+| Il protocollo | 22 test fanno girare `native_api` nel MicroPython del simulatore contro **aioesphomeapi**, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala; con una chiave, lo stesso client cifrato, un client senza chiave avvisato, un client con un'altra chiave avvisato, messaggi cifrati sbagliati, 20 ricollegamenti cifrati con la memoria che non cala. `native_noise` passa i vettori di prova di RFC 7748 e RFC 8439, e il suo handshake funziona con quello di aioesphomeapi. |
+| Il pannello | 15 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, `ha_panel.json` e l'ordine riscritto nel file, una chiave nel file che cifra e una sbagliata che ferma il server; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel. |
 | Su una board | 30 novembre 2026, la ESP32-4848S040 e il Home Assistant 2026.11.3 dell'autore: 9 luci, 9 prese, 5 stanze, il meteo con le previsioni, un misuratore a due canali, l'ordine delle schede e il suono, come l'autore li ha visti e sentiti. Dal tocco al nuovo stato da Home Assistant: circa 0,2 s (il primo 1,3 s). Il timer di 20 ms dello schermo: 24 ms in media, 64 ms al massimo. 4,4 MB di memoria libera. [Il registro](log/2026-11-30-ha-panel-esp32.md). |
-| 30 minuti su una board | 1 dicembre 2026, la stessa board, con le sue entità in `ha_panel.json` sulla scheda. **WiFi spento per circa un minuto:** il pannello se n'è accorto dopo 90 s di silenzio e si è attenuato; la board è tornata sul WiFi da sola e Home Assistant si è ricollegato da solo, circa un minuto e mezzo dopo il ritorno del WiFi. **Home Assistant riavviato:** il pannello se n'è accorto subito, e Home Assistant si è ricollegato 41 s dopo. Memoria: 1,5 kB in meno dopo 30 minuti e due ricollegamenti. Il timer dello schermo: 22,7 ms in media, 38 ms al massimo, 149 ms intorno a un ricollegamento. Lo schermo si ferma al massimo 227 ms quando Home Assistant si collega (0,7 s prima della modifica che distribuisce il lavoro). [Il registro](log/2026-12-01-ha-panel-esp32.md). |
+| 30 minuti su una board | 1 dicembre 2026, la stessa board, con le sue entità in `ha_panel.json` sulla scheda. **WiFi spento per circa un minuto:** il pannello se n'è accorto dopo 90 s di silenzio e si è attenuato; la board è tornata sul WiFi da sola e Home Assistant si è ricollegato da solo, circa un minuto e mezzo dopo il ritorno del WiFi. **Home Assistant riavviato:** il pannello se n'è accorto subito, e Home Assistant si è ricollegato 41 s dopo. Memoria: 1,5 kB in meno dopo 30 minuti e due ricollegamenti. Il timer dello schermo: 22,7 ms in media, 38 ms al massimo, 149 ms intorno a un ricollegamento. Lo schermo si ferma al massimo 227 ms quando Home Assistant si collega (0,7 s prima della modifica che distribuisce il lavoro). Poi **cifrato**, con il Home Assistant dell'autore: un collegamento in chiaro respinto, la chiave inserita in Home Assistant, l'handshake in circa 2 s, il pannello collegato. [Il registro](log/2026-12-01-ha-panel-esp32.md). |
 
 ### Ancora da provare su una board
 
@@ -284,8 +313,9 @@ un pannello a muro è stato giudicato sufficiente.)
 
 - Oggi una sola board: la ESP32-4848S040. Il passo successivo è una disposizione 1024×600 per una
   board STM32H743, con Ethernet o un accessorio di rete; riusa `ha_entities` e `native_api`.
-- Niente crittografia e niente scoperta automatica: Home Assistant aggiunge la board con il suo
-  indirizzo.
+- Niente scoperta automatica: Home Assistant aggiunge la board con il suo indirizzo. Home
+  Assistant non può dare la chiave alla board (come fa con i dispositivi ESPHome più recenti): la
+  chiave si scrive in `ha_panel.json`.
 - Fino a due potenze e due energie; le schede di luci, prese e stanze sono quante ne elenchi.
 - Il giorno dell'energia segue l'ora solare di Home Assistant, quindi d'estate comincia all'1. Il
   primo giorno conta da quando la board vede il contatore per la prima volta.
@@ -303,6 +333,7 @@ con questo pannello sono suoi, non di ESPHome o di Home Assistant.
 |---|---|
 | `examples/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
 | `examples/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
+| `examples/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
 | `examples/ha-panel/README.md` | La versione breve di questa pagina. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | I test. |
 | `tools/esp32_sd.py`, `tools/esp32_sd.json` | La scheda SD della board, il pannello nel suo menu. |

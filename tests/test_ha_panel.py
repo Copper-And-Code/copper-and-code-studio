@@ -4,6 +4,7 @@ the place of Home Assistant: the states it sends reach the widgets, a tap asks i
 and it commands the board's own entities."""
 import ast
 import asyncio
+import base64
 import json
 from pathlib import Path
 import socket
@@ -37,8 +38,9 @@ def widget_names():
     return {widget.name for page in Project.load(PROJECT).pages for widget in page.widgets}
 
 
-def test_the_project_carries_the_same_native_api_as_the_file():
+def test_the_project_carries_the_same_native_api_and_native_noise_as_the_files():
     assert modules()["native_api"] == (EXAMPLE / "native_api.py").read_text()
+    assert modules()["native_noise"] == (EXAMPLE / "native_noise.py").read_text()
 
 
 def test_every_entity_has_its_widgets_and_demo_values():
@@ -202,15 +204,15 @@ FORECAST = json.dumps({"weather.home": {"forecast": [
 class HomeAssistant:
     """aioesphomeapi in a thread of its own, while the test steps the simulator."""
 
-    def __init__(self, session, port):
+    def __init__(self, session, port, key=None):
         self.session = session
         self.loop = asyncio.new_event_loop()
         threading.Thread(target=self.loop.run_forever, daemon=True).start()
-        self.client = self.run(self._make(port))
+        self.client = self.run(self._make(port, key))
         self.asked, self.calls, self.states, self.forecasts = [], [], {}, []
 
-    async def _make(self, port):
-        return __import__("aioesphomeapi").APIClient("127.0.0.1", port, password=None, client_info="pytest")
+    async def _make(self, port, key=None):
+        return __import__("aioesphomeapi").APIClient("127.0.0.1", port, password=None, client_info="pytest", noise_psk=key)
 
     def run(self, coroutine, timeout=10):
         """Run a coroutine of the client while the panel keeps polling."""
@@ -514,3 +516,30 @@ def test_the_panel_reads_its_file_and_keeps_the_order_in_it():
     ]
     report = play(Project.load(PROJECT), 0, steps)
     assert report["passed"], (report["failure"], report["console"])
+
+
+
+@needs_runtime
+def test_an_encryption_key_in_the_file_encrypts_and_a_wrong_one_stops_the_server():
+    pytest.importorskip("aioesphomeapi")
+    key = base64.b64encode(bytes(range(32))).decode()
+    project = Project.load(PROJECT)
+    port = free_port()
+    with Session(project, 0, clock="real") as session:
+        session.wait(0.2)
+        session.probe("exec", f"import json\njson.dump({{'encryption_key': {key!r}}}, open('ha_panel.json', 'w'))\n"
+                              f"ha_app.server.stop()\nha_app.start(ui)\nha_app.listen({port})")
+        assert value(session, "ha_app.server.psk is not None and ha_app.stopped == ''")
+        home = HomeAssistant(session, port, key)
+        try:
+            home.run(home.client.connect(login=False))
+            info = home.run(home.client.device_info())
+            assert info.name == "copper-panel" and info.api_encryption_supported is True
+        finally:
+            home.close()
+        session.probe("exec", "json.dump({'encryption_key': 'not base64 of 32 bytes'}, open('ha_panel.json', 'w'))\n"
+                              "ha_app.server.stop()\nha_app.start(ui)")
+        assert value(session, "ha_app.server") is None
+        until(session, "ha_app.ui.status.get_text().startswith('ha_panel.json:')")
+        session.wait(11)                                         # after the notices, still said
+        assert texts(session, "status")[0].startswith("ha_panel.json:")

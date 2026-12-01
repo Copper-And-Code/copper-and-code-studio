@@ -93,6 +93,7 @@ Without the file, the section `ha_panel` of `cac_settings.json` can hold the sam
 | `ha_app` | the panel: tabs, states on the widgets, taps to actions, the forecast, the chart, the board's own entities |
 | `ha_sound` | the sounds, a note at a time from the timer: the speaker of the ESP32-4848S040 with its volume, the Buzzer component elsewhere |
 | `native_api` | the server: the protocol, the board's entities, `watch()` and `action()` |
+| `native_noise` | the encryption: X25519, ChaCha20-Poly1305 and the Noise handshake |
 | `cac_settings` | the shared settings of the examples, as in [Settings](../settings/README.md) |
 
 The device is called `copper-panel` unless `ha_panel.json` names it. The backlight starts from the
@@ -104,19 +105,24 @@ Assistant is not linked. Home Assistant connects again by itself.
 
 ## Security
 
-Version 1 is plaintext, without encryption. Anyone on the home network can connect to port 6053,
-read what the panel shows, command the panel's own entities (backlight, page, sound) and play
-sounds with its actions. They
-cannot make Home Assistant act: Home Assistant performs actions only for the device whose options
-allow it, through its own connection. No token and no Home Assistant password is on the board. Use
-it on your own network.
+Give the board an **encryption key**: `"encryption_key"` in `ha_panel.json`, 32 random bytes in
+base64 (`python3 -c "import os, base64; print(base64.b64encode(os.urandom(32)).decode())"`). With
+it every connection is encrypted with the Noise protocol of the native API, as with an ESPHome
+device that has a key, and Home Assistant asks for the same key; `native_noise` does it in
+MicroPython. A key that is not right stops the server rather than let it run in clear. The
+handshake takes about 2 s on the ESP32-4848S040, once per connection, without stopping the screen.
+
+Without a key the connection is plaintext: anyone on the home network can connect to port 6053,
+read what the panel shows, command the panel's own entities and play sounds with its actions.
+Either way nobody can make Home Assistant act through the board: Home Assistant performs actions
+only for the device whose options allow it, through its own connection. No token and no Home
+Assistant password is on the board; the key is on its SD card.
 
 ## Not yet
 
-Not tried on the board with a real Home Assistant yet: only the protocol, in a spike on a PC.
-Whether Home Assistant answers `weather.get_forecasts` to this board is checked only with
-`aioesphomeapi` so far. No encryption and no discovery: Home Assistant adds the board by its
-address. The chart starts empty at each start: the board keeps the last hour only in memory. The
-backlight turned off from Home Assistant stays off until Home Assistant turns it on again.
+Tried on the board with a real Home Assistant, encrypted too: see [the guide](../../docs/ha-panel.md).
+No discovery: Home Assistant adds the board by its address. The chart starts empty at each start:
+the board keeps the last hour only in memory. The backlight turned off from Home Assistant stays
+off until Home Assistant turns it on again.
 
 The panel is in English or Italian, the language chosen on the Display page of Settings.

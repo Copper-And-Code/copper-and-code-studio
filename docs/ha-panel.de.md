@@ -95,8 +95,9 @@ dazu drei **Aktionen des Boards** für Skripte und Automationen, benannt nach de
 
 `native_api` ist schlichtes MicroPython: Sockets, ein kleiner, von Hand geschriebener
 Protobuf-Codec, höchstens zwei Clients, keine Threads. Der Timer des Bildschirms ruft es alle 20 ms
-auf, jeweils für höchstens 5 ms, damit der Bildschirm flüssig bleibt. Die Verbindung ist
-**unverschlüsselt**: siehe [Sicherheit](#sicherheit).
+auf, jeweils für höchstens 5 ms, damit der Bildschirm flüssig bleibt. Mit einem Schlüssel ist die
+Verbindung **verschlüsselt** wie bei ESPHome, ohne ist sie unverschlüsselt: siehe
+[Sicherheit](#sicherheit).
 
 ## Was du brauchst
 
@@ -147,7 +148,8 @@ beim Einschalten festlegen.)
 ### 5. In Home Assistant hinzufügen
 
 1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → ESPHome**.
-2. Host: die Adresse auf dem Bildschirm; Port **6053**; kein Verschlüsselungsschlüssel.
+2. Host: die Adresse auf dem Bildschirm; Port **6053**; der Schlüssel aus `ha_panel.json`, wenn
+   du dem Board einen gegeben hast (siehe [Verschlüsselung](#verschlüsselung)), sonst keiner.
 3. Beim neuen Gerät **Konfigurieren** und erlauben, dass das Gerät **Home-Assistant-Aktionen
    ausführen** darf. Ohne diese Option ignoriert Home Assistant die Berührungen des Panels,
    schickt keine Vorhersage und meldet eine Reparatur: *"… is not permitted to perform Home
@@ -177,6 +179,7 @@ der App lässt sie unverändert. Jeder Schlüssel darf fehlen:
 | Schlüssel | |
 |---|---|
 | `name`, `friendly_name` | Das Gerät in Home Assistant; `name` ist auch das Präfix seiner Aktionen. |
+| `encryption_key` | Ein Schlüssel aus 32 Bytes in Base64: Damit ist jede Verbindung verschlüsselt. Siehe [Verschlüsselung](#verschlüsselung). |
 | `lights`, `plugs` | Karten in dieser Reihenfolge. Ein Eintrag ist eine Entitäts-ID oder ein Objekt mit `entity` und Optionen: `name` (statt des Namens aus Home Assistant), `confirm` (eine Steckdose fragt nach, außer bei `false`). |
 | `rooms` | `name`, `temperature`, `humidity`. |
 | `weather` | Eine `weather.*`-Entität. |
@@ -272,21 +275,50 @@ Video).*
 
 ## Sicherheit
 
-Version 1 ist **unverschlüsselt**. Jeder in deinem Heimnetz kann sich mit Port 6053 verbinden,
-lesen, was das Panel zeigt, die eigenen Entitäten des Panels steuern (Helligkeit, Tab, Ton) und mit
-seinen Aktionen Töne abspielen. Er kann Home Assistant **nicht** zu Aktionen bringen: Home Assistant
-führt Aktionen nur über seine eigene Verbindung aus, für das Gerät, dessen Optionen es erlauben.
-Auf dem Board liegt kein Token und kein Home-Assistant-Passwort. Nutze es in deinem eigenen Netz.
-Verschlüsselung (das Noise-Protokoll von ESPHome) wird untersucht, ist aber nicht zugesagt.
+**Gib dem Board einen Schlüssel.** Damit ist jede Verbindung verschlüsselt und authentifiziert,
+wie bei einem ESPHome-Gerät mit Schlüssel, und ein Programm ohne den Schlüssel wird abgewiesen.
+Ohne Schlüssel ist die Verbindung unverschlüsselt: Jeder in deinem Heimnetz kann sich mit Port 6053
+verbinden, lesen, was das Panel zeigt, die eigenen Entitäten des Panels steuern (Helligkeit, Tab,
+Ton) und mit seinen Aktionen Töne abspielen.
+
+So oder so kann niemand Home Assistant über das Board zu Aktionen bringen: Home Assistant führt
+Aktionen nur über seine eigene Verbindung aus, für das Gerät, dessen Optionen es erlauben. Auf dem
+Board liegt kein Token und kein Home-Assistant-Passwort. Der Schlüssel steht in `ha_panel.json` auf
+der SD-Karte: Wer die Karte herausnehmen kann, kann ihn lesen.
+
+### Verschlüsselung
+
+Das Panel spricht das Noise-Protokoll, das Home Assistant mit verschlüsselten ESPHome-Geräten
+verwendet, `Noise_NNpsk0_25519_ChaChaPoly_SHA256`. Das Modul `native_noise` erledigt das in
+MicroPython, geschrieben nach den Spezifikationen (X25519, RFC 7748; ChaCha20-Poly1305, RFC 8439),
+ohne die Firmware zu ändern.
+
+1. Erzeuge am PC einen Schlüssel aus 32 Zufallsbytes in Base64:
+
+    ```bash
+    python3 -c "import os, base64; print(base64.b64encode(os.urandom(32)).decode())"
+    ```
+
+2. Trag ihn in `ha_panel.json` ein: `"encryption_key": "…"`, und starte das Panel neu.
+3. In Home Assistant fragt ein Gerät, das ohne Schlüssel hinzugefügt wurde, danach (die
+   ESPHome-Integration zeigt einen Hinweis zum Neukonfigurieren oder Authentifizieren); ein neues
+   Gerät wird gleich mit Schlüssel hinzugefügt.
+
+Ein Schlüssel, der keine 32 Bytes in Base64 sind, lässt das Panel nicht unverschlüsselt weiterlaufen:
+Das Panel startet keinen Server, und die Statuszeile sagt, warum.
+
+Der Handshake dauert auf dem ESP32-4848S040 etwa **2 s**, einmal pro Verbindung; der Bildschirm
+bleibt dabei nicht stehen, weil die Arbeit in Schritten von 5 ms weiterläuft. Die Nachrichten danach
+kosten wenig.
 
 ## Was geprüft ist
 
 | | Wie |
 |---|---|
-| Das Protokoll | 18 Tests lassen `native_api` im MicroPython des Simulators gegen **aioesphomeapi** laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust. |
-| Das Panel | 14 Tests steuern das Panel im Simulator, mit demselben Client anstelle von Home Assistant: Zustände erreichen die Widgets, Berührungen werden zu Aktionen, die Entitäten des Boards folgen Befehlen, die Vorhersage wird abgefragt und angezeigt, die Energie von heute über Mitternacht, der Ton, `ha_panel.json` und die dorthin zurückgeschriebene Reihenfolge; jedes Bedienelement der Demo; die Bilder der Tabs Pixel für Pixel verglichen. |
+| Das Protokoll | 22 Tests lassen `native_api` im MicroPython des Simulators gegen **aioesphomeapi** laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust; mit Schlüssel derselbe Client verschlüsselt, ein Client ohne Schlüssel und einer mit einem anderen Schlüssel, die jeweils einen Hinweis bekommen, fehlerhafte verschlüsselte Nachrichten, 20 verschlüsselte Neuverbindungen ohne Speicherverlust. `native_noise` besteht die Testvektoren von RFC 7748 und RFC 8439, und sein Handshake funktioniert mit dem von aioesphomeapi. |
+| Das Panel | 15 Tests steuern das Panel im Simulator, mit demselben Client anstelle von Home Assistant: Zustände erreichen die Widgets, Berührungen werden zu Aktionen, die Entitäten des Boards folgen Befehlen, die Vorhersage wird abgefragt und angezeigt, die Energie von heute über Mitternacht, der Ton, `ha_panel.json` und die dorthin zurückgeschriebene Reihenfolge, ein Schlüssel darin, der verschlüsselt, und ein falscher, der den Server anhält; jedes Bedienelement der Demo; die Bilder der Tabs Pixel für Pixel verglichen. |
 | Auf einem Board | 30. November 2026, das ESP32-4848S040 und Home Assistant 2026.11.3 des Autors: 9 Lichter, 9 Steckdosen, 5 Räume, das Wetter mit Vorhersage, ein Zweikanal-Zähler, die Reihenfolge der Karten und der Ton, so wie der Autor sie gesehen und gehört hat. Von der Berührung bis zum neuen Zustand aus Home Assistant: etwa 0,2 s (die erste 1,3 s). Der 20-ms-Timer des Bildschirms: im Mittel 24 ms, höchstens 64 ms. 4,4 MB freier Speicher. [Das Protokoll](log/2026-11-30-ha-panel-esp32.md) (englisch). |
-| 30 Minuten auf einem Board | 1. Dezember 2026, dasselbe Board, seine Entitäten in `ha_panel.json` auf der Karte. **WLAN etwa eine Minute aus:** Das Panel bemerkte es nach 90 s Stille und wurde abgedunkelt; das Board verband sich von selbst wieder mit dem WLAN, und Home Assistant verband sich von selbst wieder, etwa anderthalb Minuten nachdem das WLAN zurück war. **Home Assistant neu gestartet:** Das Panel bemerkte es sofort, Home Assistant verband sich 41 s später wieder. Speicher: 1,5 kB weniger nach 30 Minuten und zwei Neuverbindungen. Der Timer des Bildschirms: im Mittel 22,7 ms, höchstens 38 ms, 149 ms um eine Neuverbindung herum. Der Bildschirm steht höchstens 227 ms, wenn sich Home Assistant verbindet (0,7 s vor der Änderung, die die Arbeit verteilt). [Das Protokoll](log/2026-12-01-ha-panel-esp32.md) (englisch). |
+| 30 Minuten auf einem Board | 1. Dezember 2026, dasselbe Board, seine Entitäten in `ha_panel.json` auf der Karte. **WLAN etwa eine Minute aus:** Das Panel bemerkte es nach 90 s Stille und wurde abgedunkelt; das Board verband sich von selbst wieder mit dem WLAN, und Home Assistant verband sich von selbst wieder, etwa anderthalb Minuten nachdem das WLAN zurück war. **Home Assistant neu gestartet:** Das Panel bemerkte es sofort, Home Assistant verband sich 41 s später wieder. Speicher: 1,5 kB weniger nach 30 Minuten und zwei Neuverbindungen. Der Timer des Bildschirms: im Mittel 22,7 ms, höchstens 38 ms, 149 ms um eine Neuverbindung herum. Der Bildschirm steht höchstens 227 ms, wenn sich Home Assistant verbindet (0,7 s vor der Änderung, die die Arbeit verteilt). Danach **verschlüsselt**, mit dem Home Assistant des Autors: eine unverschlüsselte Verbindung abgewiesen, der Schlüssel in Home Assistant eingegeben, der Handshake in etwa 2 s, das Panel verbunden. [Das Protokoll](log/2026-12-01-ha-panel-esp32.md) (englisch). |
 
 ### Noch auf einem Board zu prüfen
 
@@ -306,8 +338,9 @@ für ein Wandpanel wurde das als ausreichend beurteilt.)
 - Heute ein einziges Board: das ESP32-4848S040. Der nächste Schritt ist ein 1024×600-Layout für
   ein STM32H743-Board mit Ethernet oder einem Netzwerkzubehör; es nutzt `ha_entities` und
   `native_api` weiter.
-- Keine Verschlüsselung und keine automatische Erkennung: Home Assistant fügt das Board über seine
-  Adresse hinzu.
+- Keine automatische Erkennung: Home Assistant fügt das Board über seine Adresse hinzu. Home
+  Assistant kann dem Board keinen Schlüssel geben (wie bei neueren ESPHome-Geräten): Der Schlüssel
+  wird in `ha_panel.json` eingetragen.
 - Bis zu zwei Leistungen und zwei Energiewerte; Karten für Lichter, Steckdosen und Räume so viele,
   wie du einträgst.
 - Der Tag der Energie folgt der Normalzeit (Winterzeit) von Home Assistant; im Sommer beginnt er
@@ -327,6 +360,7 @@ weder ESPHome noch „ESPHome-kompatibel“. Die Nachrichtendefinitionen stammen
 |---|---|
 | `examples/ha-panel/project.json` | Das Projekt: die Seite, der Code und die Python-Module. |
 | `examples/ha-panel/native_api.py` | Das Protokoll, auch als Datei, zur Wiederverwendung in anderen MicroPython-Apps. |
+| `examples/ha-panel/native_noise.py` | Die Verschlüsselung: X25519, ChaCha20-Poly1305 und der Noise-Handshake, in MicroPython. |
 | `examples/ha-panel/README.md` | Die Kurzfassung dieser Seite (englisch). |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | Die Tests. |
 | `tools/esp32_sd.py`, `tools/esp32_sd.json` | Die SD-Karte des Boards, das Panel in seinem Menü. |

@@ -20,8 +20,11 @@
 #   server.service("play_tone", (("frequency", "int"),), lambda frequency: ...)
 #       # an action of the board: in Home Assistant, esphome.<name>_play_tone
 #
-# Plaintext frames only, without encryption: anyone on the network can connect to the port, read
-# the entities of the board and command them. Home Assistant itself is not reachable through it.
+# Without a key the frames are plaintext: anyone on the network can connect to the port, read the
+# entities of the board and command them. With encryption_key (the base64 key of 32 bytes that Home
+# Assistant asks for), every connection is encrypted with the Noise protocol of the native API,
+# through native_noise, and a client without the key is turned away. Home Assistant itself is never
+# reachable through the board.
 # The message definitions come from the client library aioesphomeapi (MIT); nothing comes from the
 # ESPHome firmware.
 
@@ -33,7 +36,7 @@ try:
 except ImportError:     # the simulator in a browser has none: the app runs, without the server
     socket = None
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 API_VERSION = (1, 10)
 PORT = 6053
@@ -172,6 +175,11 @@ def _as_float(raw):
 def frame(kind, payload=b""):
     """A plaintext frame: a zero byte, the size of the message, its type, the message."""
     return b"\x00" + _varint(len(payload)) + _varint(kind) + payload
+
+
+def _noise_frame(payload):
+    """A frame of an encrypted connection: 0x01, the size in two bytes, the payload."""
+    return bytes((1, (len(payload) >> 8) & 0xFF, len(payload) & 0xFF)) + payload
 
 
 def key_of(object_id):
@@ -434,6 +442,11 @@ class _Client:
         self.ha_states = False    # subscribed to Home Assistant's states
         self.heard = _now_ms()
         self.closing = False
+        self.noise = None         # with a key: "hello", "handshake", "answer", "ready"
+        self.responder = None
+        self.answering = None     # the generator of the reply of the handshake
+        self.receive = None       # the Ciphers, once the handshake is done
+        self.transmit = None
 
 
 class Server:
@@ -441,8 +454,15 @@ class Server:
 
     def __init__(self, name, friendly_name="", mac=None, interface=None, port=PORT, host="0.0.0.0", model="",
                  manufacturer="Copper and Code", project_name="copper-and-code.panel", project_version=__version__,
-                 suggested_area="", note=None, on_link=None, on_time=None, max_clients=MAX_CLIENTS):
+                 suggested_area="", note=None, on_link=None, on_time=None, max_clients=MAX_CLIENTS,
+                 encryption_key=None):
         self.name = name
+        self.psk = None
+        if encryption_key:
+            import binascii
+            self.psk = binascii.a2b_base64(encryption_key) if isinstance(encryption_key, str) else bytes(encryption_key)
+            if len(self.psk) != 32:
+                raise ValueError("the encryption key is 32 bytes, in base64")
         self.friendly_name = friendly_name or name
         # The simulator has neither WiFi nor a chip id: there the name gives the address.
         self.mac = mac or board_mac(interface) or "02:00:00:%02X:%02X:%02X" % tuple(key_of(name).to_bytes(4, "big")[1:])
@@ -585,7 +605,9 @@ class Server:
         start = _now_ms()
         self._accept()
         for client in list(self.clients):
-            if client.input:                    # what the last poll left: first
+            if client.noise == "answer":        # the handshake's reply: a little at each poll
+                self._answer(client, start, budget_ms)
+            if client.input and client.noise != "answer":   # what the last poll left: first
                 self._work(client, start, budget_ms)
             if client in self.clients and (not client.input or _since(start) < budget_ms):
                 self._read(client, start, budget_ms)
@@ -609,7 +631,10 @@ class Server:
             self.note("refused a client: %d connected" % len(self.clients))
             return
         sock.setblocking(False)
-        self.clients.append(_Client(sock, address))
+        client = _Client(sock, address)
+        if self.psk is not None:
+            client.noise = "hello"
+        self.clients.append(client)
         self.note("client connected")
 
     def _read(self, client, start, budget_ms):
@@ -636,6 +661,9 @@ class Server:
         """The complete frames of the input, until the budget of the poll is spent: the rest waits
         for the next poll, so that a burst (Home Assistant connecting) never holds the screen. One
         frame at least, so that every poll moves on."""
+        if client.noise is not None:
+            self._noise_frames(client, start, budget_ms)
+            return
         handled = 0
         while client.input and client in self.clients and (not handled or _since(start) < budget_ms):
             data = client.input
@@ -656,6 +684,70 @@ class Server:
             client.input = data[index + size:]
             self._handle(client, kind, decode(payload))
             handled += 1
+
+    def _noise_frames(self, client, start, budget_ms):
+        """Frames of an encrypted connection: 0x01, the size in two bytes, then the frame. First the
+        hello and the handshake of Noise, then messages: type and size in four bytes, then the
+        protobuf, all encrypted."""
+        handled = 0
+        while client.input and client in self.clients and client.noise != "answer" and (not handled or _since(start) < budget_ms):
+            data = client.input
+            if data[0] == 0 and client.noise == "hello":
+                # a client without the key: tell it that the board wants encryption, as ESPHome does
+                client.output += _noise_frame(b"\x01")
+                self._flush(client)
+                self._drop(client, "plaintext client: the board wants the encryption key")
+                return
+            if data[0] != 1:
+                raise ValueError("not an encrypted frame")
+            if len(data) < 3:
+                return
+            size = (data[1] << 8) | data[2]
+            if size > MAX_FRAME + 20:
+                raise ValueError("frame of %d bytes" % size)
+            if len(data) < 3 + size:
+                return
+            payload = bytes(data[3:3 + size])
+            client.input = data[3 + size:]
+            handled += 1
+            if client.noise == "hello":
+                # the server hello: the protocol chosen (1, NNpsk0), the name and the MAC address
+                client.output += _noise_frame(b"\x01" + self.name.encode() + b"\0" + self.mac.encode() + b"\0")
+                client.noise = "handshake"
+            elif client.noise == "handshake":
+                import native_noise
+                client.responder = native_noise.Responder(self.psk, b"NoiseAPIInit\0\0")
+                if not payload or payload[0] != 0 or not client.responder.read_first(payload[1:]):
+                    client.output += _noise_frame(b"\x01Handshake MAC failure")
+                    self._flush(client)
+                    self._drop(client, "wrong encryption key")
+                    return
+                client.noise = "answer"
+                client.answering = client.responder.answer()
+            else:
+                import native_noise
+                try:
+                    message = client.receive.decrypt(payload)
+                except native_noise.AuthenticationError:
+                    raise ValueError("a frame that does not decrypt")
+                if len(message) < 4:
+                    raise ValueError("message too short")
+                self._handle(client, (message[0] << 8) | message[1], decode(message[4:]))
+
+    def _answer(self, client, start, budget_ms):
+        """Move the reply of the handshake on, within the budget; send it when it is ready."""
+        try:
+            while True:
+                next(client.answering)
+                if _since(start) >= budget_ms:
+                    return
+        except StopIteration:
+            pass
+        client.output += _noise_frame(b"\0" + client.responder.reply)
+        client.receive, client.transmit = client.responder.split()
+        client.responder = client.answering = None
+        client.noise = "ready"
+        self.note("encrypted connection")
 
     def _handle(self, client, kind, fields):
         if kind == HELLO_REQUEST:
@@ -735,7 +827,8 @@ class Server:
     def _device_info(self):
         return (_bytes(2, self.name) + _bytes(3, self.mac) + _bytes(6, self.model)
                 + _bytes(8, self.project_name) + _bytes(9, self.project_version)
-                + _bytes(12, self.manufacturer) + _bytes(13, self.friendly_name) + _bytes(16, self.suggested_area))
+                + _bytes(12, self.manufacturer) + _bytes(13, self.friendly_name) + _bytes(16, self.suggested_area)
+                + _bool(19, self.psk is not None))
 
     def _broadcast_state(self, entity):
         if not entity.STATE:
@@ -750,7 +843,13 @@ class Server:
     def _send(self, client, kind, payload=b""):
         if client.closing:
             return
-        client.output += frame(kind, payload)
+        if client.noise is None:
+            client.output += frame(kind, payload)
+        elif client.noise == "ready":
+            message = bytes(((kind >> 8) & 0xFF, kind & 0xFF, (len(payload) >> 8) & 0xFF, len(payload) & 0xFF)) + payload
+            client.output += _noise_frame(client.transmit.encrypt(message))
+        else:
+            return                  # nothing goes out before the handshake is done
         if len(client.output) > MAX_OUTPUT:
             client.closing = True
 

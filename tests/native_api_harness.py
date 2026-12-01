@@ -2,7 +2,7 @@
 # examples/ha-panel/native_api.py with one entity of each kind. Each thing that happens is printed
 # on one line, for the test to read.
 #
-#   lvsim-runtime native_api_harness.py PORT [SILENCE_MS [BUDGET_MS]]
+#   lvsim-runtime native_api_harness.py PORT [SILENCE_MS [BUDGET_MS [ENCRYPTION_KEY]]]
 import gc
 import json
 import sys
@@ -14,6 +14,7 @@ port = int(sys.argv[1])
 if len(sys.argv) > 2:
     native_api.SILENCE_MS = int(sys.argv[2])
 BUDGET_MS = int(sys.argv[3]) if len(sys.argv) > 3 else 5
+KEY = sys.argv[4] if len(sys.argv) > 4 else None
 
 
 def say(*parts):
@@ -22,7 +23,8 @@ def say(*parts):
 
 server = native_api.Server("harness", friendly_name="Harness", mac="02:00:00:00:00:42", port=port, host="127.0.0.1",
                            model="Simulator", project_name="copper-and-code.tests", note=lambda text: say("NOTE", text),
-                           on_link=lambda linked: say("LINK", linked), on_time=lambda epoch, zone: say("TIME", epoch, zone))
+                           on_link=lambda linked: say("LINK", linked), on_time=lambda epoch, zone: say("TIME", epoch, zone),
+                           encryption_key=KEY)
 
 
 def echo(label, encode=str):
