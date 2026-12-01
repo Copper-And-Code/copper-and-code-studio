@@ -1,0 +1,2730 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Un costruttore visuale di interfacce grafiche per MicroPython e LVGL, prima LVGL MPY Studio">
+      
+      
+      
+        <link rel="canonical" href="https://copper-and-code.github.io/copper-and-code-studio/it/changelog/">
+      
+      
+        <link rel="prev" href="../decisions/">
+      
+      
+      
+        
+          <link rel="alternate" href="../../changelog/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Changelog - Copper and Code Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="Copper and Code Studio" class="md-header__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Copper and Code Studio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../changelog/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Condividi" aria-label="Condividi" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Copper and Code Studio" class="md-nav__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    Copper and Code Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guida
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guida
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuale utente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chromebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Su un Chromebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pc-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File, comandi e rete sul PC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pubblicare sul web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pannello per Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estendere
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estendere
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scrivere un blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Da un prompt a un'app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiungere una demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code-studio-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IDE nel browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il progetto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il progetto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-was-built/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è stato costruito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renamed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il nuovo nome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosa è verificato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è testato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-eim-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caso di studio EIM-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#093-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.3 — 2026-11-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.3 — 2026-11-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#092-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.2 — 2026-11-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.2 — 2026-11-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#091-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.1 — 2026-11-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.1 — 2026-11-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#090-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.0 — 2026-11-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.0 — 2026-11-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8.0 — 2026-11-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.8.0 — 2026-11-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#072-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.2 — 2026-11-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.2 — 2026-11-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#071-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.1 — 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.1 — 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#070-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.0 — 2026-11-14
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.0 — 2026-11-14">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#061-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6.1 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#060-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.0 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6.0 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#051-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.1 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.1 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#050-not-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.0 — not released
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.0 — not released">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.0 — 2026-11-10
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.0 — 2026-11-10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#093-2026-11-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.3 — 2026-11-29
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.3 — 2026-11-29">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#092-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.2 — 2026-11-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.2 — 2026-11-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#091-2026-11-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.1 — 2026-11-28
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.1 — 2026-11-28">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#090-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9.0 — 2026-11-24
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.9.0 — 2026-11-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-2026-11-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8.0 — 2026-11-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.8.0 — 2026-11-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#072-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.2 — 2026-11-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.2 — 2026-11-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#071-2026-11-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.1 — 2026-11-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.1 — 2026-11-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#070-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7.0 — 2026-11-14
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.0 — 2026-11-14">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#061-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6.1 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#060-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.0 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.6.0 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#051-2026-11-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.1 — 2026-11-12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.1 — 2026-11-12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#050-not-released" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5.0 — not released
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.5.0 — not released">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.0 — 2026-11-10
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.0 — 2026-11-10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div class="admonition note">
+<p class="admonition-title">In inglese</p>
+<p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
+</div>
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>HA Panel</strong>, an example for the ESP32-4848S040: lights, plugs, rooms, weather and energy of Home Assistant on the screen, in five tabs, with five days of forecast and the power of the last hour. The board is a device that Home Assistant adds by its address: <code>native_api</code>, a MicroPython module written for it, speaks the ESPHome native API (not ESPHome, not affiliated with it), encrypted when the board has a key. Home Assistant sends the states, performs the actions of the panel, and drives the board: backlight, tab shown, next tab, and the sound, with a volume, touch sounds, a chime and the actions <code>play_sound</code>, <code>play_tone</code> and <code>stop_sound</code>. The lights, plugs and rooms are lists that scroll, made from <code>ha_entities</code> or from a list of the board's own in <code>cac_settings.json</code>, with names from Home Assistant; a plug asks before it is switched; a long press puts the cards in order. The energy tab names its cards after the entities, and works out the energy of today from a meter that only counts up. A board's own entities are in <code>ha_panel.json</code> on the SD card, written on a PC. With <code>"encryption_key"</code> in <code>ha_panel.json</code> every connection is encrypted with the Noise protocol of the native API, as Home Assistant expects of an ESPHome device with a key: <code>native_noise</code> does X25519, ChaCha20-Poly1305 and the handshake in MicroPython, without changing the firmware (about 2 s per connection on the ESP32-4848S040, without stopping the screen). <code>native_api</code> spreads a burst of messages over several polls, so that Home Assistant connecting should no longer hold the screen for most of a second (to be measured on the board). In the simulator it shows invented values. Tried by the author on the board with Home Assistant: lights, plugs with the question, rooms, weather, energy, the order of the cards and the sound worked; the measures of time and memory are not done yet (<a href="../ha-panel/">guide</a>). A sixth tab, <strong>Alerts</strong>: the notices Home Assistant sends with the board's actions <code>notify</code> and <code>notify_full</code> (an icon of 64 from Material Design Icons, a level, a sound, up to two answers), over the whole screen when they matter, kept on the SD card; an answer fires the event <code>esphome.copper_panel_answer</code>, an alarm repeats until it is answered, quiet hours silence all but alarms, and <code>show_qr</code> shows a QR code. <code>native_api</code> declares optional arguments and fires events. It is in the board's menu, written by <code>tools/esp32_sd.py</code>. A guide in English, Italian and German, with how an AI agent builds such a panel through the MCP server; a browser demo and a video.</li>
+<li><strong>The website in Italian</strong> too, with a language switcher: the home, Getting started, the manual, the Chromebook, the PC programs, the boards, publishing on the web, the Home Assistant panel, and the gallery and Videos pages; the other pages show the English text under a note. The Italian guide of HA Panel moved to <code>it/ha-panel/</code> and the German one to <code>ha-panel-de/</code>; the old addresses redirect. A test checks that each translation keeps the sections of its English page.</li>
+<li><strong>Device → Install Firmware…</strong> writes MicroPython with LVGL to a board: with esptool, which now comes with the IDE, on the ESP32-4848S040; with dfu-util of the system on the STM32H743 boards; by copying the <code>.uf2</code> file to the drive of the RP2350. The firmware is that of the release v0.1.8 of the board repository, downloaded once and checked against its checksums, or a file you choose. Not tried on a board yet (<a href="../boards/#installing-the-firmware">guide</a>).</li>
+</ul>
+<h2 id="093-2026-11-29">0.9.3 — 2026-11-29<a class="headerlink" href="#093-2026-11-29" title="Permanent link">&para;</a></h2>
+<p>The size of the text, in Settings. The Windows package is that of 0.9.0.</p>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Settings → Text Size…</strong>: the size of the code, 8 to 24 points, in the code editors and the terminals at once, also with Ctrl+wheel in an editor; and the size of the interface, 90% to 150% of the system font, from the next start. The canvas of the designer keeps the fonts of the project.</li>
+</ul>
+<h2 id="092-2026-11-28">0.9.2 — 2026-11-28<a class="headerlink" href="#092-2026-11-28" title="Permanent link">&para;</a></h2>
+<p>For the IDE in the browser: a game runs in a sandboxed frame with the files its page hands over, and FTP Server and Photo Frame start in the browser. The Windows package is that of 0.9.0.</p>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A game in a sandboxed frame of a page of your own.</strong> <code>lms_web.js</code> and <code>lms_program.js</code> take their files and MicroPython from the page when it offers them (<code>window.lmsFiles(name)</code>, <code>window.lmsRuntime</code>), and fetch them as before otherwise: a frame with <code>sandbox="allow-scripts"</code> and nothing next to it runs the game (<a href="../publish-web/#7-a-game-inside-a-page-of-your-own">publishing guide</a>). Asked by the web IDE.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>FTP Server and Photo Frame start in the browser.</strong> They imported <code>socket</code>, which the WebAssembly runtime does not have, and stopped there; now they start without the server, as they already did without <code>network</code>.</li>
+<li><strong>The tests of <code>cac_settings</code> pass on any platform</strong>, Pyodide included: the fixture says where the file is.</li>
+</ul>
+<h2 id="091-2026-11-28">0.9.1 — 2026-11-28<a class="headerlink" href="#091-2026-11-28" title="Permanent link">&para;</a></h2>
+<p>Profiles for the other boards of the board repository, whose test with the IDE is in progress, and the website with the new examples. The Windows package is that of 0.9.0.</p>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The website shows the new examples:</strong> Block Drop, Star Guard, Frog, Orbit, Sandwich Tower, Crossword and Clock run in the browser among the demos, and the Videos page has Block Drop, Crossword and Clock, each with its <code>showreel.toml</code>.</li>
+<li><strong>Profiles of the other boards of the board repository</strong>, being tried with the IDE in the author's lab: STM32H7_CORE V1.0, DEV190806042 and FK743M5-XIH6 at 1024×600 on their own USB (adapter <code>stm32h7_usb</code>), the STM32F769I-DISCO at 800×480 (adapter <code>stm32f769i_disco</code>), and the Waveshare RP2350-Touch-LCD-4 with PSRAM at 480×480.</li>
+<li><strong>The board firmware in an emulator</strong>: the <a href="../status/#the-board-firmware-in-an-emulator">status page</a> says what the <a href="https://github.com/Copper-And-Code/velxio">Velxio fork</a> runs of the firmware of the ESP32-4848S040, the RP2350 and the STM32H7_CORE, and what it does not show. The IDE does not depend on it.</li>
+<li><strong>A portable package for Windows in the release of 0.9.0</strong>, <code>Copper_and_Code_Studio-0.9.0-portable-win64.zip</code>, the first under the new name, with the Windows runtime built again under that name.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The thumbnails of the website show an app after it has run for a second and a half</strong>, not its first frame: Crossword showed an empty grid while its puzzle was being made.</li>
+</ul>
+<h2 id="090-2026-11-24">0.9.0 — 2026-11-24<a class="headerlink" href="#090-2026-11-24" title="Permanent link">&para;</a></h2>
+<p>The ESP32-4848S040 as a finished device: an app at power-on, a clock, photos sent from a phone, every app in English or Italian, and a kit with the firmware, the flash and the SD card in one zip. An upload sends only what changed. The Windows package is that of 0.7.1, under the old name.</p>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Five more examples:</strong> the games Frog, Orbit and Sandwich Tower for a 480×480 touch screen, a touch C64 Keyboard that sends the key matrix on a UART, and Forecast, a weather station for the ESP32-4848S040 over WiFi. Each has a README.</li>
+<li><strong>Settings, the WiFi networks of a board kept once for every app.</strong> The Settings example keeps up to five networks in <code>cac_settings.json</code> in the flash; <code>cac_settings.py</code> connects to the best one in range, and a <code>boot.py</code> does it at power-on. Forecast uses it instead of its own network page. A Display page keeps the brightness in the same file.</li>
+<li><strong>FTP Server</strong>, an example for the ESP32-4848S040: the files of the flash and of the SD card for a PC on the same WiFi network, with FileZilla, WinSCP, a file manager or <code>curl</code>. The network comes from the Settings example, the password stays in <code>cac_settings.json</code>.</li>
+<li><strong>Photo Frame</strong>, an example for the ESP32-4848S040: the photos of <code>/sd/photos</code> one after the other in a random order, swiped by hand, with the display off at night (22:00 to 5:30 by default) in Italian time from the network. <code>convert_photos.py</code> makes the photos on the PC, cut to the display and dithered to RGB565.</li>
+<li><strong>Three more games for a 480×480 touch screen:</strong> Block Drop, falling pieces of four blocks that fill rows; Star Guard, a squadron of drones to shoot down before it lands; and Crossword, a new puzzle built on the board each time from a list of words with clues, in English or in Italian, with the language kept in <code>cac_settings.json</code>.</li>
+<li><strong>An app at power-on on the ESP32-4848S040.</strong> The Settings example has a Start page: the app of the menu of the board that starts at power-on instead of the shell, or the shell. <code>tools/esp32_sd.py</code> makes Forecast the one before a choice. It needs the home of the board repository from 24 November 2026.</li>
+<li><strong>Clock</strong>, an analog clock for a 480×480 touch screen: a dark face with the date in English or Italian, dark red with the backlight down at night, the time from the network in Italian time. The Settings example has a language for the apps that speak more than one.</li>
+<li><strong>Photo Frame: photos from a phone.</strong> Add photos, in Options, shows a QR code: a phone on the same WiFi opens a page that fits its photos to the frame in the browser and sends them ready, with a PIN shown on the screen. The page also lists and deletes the photos. Nothing has to be installed on a PC.</li>
+<li><strong>The apps of the ESP32-4848S040 speak English and Italian</strong>, as chosen on the Display page of Settings, English by default: Settings, Forecast, Clock, EIM-01, FTP Server, Photo Frame and the games, and the names in the menu of the board. <code>cac_settings</code> has <code>language()</code>, <code>translator()</code> and <code>translate()</code> for it: an app keeps an <code>IT</code> dict from each English text to its Italian, and the texts of its pages are translated when it starts. Forecast and Crossword no longer keep a language of their own.</li>
+<li><strong>A kit for the ESP32-4848S040</strong>, <code>esp32-4848s040-kit-&lt;tag&gt;.zip</code> among the files of a release: the firmware of the board, the files of its flash and the content of its SD card, with how to install them and a guide for the person who uses the board, in English and Italian. <code>tools/esp32_kit.py</code> makes it from <code>tools/esp32_sd.json</code>.</li>
+<li><strong>Settings opens on a welcome page</strong>: what is set now (the WiFi, the language, the app of power-on), a short help, and the buttons WiFi, Start and Display. It opened on the WiFi networks, which looked like a request to connect.</li>
+</ul>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>A second upload sends only what changed.</strong> A file that the board already has, with the same size and SHA-256, is copied inside the board instead of through the serial link; the IDE says how many were not sent again. A firmware without <code>hashlib</code> gets every file, as before, and so does a board that cannot read one of its files.</li>
+<li><strong>A first upload is faster too.</strong> The small files of an app, up to 8 kB each, are written by one script for every 16 kB instead of one copy each, which was several exchanges with the board for every file. On the ESP32-4848S040 a project with 30 pictures, 37 files, took 15 s where it took 35, and Weather 10 s where it took 18.</li>
+<li><strong>The memory budget counts fonts and pictures as a board holds them</strong>, in files of their own, no longer also as text in <code>ui.py</code>: for a font of 59 kB the status bar showed 139 kB of RAM and 79 kB of flash more, and now shows 60 kB of each.</li>
+<li><strong>A warning when the general code uses the name of a handler.</strong> A function or variable of <strong>(General)</strong> named like a handler, such as <code>button1_clicked</code>, was replaced by the handler without a word, and a handler that called it called itself. The output now says so at Run, at Upload and in the MCP <code>validate</code> tool, with the line.</li>
+<li><strong>An upload puts the fonts and images of the project in files of their own on the board</strong>, next to the app, instead of base64 text in <code>ui.py</code>. After a change to the pages they stay on the board: on the ESP32-4848S040, a project with a font in three sizes and three images took 50 s to upload and 12 s after a change to a text, with 6 kB of 90 kB sent. They also take less RAM: on that board 70 kB of fonts took 103 kB where before they took 196 kB. The warning about the memory of the fonts counts their size, the largest once more while it loads, and 64 kB by which LVGL grows its memory. The simulator, <strong>Export MicroPython Code</strong> and live editing still embed them in <code>ui.py</code>.</li>
+</ul>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Forecast: a swipe left or right changes the place.</strong> It did nothing: a function of the example had the name of the handler generated for the gesture of the page, <code>forecast_gesture</code>, so the handler replaced it and called itself. Found on the ESP32-4848S040 with two places set. A test now checks that no example defines a function twice.</li>
+</ul>
+<h2 id="080-2026-11-20">0.8.0 — 2026-11-20<a class="headerlink" href="#080-2026-11-20" title="Permanent link">&para;</a></h2>
+<p>Renamed from LVGL MPY Studio to Copper and Code Studio. Settings, the configuration folder and projects are kept, and the old commands still work. The Windows package is that of 0.7.1, under the old name.</p>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Renamed from LVGL MPY Studio to Copper and Code Studio</strong>, a visual GUI builder for MicroPython and LVGL. The old name began with the name of somebody else's project. A user has nothing to do: settings and projects are kept, and the old command still works.</li>
+<li><strong>New names for the command, the packages and the settings.</strong> The command is <code>copper-and-code-studio</code> (<code>lvgl-mpy-studio</code> and <code>lvgl-ide</code> still work), the packages are <code>Copper_and_Code_Studio-x86_64.AppImage</code> and <code>Copper_and_Code_Studio-&lt;version&gt;-Setup-win64.exe</code>, and the MCP server calls itself <code>copper-and-code-studio</code>. Settings and the configuration folder are copied once from the old name. The Windows installer upgrades an installation of LVGL MPY Studio.</li>
+<li><strong>The lines the IDE reads back from a board begin with <code>LMS_</code></strong>, as everything else it puts on a board, instead of <code>LVGL_MPY_STUDIO_</code>; so do the environment variables <code>LMS_TOOLCHAIN</code> and <code>LMS_MPREMOTE</code> (the old names are still read) and the include guards of the exported C headers. <a href="https://copper-and-code.github.io/copper-and-code-studio/renamed/">The new name</a> lists every change.</li>
+</ul>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The self-test no longer fails at random at Upload Files.</strong> Its watcher of dialogs took the Upload Files dialog for an unexpected one when the dialog it opens, to choose a folder, had just closed: on a slow computer, as in the CI, the step failed now and then. The self-test of the 0.7.2 package has this fault.</li>
+</ul>
+<h2 id="072-2026-11-18">0.7.2 — 2026-11-18<a class="headerlink" href="#072-2026-11-18" title="Permanent link">&para;</a></h2>
+<p>Board definitions from a file, and fixes found by new automated tests of the user interface: a property of several widgets changed by looking at it, a crash dragging a tab of the Output panel, a simulator crash with a timer in the general code, large projects that did not start, files of the Files panel half written after a failed save, and more. The Windows package is that of 0.7.1.</p>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Videos</strong> of the IDE building and running <code>eim-01</code>, <code>weather</code> and <code>snake</code>, on a new page of the website, and a short one at the top of the README. They are made by <code>tools/showreel</code>, which drives the real IDE offscreen through a storyboard (<code>examples/&lt;name&gt;/showreel.toml</code>) with comic-style balloons; they say they are a scripted replay, sped up.</li>
+<li><strong>A virtual board for the tests</strong> (<code>tests/virtual_board.py</code>): the MicroPython of the runtime behind a pseudo-terminal, with its flash in a folder it cannot leave. The IDE's board code talks to it with the real <code>mpremote</code>: connect, file operations, Upload and Run of an example, Cancel and a cable pulled during a copy. It counts soft resets, and catches the reset that copying files used to cause.</li>
+<li><strong>Four scenarios of the self-test</strong> (now 13 scenarios, 105 steps): the Files panel and its tabs; programs without pages and their terminal (Linux); Project Settings and board profiles; the files of a board with Upload Files and Run File on Board, on a board the self-test keeps in memory, so no real board is touched.</li>
+<li><strong>Random use</strong> (<code>tests/manual/test_random_use.py</code>): random sequences of what a person does in the window, checked after every step, shortened to the fewest steps when a check fails.</li>
+<li><strong>Suites run by hand</strong> (<code>tests/manual</code>, <code>pytest --manual</code>), for checks too long for every push. The first triggers every menu entry and toolbar button in five states of the IDE, answering every dialog with Cancel and with OK, and checks that nothing breaks. See <a href="../testing/">How it is tested</a>, a new page of the documentation.</li>
+<li><strong>More suites run by hand</strong>: every keyboard shortcut pressed with the focus in each place a person has it; the language changed in each state; the window at five sizes and its docks floated, closed and restored; a long session that must not grow; every property of every widget changed through the Properties panel; every example started and touched in the simulator; random events anywhere in the window; the canvas under the mouse (drops, moves at three zooms, every handle, selection); typing in the code editor; what is saved opened again and compared; hard texts (long, quoted, foreign, emoji) in every text property; files and text dropped from outside; programs printing without pause into every console; a large project timed; an agent working through MCP while the window has the project open; the IDE killed while it saves; the IDE used with the keyboard only; <code>tools/mutation_probe.py</code>, which shows where the tests are blind, and tests where it found them; redo after undo for every action; every entry of every context menu (canvas, project tree, Files panel, files of the board, terminals, code editor) in the same five states; every dialog in English and Italian, photographed and checked for size, text cut off, Tab and Escape; pictures of the window and its panels in light and dark theme against the last accepted ones; faults such as a full disk, a read-only folder, the runtime killed or hanging and a board pulled out during an upload. <code>tools/manual_on_x.sh</code> runs them, and the self-test, on a real X display.</li>
+<li>
+<p><strong>Checks of the main window in the CI</strong>, in English and Italian: no shortcut used twice, no menu with two entries on the same underlined letter, no text cut off at 1280×800, no window or large dialog bigger than the screen, and nothing left in English after switching to Italian.</p>
+</li>
+<li>
+<p><strong>Boards from a file.</strong> A board the IDE does not ship is added from a <code>.json</code> board definition, with no change to the IDE: <strong>Import…</strong> and <strong>Export…</strong> in the Board Profile Manager, <code>lvgl-mpy-studio board list|import|export|delete</code>, and the MCP tools <code>import_board</code> and <code>delete_board</code>. A board can name an adapter the IDE has no code for; it then needs what its profile lists. A project whose board was deleted keeps its copy and opens with a notice. See <a href="../boards/#board-definitions-from-a-file">Board definitions from a file</a>.</p>
+</li>
+</ul>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Windows fit the screen.</strong> The main window opened at 1400×900 and the Board Profile Manager at 1050×600 whatever the screen, so on a small laptop their edges and buttons were out of sight; they now open no larger than the screen has room for, as do the Block Manager and Upload Files. The Board Profile Manager shows the whole name and adapter of each board, and puts its buttons on two rows, which in Italian needed more than 800 pixels on one. Found by the new suite of every dialog.</li>
+<li><strong>The Files panel without a folder shows its whole message</strong> when the panel is narrow: it had one line for two, cut in half. Found by the new suite of the looks.</li>
+<li><strong>A property shared by several selected widgets is not changed by looking at it.</strong> With two widgets at different positions selected, the x cell is empty; clicking it opened a field on 0, and leaving the field without typing moved both widgets to 0. A field left as it opened now changes nothing; typing a value still gives it to all. Found by the new suite of every shortcut.</li>
+<li><strong>A screen reader can name every list and field of the window.</strong> The toolbox, the project tree, the files of the PC and of the board, the Properties panel and its order, the Components, the Output, the Errors, the code editor and its lists, and the terminals had no name, so a screen reader said only "list" or "text". They are named, in the language of the IDE. Found by the new keyboard suite.</li>
+<li><strong>A file saved from a tab of the Files panel is never left half written.</strong> Save emptied the file, then wrote it: a full disk, a crash or a power cut in between left the program empty or cut. It is now written to a copy next to it, which then replaces it, keeping its permissions.</li>
+<li><strong>A large project starts in the simulator.</strong> A project of 30 pages and about 2000 widgets did not start: mpy-cross said <code>MemoryError</code> on its 838 KB <code>ui.py</code>, then the simulator ran out of its 2 MB heap. mpy-cross now gets 64 MB, and projects with pages the same 32 MB heap as programs without pages, about the RAM of the STM32H7_CORE. Found by the new suite of a large project.</li>
+<li><strong>A timer or a style created in the general code works in the simulator.</strong> The general code ran before LVGL was initialised there, so <code>lv.timer_create</code> at start-up crashed the simulator, while on a board it works. LVGL is now initialised first, as on a board.</li>
+<li><strong>The Device Console keeps up with a board that prints without pause.</strong> Each few bytes the board printed queued a message for the window, which stopped answering and went on showing old output long after Ctrl-C. The output now reaches the window in bounded pieces; if the board prints faster than the console can show, the oldest is left out and a grey line says how much.</li>
+<li><strong>The terminals take a tenth of the memory.</strong> A full history of 10,000 lines took over 100 MB; equal characters are now shared.</li>
+<li><strong>No more crash when dragging a tab of the Output panel.</strong> Qt 6.11 and 6.12 leave on the screen an old tab bar of a group of docks when a second group is made: at the start the IDE showed "Output | Errors" twice, once over the Output panel, and dragging a tab of that old bar crashed the IDE. The old bar is now hidden. Found by the monkey suite, run for hours by <code>tools/monkey_night.sh</code>.</li>
+<li><strong>Names MicroPython cannot take are refused.</strong> A widget or a page could get a name of hundreds of letters; MicroPython refuses names over 255 characters, so the project no longer compiled. Names of widgets and pages are now limited to 200 characters, with a message. Found by the new suite of hard texts.</li>
+<li><strong>A thin widget keeps its size when moved or pulled sideways.</strong> A widget under 8 pixels, such as a line 5 pixels high, is drawn 8 pixels high so that the mouse can grab it; moving it with the mouse wrote those 8 pixels into the project, and so did a handle pulled sideways. Found by the new suite of the canvas.</li>
+<li><strong>Add Page no longer makes a page with the name of another.</strong> It named the new page after the number of pages, so after a deletion it could make a second <code>page3</code>, and the project could no longer be validated or started. It now takes the first free name. Found by the new monkey suite.</li>
+<li><strong>Stop no longer prints a traceback in the Output.</strong> Stopping the simulator interrupts the app as Ctrl-C does on a board, and its <code>KeyboardInterrupt</code> showed as a Python error each time. It is now left out; what the app printed is kept. A program without pages still shows it in its terminal, as a board does.</li>
+<li><strong>Opening a project no longer keeps the pages of the last one in memory.</strong> Their designers were taken out of the tabs but not deleted, with their scenes and items: about 1.7 MB for each project opened in a session. Found by the new soak suite.</li>
+<li><strong>Save, Cancel, Close and the other standard buttons are in Italian</strong> when the IDE is: Qt's own translation, which PySide carries, was not loaded. Found by the new check of the dialogs in Italian.</li>
+<li>
+<p><strong>Changing the language keeps what the IDE wrote since.</strong> A label the IDE changes, such as the folder of the Files panel, went back to the text it had at the first change of language: open a folder, switch to Italian, open another, switch back, and the panel named the first. The tooltips of the resolution menu and of the Ctrl-C and Ctrl-D buttons of the Device Console stayed in English. Found by a new check of the visible texts.</p>
+</li>
+<li>
+<p><code>eim-01</code> and <code>eim-01-480</code> asked for font sizes their boards do not have (193 and 194 labels), so the Output panel filled with warnings at each Start. They now ask for the size that was drawn anyway, so they look the same; a test checks that no example has such warnings. The visual baselines of <code>eim-01</code> were still those before the em dash fix of 0.7.1, and are updated.</p>
+</li>
+<li><strong>Files copied to the board no longer restart it.</strong> Uploading files, or saving a file of the board, went through <code>mpremote fs cp</code> without <code>resume</code>, so the board was soft-reset before each file and an app running there stopped while the IDE still showed it as active. Large files also had a fixed 30 s limit: the limit now grows with the size, and Cancel stops the copy.</li>
+<li><strong>A file of the board is closed only when the board has it.</strong> Saving a <code>[board]</code> tab writes it in the background; closing the tab or the window right after Save could lose the changes. The tab and the window now close when the write is done, and stay open with the changes if it fails. What is typed while the file is being written stays marked as unsaved.</li>
+<li><strong>The Properties panel shows only what is selected on the page in front.</strong> It kept showing, and editing, a widget that was not selected: after File → New or Open, when a project with a widget of the same name was opened; after the widget was cut or deleted and brought back by Undo; and on another page, where the widget was not. Found by the new random use suite.</li>
+<li><strong>Run → Stop stops a program without pages while the target is a board.</strong> The program runs in the simulator whatever the target, but Stop was disabled and would have stopped the board: the program could not be stopped. Found by the suite of every action, on the virtual board.</li>
+<li><strong>The console of the board opens after Device → Connect.</strong> It stayed “Console not available” until another operation on the board ended. Found by the new board scenario of the self-test.</li>
+<li><strong>Device → Run File on Board…</strong> failed at once when chosen from the menu, without asking which file: the menu passed its checked state where the file was expected. Found by the new suite of every action.</li>
+<li><strong>Run on the Board uploads a program, not whatever folder it is in.</strong> For <code>~/test.py</code> it walked the whole home folder on the window's thread and queued every file for the board. A folder with more than 2000 files or 64 MB is now refused at once, as the simulator already did by size; hidden folders, caches and version control are not walked. A path with a space or a parenthesis, such as <code>my project/main.py</code>, now runs on the board instead of being typed at its prompt as Python.</li>
+<li><strong>Open tabs follow a rename in the Files panel.</strong> After renaming a file, or a folder above it, Save wrote the old file again next to the new one. Deleting closes the tabs of the deleted files that have nothing unsaved. A rename or a new file that the system refuses shows why, instead of an error in the log.</li>
+<li><strong>A folder under a hidden one shows its files.</strong> Open Folder, or Run Program, in <code>~/.config/x</code> or <code>~/.local/share/x</code> showed the whole filesystem, and New, Rename and Delete acted there.</li>
+<li><strong><code>machine.reset()</code> in a program keeps its flash, as on a board.</strong> The simulator started the program again by copying its folder over the flash, so a file the program had written was put back as shipped.</li>
+<li><strong>Text from a program is not broken in the terminal.</strong> A character of more than one byte cut between two reads of the simulator's output showed as two <code>�</code>.</li>
+<li><strong>A board whose files cannot be read is not asked again and again.</strong> If listing the board failed, or the board had no files, the Files panel asked again after each answer, without end, stopping the console every time. It now asks once per connection; Refresh asks again.</li>
+</ul>
+<h2 id="071-2026-11-15">0.7.1 — 2026-11-15<a class="headerlink" href="#071-2026-11-15" title="Permanent link">&para;</a></h2>
+<p>Fixes to the examples and to the C export, the System Monitor example, and documentation for the PC, Chromebooks and the IDE in the browser. The release also carries the two files the IDE in the browser downloads.</p>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>System Monitor</strong> (<code>examples/sysmon</code>), the seventh demo of the website: CPU, memory and disk from <code>/proc</code>, a chart, and the busiest processes from <code>ps</code> through <code>os.system</code>; on a board or in the browser it shows what MicroPython knows there. Its gallery entry carries a prompt for an agent, written afterwards and marked as such.</li>
+<li><strong>Documentation:</strong> <a href="../pc-programs/">files, commands and the network on the PC</a>, what MicroPython can do in the simulator and the executables; <a href="../chromebook/">running on a Chromebook</a>; the IDE in the browser, work in progress, in the README and on the website; <a href="https://github.com/Copper-And-Code/lvgl-mpy-studio/blob/main/docs/packaging.md">the files for the IDE in the browser</a> in a release.</li>
+</ul>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Python 3.12 or later is required to run from the sources: with Python 3.11, PySide6 6.12.0 crashed in the self-test. The documentation states that the AppImage needs glibc 2.38 or later, that is Ubuntu 24.04, Debian 13, Fedora 39, Linux Mint 22 or newer.</li>
+</ul>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The examples <code>eim-01</code>, <code>eim-01-480</code> and <code>weather</code> start in the simulator: they carried the board as run target from the session that uploaded them, so Start asked for a serial port, in the browser IDE too. Three labels of <code>eim-01</code> showed an empty box in place of an em dash, which the built-in font does not have. A test checks both for every example.</li>
+<li>The C export builds with GCC of Ubuntu 26.04: its Makefile, and the script of the Windows C library, compiled the LVGL sources with <code>-Werror</code>, and that GCC warns about <code>lv_sprintf_builtin.c</code>. <code>-Werror</code> now applies to the generated code only.</li>
+</ul>
+<h2 id="070-2026-11-14">0.7.0 — 2026-11-14<a class="headerlink" href="#070-2026-11-14" title="Permanent link">&para;</a></h2>
+<p>The Files panel, programs without pages in the simulator, in the browser and on the board, and contract 1 of the boards' display driver.</p>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>Files panel and file tabs</strong>, as in Thonny: the folder of a program next to the project tree, and its files in tabs of their own with the editor of the Code tab (completion of <code>lv.</code>, syntax check with mpy-cross while typing). Ctrl+S saves the current file; a file changed on disk is reloaded, or the tab asks; Run Program and Run in the Browser save the folder's files first; new, rename and move to the trash from the panel. The panel also shows the connected board, as Thonny does: its files open in tabs marked <code>[board]</code> and are saved back with the safe write of Upload Files; download, upload, new folder, rename, delete (never <code>/</code>, <code>/flash</code>, <code>/sd</code>) and run on the board from the menu. <strong>Run → Run on the Board…</strong>, also in the panel's menu of a <code>.py</code> file, uploads the program's folder and runs the file there in one step, as Run Program does in the simulator. While the panel reads the board, an operation asked by the user waits for it instead of being refused. The window layout of earlier versions is reset once, to place the panel.</p>
+</li>
+<li>
+<p><strong>Programs without pages in the browser.</strong> The site has a sixth demo, the shell of <code>examples/shell</code> with its editors, running in WebAssembly as an STM32H7_CORE at 1024×600: the keyboard of the page is its serial port and its files live in the browser's memory. <code>build_program_web</code> builds such a page; the site builder knows the demo kind <code>program</code>. No change to the WebAssembly runtime: the program gets through <code>sys.modules</code> a <code>sys</code>, <code>time</code>, <code>select</code>, <code>micropython</code> and <code>machine</code> that wait by serving LVGL and letting the browser run, and <code>print</code> reaches <code>os.dupterm</code>. In the browser LVGL runs only while the program waits, and native code is not available: <code>ansiterm.py</code> draws with <code>framebuf</code> there, identical byte for byte to its viper functions, which it still uses on boards.</p>
+</li>
+<li>
+<p><strong>Device → Upload Files…</strong> copies files or folders of the PC to a folder of the board, outside any project, binaries included: each file is written under a temporary name and renamed, nothing else on the board changes, the space is checked first, and Python files can become bytecode. <strong>Device → Run File on Board…</strong> starts a file of the board from its prompt, so that it reads its keys from the Device Console.</p>
+</li>
+<li>
+<p><strong>Programs without pages in the simulator</strong> (Linux). <strong>Run → Run Program…</strong> runs a MicroPython file and its folder as a board would: a flash of its own that keeps the files the program writes, <code>/</code> limited to that flash, a terminal under the screen as the serial port, LVGL served in the background while the program waits for a key, <code>os.dupterm</code>, <code>os.uname()</code> and <code>machine.reset()</code>, and a REPL when the program ends. The Linux-like shell of <code>mpy-lvgl-boards</code>, with its two editors, runs this way. Projects with pages start as before.</p>
+</li>
+</ul>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The display driver of programs follows contract 1 of the boards</strong> (firmware v0.1.7 of mpy-lvgl-boards). It has <code>CONTRACT</code>, <code>running()</code>, <code>backlight()</code> and <code>PERIOD_MS</code>. A Ctrl-C reaches the program and the screen goes on, in the simulator and in the browser. Before, the driver had a "stopped by Ctrl-C" path that stopped the screen. <code>_task</code>, <code>_timer</code> and <code>_arm()</code> stay for one version. <code>examples/shell</code> has the fixes of the same work: a Ctrl-C after a command has ended no longer leaves the shell, and one during a long <code>cat</code> no longer turns off the terminal on the display.</li>
+<li><strong>An upload asks first when a folder would hide a module.</strong> MicroPython's <code>import shell</code> finds a folder <code>shell/</code> before <code>shell.py</code>. Upload Files, Run on the Board and the Files panel now name the folder and the module, and wait for a yes. This happened with the shell on an ESP32-S3.</li>
+<li><strong>A new project is for the STM32H7_CORE V1.3, 1024×600</strong>, and runs in the simulator, unless other defaults were saved with <strong>Use as default for new projects</strong>. It was 800×480 without a board. Programs without pages always run as that board.</li>
+<li><strong>The screen of the simulator grows only by whole multiples</strong> (×1, ×2…) and shrinks smoothly: at 1.4 times some rows of pixels were doubled and others not, and small bitmap fonts were hard to read.</li>
+<li><strong>The Device Console is a terminal.</strong> Every key goes to the board as it is typed, as in PuTTY or picocom: arrows, Tab, Home and End, the Ctrl keys, the history of the prompt. It shows the colours and the cursor movements of ANSI sequences, so a full-screen program on the board, such as an editor, works in it. It follows the board whenever it is connected and the IDE is not using it, not only while an app runs. Copy and paste are on Ctrl+Shift+C and Ctrl+Shift+V, because Ctrl+C goes to the board; Ctrl-C and Ctrl-D also have buttons. The IDE's own messages are grey.</li>
+<li>The console opens the serial port itself, as mpremote opens it, instead of running <code>mpremote repl</code>. On Windows <code>mpremote repl</code> reads the keyboard of a console window that the IDE does not have, so nothing typed could have reached the board.</li>
+</ul>
+<h2 id="061-2026-11-12">0.6.1 — 2026-11-12<a class="headerlink" href="#061-2026-11-12" title="Permanent link">&para;</a></h2>
+<p>The first release with packages: an AppImage for Linux and a portable package for Windows.</p>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Project website</strong> with the English documentation and five demos that run in the browser: Fifteen, Weather, Breakout, Simon and EIM-01.</li>
+<li><strong>One engine, four places it runs</strong>, in <code>docs/stack.md</code>: the board, the simulator, the executables and the browser version run the same compiled MicroPython and LVGL, so upstream fixes reach all of them.</li>
+<li><strong><code>docs/packaging.md</code></strong>: how to build the packages, in which order, and what to check before handing one out.</li>
+</ul>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The self-test accepts a relative <code>--output</code> folder: the projects are saved through the file dialog, which read a relative path from its own folder.</li>
+<li>The page of a game exported for the browser declares English as its language.</li>
+<li>The recorded MCP session is checked again against its own result, <code>examples/weather/mcp-result.json</code>. The Weather example had been reworked for the website, with icons and a new layout, and no longer matched; the pages now say which version is which.</li>
+<li>The tests import <code>tools/build_site.py</code> also when started as <code>pytest</code>, as continuous integration does.</li>
+</ul>
+<h2 id="060-2026-11-12">0.6.0 — 2026-11-12<a class="headerlink" href="#060-2026-11-12" title="Permanent link">&para;</a></h2>
+<h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hardware blocks.</strong> Two new components under <strong>Hardware</strong> in the toolbox: <strong>Digital Output</strong> (a pin on or off: LED, relay) and <strong>Digital Input</strong> (a pin that is read, with debounce and the events PRESSED, RELEASED and CHANGED). The pin is typed as a number or as a name such as <code>PA5</code>. They work in the simulator, where the output writes its changes in the Output panel and the input is set from code with <code>simulate()</code>. Both were tried on the STM32H7_CORE board, with its two LEDs and its two keys.</li>
+<li><strong>Blocks from other people.</strong> <strong>Settings → Manage Blocks…</strong> lists the blocks with their origin, author and licence, adds one from a folder, removes it, reloads them and opens the blocks folder; the toolbox follows at once. A project keeps a copy of such blocks, so it opens on a computer that lacks them; a project that uses blocks is saved as version 4, which earlier IDEs refuse instead of misreading. The module a block provides for the simulator runs on the PC, like the code of a project: use blocks from people you trust.</li>
+<li><strong>Pages for whoever evaluates the project</strong>: the stack from the display controller to the agent, how the project was built and by whom, what is verified and how, and a case study. The README is now a front page; its reference material moved to <code>docs/development.md</code>.</li>
+<li><strong><code>examples/eim-01</code></strong>: an industrial monitor of 5 pages and 256 widgets with simulated data, built by an AI agent through the MCP server, with a 480×480 version and visual tests.</li>
+<li><strong>Help → Online Documentation</strong> (F1) opens the pages of the project, <code>https://copper-and-code.github.io/lvgl-mpy-studio/</code>; the address is also in the About window. The English documentation and five playable browser demos are published on GitHub Pages.</li>
+<li><strong>Writing a block.</strong> <code>docs/blocks.md</code> builds one step by step, and <code>examples/blocks/blinker</code> is the finished example, ready to install.</li>
+<li>MCP: <code>list_blocks</code> describes the blocks with their properties, methods and events; <code>project_info</code> says which blocks the project uses.</li>
+<li>The self-test has a ninth scenario for the blocks, and now fails a step when the IDE raises an error that it would otherwise only print.</li>
+</ul>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The launcher of single-file executables no longer carries the old name: its modules are <code>lms_boot</code> and <code>lms_licenses</code>, its marker is <code>LMSAPP01</code>, and the Windows runtimes describe themselves as LVGL MPY Studio. Games already built keep working, because each carries its own launcher.</li>
+<li><strong>Blocks, first step</strong> (see <code>docs/plugins-plan.md</code>). The Buzzer is no longer written inside the IDE: it is a block, a folder with a description and its MicroPython modules, read by the new <code>core/blocks.py</code>. Nothing changes for projects and for the generated files, which are the same byte for byte. Blocks copied into the <code>blocks</code> folder of the settings are read and checked, but not offered yet.</li>
+</ul>
+<h2 id="051-2026-11-12">0.5.1 — 2026-11-12<a class="headerlink" href="#051-2026-11-12" title="Permanent link">&para;</a></h2>
+<h3 id="added_10">Added<a class="headerlink" href="#added_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Self-test.</strong> <code>lvgl-mpy-studio selftest</code> uses the IDE as a person would — toolbox, page, Properties panel, code editor, Save As, simulator and touch — and writes a report with <code>PASSED</code> or <code>FAILED</code> for each step, with pictures of what failed. <code>--show</code> shows the IDE at work. Eight scenarios: the full tour, save and open again, pages, resolution, pictures and fonts, Python modules, Timer and Buzzer, and errors.</li>
+<li><strong>Print Sources.</strong> <strong>File → Print Sources…</strong> (Ctrl+P) prints the source open in the editor or all the sources of the project, with line numbers, the colours of the editor, wrapped long lines, and a header and footer on each page. It has a preview, and a PDF comes from the system print dialog.</li>
+</ul>
+<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Upload progress.</strong> Sending an application to a board opens a small window with a bar that follows the bytes sent, the file being written, the time elapsed and an estimate of the time left, and a Cancel button. On boards reached through mpremote the bar moves inside a file by estimate, from the speed of the last upload to that board. It appears when the upload lasts more than a moment. Until now the only sign was a file count in the status bar, which stood still for most of a long upload.</li>
+<li>Changing the resolution, or the board of the project, fits the page to the window again, as <strong>View → Fit to Window</strong> does. Each page is fitted when it is shown; other changes keep the zoom.</li>
+</ul>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A widget chosen with a double click in the toolbox was placed twice in a project with several pages: once where you clicked, and again at the first click on another page. Found by the self-test.</li>
+<li>On Windows, started from <code>LVGL_MPY_STUDIO.exe</code>, a console window flashed four times at almost every operation: the IDE compiles four files with <code>mpy-cross</code> and each run opened its own window. The compiler, the C toolchain and <code>mpremote</code> are now started without a window. It had been so since the first Windows package.</li>
+<li>On Windows, closing the IDE or ending a command while the RAM measurement or a page preview was running left a simulator process alive for some seconds and printed an error, because its temporary folder could not be removed. Such processes are now stopped first. Found by running the self-test on Windows 11.</li>
+<li>The warning about fonts and free RAM appeared by mistake from the second upload on: the memory was read while the previous application was still running. It is now read after the reset, with the display driver loaded.</li>
+<li>When the application did not start after an upload, the warnings found before were lost; they are now shown with the error, in the IDE, on the command line and through MCP.</li>
+<li>The portable Windows package did not start on Windows: it carried a copy of ICU 72 next to Qt, which hid the <code>icuuc.dll</code> of the system and lacks the functions Qt asks for. The package no longer includes ICU; the package of 0.6.0 starts on a real Windows. Wine did not show the fault, because it starts a program even when imported functions are missing.</li>
+<li>The Windows packages had no icon: the program file, the taskbar and the windows showed a generic one. The windows have the icon on Linux too.</li>
+</ul>
+<h2 id="050-not-released">0.5.0 — not released<a class="headerlink" href="#050-not-released" title="Permanent link">&para;</a></h2>
+<h3 id="added_11">Added<a class="headerlink" href="#added_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Images.</strong> A picture chosen for an Image widget is converted to PNG, made no larger than the screen and stored inside the project file. It is drawn in the simulator, on boards, in executables, in the browser version and in the C export. MCP tools <code>add_image</code> and <code>remove_image</code>; <code>project_info</code> lists the images. Pictures that cost much memory, and image widgets whose picture is missing, are reported as warnings. Until now a chosen file path was written into the generated code and never drawn, and a project with assets could not be uploaded to a board.</li>
+<li><strong>Fonts.</strong> A TrueType or OpenType file chosen for the <code>font</code> property is stored in the project and converted to LVGL's format for each size in use, by a converter written for the IDE on top of Qt: no Node.js or other tool is needed. Compared with LVGL's built-in Montserrat, made by the official converter from the same file, the metrics are the same and fewer than two pixels in a thousand differ, by one level of sixteen. Kerning is converted too, with the same values wherever the built-in font has it. On upload a warning says when the fonts would take more than half the free RAM of the board. MCP tools <code>add_font</code> and <code>remove_font</code>. The C export includes them too, loaded from memory, which needs <code>LV_USE_FS_MEMFS</code>.</li>
+<li><strong>From a prompt to an app.</strong> <code>examples/weather</code> is a weather station built by an AI agent through the MCP server, with the recorded session of its 24 tool calls; <code>docs/mcp-demo.md</code> describes it and a test replays it.</li>
+<li>MCP: <code>list_widget_types</code> takes <code>names_only</code> and <code>types</code> and returns the default values; <code>list_boards</code> returns the font sizes of each board.</li>
+<li>A font size the target lacks and characters outside the built-in font are reported as warnings, by the MCP tools and when generating.</li>
+</ul>
+<h3 id="changed_7">Changed<a class="headerlink" href="#changed_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Shorter names on the board and in generated files.</strong> Applications are installed under <code>/lms_apps</code> instead of <code>/lvgl_ide_apps</code>; the generated modules are <code>lms_buzzer</code> and <code>lms_probe</code>; the web page loads <code>lms_web.js</code>; the markers in exported C are <code>lms:new-handlers</code>. An autostart installed by 0.4 is still recognised, and C files exported by 0.4 keep working with their markers. Applications already on a board under the old folder are left there: remove the folder by hand. Module names starting with <code>lms_</code> are reserved.</li>
+<li>The ESP32-4848S040 and Waveshare RP2350 profiles list the Montserrat sizes read from the real boards: 14, 16, 24, 32 and 40.</li>
+<li>A new project is named “Untitled”.</li>
+<li>MCP answers are compact JSON instead of indented: an agent reads about half the characters.</li>
+<li><strong>The product is now LVGL MPY Studio.</strong> The command is <code>lvgl-mpy-studio</code> (<code>lvgl-ide</code> still works), the Python package is <code>lvgl_mpy_studio</code>, and the packages are named <code>LVGL_MPY_STUDIO-…</code>. Settings and the <code>~/.config/lvgl-ide</code> folder of earlier versions are copied on first start.</li>
+<li>English is the language of the code: interface texts, comments, messages, examples and documents. The Italian interface is unchanged and the Italian documents remain next to the new English manual and web publishing guide.</li>
+<li>Three English interface texts changed: the F5 action is <strong>Start</strong>, the toolbar is <strong>Run toolbar</strong> and a custom board profile is <strong>Custom profile</strong>.</li>
+<li>The examples are <code>examples/&lt;game&gt;/project.json</code>, with English names and comments; <code>tris</code> is now <code>tictactoe</code>.</li>
+<li>The IDE, the command line and the MCP server start in English. Italian is still available under <strong>Settings → Language</strong> and with <code>--language it</code>.</li>
+<li>Deleting a container deletes the widgets inside it. Copy, cut and duplicate take them too, and they keep their place inside the copy.</li>
+<li><code>lvgl-mpy-studio build</code> writes to <code>dist/</code> next to the project, as the IDE does, when <code>--output</code> is not given.</li>
+<li>App packages no longer contain <code>project.json</code>.</li>
+<li>A handler set on a page without an event is <code>SCREEN_LOADED</code>. An event the object does not have is refused.</li>
+<li>The MCP tool <code>remove_widget</code> returns the names of everything it removed.</li>
+<li>The IDE package is 4.7 MB smaller: it ships only the names the code editor completes instead of the whole binding API.</li>
+<li>The Simulator panel no longer has an unused path for running the C build.</li>
+</ul>
+<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Choosing a picture that is still above 512 kB once converted to PNG raised an error inside the undo step instead of showing a message.</li>
+<li>The free space of an STM32H7 board was reported as zero: it was read from the root instead of the filesystem apps are written to.</li>
+<li>Text in sizes 32 and 40 was drawn at 24 in the simulator and on boards, although the runtime has those fonts. The sizes now come from the target: a board profile can list them in <code>fonts</code>, the upload reads them from the board, and a project without a board uses the five sizes of the simulator. The STM32H7_CORE profile lists the five its firmware has.</li>
+<li>The order of the widget declarations in the exported <code>ui.c</code> changed from one export to the next.</li>
+<li>Deleting a container left its children on the page at the wrong position.</li>
+<li>Widgets inside a container were checked against the screen with coordinates relative to the container, so <code>outOfBounds</code> and the "outside the screen" notice were wrong for them.</li>
+<li>The simulator always started from the first page, while boards started from the initial page of the project.</li>
+<li><code>simulate</code> and visual scenarios could not read a widget the project code never names (<code>ui.&lt;name&gt;</code> raised <code>AttributeError</code>).</li>
+<li>About eighty error messages reached agents and the command line in Italian whatever the language.</li>
+<li>An unexpected error could end the MCP server.</li>
+<li>After an unexpected error during an upload, every later upload answered <code>device.session.busy</code>.</li>
+<li>A traceback of the app on the board containing words such as "resource" or "not found" was reported as a busy or missing serial port.</li>
+<li>A board profile without minimum firmware versions raised an error when the board answered.</li>
+<li>A broken custom board profile file stopped the IDE from starting.</li>
+<li>A simulated wait could block for a very long time when the app stopped answering.</li>
+<li>Uploads over UART are about 4.5 times faster: measured on the STM32H7 board, 100 kB take 22 s.</li>
+</ul>
+<h2 id="040-2026-11-10">0.4.0 — 2026-11-10<a class="headerlink" href="#040-2026-11-10" title="Permanent link">&para;</a></h2>
+<h3 id="added_12">Added<a class="headerlink" href="#added_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Python modules.</strong> A project can hold its own <code>.py</code> modules, which handlers, the general code and other modules import by name (<code>import utils</code>).</li>
+<li>The project tree has a <strong>Python Modules</strong> node. Its context menu offers New, Open, Rename and Delete, and a double click opens a module.</li>
+<li>Modules are edited in the existing code editor, with undo and redo, highlighting, completion and syntax checks.</li>
+<li>Module names cannot be paths, MicroPython modules, files the IDE generates or handler names.</li>
+<li>A module created in the editor starts with <code>import lvgl as lv</code> and <code>import ui</code>, and a hint explains why they are needed.</li>
+<li><strong>What do you want to do?</strong> lists each module like a component: import it, call its public functions, classes and upper-case constants. The open module shows its own functions.</li>
+<li><strong>Modules in every pipeline.</strong> Modules are included in the simulator, the upload to boards (as bytecode, with precompilation) and the MicroPython export for a board. They are also included in Debug and Release folder builds, in the single-file executables for Linux and Windows, and in the browser version.</li>
+<li>The generated folder has a <code>manifest.json</code> with the ordered list of modules. Every build takes its modules from it, and stops with a clear error if it is missing or inconsistent.</li>
+<li>A module that was removed or renamed is deleted from the generated folder, together with its bytecode.</li>
+<li>The C export warns that Python modules are not part of it.</li>
+<li><strong>MCP tools for modules.</strong> The new tools are <code>list_modules</code>, <code>create_module</code>, <code>rename_module</code> and <code>delete_module</code>; <code>get_code</code> and <code>patch_code</code> take <code>module</code> as an alternative to <code>handler</code>. <code>project_info</code> lists the modules. Existing tools keep their arguments and answers.</li>
+<li><strong>Project revisions.</strong></li>
+<li><code>project_info</code>, <code>get_code</code> and <code>list_modules</code> return a SHA-256 revision of the project file.</li>
+<li>Every MCP tool that writes the project accepts <code>expected_revision</code> and returns the revision it wrote. A file changed in the meantime is reported as a structured <code>revision_conflict</code> error, and nothing is written.</li>
+<li><strong>Changes made outside the IDE.</strong></li>
+<li>Before saving, the IDE checks that the file on disk is still the one it opened or last saved, for example when an MCP agent or the command line wrote it meanwhile. If the file changed, the IDE asks whether to reload it, save a copy, overwrite it or cancel; Cancel is the default. A deleted file can be recreated or saved elsewhere.</li>
+<li><strong>Save As</strong> asks before replacing another file.</li>
+<li><strong>Single-file executable for Windows.</strong> <strong>Run → Build Single-File Executable…</strong> now works on Windows too. The <code>--for windows</code> and <code>--for linux</code> options build for the other system. A Linux game built on Windows comes as a <code>.tar.gz</code>, to keep its execute permission.</li>
+<li><strong>Games in the browser.</strong> <strong>Run → Open in Browser</strong>, <code>lvgl-mpy-studio build --web</code> and <code>lvgl-mpy-studio web</code> build a folder with the page, a WebAssembly runtime of MicroPython and LVGL, and the compiled game, ready for a static host. The folder includes an <code>.htaccess</code> for Apache and LiteSpeed hosts. The runtime is built by <code>runtime/build_web.sh</code>. A publishing guide is available in Italian.</li>
+<li><strong>Italian user manual,</strong> <code>docs/manual.it.md</code>.</li>
+<li><strong>Project schema 3</strong> for projects with modules. Projects without modules are still written as schema 2, byte for byte.</li>
+</ul>
+<h3 id="changed_8">Changed<a class="headerlink" href="#changed_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Errors in modules.</strong></li>
+<li>A syntax error names the module and its line, and is never reported on the handler that imports the module.</li>
+<li>In a runtime traceback, the line where the error happened comes first in the Errors panel. The handler that led there is marked "called from here".</li>
+<li>Double-clicking a row opens the module or handler at that line and highlights it.</li>
+<li><strong>Confirmations before risky module changes.</strong> Renaming or deleting a module that code still imports asks first, with a warning that the old imports will stop with <code>ImportError</code>. Imports are never rewritten.</li>
+<li><strong>Read-only code while running.</strong> While the simulator runs, a bar above the code editor explains why the code is read-only and offers <strong>Stop and Edit</strong>.</li>
+<li><strong>Resolution sizes.</strong></li>
+<li>The resolution menu lists the common sizes 240×240, 480×480, 1024×600 and 1024×1024, even when a board has the same size.</li>
+<li>Project settings list the common sizes and those of the known boards.</li>
+</ul>
+<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Runtime errors in the simulator did not appear in the Errors panel. The simulator prints tracebacks on standard output, while the IDE read only standard error. This also affected handler errors in 0.3.</li>
+<li><strong>Custom…</strong> in the resolution menu raised an error and did nothing.</li>
+<li>The <strong>Change Port</strong>, <strong>Manage Board Profiles</strong>, <strong>Use as Default</strong> and <strong>Remove Default</strong> entries of the destination menu did nothing.</li>
+<li>Boards whose firmware starts a MicroPython shell that needs a second Ctrl+C, such as some ESP32-4848S040 builds, failed every operation with <code>could not enter raw repl</code>. The IDE now sends repeated Ctrl+C when it connects, and retries once after that error.</li>
+</ul>
+<h3 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Modules.</strong></li>
+<li>Renaming or deleting a module does not update the code that imports it; the IDE warns and lists those places.</li>
+<li>Modules created through MCP start empty, without the imports the editor adds.</li>
+<li>The C export does not include Python modules.</li>
+<li>Projects with modules (schema 3) cannot be opened by 0.3, which refuses them clearly.</li>
+<li><strong>External changes.</strong></li>
+<li>There is no file watcher: the IDE notices a change only when it saves.</li>
+<li>The revision check is not a lock: a program writing at the very moment of the save can still be overwritten. The same applies to <code>expected_revision</code> over MCP.</li>
+<li><strong>Simulator.</strong> The code is read-only while the simulator runs.</li>
+<li><strong>Browser version.</strong> It has been checked in Chromium only.</li>
+<li><strong>Documentation.</strong> The user manual and the web publishing guide are available in Italian only.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

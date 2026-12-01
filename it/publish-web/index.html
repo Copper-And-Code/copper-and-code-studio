@@ -1,0 +1,1600 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Un costruttore visuale di interfacce grafiche per MicroPython e LVGL, prima LVGL MPY Studio">
+      
+      
+      
+        <link rel="canonical" href="https://copper-and-code.github.io/copper-and-code-studio/it/publish-web/">
+      
+      
+        <link rel="prev" href="../boards/">
+      
+      
+        <link rel="next" href="../ha-panel/">
+      
+      
+        
+          <link rel="alternate" href="../../publish-web/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Pubblicare sul web - Copper and Code Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pubblicare-i-giochi-sul-web" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="Copper and Code Studio" class="md-header__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Copper and Code Studio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pubblicare sul web
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../publish-web/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Condividi" aria-label="Condividi" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Copper and Code Studio" class="md-nav__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    Copper and Code Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guida
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guida
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuale utente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chromebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Su un Chromebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pc-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File, comandi e rete sul PC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pubblicare sul web
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pubblicare sul web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-creare-la-versione-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Creare la versione web
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizzare-uno-o-piu-giochi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organizzare uno o più giochi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-caricare-i-file-su-hostinger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Caricare i file su Hostinger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Caricare i file su Hostinger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#con-il-file-manager-il-modo-piu-semplice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con il File Manager, il modo più semplice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-ftp-comodo-se-aggiorni-spesso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con FTP, comodo se aggiorni spesso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prova
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-una-pagina-con-lelenco-dei-giochi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Una pagina con l'elenco dei giochi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-se-il-gioco-non-parte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Se il gioco non parte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-altri-hosting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Altri hosting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-un-gioco-dentro-una-tua-pagina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Un gioco dentro una tua pagina
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pannello per Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estendere
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estendere
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scrivere un blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Da un prompt a un'app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiungere una demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code-studio-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IDE nel browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il progetto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il progetto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-was-built/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è stato costruito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renamed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il nuovo nome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosa è verificato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è testato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-eim-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caso di studio EIM-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-creare-la-versione-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Creare la versione web
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizzare-uno-o-piu-giochi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organizzare uno o più giochi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-caricare-i-file-su-hostinger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Caricare i file su Hostinger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Caricare i file su Hostinger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#con-il-file-manager-il-modo-piu-semplice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con il File Manager, il modo più semplice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-ftp-comodo-se-aggiorni-spesso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con FTP, comodo se aggiorni spesso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prova
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-una-pagina-con-lelenco-dei-giochi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Una pagina con l'elenco dei giochi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-se-il-gioco-non-parte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Se il gioco non parte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-altri-hosting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Altri hosting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-un-gioco-dentro-una-tua-pagina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Un gioco dentro una tua pagina
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pubblicare-i-giochi-sul-web">Pubblicare i giochi sul web<a class="headerlink" href="#pubblicare-i-giochi-sul-web" title="Permanent link">&para;</a></h1>
+<p><a href="https://copper-and-code.github.io/copper-and-code-studio/publish-web/">English</a></p>
+<p>Questa guida spiega come mettere online uno o più giochi creati con Copper and Code Studio, in modo che chiunque possa giocarli dal browser con un link, anche da telefono. L'esempio usa <strong>Hostinger</strong>, ma i passi valgono per qualsiasi hosting web: si tratta solo di copiare file.</p>
+<p>Non serve un server particolare né un database: la versione web di un gioco è una cartella di file statici.</p>
+<h2 id="1-creare-la-versione-web">1. Creare la versione web<a class="headerlink" href="#1-creare-la-versione-web" title="Permanent link">&para;</a></h2>
+<p>Per ogni gioco:</p>
+<ol>
+<li>Apri il progetto nell'IDE.</li>
+<li>Scegli <strong>Esegui → Apri nel browser</strong>. L'IDE crea la cartella <code>dist/&lt;gioco&gt;-web/</code> accanto al progetto e la apre nel browser: provala lì prima di pubblicarla.</li>
+</ol>
+<p>In alternativa, da terminale:</p>
+<div class="highlight"><pre><span></span><code>copper-and-code-studio<span class="w"> </span>build<span class="w"> </span>project.json<span class="w"> </span>--web
+</code></pre></div>
+<p>La cartella contiene:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>la pagina del gioco</td>
+</tr>
+<tr>
+<td><code>lms_web.js</code></td>
+<td>avvia il gioco e suona il Buzzer</td>
+</tr>
+<tr>
+<td><code>micropython.mjs</code>, <code>micropython.wasm</code></td>
+<td>MicroPython e LVGL compilati per il browser, circa 6 MB, uguali per tutti i giochi</td>
+</tr>
+<tr>
+<td><code>game/</code></td>
+<td>il gioco compilato</td>
+</tr>
+<tr>
+<td><code>licenses/</code></td>
+<td>gli avvisi di licenza dei componenti inclusi</td>
+</tr>
+<tr>
+<td><code>.htaccess</code></td>
+<td>dice al server di che tipo sono i file <code>.wasm</code> e <code>.mjs</code></td>
+</tr>
+</tbody>
+</table>
+<p>Il file <code>.htaccess</code> inizia con un punto, quindi molti programmi lo nascondono: c'è, e serve. Lo spiego alla <a href="#5-se-il-gioco-non-parte">sezione 5</a>.</p>
+<p>Rigenera la cartella ogni volta che modifichi il gioco: l'IDE la sostituisce.</p>
+<h2 id="2-organizzare-uno-o-piu-giochi">2. Organizzare uno o più giochi<a class="headerlink" href="#2-organizzare-uno-o-piu-giochi" title="Permanent link">&para;</a></h2>
+<p>Ogni gioco va in una sua cartella. Per avere indirizzi semplici, rinominala in minuscolo e senza spazi. Una struttura comoda:</p>
+<div class="highlight"><pre><span></span><code>public_html/
+└── giochi/
+    ├── index.html         ← elenco dei giochi, facoltativo (sezione 4)
+    ├── breakout/          ← il contenuto di dist/Breakout-web/
+    │   ├── index.html
+    │   ├── .htaccess
+    │   └── …
+    └── orbita/            ← il contenuto di dist/Orbita-web/
+        ├── index.html
+        └── …
+</code></pre></div>
+<p>Gli indirizzi diventano <code>https://tuodominio.it/giochi/breakout/</code> e <code>https://tuodominio.it/giochi/orbita/</code>.</p>
+<p>Ogni cartella contiene una copia del runtime da 6 MB. Con pochi giochi non è un problema, e il browser scarica il runtime una sola volta per gioco.</p>
+<h2 id="3-caricare-i-file-su-hostinger">3. Caricare i file su Hostinger<a class="headerlink" href="#3-caricare-i-file-su-hostinger" title="Permanent link">&para;</a></h2>
+<h3 id="con-il-file-manager-il-modo-piu-semplice">Con il File Manager, il modo più semplice<a class="headerlink" href="#con-il-file-manager-il-modo-piu-semplice" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Sul computer, comprimi ogni cartella in uno ZIP. Su Linux, dalla cartella <code>dist</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>dist
+cp<span class="w"> </span>-r<span class="w"> </span>Breakout-web<span class="w"> </span>breakout<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>breakout.zip<span class="w"> </span>breakout<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>breakout
+</code></pre></div>
+<p>Su Windows: tasto destro sulla cartella → <strong>Comprimi in file ZIP</strong>, dopo averla rinominata in <code>breakout</code>. Lo ZIP conserva anche il file <code>.htaccess</code>.
+2. Entra in <strong>hPanel</strong>, apri il sito e vai su <strong>File → File Manager</strong>.
+3. Entra in <code>public_html</code> e crea la cartella <code>giochi</code>: è la cartella del tuo sito, e ciò che sta qui dentro si vede su <code>https://tuodominio.it/</code>.
+4. Entra in <code>giochi</code>, carica <code>breakout.zip</code> con il pulsante di upload, poi fai tasto destro sul file → <strong>Estrai</strong>. Deve comparire la cartella <code>breakout</code> con dentro <code>index.html</code>.
+5. Cancella lo ZIP.
+6. Ripeti per gli altri giochi.</p>
+<h3 id="con-ftp-comodo-se-aggiorni-spesso">Con FTP, comodo se aggiorni spesso<a class="headerlink" href="#con-ftp-comodo-se-aggiorni-spesso" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>hPanel → File → Account FTP</strong> trovi server, utente e password, e puoi crearne una.</li>
+<li>Collegati con un programma FTP, per esempio FileZilla, usando quei dati.</li>
+<li>Trascina le cartelle dei giochi dentro <code>public_html/giochi/</code>.</li>
+<li>In FileZilla, per vedere e caricare anche <code>.htaccess</code>, attiva <strong>Server → Forza visualizzazione file nascosti</strong>.</li>
+</ol>
+<h3 id="prova">Prova<a class="headerlink" href="#prova" title="Permanent link">&para;</a></h3>
+<p>Apri <code>https://tuodominio.it/giochi/breakout/</code> nel browser. Compare "Loading…", poi il gioco. La prima volta il caricamento richiede qualche secondo, per scaricare il runtime; le volte successive il browser lo tiene in memoria. Il suono parte dopo il primo tocco o clic sulla pagina, perché i browser non lasciano suonare una pagina prima di un gesto.</p>
+<h2 id="4-una-pagina-con-lelenco-dei-giochi">4. Una pagina con l'elenco dei giochi<a class="headerlink" href="#4-una-pagina-con-lelenco-dei-giochi" title="Permanent link">&para;</a></h2>
+<p>Facoltativa, ma comoda da condividere: un solo link per tutti i giochi. Salva questo file come <code>index.html</code> dentro <code>public_html/giochi/</code> e adatta l'elenco:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"it"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>I miei giochi<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#101318</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#d8dde6</span><span class="p">;</span><span class="w"> </span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">ul</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span><span class="w"> </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d2430</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span><span class="w"> </span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">a</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#2a3445</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">small</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#9aa4b2</span><span class="p">;</span><span class="w"> </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>I miei giochi<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"breakout/"</span><span class="p">&gt;</span>Breakout<span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Trascina la racchetta, rompi i mattoni<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"orbita/"</span><span class="p">&gt;</span>Orbita<span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Difendi l'anello dallo sciame<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Ogni voce punta alla cartella del gioco, con la barra finale.</p>
+<h2 id="5-se-il-gioco-non-parte">5. Se il gioco non parte<a class="headerlink" href="#5-se-il-gioco-non-parte" title="Permanent link">&para;</a></h2>
+<p>Apri gli strumenti per sviluppatori del browser (F12), scheda <strong>Console</strong>.</p>
+<p><strong>"Failed to load module script… MIME type"</strong> oppure <strong>"Incorrect response MIME type. Expected 'application/wasm'"</strong>
+Il server non sa che tipo di file sono <code>.mjs</code> e <code>.wasm</code>. Controlla che nella cartella del gioco ci sia <code>.htaccess</code>. Se nel File Manager non lo vedi, cerca nelle sue impostazioni l'opzione per mostrare i file nascosti. Se manca davvero, ricaricalo, oppure crealo con questo contenuto:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;IfModule</span><span class="w"> </span><span class="s">mod_mime.c</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">AddType</span><span class="w"> </span>application/wasm<span class="w"> </span>.wasm
+<span class="w">    </span><span class="nb">AddType</span><span class="w"> </span>text/javascript<span class="w"> </span>.js<span class="w"> </span>.mjs
+<span class="w">    </span><span class="nb">AddType</span><span class="w"> </span>application/octet-stream<span class="w"> </span>.mpy
+<span class="nt">&lt;/IfModule&gt;</span>
+<span class="nt">&lt;IfModule</span><span class="w"> </span><span class="s">mod_deflate.c</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">AddOutputFilterByType</span><span class="w"> </span>DEFLATE<span class="w"> </span>application/wasm<span class="w"> </span>text/javascript<span class="w"> </span>application/json
+<span class="nt">&lt;/IfModule&gt;</span>
+</code></pre></div>
+<p>Puoi verificare il risultato nella scheda <strong>Network</strong>: cliccando su <code>micropython.wasm</code>, l'intestazione <code>Content-Type</code> deve essere <code>application/wasm</code>. Se <code>.htaccess</code> c'è ma non cambia nulla, chiedi al supporto di Hostinger di abilitare quei tipi MIME per il sito.</p>
+<p><strong>"404" su <code>game/files.json</code> o su un file <code>.mpy</code></strong>
+La cartella <code>game</code> non è stata caricata, o è finita al posto sbagliato. Deve stare accanto a <code>index.html</code>.</p>
+<p><strong>La pagina resta bianca o su "Loading…" aperta come file</strong>
+Hai aperto <code>index.html</code> con un doppio clic dal computer. Il browser vuole un indirizzo web: usa l'indirizzo del sito, oppure <strong>Esegui → Apri nel browser</strong> dall'IDE.</p>
+<p><strong>Il gioco funziona ma non si sente</strong>
+Tocca o clicca una volta sulla pagina: il suono parte solo dopo un gesto. Controlla anche che la scheda del browser non sia silenziata.</p>
+<p><strong>Il gioco è lento su un telefono vecchio</strong>
+MicroPython e LVGL girano nel browser, quindi su un telefono poco potente un gioco con molti oggetti in movimento può rallentare. La <a href="../manual/#11-memoria-flash-e-ram">sezione Memoria</a> del manuale e le statistiche di ridisegno di <code>simulate</code> aiutano a capire quanto lavoro fa il gioco a ogni frame.</p>
+<h2 id="6-altri-hosting">6. Altri hosting<a class="headerlink" href="#6-altri-hosting" title="Permanent link">&para;</a></h2>
+<p>Gli stessi passi valgono altrove:</p>
+<ul>
+<li><strong>Altri hosting con Apache o LiteSpeed</strong>, come Aruba, SiteGround o OVH: copia le cartelle via File Manager o FTP. Il <code>.htaccess</code> incluso dovrebbe funzionare; se il gioco non parte, controlla i tipi MIME come nella sezione 5.</li>
+<li><strong>GitHub Pages, Netlify, Cloudflare Pages</strong>: riconoscono già <code>.wasm</code> e <code>.mjs</code>, e il file <code>.htaccess</code> viene ignorato. Basta caricare le cartelle, o trascinarle nella pagina di upload di Netlify.</li>
+<li><strong>Nginx su un tuo server</strong>: <code>.htaccess</code> non conta. Controlla che <code>/etc/nginx/mime.types</code> contenga <code>application/wasm wasm;</code> e <code>text/javascript js mjs;</code>.</li>
+</ul>
+<h2 id="7-un-gioco-dentro-una-tua-pagina">7. Un gioco dentro una tua pagina<a class="headerlink" href="#7-un-gioco-dentro-una-tua-pagina" title="Permanent link">&para;</a></h2>
+<p>Un gioco arriva a JavaScript con il modulo <code>js</code> di MicroPython, quindi può fare tutto ciò che può fare la sua pagina. Per far girare dentro un tuo sito un gioco che non hai scritto tu, mettilo in un frame isolato, <code>&lt;iframe sandbox="allow-scripts"&gt;</code>: il gioco ha un'origine sua e non arriva a nulla di ciò che il tuo sito tiene nel browser.</p>
+<p>Un frame così non può scaricare i file della cartella, quindi la pagina glieli può passare prima di caricare <code>lms_web.js</code>:</p>
+<ul>
+<li><code>window.lmsFiles(name)</code> restituisce, anche come promessa, i byte di un file, con il nome con cui il loader lo scaricherebbe: <code>game/files.json</code>, <code>game/main.mpy</code>… Per un programma senza pagine, <code>lms_program.js</code> chiede allo stesso modo i file <code>system/…</code> e quelli sotto la sua cartella <code>data-flash</code>.</li>
+<li><code>window.lmsRuntime = { module, wasm }</code>: il modulo di <code>micropython.mjs</code>, già importato, e i byte di <code>micropython.wasm</code>.</li>
+</ul>
+<p>Senza questi, i loader scaricano i file come su qualsiasi hosting statico. In <code>tests/test_web.py</code> c'è un esempio funzionante di pagina ospite con il suo frame.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1782 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Un costruttore visuale di interfacce grafiche per MicroPython e LVGL, prima LVGL MPY Studio">
+      
+      
+      
+        <link rel="canonical" href="https://copper-and-code.github.io/copper-and-code-studio/it/status/">
+      
+      
+        <link rel="prev" href="../renamed/">
+      
+      
+        <link rel="next" href="../testing/">
+      
+      
+        
+          <link rel="alternate" href="../../status/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Cosa è verificato - Copper and Code Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#status-what-is-verified-and-how" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="Copper and Code Studio" class="md-header__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Copper and Code Studio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cosa è verificato
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../status/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Condividi" aria-label="Condividi" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Copper and Code Studio" class="md-nav__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    Copper and Code Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guida
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guida
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuale utente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chromebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Su un Chromebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pc-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File, comandi e rete sul PC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pubblicare sul web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pannello per Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estendere
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estendere
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scrivere un blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Da un prompt a un'app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiungere una demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code-studio-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IDE nel browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il progetto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il progetto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-was-built/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è stato costruito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renamed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il nuovo nome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosa è verificato
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosa è verificato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#read-this-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read this first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-area-was-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How each area was checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-website" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project website
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ide-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The IDE in the browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-board-firmware-in-an-emulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The board firmware in an emulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-defects-and-open-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known defects and open points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not there
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-check-for-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check for yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è testato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-eim-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caso di studio EIM-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#read-this-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read this first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-area-was-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How each area was checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-website" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project website
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ide-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The IDE in the browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-board-firmware-in-an-emulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The board firmware in an emulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-defects-and-open-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known defects and open points
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not there
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-check-for-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check for yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">In inglese</p>
+<p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
+</div>
+<p>Version 0.9.3 is published as a GitHub release, with an AppImage for Linux and the kit of the
+ESP32-4848S040; the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
+checked from what has only been written.</p>
+<h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
+<p>The project was built broad on purpose: features expected to be useful were included from the
+start, so that the design would not need to be reopened later. The automated tests are many.
+<strong>Human testing is scarce</strong>: few people have used the IDE, and much of what is listed below has
+never been tried by a person on a real task. Expect rough edges, and treat every "not tried"
+below as an open question, not as a formality.</p>
+<h2 id="how-each-area-was-checked">How each area was checked<a class="headerlink" href="#how-each-area-was-checked" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tests</strong>: covered by the automated suite, more than 1250 tests.</li>
+<li><strong>Self-test</strong>: exercised in the real IDE window by <code>copper-and-code-studio selftest</code>.
+  Besides, suites run by hand (<code>pytest tests/manual --manual</code>) trigger every menu entry,
+  toolbar button and context menu entry of the IDE in five states, with every dialog answered
+  with Cancel and with OK, look at every dialog in English and Italian, compare pictures of the
+  window, and cause faults such as a full disk or a board pulled out; they check that nothing
+  breaks, not that the result is right. They are not a person using the IDE. <a href="../testing/">How it is tested</a> describes every check and what none of them sees.</li>
+<li><strong>Board</strong>: tried on real hardware, with the board named.</li>
+<li><strong>Not tried</strong>: written and tested by machine only, or not at all.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tests</th>
+<th>Self-test</th>
+<th>Board or real use</th>
+<th>Not tried</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Designer, properties, undo</td>
+<td>yes</td>
+<td>yes</td>
+<td>author's use</td>
+<td>other users</td>
+</tr>
+<tr>
+<td>Code editor, handlers, Python modules</td>
+<td>yes</td>
+<td>yes</td>
+<td>ESP32-4848S040 (modules)</td>
+<td></td>
+</tr>
+<tr>
+<td>Text size of the code and of the interface (added on 28 November 2026)</td>
+<td>yes</td>
+<td></td>
+<td></td>
+<td>used by a person. The suite of every dialog passed with the interface at 150%, in English and Italian, after the Project Settings dialog was made narrower; the main window at 150% was looked at in pictures only</td>
+</tr>
+<tr>
+<td>Simulator on the PC</td>
+<td>yes</td>
+<td>yes</td>
+<td>author's use</td>
+<td></td>
+</tr>
+<tr>
+<td>Files, commands and the network on the PC (<a href="../pc-programs/">page</a>)</td>
+<td></td>
+<td></td>
+<td>the examples, on the Linux runtime; the modules listed from each runtime, Windows under Wine</td>
+<td>a real Windows</td>
+</tr>
+<tr>
+<td>MicroPython generation, upload as bytecode</td>
+<td>yes: Upload and Run of an example on a virtual board, through the real <code>mpremote</code></td>
+<td></td>
+<td>ESP32-4848S040, STM32H7_CORE, Waveshare RP2350</td>
+<td></td>
+</tr>
+<tr>
+<td>Live editing on a board</td>
+<td>yes</td>
+<td></td>
+<td>ESP32-4848S040</td>
+<td>the other boards</td>
+</tr>
+<tr>
+<td>Profiles of the other boards: STM32H7_CORE V1.0, DEV190806042, FK743M5-XIH6, STM32F769I-DISCO, the RP2350 with PSRAM at 480×480 (added on 27 November 2026)</td>
+<td>yes: each is valid, and generates</td>
+<td></td>
+<td></td>
+<td>the IDE on any of these boards: connecting over their USB, upload, run, console; the author is trying them in the lab since 28 November 2026, results to come. Their firmware has run on each board, the F769's not in a release yet</td>
+</tr>
+<tr>
+<td>Pictures in a project</td>
+<td>yes</td>
+<td>yes</td>
+<td>STM32H7_CORE (seen on the display)</td>
+<td>RP2350, ESP32-S3</td>
+</tr>
+<tr>
+<td>Fonts of a project, kerning</td>
+<td>yes, against LVGL's Montserrat</td>
+<td>yes</td>
+<td>STM32H7_CORE (seen), RP2350 (loaded)</td>
+<td>ESP32-S3</td>
+</tr>
+<tr>
+<td>Font memory warning</td>
+<td>yes</td>
+<td></td>
+<td>Waveshare RP2350, when fonts were text in <code>ui.py</code>. ESP32-4848S040, 23 November 2026: a font in three sizes, 70 kB of files, takes 103 kB of the heap read from files and 196 kB as text in <code>ui.py</code>, measured with <code>gc.mem_alloc()</code> on a project of three labels. 24 November 2026: fonts of 9, 33 and 74 kB loaded from the SD card one at a time, in both orders, and the same font ten times: LVGL keeps a font in about its size, in a pool that grows by 64 or 128 kB steps; always below the warning's sum + largest + 64 kB</td>
+<td>the peak while a font loads; the RP2350 with fonts in files</td>
+</tr>
+<tr>
+<td>Upload of only the files that changed; fonts and pictures as files on the board</td>
+<td>yes: on a virtual board through the real <code>mpremote</code>: a second upload, a file changed on the board by hand, a file the board cannot read, a project with a font and three pictures started twice</td>
+<td></td>
+<td>ESP32-4848S040, 23 November 2026, driven by a script through the IDE's code: Weather uploaded twice (15.7 s, then 6.3 s with 10 files of 11 copied on the board); with a font in three sizes 49.8 s, then 12.4 s after a change to a text (6 kB of 90 kB sent); the app started each time with its pictures and fonts read from their files; Block Drop, Star Guard and Crossword uploaded and started. 24 November 2026, the small files written by one script: a project with 30 pictures, 37 files and 18 kB, in 15.1 s where one copy for each file took 34.9 s; Weather in 9.8 s where it took 18.2 s</td>
+<td>from the IDE's window by a person; the other boards; a firmware without <code>hashlib</code>; Windows</td>
+</tr>
+<tr>
+<td>C export</td>
+<td>yes, pixel parity with MicroPython in the simulator</td>
+<td></td>
+<td></td>
+<td>in a real C project; fonts in C on a board</td>
+</tr>
+<tr>
+<td>Device Console as a terminal (keys as typed, ANSI colours and cursor)</td>
+<td>yes: the VT100 sequences cell by cell, the keys, the port taken and given back</td>
+<td></td>
+<td>STM32H7_CORE V1.3 and ESP32-4848S040, 13 November 2026, driven by a script through the IDE's code: the shell typed to and read back, the console stopped and started again three times</td>
+<td>typed by a person; full-screen editors on a board; Windows</td>
+</tr>
+<tr>
+<td>Programs without pages in the simulator (Run Program)</td>
+<td>yes: the service while waiting for a key, Ctrl-C, the flash that cannot be left, reset, the IDE</td>
+<td>yes: Run Program and typing in the terminal, on Linux</td>
+<td>the shell of <code>mpy-lvgl-boards</code> with <code>edit</code> and <code>vi</code>, driven by the tests of this work, not yet used by a person</td>
+<td>used by a person; Windows, not available</td>
+</tr>
+<tr>
+<td>Display driver contract 1 for programs (Ctrl-C reaches the program, the screen goes on)</td>
+<td>yes: the names, and 30 Ctrl-C of 30 in a loop, in <code>stdin.read()</code> and with an <code>lv.timer</code> busy; the shell stopping <code>sleep 2</code> 10 times of 10</td>
+<td></td>
+<td>on the boards it is the firmware's own driver, measured in mpy-lvgl-boards. ESP32-4848S040 with firmware v0.1.7, through the IDE by the owner, 14 November 2026: Ctrl-C in <code>sleep 5</code> several times, during long output and on an empty line, prompt back each time, screen on, no traceback; Stop back to <code>&gt;&gt;&gt;</code>; a project with pages run and stopped</td>
+<td>the browser, by a person; STM32H7_CORE V1.3 and RP2350 with v0.1.7 through the IDE</td>
+</tr>
+<tr>
+<td>Upload Files, Run File on Board</td>
+<td>yes, with a board simulated in memory and a fake serial port, also the question when a folder would hide a module; on a virtual board with the real <code>mpremote</code>: no reset, Cancel, the cable pulled</td>
+<td>yes, with a board the self-test keeps in memory</td>
+<td>STM32H7_CORE V1.3 (over its USB) and ESP32-4848S040, 13 November 2026: the shell of <code>examples/shell</code> copied (6 files, 110 kB, about 32 s) and started, <code>pwd</code>, <code>ls</code>, <code>uname -a</code>, <code>cd</code>, <code>exit</code>. ESP32-4848S040, 14 November 2026, by the owner: Run on the Board of the shell asked about <code>shell</code> hiding <code>/shell.py</code>, No uploaded nothing, Yes uploaded and ran it; the folder deleted from the Files panel</td>
+<td>the editors on a board; the RP2350; used by a person</td>
+</tr>
+<tr>
+<td>HA Panel example: the ESPHome native API in MicroPython, for Home Assistant (added on 30 November 2026)</td>
+<td>yes: the protocol with aioesphomeapi, the client Home Assistant uses, against the simulator's MicroPython (malformed frames, a third client, silence, 100 reconnections with flat memory), and encrypted with a key (the test vectors of RFC 7748 and RFC 8439, the handshake with aioesphomeapi, a client without the key or with another one); the notices: the list, the window, the answers and their event, the repeated alarm, quiet hours, kept on the card, the QR code; the panel in the simulator driven by the same client: states reach the widgets, taps ask for actions, the board's own entities follow commands; the forecast asked and shown, the chart of the power, the sound driven by Home Assistant (volume, touch sounds, the actions of the board); the demo, every control; the pictures of the five tabs</td>
+<td></td>
+<td>a spike of the protocol was added by the author to Home Assistant 2026.11.3 by address, without encryption: switch, states, actions and time worked. On 30 November 2026 the panel on the ESP32-4848S040, started from the board's menu, with the author's Home Assistant: lights, plugs with the question, rooms, the weather with its forecast, the energy of a two-channel meter, the order of the cards, and the sound (the actions play_sound and play_tone from Home Assistant and from aioesphomeapi on the PC, the speaker heard) worked, as the author saw and heard them. On 1 December 2026, 30 minutes with the entities in <code>ha_panel.json</code> on the card: the WiFi switched off and on, and Home Assistant restarted; the board and Home Assistant came back by themselves, the memory went down by 1.5 kB, the screen stopped for at most 227 ms; then encrypted with a key, the handshake in about 2 s; then notices from Home Assistant, with the answer's event received by Home Assistant (<a href="../log/2026-12-01-ha-panel-esp32/">log</a>)</td>
+<td><strong>on the board</strong>: the energy of today over a whole day, the memory over days; discovery is not written</td>
+</tr>
+<tr>
+<td>Install Firmware (added on 29 November 2026)</td>
+<td>yes: the files of each board in the release v0.1.8, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td></td>
+<td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3</td>
+<td><strong>on any board</strong>: esptool on the ESP32-4848S040, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
+</tr>
+<tr>
+<td>Programs without pages in the browser (the shell demo)</td>
+<td>yes: the page in headless Chromium, <code>help</code> answered; the build of the page</td>
+<td></td>
+<td></td>
+<td>Firefox, Safari, a phone with its on-screen keyboard; used by a person</td>
+</tr>
+<tr>
+<td>Files panel and file tabs</td>
+<td>yes, with a board simulated in memory; the board's files also on a virtual board with the real <code>mpremote</code></td>
+<td>yes: folder, tabs, New File and Rename from the menu; the files of a board kept in memory</td>
+<td>the board's files: the service on the STM32H7_CORE V1.3 (USB) and the ESP32-4848S040 (list, read, write, rename, folder, delete), and the panel driven through the IDE on the ESP32-4848S040 (list, open, edit, save, restore; Run on the Board with the shell: upload, start, <code>pwd</code>, <code>exit</code> in 38 s), 13 November 2026</td>
+<td>used by a person; the panel on the STM32H7</td>
+</tr>
+<tr>
+<td>Board definitions from a file (import, export, delete)</td>
+<td>yes: the store, the Board Profile Manager, the command line and MCP, with a made-up board and an adapter the IDE has no code for; a project whose board was deleted</td>
+<td></td>
+<td>a board that is not built in, by the owner, 17 November 2026: imported from the Board Profile Manager, connected, a project uploaded and run on it</td>
+<td>Export and Delete used by a person; the command line and MCP on hardware</td>
+</tr>
+<tr>
+<td>Upload progress window</td>
+<td>yes</td>
+<td></td>
+<td>RP2350: the figures it shows</td>
+<td>the window itself, watched by a person</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>yes</td>
+<td>yes, in the simulator</td>
+<td></td>
+<td>on a board</td>
+</tr>
+<tr>
+<td>Block: Digital Output</td>
+<td>yes, with a fake <code>machine</code></td>
+<td>yes, in the simulator</td>
+<td>STM32H7_CORE: the two LEDs of the board on pins <code>B0</code> and <code>B1</code>, driven from a Timer, the pin levels read back and the LEDs seen by the author</td>
+<td>other boards</td>
+</tr>
+<tr>
+<td>Block: Digital Input</td>
+<td>yes, with a fake <code>machine</code></td>
+<td>yes, in the simulator</td>
+<td>STM32H7_CORE: the two keys of the board on pins <code>A0</code> and <code>A1</code>; the author saw the LEDs follow the keys</td>
+<td>other boards; the debounce, which was not measured</td>
+</tr>
+<tr>
+<td>Block Manager, blocks from other people</td>
+<td>yes</td>
+<td></td>
+<td></td>
+<td>used by a person; a block written by someone else</td>
+</tr>
+<tr>
+<td>Browser version (WebAssembly)</td>
+<td>yes</td>
+<td></td>
+<td>Chromium, two resolutions</td>
+<td>Firefox, Safari, phones</td>
+</tr>
+<tr>
+<td>Single-file executables</td>
+<td>yes, on Linux and under Wine</td>
+<td></td>
+<td>Linux</td>
+<td>Windows, natively</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>yes, under Wine, and natively in continuous integration</td>
+<td>yes, on Windows 11 from the portable package and in continuous integration</td>
+<td>the portable package of 0.6.0 started by the author on Windows 11</td>
+<td>boards and builds on Windows</td>
+</tr>
+<tr>
+<td>MCP server</td>
+<td>yes, and a recorded session</td>
+<td></td>
+<td></td>
+<td>the board tools, on hardware</td>
+</tr>
+<tr>
+<td>Visual tests</td>
+<td>yes</td>
+<td></td>
+<td>used on the EIM-01 example</td>
+<td></td>
+</tr>
+<tr>
+<td>Print Sources</td>
+<td>yes</td>
+<td></td>
+<td>a PDF, read</td>
+<td>a real printer</td>
+</tr>
+<tr>
+<td>Self-test, visible mode (<code>--show</code>)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>never run</td>
+</tr>
+<tr>
+<td>AppImage for Linux</td>
+<td></td>
+<td>yes, run from inside the package</td>
+<td>the package of 0.9.3, released, built from a clean clone of the tag: <code>--version</code>, self-test from an empty folder (105 steps passed) and a single-file game built by it, started with <code>--selftest</code>, on the author's computer. The package of 0.9.2, released, built from a clean clone of the tag: <code>--version</code>, self-test from an empty folder (105 steps passed) and a single-file game built by it, started with <code>--selftest</code>, on the author's computer. The package of 0.9.1, released, built from a clean clone of the tag: <code>--version</code>, self-test from an empty folder (105 steps passed) and a single-file game built by it, started with <code>--selftest</code>, on the author's computer. The package of 0.9.0, released, built from a clean clone of the tag: <code>--version</code>, self-test from an empty folder (105 steps passed) and a single-file game built by it, started with <code>--selftest</code>, on the author's computer. The package of 0.8.0, released, built from a clean clone of the tag: the same checks. The package of 0.7.2, released: <code>--version</code>, self-test from an empty folder (105 steps passed) and a single-file game built by it, started with <code>--selftest</code>, on the author's computer. The package of 0.7.1, released: self-test from an empty folder, 82 steps passed, on the author's computer. The package of 0.7.0, released: the same self-test on the author's computer and, on 14 November 2026, on Ubuntu 24.04, Debian 13, Fedora 43 and Arch Linux in containers without a display; it needs glibc 2.38, so it does not start on Debian 12 or Ubuntu 22.04. On a Chromebook, by the author: installed in the Linux development environment on Debian 13, glibc 2.41, the self-test passed, the simulator with touch and sound, a board over USB (<a href="../chromebook/">Running on a Chromebook</a>). The package of 0.6.1, released: self-test, 82 steps passed. The package of 0.6.0, on the author's computer: self-test, visual tests of EIM-01, board and C generation, single-file games for Linux (needing glibc 2.34 or later) and Windows, browser version</td>
+<td>on Ubuntu 22.04 and Debian 12, where it does not start; the window seen on another Linux system</td>
+</tr>
+<tr>
+<td>Portable Windows package</td>
+<td></td>
+<td></td>
+<td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing</td>
+<td>the package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+</tr>
+</tbody>
+</table>
+<p>"Author's use" means the author uses it while developing; it is not a test plan.</p>
+<h2 id="project-website">Project website<a class="headerlink" href="#project-website" title="Permanent link">&para;</a></h2>
+<p>The English documentation, fourteen browser demos and six videos are published at
+<a href="https://copper-and-code.github.io/copper-and-code-studio/">https://copper-and-code.github.io/copper-and-code-studio/</a> from the <code>gh-pages</code> branch. On 12 November
+2026, the public home, manual, gallery, and the five demos of that day were checked in Chromium. Each demo
+reported a running WebAssembly application and a non-black canvas; a simulated touch changed the
+Fifteen screen, and no requests went to external domains. The IDE test for <strong>Help → Online
+Documentation</strong> also passed and opens the same public address. On 24 November the seven demos added
+that day (Block Drop, Star Guard, Frog, Orbit, Sandwich Tower, Crossword, Clock) were started in
+headless Chromium: no errors in the console, and a press on the screen started Block Drop, Frog and
+Orbit. Examples that need WiFi, the SD card or the board (Forecast, Photo Frame, FTP Server,
+Settings) are not demos.</p>
+<p>Firefox, Safari, and a real phone with touch and sound have not been tried.</p>
+<h2 id="the-ide-in-the-browser">The IDE in the browser<a class="headerlink" href="#the-ide-in-the-browser" title="Permanent link">&para;</a></h2>
+<p>The whole IDE in the browser is built in <a href="https://github.com/Copper-And-Code/copper-and-code-studio-web">copper-and-code-studio-web</a>, a repository of its own
+that holds this one as a git submodule at a tag and runs its <code>core/</code>, <code>gen/</code> and <code>build/</code> in
+Pyodide. It is published at <a href="https://copper-and-code.github.io/copper-and-code-studio-web/">https://copper-and-code.github.io/copper-and-code-studio-web/</a>. It is a work in progress: experimental, but already
+usable, in the author's judgement. Its checks are recorded in that repository, not here.</p>
+<h2 id="the-board-firmware-in-an-emulator">The board firmware in an emulator<a class="headerlink" href="#the-board-firmware-in-an-emulator" title="Permanent link">&para;</a></h2>
+<p>A <a href="https://github.com/Copper-And-Code/velxio">fork of Velxio</a>, a multi-board simulator in the
+browser, runs the firmware of three boards of
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards">copper-and-code-mcu-boards</a> on
+emulated chips, with the examples of this repository copied in by a script of that fork: the
+STM32H7_CORE V1.3 in Renode, the ESP32-4848S040 and the Waveshare RP2350-Touch-LCD-4 in QEMU
+builds of the author's own. Unlike the simulator of the IDE, which runs LVGL and MicroPython on
+the PC, this runs the board's MicroPython, memory and REPL. According to the author, on 26 November
+2026 the fourteen examples ran on the ESP32-4848S040, twelve on the RP2350 (FTP Server and Photo
+Frame need a radio, which that board does not have), and seven on the STM32H7_CORE. These checks
+are recorded in that fork, not here.</p>
+<p>It is the firmware's <code>VELXIO</code> variant, not the one written to the boards: a virtual screen stands
+for the panel and its driver, the touch is read in another way on the ESP32-S3 and the STM32H743,
+the RP2350 has no double coprocessor, the STM32H743 has no USB and no SD card, and nothing runs at
+the speed of the chip. An app that runs there can still fail on a board: the README of the fork
+lists what it does not show. The IDE does not start it, and nothing in this repository depends on it.</p>
+<h2 id="known-defects-and-open-points">Known defects and open points<a class="headerlink" href="#known-defects-and-open-points" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Windows.</strong> The portable package of 0.4 did not start on a real Windows: it bundled a copy
+  of ICU that hid the system's. The package of 0.6.0 is built without it and starts on
+  Windows 11. The self-test run there passed 76 steps of 78. The step that failed was a
+  mistake of the self-test, which compared a path written with <code>\</code> with the same path written
+  with <code>/</code>; the step after it was skipped. The run also showed a real defect: when the program
+  ended while a measurement was running, a simulator process stayed alive and its temporary
+  folder could not be removed. Both are corrected, and the author ran the corrected package on Windows 11 without that
+  error. Tests under Wine had shown neither. A third defect, reported by the author, is
+  corrected: started from the program file, a console window flashed four times at almost
+  every operation. On 13 November 2026 the author saw no such window with the package of 0.6.1.
+  With a package built on 13 November 2026 from the branch <code>programs-without-pages</code>, the author
+  used a board on a COM port; the window's icon and pinning it to the taskbar did not work.
+  Not looked into yet.</li>
+<li><strong>The new name, Copper and Code Studio, came with 0.8.0.</strong> What was tried, on the author's
+  computer, 20 November 2026: the whole suite, the self-test and the suites run by hand (the
+  monkey in <code>test_save_and_reopen.py</code> crashes the IDE, as it already did with the code before the
+  new name, and one long random sequence of <code>test_random_use.py</code> failed once, but not when it
+  was replayed on its own); an
+  AppImage built under the new name, <code>--version</code> and the self-test from an empty folder (105
+  steps passed); the settings and a project written by the code of 0.7.2, read by the renamed IDE
+  (language, layout of the panels, recent files and the configuration folder kept, the project
+  saved again byte for byte the same); the three commands. Not tried: the lines the IDE reads back
+  from a board, now beginning with <code>LMS_</code>, on a real board (only on the virtual board and the boards
+  kept in memory by the tests); the Windows packages under the new name, and the installer over
+  an installation of LVGL MPY Studio; the project website at its new address. See
+  <a href="../renamed/">The new name</a>.</li>
+<li><strong>The IDE does not know the pins of a board.</strong> A block takes the pin the user types, a
+  number or a name such as <code>PA5</code>, and nothing warns when it is one the display or the memory
+  already uses.</li>
+<li><strong>The RAM budget</strong> shown in the status bar is measured in the 64-bit simulator and is an
+  overestimate for 32-bit boards. The fonts of a project take about their size on both, but on
+  the ESP32-4848S040 LVGL grows its memory in steps of 64 kB, which the budget does not count.</li>
+<li><strong>Renaming a Python module</strong> does not rewrite the code that imports it; the IDE warns.</li>
+<li><strong>Reference images that hold a changing value</strong> fail when the generator changes: the EIM-01
+  example shows the free memory on a page, and its image had to be regenerated for 0.6.</li>
+<li><strong>Continuous integration covers tests, not packages.</strong> Since the repository became public,
+  each push runs the whole suite and the self-test on Linux, and on Windows the tests of the
+  core, of the runtime and of the IDE, and the self-test. On the Linux machine 72 tests are
+  skipped, because they need what is not built there: the launchers of single-file games, the
+  WebAssembly runtime, Wine, a browser. Packages are built and checked by hand.</li>
+<li><strong>An upload that sends only what changed is tried on one board</strong>, the ESP32-4848S040. Whether
+  the firmware of the other boards has the <code>hashlib</code> it needs is not checked: without it every
+  file is sent, as before.</li>
+<li><strong>The kit of the ESP32-4848S040</strong> is checked by tests (its content, the firmware checked against
+  the release, the same zip twice) and its card is the one <code>tools/esp32_sd.py</code> writes, tried on
+  the board; a board set up from the kit alone, firmware erased and written again, is not tried
+  yet.</li>
+</ul>
+<h2 id="what-is-not-there">What is not there<a class="headerlink" href="#what-is-not-there" title="Permanent link">&para;</a></h2>
+<ul>
+<li>C on boards: only MicroPython is uploaded. The C export is source code for another project.</li>
+<li>An online catalogue of blocks, and blocks that depend on other blocks.</li>
+<li>Extensions that run inside the IDE: blocks are data and MicroPython code, nothing more.</li>
+<li>Blocks for PWM, ADC, I2C, SPI and UART: planned in <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/plugins-plan.md">the plan</a>, not written.</li>
+<li>A debugger. Errors are reported with file and line; there are no breakpoints.</li>
+<li>macOS.</li>
+</ul>
+<h2 id="how-to-check-for-yourself">How to check for yourself<a class="headerlink" href="#how-to-check-for-yourself" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">        </span><span class="c1"># the whole suite, about ten minutes</span>
+.venv/bin/copper-and-code-studio<span class="w"> </span>selftest<span class="w">   </span><span class="c1"># the IDE uses itself, about twenty seconds</span>
+</code></pre></div>
+<p>The self-test writes <code>report.txt</code> with one line for each step. A step that fails is a defect
+worth reporting.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

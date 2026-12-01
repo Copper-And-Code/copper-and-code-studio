@@ -2,6 +2,7 @@
   "id": "shell",
   "name": "Shell",
   "description": "A Linux-like shell with two text editors, a program without pages: type on the keyboard. Its files live in the browser's memory and are gone when the page reloads.",
+  "description_it": "Una shell simile a Linux con due editor di testo, un programma senza pagine: scrivi con la tastiera. I suoi file vivono nella memoria del browser e spariscono quando la pagina si ricarica.",
   "kind": "program",
   "entry": "shell.py",
   "page": null,

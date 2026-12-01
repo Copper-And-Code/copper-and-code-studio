@@ -1,0 +1,2394 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Un costruttore visuale di interfacce grafiche per MicroPython e LVGL, prima LVGL MPY Studio">
+      
+      
+      
+        <link rel="canonical" href="https://copper-and-code.github.io/copper-and-code-studio/it/decisions/">
+      
+      
+        <link rel="prev" href="../case-study-eim-01/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+          <link rel="alternate" href="../../decisions/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Decisioni - Copper and Code Studio</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decision-log" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="Copper and Code Studio" class="md-header__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Copper and Code Studio
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decisioni
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../decisions/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Condividi" aria-label="Condividi" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Copper and Code Studio" class="md-nav__button md-logo" aria-label="Copper and Code Studio" data-md-component="logo">
+      
+  <img src="../../images/logo.svg" alt="logo">
+
+    </a>
+    Copper and Code Studio
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Per iniziare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guida
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guida
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuale utente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chromebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Su un Chromebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pc-programs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File, comandi e rete sul PC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pubblicare sul web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ha-panel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pannello per Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estendere
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estendere
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scrivere un blocco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Da un prompt a un'app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-a-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggiungere una demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../videos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://copper-and-code.github.io/copper-and-code-studio-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IDE nel browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il progetto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il progetto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-was-built/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è stato costruito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renamed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il nuovo nome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cosa è verificato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come è testato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study-eim-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caso di studio EIM-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisioni
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisioni
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reference-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference divergence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compact-micropython-generator-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compact MicroPython generator (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-visual-components-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-visual components (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ram-and-flash-budget-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAM and flash budget (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-help-and-c-target-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editor help and C target (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-preview-in-the-designer-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL preview in the designer (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#garbage-collector-in-the-main-thread-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Garbage collector in the main thread (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licenses-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licenses (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-editing-on-the-board-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live editing on the board (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-at-any-resolution-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples at any resolution (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-id-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project id (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scaling-to-the-chosen-profile-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scaling to the chosen profile (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-sources-in-the-packages-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL sources in the packages (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-tests-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual tests (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-server-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP server (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micropython-export-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MicroPython export (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-file-executable-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-file executable (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#looking-inside-the-simulated-app-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Looking inside the simulated app (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulated-clock-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulated clock (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-the-resolution-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the resolution (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scenarios-in-visual-tests-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenarios in visual tests (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portable-single-file-launcher-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portable single-file launcher (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-file-executable-for-windows-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-file executable for Windows (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#games-in-the-browser-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Games in the browser (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-made-outside-the-ide-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes made outside the IDE (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-format-for-user-modules-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project format for user modules (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-modules-in-every-pipeline-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User modules in every pipeline (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-tools-for-user-modules-and-file-revisions-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP tools for user modules, and file revisions (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-modules-in-the-editor-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python modules in the editor (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-device-console-as-a-terminal-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Device Console as a terminal (2026-11-13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-without-pages-in-the-simulator-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programs without pages in the simulator (2026-11-13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-display-driver-contract-in-the-simulator-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The display driver contract in the simulator (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-312-or-later-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3.12 or later (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ide-in-the-browser-in-a-repository-of-its-own-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The IDE in the browser, in a repository of its own (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boards-from-a-file-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boards from a file (2026-11-17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-heap-of-the-simulator-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The heap of the simulator (2026-11-18)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-upload-that-sends-only-what-changed-2026-11-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An upload that sends only what changed (2026-11-22)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-memory-of-the-fonts-on-a-board-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The memory of the fonts on a board (2026-11-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reference-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference divergence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compact-micropython-generator-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compact MicroPython generator (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-visual-components-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-visual components (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ram-and-flash-budget-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAM and flash budget (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-help-and-c-target-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editor help and C target (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-preview-in-the-designer-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL preview in the designer (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#garbage-collector-in-the-main-thread-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Garbage collector in the main thread (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licenses-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Licenses (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#live-editing-on-the-board-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live editing on the board (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-at-any-resolution-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples at any resolution (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-id-2026-11-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project id (2026-11-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scaling-to-the-chosen-profile-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scaling to the chosen profile (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-sources-in-the-packages-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL sources in the packages (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visual-tests-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual tests (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-server-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP server (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micropython-export-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MicroPython export (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-file-executable-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-file executable (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#looking-inside-the-simulated-app-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Looking inside the simulated app (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulated-clock-2026-11-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulated clock (2026-11-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changing-the-resolution-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the resolution (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scenarios-in-visual-tests-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenarios in visual tests (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#portable-single-file-launcher-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Portable single-file launcher (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-file-executable-for-windows-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single-file executable for Windows (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#games-in-the-browser-2026-11-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Games in the browser (2026-11-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-made-outside-the-ide-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes made outside the IDE (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-format-for-user-modules-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project format for user modules (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-modules-in-every-pipeline-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User modules in every pipeline (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mcp-tools-for-user-modules-and-file-revisions-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCP tools for user modules, and file revisions (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-modules-in-the-editor-2026-11-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python modules in the editor (2026-11-10)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-device-console-as-a-terminal-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Device Console as a terminal (2026-11-13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-without-pages-in-the-simulator-2026-11-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programs without pages in the simulator (2026-11-13)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-display-driver-contract-in-the-simulator-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The display driver contract in the simulator (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-312-or-later-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python 3.12 or later (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ide-in-the-browser-in-a-repository-of-its-own-2026-11-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The IDE in the browser, in a repository of its own (2026-11-14)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boards-from-a-file-2026-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boards from a file (2026-11-17)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-heap-of-the-simulator-2026-11-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The heap of the simulator (2026-11-18)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-upload-that-sends-only-what-changed-2026-11-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An upload that sends only what changed (2026-11-22)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-memory-of-the-fonts-on-a-board-2026-11-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The memory of the fonts on a board (2026-11-24)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="decision-log">Decision log<a class="headerlink" href="#decision-log" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">In inglese</p>
+<p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
+</div>
+<ul>
+<li>New IDE in Python 3.11+ (3.12+ since 2026-11-14) and PySide6 6.12.0 (LGPL), separate from <code>lvgl-mpy-builder</code>.</li>
+<li>The core (<code>core</code>, <code>gen</code>, <code>build</code>, <code>sim</code>) does not import Qt and is available from the CLI.</li>
+<li>The TypeScript generator was ported to Python, verified with byte-for-byte golden files at commit <code>5c217fa1536d4c78b01d07a2dbfcc9055fb59cdc</code>.</li>
+<li>Native Linux x86-64 target; MicroPython 1.29.0, PyDevices <code>58d18ce</code>, bindings <code>7740c2fae0daa10992f5f8fe54acf670a70e2d3b</code> (LVGL 9.5.0).</li>
+<li>The v2 JSON project keeps the user's Python code; the C target generates stubs and reference comments.</li>
+<li>A single MicroPython unix runtime supports the IDE, SDL and headless backends through <code>lvsim_io</code>.</li>
+<li>RGB565 rendering, 800×480 by default; one resolution per project.</li>
+<li>The C target uses the same <code>lv_conf.h</code> with <code>LV_CPYTHON_BUILD</code>, which selects <code>LV_STDLIB_CLIB</code>; the LVGL cache includes the configuration hash. Unused LVGL drivers and C++ shaders are excluded from the build without changing upstream.</li>
+<li>The C spinner uses the same animated arc as the MicroPython generator, not <code>lv_spinner_create</code>: this makes rendering identical on the first tick.</li>
+<li>Headless parity tests use <code>LVSIM_TICK_MS=0</code>; normal behavior keeps the monotonic clock.</li>
+<li>The MicroPython release profile uses <code>FROZEN_MANIFEST</code> and a build cache based on the hash of the generated sources, with no patch to the unix port.</li>
+<li>Packaging uses PyInstaller onedir and AppImage; Qt stays in separate shared libraries. The container test needs access to the Docker socket, and the test on a clean Zorin install is manual.</li>
+<li>Native Windows x86-64 is v1.1 of the IDE and simulator; v1 stays Linux only so it is not slowed down.</li>
+<li>The Windows toolchain is MinGW-w64 cross-compiled from Linux, without MSVC: same GCC family and no toolchain needed on the development PC.</li>
+<li>The simulator transport is TCP on <code>127.0.0.1</code> with a session token on both systems, avoiding the divergence between Unix sockets and named pipes.</li>
+<li>User code is stopped with the protocol's <code>STOP</code> message and <code>KeyboardInterrupt</code>, not POSIX signals.</li>
+<li>The LVGL tick uses the monotonic <code>lvsim.ticks_ms()</code> (<code>CLOCK_MONOTONIC</code>/<code>QueryPerformanceCounter</code>), not the Windows port's system clock.</li>
+<li>Python platform differences are centralized in <code>copper_and_code_studio/platform.py</code>; the core forbids POSIX APIs and writes UTF-8 text with explicit LF newlines.</li>
+<li>Standalone Windows apps do not open a console: GUI PE subsystem, with stdout and stderr in <code>&lt;project&gt;.log</code>.</li>
+<li>For the C target on Windows, only existing MSYS2/w64devkit installations are detected; no portable toolchain is included or installed automatically, and a guide is shown if it is missing.</li>
+<li>The Windows distribution includes both a portable ZIP and a per-user Inno Setup installer in <code>%LOCALAPPDATA%</code>; there is no code signing in v1.1.</li>
+</ul>
+<h2 id="reference-divergence">Reference divergence<a class="headerlink" href="#reference-divergence" title="Permanent link">&para;</a></h2>
+<p>As of 2026-10-28, the public commit above still declares LVGL 9.3 for MicroPython and does not contain the 30/30 runner cited as a prerequisite. The port's golden files therefore describe that generator, not proven 9.5 compatibility. The v2 path uses the APIs at the pin and requires separate runtime checks.</p>
+<h2 id="compact-micropython-generator-2026-11-06">Compact MicroPython generator (2026-11-06)<a class="headerlink" href="#compact-micropython-generator-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The requirement for output byte-identical to the TypeScript generator is dropped: it verified the port and was not a product requirement. <code>reference/corpus</code> remains as a set of projects to generate; the text comparison is replaced by compiling the result and by behavior and pixel parity tests.</li>
+<li><code>ui.py</code> exposes as attributes only the widgets used by user code (<code>ui.name</code>) or that own a handler. If the code uses <code>ui</code> in any form other than <code>ui.something</code>, for example <code>getattr(ui, ...)</code>, all of them stay exposed.</li>
+<li><code>objects</code> and <code>globals()</code> are gone. Empty handlers generate no code or callback unless code calls them. <code>load_page</code>, <code>load_page_anim</code>, <code>get_current_page</code> and the <code>PAGE_&lt;NAME&gt;</code> constants have stable names and are generated only when used; the old names with the project prefix no longer exist.</li>
+<li>Groups of identical constant styles on several objects become shared <code>lv_style_t</code> objects, which reduces bytecode and RAM. <code>add_style</code> costs more than a single <code>set_style</code> during creation, but overall startup improves because there is less source to compile. Suspending refresh with <code>enable_style_refresh</code> was tried and rejected: the final recalculation cancels the gain.</li>
+<li>The C generator does not change.</li>
+</ul>
+<h2 id="non-visual-components-2026-11-06">Non-visual components (2026-11-06)<a class="headerlink" href="#non-visual-components-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Buzzer and Timer live in <code>copper_and_code_studio/core/components.py</code>, outside <code>widgets.json</code>: they are not LVGL objects and the C generator ignores them with a warning.</li>
+<li><code>ui.buzzer1</code> is the <code>lms_buzzer</code> module, generated only when the component is present, so there are no extra classes or objects. <code>ui.timer1</code> is an <code>lv.timer</code>, created only if it has a handler or code uses it; its handler receives the timer as the <code>e</code> argument.</li>
+<li>In the simulator the buzzer writes a line <code>ESC LVSIM_TONE frequency milliseconds</code> to stdout, which the IDE intercepts and plays: this avoids changing the native protocol and rebuilding the runtimes. Outside the IDE the module stays silent.</li>
+<li>The pin is in the optional <code>buzzer</code> key of the board profile (<code>pin</code> or <code>audio</code>). QtMultimedia is loaded only on the first sound.</li>
+</ul>
+<h2 id="ram-and-flash-budget-2026-11-06">RAM and flash budget (2026-11-06)<a class="headerlink" href="#ram-and-flash-budget-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Flash is the sum of the files that would go on the board. RAM is measured by running the project in the headless runtime for 15 iterations of the LVGL loop, so it includes objects created by code, and excludes video buffers.</li>
+<li>The runtime is 64-bit and the boards are 32-bit: RAM is an overestimate, stated in the tooltip and not corrected with unmeasured coefficients.</li>
+<li>Profiles contain no invented capacities: the comparison uses <code>memoryFree</code> and <code>filesystemFree</code> read at connection and saved in local preferences.</li>
+</ul>
+<h2 id="editor-help-and-c-target-2026-11-06">Editor help and C target (2026-11-06)<a class="headerlink" href="#editor-help-and-c-target-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>C leaves the selector: it does not run handlers and serves for exporting, so it becomes <strong>Project → Export C Code…</strong>. The export writes only the four portable files to <code>export_c/</code> next to the project; <code>main.c</code> and <code>Makefile</code> are tied to the simulator and are needed only to compile. A project saved with a C destination opens on the Simulator; the CLI keeps <code>--target c</code>.</li>
+<li>Suggestions are a child widget of the editor, not a popup: on Wayland the <code>QCompleter</code> popup is rejected and does not appear.</li>
+<li>The suggested actions live in <code>copper_and_code_studio/core/actions.py</code>, and <code>tests/test_actions.py</code> runs them all on the real runtime, so the IDE cannot suggest calls that do not exist.</li>
+</ul>
+<h2 id="lvgl-preview-in-the-designer-2026-11-06">LVGL preview in the designer (2026-11-06)<a class="headerlink" href="#lvgl-preview-in-the-designer-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The canvas shows a frame from the headless runtime (<code>LVSIM_DUMP</code>), about 15 ms per page, on a copy of the project without user code: a broken handler does not affect the designer.</li>
+<li><code>WidgetItem</code> objects stay above the frame for selection and dragging. While dragging, the frame is re-rendered with the pending geometry, so the real widget follows the cursor with no duplicate; the project changes only on release. The Toolbox drop preview is always drawn by Qt because it is not in the frame yet. Without a frame the IDE uses Qt drawing.</li>
+<li>The frame is recomputed only when the visible project changes, not the code. The option is in the View menu and is on by default.</li>
+</ul>
+<h2 id="garbage-collector-in-the-main-thread-2026-11-06">Garbage collector in the main thread (2026-11-06)<a class="headerlink" href="#garbage-collector-in-the-main-thread-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Budget and preview work in Python threads, and the garbage collector runs in the thread that allocates: a Qt object in a reference cycle could be destroyed outside the main thread, causing rare segfaults in the event loop. <code>copper_and_code_studio/ui/gc_guard.py</code> turns off automatic collection and runs it from a main-thread timer.</li>
+</ul>
+<h2 id="licenses-2026-11-06">Licenses (2026-11-06)<a class="headerlink" href="#licenses-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The IDE is GPL-3.0-or-later, copyright Nunzio Raciti. Generated code is MIT, so users' products do not inherit the GPL.</li>
+<li>The parts that end up in projects or executables are also MIT: <code>copper_and_code_studio/gen/output/</code>, <code>native/lvsim/</code> and <code>runtime/display_driver.py</code>. A dependency with a more restrictive license must not enter these parts. See <code>LICENSING.md</code>.</li>
+</ul>
+<h2 id="interface-2026-11-06">Interface (2026-11-06)<a class="headerlink" href="#interface-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The IDE keeps PySide6 with the Fusion style and follows the system color scheme. Icons are Material Design Icons through QtAwesome, as the only runtime addition.</li>
+<li><code>theme.icon</code> loads only the <code>mdi6</code> font and the packages include only that font: the other fonts bundled with QtAwesome have different licenses and are unused.</li>
+<li>On Wayland the Adwaita decoration plugin draws no border on the sides and bottom, so the window paints one in a 1 px margin. X11 and Windows draw their own.</li>
+<li>The dock layout has a version: a saved layout from an older version is ignored once.</li>
+</ul>
+<h2 id="live-editing-on-the-board-2026-11-06">Live editing on the board (2026-11-06)<a class="headerlink" href="#live-editing-on-the-board-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The script re-executes <code>ui.py</code> in the namespace of the running module, rebuilds all pages off screen, loads one, and deletes the old ones. It is general: added, removed and moved widgets need no per-property code, at the cost of resetting widget state. The old page stays visible if the build fails.</li>
+<li>Only the design is sent. <code>upload_key</code> covers code, Buzzer, Timer, display and board; if it differs from the last upload, the IDE asks for F5, because the board has neither the handlers nor the modules.</li>
+<li>The LVGL tick runs through <code>micropython.schedule</code>, so it interleaves between bytecodes in the same thread, not during a C call.</li>
+<li>Measured on the ESP32-4848S040 with a two-widget page: 0.39 s per update, free memory stable over repeated updates.</li>
+</ul>
+<h2 id="examples-at-any-resolution-2026-11-06">Examples at any resolution (2026-11-06)<a class="headerlink" href="#examples-at-any-resolution-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The games read the real size with <code>lv.display_get_default()</code> when the page loads and place every widget from there, with a unit of 1/240 of the short side. The IDE needs no special mode: picking a board already sets the resolution. The designer still shows the original layout.</li>
+<li>The size cannot be read at module level: in the simulator <code>app_events</code> is imported before the display exists.</li>
+<li>The initialization functions clear their lists of LVGL objects, because a live update deletes the old pages and fires <code>SCREEN_LOADED</code> again.</li>
+</ul>
+<h2 id="project-id-2026-11-06">Project id (2026-11-06)<a class="headerlink" href="#project-id-2026-11-06" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The app directory on the board was derived from the project name and board, so two projects named the same replaced each other. It now uses <code>projectId</code>, a UUID saved in the project. <strong>Save As</strong> to another path creates a new one; a file copied by hand keeps its id and still shares the directory.</li>
+<li>Files without an id keep the name-based directory until the next save, so an unsaved reload does not create a new directory each time. Removing an autostart also accepts the old name-based path.</li>
+<li>Old directories are not deleted: the IDE cannot know whether another project still uses them.</li>
+</ul>
+<h2 id="scaling-to-the-chosen-profile-2026-11-07">Scaling to the chosen profile (2026-11-07)<a class="headerlink" href="#scaling-to-the-chosen-profile-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Changing resolution, by picking a board, updating the profile or in the project settings, scales the project in one undoable step. Each axis scales on its own so the page stays full; shapes can stretch. Spacing props use the smaller factor, and fonts snap to the available sizes.</li>
+<li>Scaling rewrites the saved values, so going to a small screen and back loses precision and font sizes. Undo restores them exactly.</li>
+<li>The points of a Line widget are not scaled.</li>
+</ul>
+<h2 id="lvgl-sources-in-the-packages-2026-11-07">LVGL sources in the packages (2026-11-07)<a class="headerlink" href="#lvgl-sources-in-the-packages-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Packages include only <code>src/</code>, the top-level headers, <code>LICENCE.txt</code> and <code>COPYRIGHTS.md</code> of LVGL: this is what the C target compiles. Tests, demos, documentation and scripts added 150 MB and fonts that the IDE does not use.</li>
+</ul>
+<h2 id="visual-tests-2026-11-07">Visual tests (2026-11-07)<a class="headerlink" href="#visual-tests-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>copper-and-code-studio test</code> uses the same headless render as the designer preview, but runs the project code by default: the screen a user sees also depends on it. A Python traceback is an error even if a frame was drawn.</li>
+<li>Baselines are PNG files, readable in any viewer and in Git, written by a small encoder in <code>copper_and_code_studio/build/visual.py</code> so the core does not import Qt. The reader accepts only that format.</li>
+<li>Outside <code>--update</code>, a missing baseline fails, so a passing run always means a real comparison. <code>--update</code> renders twice and refuses unstable pages.</li>
+<li>Version 1 captured each page once after loading. Scenarios with touch input came once the virtual clock made runs identical: see below.</li>
+</ul>
+<h2 id="mcp-server-2026-11-07">MCP server (2026-11-07)<a class="headerlink" href="#mcp-server-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>copper-and-code-studio mcp</code> is a separate stdio process with hand-written JSON-RPC, tested with the official Python client. The tool subset is small and the SDK would add many packages to the executables. The IDE gains only a menu switch, so the server costs nothing while it is unused.</li>
+<li>By the owner's decision the agent has no limits compared to the IDE, board and autostart included, because a person supervises it. The only gate is the menu switch, off by default and read on every call. An unreadable setting counts as off.</li>
+<li><code>simulate</code> drives the runtime over the existing lvsim protocol, acting as a small headless IDE in <code>copper_and_code_studio/sim/session.py</code>. The runtime needs no change, and the app behaves as it does in the IDE panel. The clock was real at first; it is virtual by default since the next entry, and real only with <code>clock: "real"</code>.</li>
+<li>The server works on files, not on the open IDE, so version 1 has no shared undo and needs the project closed in the IDE.</li>
+</ul>
+<h2 id="micropython-export-2026-11-07">MicroPython export (2026-11-07)<a class="headerlink" href="#micropython-export-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The export writes the board files, not the simulator ones: the simulator <code>display_driver.py</code> talks to the IDE and cannot run on hardware. In the IDE, a project without a board asks for one, among those of the same resolution, and the choice is not saved in the project. The CLI and the MCP tool cannot ask, so they take a board id and otherwise refuse.</li>
+<li><code>export_py/</code> holds <code>.py</code> sources and JSON metadata, no <code>.mpy</code> files. MicroPython imports a <code>.py</code> before a <code>.mpy</code> of the same name, so bytecode next to the sources would be ignored, and its format depends on a firmware the IDE may never have seen. Uploading from the IDE still precompiles.</li>
+<li>Export overwrites its files, unlike the C export, because there is no handler stub to keep. The manifest stores their hashes, so the IDE asks before overwriting a file you changed, the CLI and the MCP tool refuse without an explicit flag, and all of them remove the files the project no longer needs.</li>
+</ul>
+<h2 id="single-file-executable-2026-11-07">Single-file executable (2026-11-07)<a class="headerlink" href="#single-file-executable-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>For sending games on Linux, one file: a prebuilt launcher with the app appended as a ROMFS image, the format MicroPython mounts with <code>vfs.VfsRom</code>, followed by its size and a magic. The launcher is the same for every game, so building takes under a second and needs no compiler. Freezing the app into a new MicroPython build was tried first: it works, but needs the MicroPython sources and GCC on the user's computer, which the AppImage cannot ship.</li>
+<li>The launcher reuses the Windows <code>lvsim_standalone.c</code> entry point and links a static SDL2 built from source with every backend loaded at runtime. The distribution <code>libSDL2.a</code> links about twenty libraries directly, <code>libdecor</code> among them, and a missing one would stop the game from starting.</li>
+<li>The entry point sets <code>sys.executable</code> from <code>/proc/self/exe</code>, so a game started from <code>PATH</code> still finds itself, and limits <code>sys.path</code> to the app and <code>.frozen</code>: MicroPython always puts the current folder first, and a stray <code>main.py</code> next to the game would replace it.</li>
+<li>License notices are frozen into the launcher and print with <code>--licenses</code>.</li>
+<li>Self-extracting archives were rejected: they start slowly, write temporary files and, on Windows, often trigger antivirus warnings. Windows can follow with the same launcher design.</li>
+</ul>
+<h2 id="looking-inside-the-simulated-app-2026-11-07">Looking inside the simulated app (2026-11-07)<a class="headerlink" href="#looking-inside-the-simulated-app-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>simulate</code> can read and change the app state. The session adds a small module to its own copy of the project and calls it once per main loop iteration, after <code>lv.timer_handler()</code>. It reads JSON requests from standard input and answers on standard output with marked lines, which the session removes from the console. The runtime and the lvsim protocol do not change, and neither the board files nor the exports ever contain it.</li>
+<li>Requests run between two frames, in the namespace of the module code, so <code>lives</code> or <code>prepara_ondata()</code> mean what they mean in the game. <code>eval</code> gets <code>page()</code> and <code>objects()</code> as extra names, without adding them to the module.</li>
+<li><code>assert</code> and <code>wait_until</code> stop the script at the first failure, so an agent reads one clear reason instead of a cascade.</li>
+</ul>
+<h2 id="simulated-clock-2026-11-07">Simulated clock (2026-11-07)<a class="headerlink" href="#simulated-clock-2026-11-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>simulate</code> uses a virtual clock by default. The session copy of the app replaces <code>tick</code> and <code>wait</code> in <code>display_driver</code> with a fixed 10 ms step and no sleep, and pauses after each loop iteration until the session asks for more time. Touch input goes through the same channel and lands at an exact simulated time, so a run is repeatable down to the pixel.</li>
+<li>The game code sees the same time: <code>sys.modules["time"]</code> becomes a small clock that answers the ticks, the sleeps, <code>time()</code> and <code>time_ns()</code> with simulated time and passes the rest, such as <code>localtime()</code>, to the real module. The step is added in <code>tick()</code>, before <code>lv.timer_handler()</code>, so callbacks and LVGL see the same instant. <code>seed</code> calls <code>random.seed</code>.</li>
+<li>No native change was needed: the time source and the touch state both live in the Python <code>display_driver</code>, and the session already uses its own copy.</li>
+<li>The real clock stays available for a feel of the frame rate. The limit is 600 simulated seconds against 30 real ones, because the virtual run of a two-minute game takes a few seconds.</li>
+</ul>
+<h2 id="changing-the-resolution-2026-11-08">Changing the resolution (2026-11-08)<a class="headerlink" href="#changing-the-resolution-2026-11-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A toolbar button changes the resolution in one click. Its menu lists the sizes of the known boards with their names, then common sizes, rotation and a custom size. The project settings dialog stays for the rarer cases. A board of another size is unlinked, with a note in the dialog.</li>
+<li>Nothing moves on its own: every change asks for adapt, stretch or keep, and remembers the last answer. Keep stores <code>designSize</code> in each page, only while it differs from the display, so a page can be adapted later from the <strong>Arrange</strong> menu.</li>
+<li>Adapt infers an anchor for each widget, like the Anchor property of Visual Basic, without asking for one. A widget that fills most of its container stretches with it; a small one near an edge stays at that edge; a large block or a widget in the middle keeps its centre in proportion. Sizes and fonts use one factor, so shapes keep their proportions, except on the axis where a widget stretches. Line points scale with their box in both modes. Two refinements came from rendering the examples: a widget drawn on a larger one follows it, as the dot on the Orbita ring, and close siblings move as one group, as the tic-tac-toe grid. Labels grow when their font is clamped to the smallest available size; buttons do not, or they would overlap.</li>
+<li>An editable Anchor property can come later, if inferred anchors turn out not to be enough. The MCP keeps stretch as the default of <code>set_resolution</code>, so existing agent scripts do not change.</li>
+</ul>
+<h2 id="scenarios-in-visual-tests-2026-11-08">Scenarios in visual tests (2026-11-08)<a class="headerlink" href="#scenarios-in-visual-tests-2026-11-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A scenario is a script of <code>simulate</code> steps with a name, a page and a seed, played on the virtual clock. Its screenshots and final screen are compared like pages. The step runner moved from the MCP server to <code>copper_and_code_studio/sim/script.py</code>, so the test command and the agent share it.</li>
+<li>Scenarios live in <code>scenarios.json</code> next to the baselines of each resolution, because touch coordinates depend on it. The MCP <code>save_scenario</code> tool writes that file, so an agent can turn a tried <code>simulate</code> run into a test.</li>
+<li><code>--update</code> plays a scenario twice and refuses it if the two runs differ, as for pages. Simulated time starts on a fixed date, 1 January 2026, and <code>localtime()</code> follows it in UTC, so a clock on screen does not break a baseline, whatever the time zone of the computer. Steps are checked for shape before a scenario is saved or run.</li>
+</ul>
+<h2 id="portable-single-file-launcher-2026-11-08">Portable single-file launcher (2026-11-08)<a class="headerlink" href="#portable-single-file-launcher-2026-11-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Built on Ubuntu 24.04 the launcher needed glibc 2.38, and dozens of its symbols come from 2.34 or later, starting with the threads that moved into libc. Pinning symbol versions was not practical, so <code>runtime/build_onefile_portable.sh</code> builds it in an Ubuntu 22.04 container. The result needs glibc 2.34.</li>
+<li>The container builds its own <code>mpy-cross</code> in <code>runtime/out/portable</code>: the one in <code>.reference</code> belongs to the host and would not start inside. Intermediate paths are configurable for the same reason, so the container never mixes its objects with the host build. The final <code>runtime/out/lvsim-onefile</code> is replaced on purpose: the portable launcher also runs on the host.</li>
+<li><code>runtime/build.sh</code> still builds the launcher for the host, which is enough to develop. <code>packaging/build.sh</code> warns when the launcher would need a newer glibc, so a release does not ship it by mistake.</li>
+</ul>
+<h2 id="single-file-executable-for-windows-2026-11-08">Single-file executable for Windows (2026-11-08)<a class="headerlink" href="#single-file-executable-for-windows-2026-11-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The Windows launcher reuses the Linux design: the same entry code and boot module, SDL2 linked statically from the MinGW development archive, ROMFS enabled with <code>MICROPY_VFS_ROM</code>, and <code>-static</code> so that only system DLLs remain. The IDE marks the copy as a GUI program before appending the app.</li>
+<li>The launcher passes its own path in <code>LVSIM_SELF</code>, from <code>GetModuleFileNameA</code> on Windows and <code>/proc/self/exe</code> on Linux, so the boot module finds the appended app in the same way on both. The boot module falls back to <code>sys.executable</code>, so a launcher built before this change still works.</li>
+<li>Bytecode does not depend on the system, so <code>--for windows</code> builds a Windows game on Linux and <code>--for linux</code> the other way round. The Windows build was verified under Wine: the frame matches the IDE render and a stray <code>main.py</code> next to the game does not replace it.</li>
+</ul>
+<h2 id="games-in-the-browser-2026-11-08">Games in the browser (2026-11-08)<a class="headerlink" href="#games-in-the-browser-2026-11-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The MicroPython WebAssembly port builds unchanged with our user C modules: the PyDevices LVGL 9.5 bindings, which were the main risk, compiled with Emscripten 7.0 at the first try, and <code>lvsim</code> draws through the Emscripten SDL2 on a canvas. Bytecode is the same format as on the desktop, so the game is the <code>.mpy</code> files the IDE already compiles, loaded into the in-memory file system.</li>
+<li>The port already builds with ASYNCIFY. <code>lvsim_sleep_ms</code> calls <code>emscripten_sleep</code>, and the page starts the game with an asynchronous <code>ccall</code>, so the unchanged <code>while display_driver.poll()</code> loop gives the browser back control between frames. The default ASYNCIFY stack of 4 KB was too small for an LVGL game; it is 1 MB.</li>
+<li><code>display_driver.py</code> and the simulator buzzer tolerate the missing <code>os.getenv</code>. The buzzer prints its tone markers on WebAssembly too, and the page plays them with Web Audio after the first gesture, which browsers require.</li>
+<li>The page needs an HTTP server because browsers do not load JavaScript modules from <code>file://</code>. The IDE serves the folder on 127.0.0.1 while it is open; <code>copper-and-code-studio web</code> does the same from the command line.</li>
+<li>The runtime is about 6 MB and shared by every game. It is built by <code>runtime/build_web.sh</code> and not by <code>runtime/build.sh</code>, because it needs the Emscripten SDK, about 1 GB, which the CI does not install.</li>
+</ul>
+<h2 id="changes-made-outside-the-ide-2026-11-10">Changes made outside the IDE (2026-11-10)<a class="headerlink" href="#changes-made-outside-the-ide-2026-11-10" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The MCP server and the CLI work on the project file, not on the open IDE. Before this, saving in the IDE silently replaced what an agent had written meanwhile. Now <code>ProjectDocument</code> keeps the SHA-256 of the bytes it last read or wrote. <code>Project.save</code> returns it and <code>Project.load_with_revision</code> computes it from the bytes it parses, so a save by the IDE itself is never taken for an external one.</li>
+<li>Before writing the open file, <code>save</code> compares that revision with the file on disk. If they differ, it refuses with <code>ExternalChangeError</code>, and the window asks: reload the disk version, save a copy elsewhere, overwrite, or cancel. Cancel is the default; nothing is written without a choice. Overwriting means <code>save(overwrite_external=True)</code>.</li>
+<li>A deleted or moved file is a conflict too: saving would bring it back against the wishes of whoever removed it. The window then offers to recreate it or save a copy, with no reload. A file rewritten with the same bytes is not a conflict.</li>
+<li>Save As, and therefore Save a copy, asks before replacing an existing file in the IDE itself, with <code>QFileDialog.DontConfirmOverwrite</code>, so the confirmation does not depend on the platform's native dialog. The copy is offered under a free name.</li>
+<li>A reload clears the undo history, as opening a file does. A malformed file on disk fails the reload and leaves the document, its changes and its history untouched.</li>
+<li>This is a check, not a transaction. A program that writes between the check and the atomic <code>os.replace</code> is still overwritten; the window is a few milliseconds. No lock files: they stay behind after a crash and behave differently on Windows. No file watcher yet: the IDE notices a change only when saving. A watcher and the <code>expected_revision</code> argument for MCP tools are the next steps in <code>docs/architecture-evolution-v0.4.md</code>.</li>
+</ul>
+<h2 id="project-format-for-user-modules-2026-11-10">Project format for user modules (2026-11-10)<a class="headerlink" href="#project-format-for-user-modules-2026-11-10" title="Permanent link">&para;</a></h2>
+<ul>
+<li>User modules are stored in the project file, under a top-level <code>modules</code> list of <code>{id, name, source}</code>. One file keeps undo, MCP, atomic saving and external-change detection working unchanged. <code>core/modules.py</code> <code>module_files()</code> is the only reader the pipelines will use, so separate <code>.py</code> files can come later behind it.</li>
+<li>A project with modules is written as <code>schemaVersion: 3</code>; one without stays at version 2, byte for byte. This was tested on IDE 0.3.0, both the AppImage built on 2026-11-08 through its MCP server and the GUI from <code>main</code> (<code>f0932d8</code>):</li>
+<li>version 2 with a <code>modules</code> key: 0.3 opens it, edits it, undoes and saves it, and keeps the key intact; but it generates no module file, so the app stops at start-up with <code>ImportError: no module named 'utils'</code>;</li>
+<li>version 3: 0.3 refuses it at once, in the GUI, the CLI and every MCP tool, with "Versione progetto non supportata: 3".
+  A clear refusal is better than a project that opens and then fails at run time, and keeping version 2 for projects without modules means 0.3 users lose nothing they could open before. A <code>requiredFeatures</code> key would not have helped: 0.3 does not read it.</li>
+<li>Module names are the import name and the file name: lowercase letters, digits and <code>_</code>, at most 31 characters, at the root of the app only. That rules out paths, <code>..</code> and names that differ only by case, which collide on FAT, the file system of some boards (MicroPython documentation, not tested on our boards). The 31-character limit is a deliberate margin, not a measured file-system limit.</li>
+<li>Refused names: files the IDE generates, anything starting with <code>copper_and_code_studio</code>, MicroPython modules with their <code>u</code> aliases, Python keywords and the names the IDE already reserves, <code>__</code> names and handler names. On the simulator runtime, a <code>time.py</code>, <code>json.py</code>, <code>random.py</code>, <code>asyncio.py</code> or <code>machine.py</code> next to the app replaces the built-in module, while <code>lvgl</code> cannot be replaced (tested). A module named after a built-in would break the clock or the game.</li>
+<li>Renaming or deleting a module never rewrites code. It returns the imports still using the old name, as renaming a widget does.</li>
+</ul>
+<h2 id="user-modules-in-every-pipeline-2026-11-10">User modules in every pipeline (2026-11-10)<a class="headerlink" href="#user-modules-in-every-pipeline-2026-11-10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>generate_project</code> writes the modules next to the generated files, verbatim except for line endings, so a traceback names the module's own file and line. It also writes a <code>manifest.json</code> with the file hashes and the ordered list of the app's Python modules. <code>app_modules(directory)</code> reads that list, and it is the only one: the single file (ROMFS), the frozen Release build, the Debug build and the web version all take their modules from it instead of keeping their own lists.</li>
+<li>The manifest also tells what the previous generation wrote. A module that was removed or renamed is deleted with its <code>.mpy</code>, so stale code cannot hide an <code>ImportError</code>; files the generator did not write are never touched. Debug builds now drop old <code>.mpy</code> files as Release builds already did.</li>
+<li>On the board, modules go into the package, the manifest and the bytecode precompilation, under the same all-or-nothing rule. A syntax error in a module names the module and its line instead of being mapped through the <code>app_events.py</code> source map. Stopping the app also forgets the modules loaded from the app folder.</li>
+<li>Live editing treats a module change like any code change: a full upload. The designer preview ignores modules and the schema version, so neither editing a module nor going from version 2 to 3 redraws the canvas.</li>
+<li><code>code_usage</code> also scans the modules. <code>import ui</code> on its own line and <code>from ui import a, b</code> are understood; any other use of <code>ui</code> still exposes everything, the cautious choice. Projects without modules are analysed exactly as before.</li>
+<li>The RAM budget runs the modules as bytecode, as on the board. The C export warns that Python modules are not part of it.</li>
+<li>The simulator panel and the board console list traceback lines from modules with file and line, through <code>build.compiler.traceback_errors</code>, shared with the handler mapping.</li>
+</ul>
+<h2 id="mcp-tools-for-user-modules-and-file-revisions-2026-11-10">MCP tools for user modules, and file revisions (2026-11-10)<a class="headerlink" href="#mcp-tools-for-user-modules-and-file-revisions-2026-11-10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>list_modules</code>, <code>create_module</code>, <code>rename_module</code> and <code>delete_module</code>, plus <code>module</code> on <code>get_code</code> and <code>patch_code</code> as an alternative to <code>handler</code>, call <code>core/modules.py</code> and nothing else: names, reserved words, duplicates, references and patching live there once, shared with the future editor. The server only adds what MCP needs, an English "Unknown module" error listing the modules and the syntax check that <code>set_handler</code> and <code>patch_code</code> already did. A module must compile to be saved.</li>
+<li>Existing tools keep their arguments, required lists and answers; new fields are only added. <code>get_code</code> without arguments still returns the shared code under <code>module</code>, now with <code>modules</code> and <code>revision</code> next to it.</li>
+<li><code>project_info</code>, <code>get_code</code> and <code>list_modules</code> return <code>revision</code>, the SHA-256 of the file bytes, as computed by <code>Project.load_with_revision</code> (identical to the code in the <code>external-changes</code> branch, so both branches agree on the value). Each tool that writes the project file accepts <code>expected_revision</code> and returns the <code>revision</code> it wrote, so an agent can chain changes without reading again.</li>
+<li>A different revision is a <code>revision_conflict</code> error: <code>isError</code>, a JSON text and the same object in <code>structuredContent</code>, with <code>expected_revision</code> and <code>current_revision</code> (null for a deleted file). Nothing is written and nothing is retried: the agent reads again and decides.</li>
+<li>The same check also runs without <code>expected_revision</code>, between the tool's own read and write, so a save by the IDE during a tool call is never overwritten. Agents that do not know about revisions only see an error in that race, which before was a silent loss.</li>
+<li>It is not a transaction. Between the last check and <code>os.replace</code> another program can still write, and its change is lost; the window is the time of one atomic write. Without a lock, which we keep out for the reasons given for the IDE, it cannot be closed. Two MCP servers on the same file follow the same rule.</li>
+<li><code>app_modules</code> now stops with <code>ManifestError</code> when the manifest is missing, unreadable, without a module list, names something that is not a plain identifier, or lists a file that is not there. A broken manifest from an older run still never blocks the next generation, which rewrites it.</li>
+<li>The MCP tests found that a version 3 file with widget events was read as if it were version 1, and failed to load: the check was <code>version == 2</code>. It is now <code>version != 1</code>, so version 3 reads events as version 2 does; the fix belongs with the version 3 format.</li>
+</ul>
+<h2 id="python-modules-in-the-editor-2026-11-10">Python modules in the editor (2026-11-10)<a class="headerlink" href="#python-modules-in-the-editor-2026-11-10" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The project tree ends with a <strong>Python Modules</strong> node, always shown so that a module can be created from its context menu: New, and on a module Open, Rename and Delete. Pages keep their positions in the tree. Modules are listed in project order, the order of the manifest, in the tree and in the code editor alike.</li>
+<li>There is still one editor. A module is one more entry of the code panel's object list, <code>Modulo: utils.py</code>, next to the general code and the handlers, so highlighting, completion, typing merged into one undo step and syntax checking work as they do for the rest of the code. The panel follows a module by id, so it stays on it across a rename, an undo or a reload.</li>
+<li>Every change goes through <code>ProjectDocument.execute</code> and the functions of <code>core/modules.py</code>: create, rename, delete and the text itself through <code>set_module_source</code>. The name dialog uses <code>validate_module_name</code>; an invalid name is explained and offered again for correction. Delete asks for confirmation and lists the code still importing the module; undo brings it back.</li>
+<li>Rename and delete never rewrite imports. When code still imports the module, both ask first with a warning that lists it and names the risk, ImportError, with No as the default; afterwards the references also go to Output, with a status bar message. Renaming a widget or a page now also warns about modules that use the old name, still without rewriting them.</li>
+<li>A syntax error in a module reads <code>utils.py, riga 3: SyntaxError: invalid syntax</code> and underlines the line; it never appears on the handler that imports the module. <code>parse_compiler_errors</code> now keeps the error line printed after the location as <code>detail</code>; handler messages are unchanged.</li>
+<li>In a traceback, the last frame in user code is where the error happened (<code>origin</code>): the Errors panel lists it first, and the frames that led there, such as the handler that called the module, are marked "called from here". Activating a module row opens the module at its line.</li>
+<li>The simulator prints tracebacks on stdout, not stderr, and a read can cut one in two. The window first parsed only stderr, so no row appeared and nothing could be clicked; the tests had fed the text in directly and missed it. Output is now buffered until a traceback is complete, whatever the stream, each row shows the exception and keeps the whole traceback as a tooltip, and the Errors panel comes to the front, since it sits behind Output.</li>
+<li>An error in a handler does not stop the app, so the code stays read-only while the simulator runs, as before. That looked like a broken editor, and read-only text draws no cursor, so a row opened from the Errors panel seemed to land nowhere. While the simulator runs, a bar above the editor now says so, with a Stop and Edit button. The line of an opened error is highlighted, which shows in read-only text too, and stays until the code is edited.</li>
+<li><strong>What do you want to do?</strong> lists each module like a component: Import the module, its public functions with their arguments, classes and upper-case constants. They are read with <code>ast</code>, without running the module; with a syntax error the top-level <code>def</code> lines remain. Double-clicking inserts the call, with the cursor between the brackets when there are arguments. The open module shows its own group instead, expanded, as This module, with calls without the module prefix; leaving it out made a new module look as if the panel had not updated. While a module is edited, the list follows its functions after a short pause.</li>
+<li>Generation never writes back into the project: a file edited by hand in the generated folder is replaced by the module's source at the next run.</li>
+<li>A module is a file of its own, so <code>ui</code> and <code>lv</code> are not defined in it as they are in handlers, and the first user test stopped on <code>NameError: name 'ui' isn't defined</code>. A module created from the editor therefore starts with <code>import lvgl as lv</code> and <code>import ui</code>, the imports of the generated handlers, and a hint under the editor says so while a module is open. <code>create_module</code> in <code>core/modules.py</code> and over MCP still starts empty, so existing agents see no change.</li>
+</ul>
+<h2 id="the-device-console-as-a-terminal-2026-11-13">The Device Console as a terminal (2026-11-13)<a class="headerlink" href="#the-device-console-as-a-terminal-2026-11-13" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The console sends each key as it is typed, as a serial terminal does, instead of a line at a time. The first program that needed it is the Linux-like shell of <code>mpy-lvgl-boards/examples/shell</code>, with history, Tab completion and full-screen editors; the plain REPL gains its history and completion too.</li>
+<li>The screen is <code>core/vt.py</code>, written here in plain Python rather than taken from a library such as pyte. It follows <code>ansiterm.py</code>, the terminal that the same shell draws on a board's display, sequence by sequence, so a program looks the same on the board and in the IDE; it adds the history of the lines scrolled off and Unicode. No new dependency reaches the packages. Its tests compare the screen cell by cell.</li>
+<li>The console no longer runs <code>mpremote repl</code>. On Windows that command reads the keyboard of its own console window, which a GUI program does not have, so typed keys could not reach the board. The port is opened with mpremote's own <code>SerialTransport</code>, so the lines DTR and RTS behave as with every other mpremote command, quirks of the CP210x on Windows included. The STM32H7 boards keep their UART transport, which stays open; the console leaves the raw REPL with Ctrl-B only after an IDE command left it there.</li>
+<li>The console is live whenever the board is connected and the IDE is idle, not only while an app runs. Each IDE operation stops it first and it starts again afterwards, as the mpremote commands already took and gave back the port. An empty read is a read timeout, not the end: only an error of the port ends the console, and the window is told.</li>
+<li>Ctrl+C and the other Ctrl keys belong to the board, also over the menu shortcuts of the window; copy and paste are on Ctrl+Shift+C and Ctrl+Shift+V. Keys are written in pieces of 64 bytes with a short pause, so a long paste does not overflow the receive buffer of a board.</li>
+<li>Not changed: the IDE's commands over the raw REPL, the MCP tool <code>device_read_console</code>, which still reads without typing, and the traceback mapping, which reads the same text as before.</li>
+</ul>
+<h2 id="programs-without-pages-in-the-simulator-2026-11-13">Programs without pages in the simulator (2026-11-13)<a class="headerlink" href="#programs-without-pages-in-the-simulator-2026-11-13" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A program is chosen as a file, <strong>Run → Run Program…</strong>, not as a new kind of project: the project model, the validator and the generators do not see it, and projects with pages start exactly as before. A document for programs may come later, if this is not enough.</li>
+<li>The simulator starts such a program from a folder of its own with board-like modules (<code>runtime/program</code>): <code>display_driver.py</code> with the contract of <code>mpy-lvgl-boards</code> (importing it starts the display; <code>start()</code> serves LVGL; <code>WIDTH</code>, <code>HEIGHT</code>, <code>BUFFERS</code>, <code>indev</code>, and <code>_task</code>, <code>_timer</code>, <code>_arm()</code>, which <code>ansiterm.py</code> uses), and <code>os.py</code> and <code>machine.py</code>, which extend the built-in modules the way MicroPython documents (<code>from os import *</code> with <code>sys.path</code> empty). MicroPython is not patched.</li>
+<li>On a board a timer schedules the LVGL task, which runs in the main thread between bytecodes, also while the program waits for a key. In the simulator a thread of <code>lvsim</code> schedules it and sends SIGUSR1 to the main thread, so that a blocking read returns EINTR; the unix port then runs what is scheduled and reads again (<code>MP_HAL_RETRY_SYSCALL</code>, and <code>select.poll</code> and <code>time.sleep</code> do the same). LVGL is therefore touched only by the main thread, as on a board. A thread in the program would have raced the program's own LVGL calls.</li>
+<li>Keys reach the program through a pipe that <code>lvsim.keys()</code> puts in place of standard input. A Ctrl-C becomes a KeyboardInterrupt only while the SIGINT handler of the unix port is installed, that is while <code>micropython.kbd_intr(3)</code> is on; otherwise it is a key, as for the editors of the shell.</li>
+<li>The program's flash is a folder of the IDE's settings, one per program folder, kept between runs. <code>os.VfsPosix(folder)</code> alone lets <code>/..</code> out; a small VFS in Python (<code>lms_sandbox.py</code>) resolves every path itself, and a test removes everything from <code>/..</code> and checks that nothing outside changed.</li>
+<li><code>os.dupterm</code> is compiled into the Linux runtime (<code>MICROPY_PY_OS_DUPTERM</code>), the only change to its configuration; it does nothing until a program calls it. The unix port prints LF where a board prints CR LF: <code>os.dupterm</code> and the IDE's terminal add the CR.</li>
+<li>The heap of a program is 32 MB (<code>-X heapsize</code>), about the RAM of the STM32H7_CORE: a terminal on a 800×480 display keeps more than one copy of its framebuffer, and the default 2 MB was not enough.</li>
+<li><code>machine.reset()</code> ends the simulator with exit code 75 and the IDE starts the program again.</li>
+<li>Every program runs as the STM32H7_CORE V1.3, 1024×600, whatever project is open: the owner's choice, since the programs of this kind are written for that board first. The screen of the simulator grows only by whole multiples and shrinks smoothly, so that an 8×16 bitmap font stays legible; this applies to projects with pages too.</li>
+<li>Not done: Windows (the service uses POSIX threads and signals) and the browser.</li>
+</ul>
+<h2 id="the-display-driver-contract-in-the-simulator-2026-11-14">The display driver contract in the simulator (2026-11-14)<a class="headerlink" href="#the-display-driver-contract-in-the-simulator-2026-11-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>runtime/program/display_driver.py</code> follows contract 1 of mpy-lvgl-boards (<code>docs/display-driver.md</code> there, firmware v0.1.7). It has the same names and the same promise: a Ctrl-C reaches the program and the screen goes on.</li>
+<li>In the simulator a pending Ctrl-C is not raised inside the service: it waited for the program 30 times in 30, in a Python loop, in <code>sys.stdin.read()</code> and with an <code>lv.timer</code> busy, before and after the change, as on the STM32H743. The driver still hands on one that lands in the service, with <code>micropython.schedule(micropython.kbd_intr, None)</code> and a pause of <code>HOLD_MS</code>, as the boards do. The Linux runtime lacks <code>MICROPY_SCHEDULER_STATIC_NODES</code>, so that call raises ValueError there and the driver ignores it. The runtime was not rebuilt for a path that the measurements never reached.</li>
+<li>In the browser <code>lms_web_boot.py</code> raises the KeyboardInterrupt in the program's own wait, never in the service.</li>
+<li>Before an upload the IDE reads the destination folder and asks about a folder that would hide a module of the same name. MicroPython imports the folder as a package. It does not refuse, since a package of that name may be what the user wants.</li>
+<li>Run on the Board keeps uploading sources. On the RP2350 without PSRAM the shell does not fit as <code>.py</code> and needs <code>.mpy</code>. That stays a choice in Upload Files, not an exception for one board: the owner will add SPI RAM.</li>
+</ul>
+<h2 id="python-312-or-later-2026-11-14">Python 3.12 or later (2026-11-14)<a class="headerlink" href="#python-312-or-later-2026-11-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>From a clean clone with Python 3.11.7 the self-test stopped every time at the same step with
+  <code>Fatal Python error: none_dealloc</code>, inside PySide6 6.12.0, while selecting a widget. With
+  Python 3.12 the same clone passed the self-test, 82 steps, and the test suite.</li>
+<li>Continuous integration ran only 3.12. <code>requires-python</code> is now <code>&gt;=3.12</code>, so pip refuses 3.11
+  with a clear message instead of an IDE that crashes. The defect is not chased: it is in a
+  dependency, and 3.12 is available on every supported system.</li>
+</ul>
+<h2 id="the-ide-in-the-browser-in-a-repository-of-its-own-2026-11-14">The IDE in the browser, in a repository of its own (2026-11-14)<a class="headerlink" href="#the-ide-in-the-browser-in-a-repository-of-its-own-2026-11-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The whole IDE is ported to the browser in <a href="https://github.com/Copper-And-Code/copper-and-code-studio-web">copper-and-code-studio-web</a>, published at
+  <a href="https://copper-and-code.github.io/copper-and-code-studio-web/">https://copper-and-code.github.io/copper-and-code-studio-web/</a>, alongside the desktop IDE and not in its place: for GitHub Pages, Chromebooks
+  and, later, phones.</li>
+<li>That repository holds this one as a git submodule at a tag. It runs <code>core/</code>, <code>gen/</code> and
+  <code>build/</code> unchanged in Pyodide, with an interface in TypeScript and Lit, the simulator on the
+  WebAssembly runtime, and the board through Web Serial in Chromium browsers.</li>
+<li>Consequences here: <code>core/</code> and <code>gen/</code> stay free of Qt and of external processes. The changes
+  the web version needs come as requests from that repository and are made here only on the
+  owner's decision.</li>
+<li>A separate repository keeps the desktop IDE's history, CI and releases as they are, and lets
+  the web version follow a tag of this one instead of every commit.</li>
+</ul>
+<h2 id="boards-from-a-file-2026-11-17">Boards from a file (2026-11-17)<a class="headerlink" href="#boards-from-a-file-2026-11-17" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Until now a new board meant a change to the IDE: a profile in <code>copper_and_code_studio/boards/</code> and its adapter in the <code>ADAPTERS</code> table of <code>core/boards.py</code>, which the validation and the board generator checked. Boards in development, experimental ones, or boards of other people did not fit there, and a public repository is not the place for boards that are not ready.</li>
+<li>The table added little. The modules a board needs are already in its profile (<code>firmware.modules</code>), every board works with the same <code>display_driver</code> contract, and the IDE reaches every board through <code>mpremote</code> except the STM32 over UART. So an adapter the IDE has no code for is now valid when it is an identifier (<code>[a-z0-9_]</code>, at most 64 characters), and its needs are read from the profile. The adapters of the table keep their own. The validation and the generator ask the same function, <code>adapter_requirements</code>, so they cannot disagree.</li>
+<li>The file is a <code>.json</code> with the schema of the built-in profiles, not an archive. The profile is all the IDE needs to know about a board. A JSON file can be read, compared with a diff and written by hand, and it brings none of the risks of an archive: paths that leave the folder, archives that expand without end, executables. If one day a board has to bring more with it (firmware, images, documentation), the plan is a <code>.zip</code> with <code>board.json</code> at its root, read by the same import. Nothing of that is written.</li>
+<li>The import refuses an id of a built-in board instead of replacing it: a file must not change a board the IDE ships under the same name. A board imported before is replaced after a question, or with <code>--replace</code>. Imported boards are kept with the customized ones in <code>board-profiles.json</code>, with the list of their ids under <code>imported</code>, so the Board Profile Manager can show them as such.</li>
+<li>Deleting an imported board removes it; deleting a built-in one hides it, as before. A project keeps its own copy of its board, so it opens and works when the board is no longer there, with a notice in the Output panel and not an error.</li>
+<li>The same functions serve the Board Profile Manager, the command line (<code>board list|import|export|delete</code>) and MCP (<code>import_board</code>, <code>delete_board</code>), so the three cannot accept different files.</li>
+</ul>
+<h2 id="the-heap-of-the-simulator-2026-11-18">The heap of the simulator (2026-11-18)<a class="headerlink" href="#the-heap-of-the-simulator-2026-11-18" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Projects with pages run in the simulator with the same 32 MB heap as programs without pages
+  (<code>RUNTIME_HEAP</code>, <code>-X heapsize</code>), and mpy-cross with 64 MB (2026-11-18): with the default
+  2 MB a project of about 2000 widgets did not start, while the boards with a display have far
+  more. The memory budget measures what the app allocates, not the heap, so it does not change.</li>
+</ul>
+<h2 id="an-upload-that-sends-only-what-changed-2026-11-22">An upload that sends only what changed (2026-11-22)<a class="headerlink" href="#an-upload-that-sends-only-what-changed-2026-11-22" title="Permanent link">&para;</a></h2>
+<ul>
+<li>An upload wrote every file again through the serial link, about 4 kB per second on the slowest boards. Now the IDE tells the board the size and SHA-256 of each file, and the board copies into the staging folder those its active app already has. The board computes the hash of what is in its flash now, not of what a manifest says, so a file changed there by hand is sent again. The transaction is the same as before: staging folder, check of the sizes, rename, previous version kept.</li>
+<li>This step only saves time, so it never stops an upload: a file the board cannot read or copy is sent, a firmware without <code>hashlib</code> gets every file, and an error of the whole step sends every file with a warning. The list goes a few files at a time, because it is an argument of <code>mpremote</code> and a command line on Windows holds 32767 characters.</li>
+<li>Fonts and pictures were base64 text in <code>ui.py</code>, so any change to a page sent them again. For an upload they are now files next to the app, named after their bytes (<code>lms_font_&lt;hash&gt;.bin</code>, <code>lms_image_&lt;hash&gt;.png</code>), which <code>ui.py</code> reads at start. A font also takes less memory, about its size, against 2.4 times when the module held it as text too.</li>
+<li>The simulator, live editing and <strong>Export MicroPython Code</strong> keep them in <code>ui.py</code>. An export is made of sources that a person copies, freezes into a firmware or puts in another project: a <code>ui.py</code> that needs files next to it would break there.</li>
+<li>With every font and picture a file, a first upload had many more files to send, and <code>mpremote fs cp</code> is several exchanges with the board for each: it asks whether the destination exists and is a folder, then writes in pieces of 256 bytes. Copying them with one <code>mpremote</code> did little, 28 s instead of 35 for 37 files on the ESP32-4848S040. So the small files, up to 8 kB, are written by one script for every 16 kB, with the bytes in base64: 15 s. A larger file still goes with <code>mpremote</code>'s own copy; the board holds a script while it compiles it, and the limit keeps that small for boards with little memory.</li>
+<li>The memory budget of the status bar measured the simulator's <code>ui.py</code>, with fonts and pictures as text. It now builds the app with them in files, as an upload does, for the RAM and for the flash.</li>
+</ul>
+<h2 id="the-memory-of-the-fonts-on-a-board-2026-11-24">The memory of the fonts on a board (2026-11-24)<a class="headerlink" href="#the-memory-of-the-fonts-on-a-board-2026-11-24" title="Permanent link">&para;</a></h2>
+<ul>
+<li>On the ESP32-4848S040 70 kB of fonts took 103 kB, 1.46 times their size, against 1.03 on the virtual board, and the warning about fonts counted one and a half times. Measured again with <code>gc.mem_alloc()</code> after each load: LVGL keeps a font in about its size, inside a pool of its own that it grows from the MicroPython heap by 64 kB at a time, 128 kB for a larger request, and does not give back when a font is destroyed. Ten loads of the same 9 kB font took 16 bytes each, except two that took 64 and 128 kB. The 1.46 was a step of that pool, not a cost of each font.</li>
+<li>So the warning counts the fonts once, the largest file once more because the heap of MicroPython can keep it after the load, and one step of 64 kB. In every load measured, three sizes of 9, 33 and 74 kB in any order and five fonts of 159 kB, the memory taken stayed below that.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
