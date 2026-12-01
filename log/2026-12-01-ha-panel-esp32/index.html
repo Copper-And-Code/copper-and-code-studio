@@ -1107,6 +1107,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#notices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#to-improve" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1277,6 +1288,21 @@ connected (the redraw of the cards, as before; the handshake runs in steps of 5 
 after it: 4 467 248 bytes. The owner judged the time acceptable.</p>
 <p>To undo: remove <code>encryption_key</code> from <code>ha_panel.json</code>, start the panel again, and remove the key
 from the device in Home Assistant.</p>
+<h2 id="notices">Notices<a class="headerlink" href="#notices" title="Permanent link">&para;</a></h2>
+<p>In the afternoon, with the Alerts tab (Studio, not yet committed then), the app written to the card
+again; the panel linked, encrypted.</p>
+<ul>
+<li><code>esphome.copper_panel_notify</code> with every field, from Developer tools in Home Assistant: the window
+  over the screen with two answers; the owner touched one, and the event
+  <code>esphome.copper_panel_answer</code> arrived in Home Assistant, with the answer.</li>
+<li><strong>Home Assistant makes every argument of a device's action required</strong>, whatever the board says
+  about optional ones and defaults: a notice without <code>sound</code> was refused. Its code
+  (<code>homeassistant/components/esphome/manager.py</code>) builds every argument as required and uses its own
+  descriptions; events are not gated by the option for actions, and must be named <code>esphome.*</code>. So
+  the action was split: <code>notify</code> with <code>title</code> and <code>message</code>, <code>notify_full</code> with every field.</li>
+<li>After that change, Home Assistant's form of the action still showed the old fields: the owner
+  reloaded the page and the ESPHome integration of the device; then the short <code>notify</code> worked.</li>
+</ul>
 <h2 id="to-improve">To improve<a class="headerlink" href="#to-improve" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Noticing a silent client after 90 s: the owner judged it good enough on a wall panel; it stays.</li>

@@ -659,6 +659,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#8-notices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Notices
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1453,6 +1464,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#8-notices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Notices
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1581,7 +1603,7 @@
 <p>HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
 then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
-and plays sounds that your automations ask for.</p>
+shows the notices your automations send, with answers that go back to them, and plays sounds.</p>
 <p>The panel is not ESPHome firmware. It is a MicroPython app made with
 <a href="../">Copper and Code Studio</a>: the screen is designed and simulated on the PC, and a small
 module, <code>native_api</code>, <strong>speaks the ESPHome native API</strong>, the protocol Home Assistant uses with
@@ -1599,7 +1621,7 @@ ESPHome firmware.</p>
 the <a href="../videos/">Videos page</a>. The project is in
 <a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel"><code>examples/ha-panel</code></a>.</p>
 <h2 id="what-it-shows">What it shows<a class="headerlink" href="#what-it-shows" title="Permanent link">&para;</a></h2>
-<p>Five tabs, at the top of the screen. A status line says whether Home Assistant is connected.</p>
+<p>Six tabs, at the top of the screen. A status line says whether Home Assistant is connected.</p>
 <table>
 <thead>
 <tr>
@@ -1635,6 +1657,18 @@ the <a href="../videos/">Videos page</a>. The project is in
 <tr>
 <td><img alt="The order of the cards" src="../images/ha-panel-order.png" width="240" /></td>
 <td><strong>The order of the cards.</strong> A long press on a light or a plug shows arrows; <strong>Done</strong> keeps the new order on the board.</td>
+</tr>
+<tr>
+<td><img alt="Alerts" src="../images/ha-panel-alerts.png" width="240" /></td>
+<td><strong>Alerts.</strong> The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; <strong>Clear all</strong> empties the list. The last 20 are kept on the SD card. See <a href="#8-notices">Notices</a>.</td>
+</tr>
+<tr>
+<td><img alt="A notice over the screen" src="../images/ha-panel-notice.png" width="240" /></td>
+<td><strong>A notice over the screen.</strong> The colour of its level (info, warning, alarm), a large icon, the title, the message, <strong>OK</strong> and up to two answers. An answer goes back to Home Assistant as an event. An alarm sounds again every 10 s until it is answered.</td>
+</tr>
+<tr>
+<td><img alt="A QR code" src="../images/ha-panel-qr.png" width="240" /></td>
+<td><strong>A QR code</strong>, over the whole screen: the WiFi of the guests, a link.</td>
 </tr>
 </tbody>
 </table>
@@ -1672,7 +1706,7 @@ performs actions only for a device whose options allow it.</p>
 </tr>
 <tr>
 <td>Page (select)</td>
-<td>The tab shown: Lights, Plugs, Climate, Weather, Energy.</td>
+<td>The tab shown: Lights, Plugs, Climate, Weather, Energy, Alerts.</td>
 </tr>
 <tr>
 <td>Next page (button)</td>
@@ -1690,10 +1724,18 @@ performs actions only for a device whose options allow it.</p>
 <td>Chime (button)</td>
 <td>Plays a chime.</td>
 </tr>
+<tr>
+<td>Unread notices (sensor)</td>
+<td>How many notices are not read yet.</td>
+</tr>
+<tr>
+<td>Last notice (text sensor)</td>
+<td>The title of the last notice.</td>
+</tr>
 </tbody>
 </table>
-<p>and three <strong>actions of the board</strong>, for scripts and automations, named after the device
-(<code>copper-panel</code> by default):</p>
+<p>and these <strong>actions of the board</strong>, for scripts and automations, named after the device
+(<code>copper-panel</code> by default). Home Assistant makes every field of a device's action required:</p>
 <table>
 <thead>
 <tr>
@@ -1702,6 +1744,26 @@ performs actions only for a device whose options allow it.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>esphome.copper_panel_notify</code></td>
+<td><code>title</code>, <code>message</code></td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_notify_full</code></td>
+<td><code>title</code>, <code>message</code>, <code>icon</code>, <code>level</code>, <code>sound</code>, <code>popup</code>, <code>timeout</code>, <code>buttons</code>, <code>id</code>: see <a href="#8-notices">Notices</a></td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_dismiss</code></td>
+<td><code>id</code>; empty: every notice</td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_show_page</code></td>
+<td><code>page</code>: Lights, Plugs, Climate, Weather, Energy or Alerts</td>
+</tr>
+<tr>
+<td><code>esphome.copper_panel_show_qr</code></td>
+<td><code>text</code>, <code>title</code>, <code>timeout</code> (seconds; 0: until OK)</td>
+</tr>
 <tr>
 <td><code>esphome.copper_panel_play_sound</code></td>
 <td><code>name</code>: <code>chime</code>, <code>doorbell</code>, <code>notify</code>, <code>alarm</code> or <code>error</code></td>
@@ -1716,6 +1778,7 @@ performs actions only for a device whose options allow it.</p>
 </tr>
 </tbody>
 </table>
+<p>The board also fires an <strong>event</strong>, <code>esphome.copper_panel_answer</code>, when a notice is answered.</p>
 <p><code>native_api</code> is plain MicroPython: sockets, a small protocol-buffer codec written by hand, at most
 two clients, no threads. It is polled from the screen's timer every 20 ms, for at most 5 ms each
 time, so the screen keeps its pace. With an encryption key the connection is <strong>encrypted</strong> as with
@@ -1812,6 +1875,10 @@ it. Every key may be left out:</p>
 <td><code>energy</code></td>
 <td>Up to two sensors in kWh; <code>daily</code> for a meter that only counts up.</td>
 </tr>
+<tr>
+<td><code>quiet_hours</code></td>
+<td><code>["22:00", "07:00"]</code>: in these hours only alarms sound.</td>
+</tr>
 </tbody>
 </table>
 <p>The entity ids are in Home Assistant under <strong>Settings → Devices &amp; services → Entities</strong>, or
@@ -1844,6 +1911,64 @@ is used.</p>
 </code></pre></div>
 <p>The entity ids of the board's own entities depend on the device's name in Home Assistant: check
 them on the device's page.</p>
+<h3 id="8-notices">8. Notices<a class="headerlink" href="#8-notices" title="Permanent link">&para;</a></h3>
+<p>A notice from any automation, with the short action:</p>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_notify</span>
+<span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Parcel delivered</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A parcel is in the mailbox.</span>
+</code></pre></div>
+<p>With everything (<code>notify_full</code>; Home Assistant wants every field):</p>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_notify_full</span>
+<span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Washing machine done</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Time to hang it out.</span>
+<span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mdi:washing-machine</span><span class="w">      </span><span class="c1"># an mdi: name; one the panel does not have shows a bell</span>
+<span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">info</span><span class="w">                    </span><span class="c1"># info, warning or alarm</span>
+<span class="w">    </span><span class="nt">sound</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">                      </span><span class="c1"># empty: the sound of the level; chime, doorbell, notify, alarm,</span>
+<span class="w">                                   </span><span class="c1"># error, none, or a WAV file of the card: sounds/&lt;name&gt;.wav</span>
+<span class="w">    </span><span class="nt">popup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                    </span><span class="c1"># over the whole screen</span>
+<span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">                     </span><span class="c1"># seconds before the window closes by itself; 0: it stays</span>
+<span class="w">    </span><span class="nt">buttons</span><span class="p">:</span><span class="w"> </span><span class="s">"Seen|Later"</span><span class="w">          </span><span class="c1"># up to two answers, separated by |; empty: OK only</span>
+<span class="w">    </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">washer</span><span class="w">                     </span><span class="c1"># a name, to replace or dismiss the notice later; may be empty</span>
+</code></pre></div>
+<p>An answer, and OK, fire the event <code>esphome.copper_panel_answer</code> with <code>id</code>, <code>title</code>, <code>answer</code> and
+<code>device</code>. An automation can act on it:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">automation</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="s">"Stop</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">siren</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">wall</span><span class="nv"> </span><span class="s">panel"</span>
+<span class="w">    </span><span class="nt">triggers</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">trigger</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event</span>
+<span class="w">        </span><span class="nt">event_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_answer</span>
+<span class="w">        </span><span class="nt">event_data</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">leak</span>
+<span class="w">          </span><span class="nt">answer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Seen</span>
+<span class="w">    </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">siren.turn_off</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">siren.bathroom</span>
+</code></pre></div>
+<p>Then <code>esphome.copper_panel_dismiss</code> with <code>id: washer</code> takes the notice away (for example when the
+washing machine's door opens), and <code>esphome.copper_panel_show_qr</code> shows a code:</p>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">esphome.copper_panel_show_qr</span>
+<span class="w">  </span><span class="nt">data</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">"WIFI:T:WPA;S:Guests;P:the-password;;"</span>
+<span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Guest WiFi</span>
+<span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+</code></pre></div>
+<ul>
+<li><strong>Sounds.</strong> Info plays <em>notify</em>, warning a <em>chime</em>, alarm the <em>alarm</em>, again every 10 s until it
+  is answered, for at most 2 minutes. In the <code>quiet_hours</code> of <code>ha_panel.json</code> only alarms sound.
+  A WAV file goes to <code>sounds/</code> on the card (PCM, 16 bit); a file that is not there plays a chime.</li>
+<li><strong>Icons.</strong> 64 icons for the house, from Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
+  <code>window-open-variant</code>, <code>garage-open</code>, <code>lock</code>, <code>washing-machine</code>, <code>tumble-dryer</code>, <code>dishwasher</code>,
+  <code>fridge</code>, <code>fire</code>, <code>smoke-detector</code>, <code>water-alert</code>, <code>thermometer</code>, <code>package-variant-closed</code>,
+  <code>mailbox</code>, <code>trash-can</code>, <code>recycle</code>, <code>car</code>, <code>battery-alert</code>, <code>wifi-off</code>, <code>weather-lightning</code>,
+  <code>motion-sensor</code>, <code>cctv</code>, <code>pill</code>, <code>calendar</code> and more: <code>examples/ha-panel/make_icons.py</code> lists
+  them, and makes the font again with others.</li>
+<li><strong>The screen</strong> goes to full brightness while a notice is over it.</li>
+<li><strong>After an update of the panel</strong>, Home Assistant may keep the old fields of an action in its
+  form: reload the page, and if that is not enough, reload the ESPHome integration of the device.</li>
+</ul>
 <h2 id="with-an-ai-agent">With an AI agent<a class="headerlink" href="#with-an-ai-agent" title="Permanent link">&para;</a></h2>
 <p>HA Panel was built by an AI agent, and the same way of working is open to you. Two MCP servers
 make it possible.</p>
@@ -1924,11 +2049,11 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 <tbody>
 <tr>
 <td>The protocol</td>
-<td>22 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. <code>native_noise</code> passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi.</td>
+<td>23 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. <code>native_noise</code> passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi.</td>
 </tr>
 <tr>
 <td>The panel</td>
-<td>15 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it, a key in it that encrypts and a wrong one that stops the server; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
+<td>18 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
 </tr>
 <tr>
 <td>On a board</td>
@@ -1936,7 +2061,7 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 </tr>
 <tr>
 <td>30 minutes on a board</td>
-<td>1 December 2026, the same board, its entities in <code>ha_panel.json</code> on the card. <strong>WiFi switched off for about a minute:</strong> the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. <strong>Home Assistant restarted:</strong> the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then <strong>encrypted</strong>, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md">The log</a>.</td>
+<td>1 December 2026, the same board, its entities in <code>ha_panel.json</code> on the card. <strong>WiFi switched off for about a minute:</strong> the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. <strong>Home Assistant restarted:</strong> the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then <strong>encrypted</strong>, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. Then <strong>notices</strong> from Home Assistant: a notice with two answers, and the answer's event received by Home Assistant; the short <code>notify</code>. <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md">The log</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -1966,7 +2091,9 @@ that was judged good enough.)</p>
 <h2 id="names-and-licences">Names and licences<a class="headerlink" href="#names-and-licences" title="Permanent link">&para;</a></h2>
 <p><code>native_api</code> and the example are MIT. They speak the ESPHome native API; they are not ESPHome and
 not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
-with this panel are its own, not ESPHome's or Home Assistant's.</p>
+with this panel are its own, not ESPHome's or Home Assistant's. The icons of the notices are a
+subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
+(<code>examples/ha-panel/ICONS-LICENSE.txt</code>).</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1987,6 +2114,10 @@ with this panel are its own, not ESPHome's or Home Assistant's.</p>
 <tr>
 <td><code>examples/ha-panel/native_noise.py</code></td>
 <td>The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython.</td>
+</tr>
+<tr>
+<td><code>examples/ha-panel/ha_icons.ttf</code>, <code>make_icons.py</code>, <code>ICONS-LICENSE.txt</code></td>
+<td>The icons of the notices, the script that makes them, their licence.</td>
 </tr>
 <tr>
 <td><code>examples/ha-panel/README.md</code></td>
