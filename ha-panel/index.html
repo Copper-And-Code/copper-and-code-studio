@@ -684,6 +684,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1461,6 +1478,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1684,7 +1718,8 @@ performs actions only for a device whose options allow it.</p>
 </table>
 <p><code>native_api</code> is plain MicroPython: sockets, a small protocol-buffer codec written by hand, at most
 two clients, no threads. It is polled from the screen's timer every 20 ms, for at most 5 ms each
-time, so the screen keeps its pace. The connection is <strong>plaintext</strong>: see <a href="#security">Security</a>.</p>
+time, so the screen keeps its pace. With an encryption key the connection is <strong>encrypted</strong> as with
+ESPHome; without one it is plaintext: see <a href="#security">Security</a>.</p>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <ul>
 <li>An <strong>ESP32-4848S040</strong> (480×480, ESP32-S3), with an SD card. It is the only board with WiFi that
@@ -1719,7 +1754,8 @@ Home Assistant</em> and the address of the board. (Settings can also make it the
 <h3 id="5-add-it-to-home-assistant">5. Add it to Home Assistant<a class="headerlink" href="#5-add-it-to-home-assistant" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Settings → Devices &amp; services → Add integration → ESPHome</strong>.</li>
-<li>Host: the address on the screen; port <strong>6053</strong>; no encryption key.</li>
+<li>Host: the address on the screen; port <strong>6053</strong>; the encryption key of <code>ha_panel.json</code>, if you
+   gave the board one (see <a href="#encryption">Encryption</a>), else none.</li>
 <li>On the new device, <strong>Configure</strong>, and allow the device to <strong>perform Home Assistant actions</strong>.
    Without it Home Assistant ignores the taps of the panel and sends no forecast, and it reports
    a repair: <em>"… is not permitted to perform Home Assistant actions"</em>.</li>
@@ -1751,6 +1787,10 @@ it. Every key may be left out:</p>
 <tr>
 <td><code>name</code>, <code>friendly_name</code></td>
 <td>The device in Home Assistant; <code>name</code> is also the prefix of its actions.</td>
+</tr>
+<tr>
+<td><code>encryption_key</code></td>
+<td>A key of 32 bytes in base64: with it every connection is encrypted. See <a href="#encryption">Encryption</a>.</td>
 </tr>
 <tr>
 <td><code>lights</code>, <code>plugs</code></td>
@@ -1843,12 +1883,36 @@ today.</p>
 <p><em>The panel running in the simulator of Studio, from the video of this example (the balloon is part
 of the video).</em></p>
 <h2 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h2>
-<p>Version 1 is <strong>plaintext, without encryption</strong>. Anyone on your home network can connect to port
-6053, read what the panel shows, command the panel's own entities (backlight, page, sound) and
-play sounds with its actions. They <strong>cannot</strong> make Home Assistant act: Home Assistant performs
-actions only through its own connection, for the device whose options allow it. No token and no
-Home Assistant password is on the board. Use it on your own network. Encryption (the Noise
-protocol of ESPHome) is studied, not promised.</p>
+<p><strong>Give the board an encryption key.</strong> With it, every connection is encrypted and authenticated,
+as with an ESPHome device that has one, and a program without the key is turned away. Without it
+the connection is plaintext: anyone on your home network can connect to port 6053, read what the
+panel shows, command the panel's own entities (backlight, page, sound) and play sounds with its
+actions.</p>
+<p>Either way, nobody can make Home Assistant act through the board: Home Assistant performs actions
+only through its own connection, for the device whose options allow it. No token and no Home
+Assistant password is on the board. The key is in <code>ha_panel.json</code> on the SD card: whoever can take
+the card out can read it.</p>
+<h3 id="encryption">Encryption<a class="headerlink" href="#encryption" title="Permanent link">&para;</a></h3>
+<p>The panel speaks the Noise protocol that Home Assistant uses with encrypted ESPHome devices,
+<code>Noise_NNpsk0_25519_ChaChaPoly_SHA256</code>. The module <code>native_noise</code> does it in MicroPython, written
+from the specifications (X25519, RFC 7748; ChaCha20-Poly1305, RFC 8439), with no change to the
+firmware.</p>
+<ol>
+<li>
+<p>Make a key of 32 random bytes in base64, on the PC:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import os, base64; print(base64.b64encode(os.urandom(32)).decode())"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Put it in <code>ha_panel.json</code>: <code>"encryption_key": "…"</code>, and start the panel again.</p>
+</li>
+<li>In Home Assistant, a device that was added without a key asks for it (the ESPHome integration
+   shows a notice to reconfigure or authenticate it); a new device is added with it.</li>
+</ol>
+<p>A key that is not 32 bytes in base64 does not let the panel fall back to plaintext: the panel
+starts no server, and its status line says why.</p>
+<p>The handshake takes about <strong>2 s</strong> on the ESP32-4848S040, once for each connection; the screen does
+not stop meanwhile, because the work goes on in steps of 5 ms. The messages after it cost little.</p>
 <h2 id="what-is-verified">What is verified<a class="headerlink" href="#what-is-verified" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1860,37 +1924,40 @@ protocol of ESPHome) is studied, not promised.</p>
 <tbody>
 <tr>
 <td>The protocol</td>
-<td>18 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory.</td>
+<td>22 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. <code>native_noise</code> passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi.</td>
 </tr>
 <tr>
 <td>The panel</td>
-<td>14 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
+<td>15 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it, a key in it that encrypts and a wrong one that stops the server; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
 </tr>
 <tr>
 <td>On a board</td>
 <td>30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md">The log</a>.</td>
 </tr>
+<tr>
+<td>30 minutes on a board</td>
+<td>1 December 2026, the same board, its entities in <code>ha_panel.json</code> on the card. <strong>WiFi switched off for about a minute:</strong> the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. <strong>Home Assistant restarted:</strong> the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then <strong>encrypted</strong>, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md">The log</a>.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="still-to-be-tried-on-a-board">Still to be tried on a board<a class="headerlink" href="#still-to-be-tried-on-a-board" title="Permanent link">&para;</a></h3>
 <p>These checks are planned and <strong>not done yet</strong>; until they are, read the panel as a working
-prototype, not as a device for every wall:</p>
+prototype that has run for half an hour, not as a device proven over weeks:</p>
 <ul>
-<li><strong>30 minutes</strong> with the WiFi switched off and on, and with Home Assistant restarted once: does
-  the panel come back by itself?</li>
-<li>The memory after 30 minutes, and after a day.</li>
-<li>The time the screen stops when Home Assistant connects: 0.7 s was measured before the change
-  that spreads that work over several polls; the new figure is not measured yet.</li>
-<li>The frame rate with Home Assistant connected, compared with none.</li>
+<li>The memory after a day, and after a week on the wall.</li>
 <li>The energy of today over a whole day, across midnight.</li>
-<li><code>ha_panel.json</code> on a real card (tried in the simulator; the author's board still uses the
-  older list in <code>cac_settings.json</code>).</li>
+<li>The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
+  screen was measured instead).</li>
 </ul>
+<p>An improvement seen in the tests: the panel redraws every card at once when Home Assistant
+connects, which makes the 227 ms. (It takes 90 s to notice a WiFi that is gone; on a wall panel
+that was judged good enough.)</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>One board today: the ESP32-4848S040. A 1024×600 layout for an STM32H743 board, with Ethernet or
   a network accessory, is the next step; it reuses <code>ha_entities</code> and <code>native_api</code>.</li>
-<li>No encryption and no discovery: Home Assistant adds the board by its address.</li>
+<li>No discovery: Home Assistant adds the board by its address. Home Assistant cannot give the board
+  a key (the provisioning of newer ESPHome devices): the key is written in <code>ha_panel.json</code>.</li>
 <li>Up to two powers and two energies; the cards of lights, plugs and rooms are as many as you list.</li>
 <li>The day of the energy follows Home Assistant's standard time, so in summer it starts at 1:00.
   The first day counts from when the board first sees the meter.</li>
@@ -1916,6 +1983,10 @@ with this panel are its own, not ESPHome's or Home Assistant's.</p>
 <tr>
 <td><code>examples/ha-panel/native_api.py</code></td>
 <td>The protocol, also as a file, to reuse in other MicroPython apps.</td>
+</tr>
+<tr>
+<td><code>examples/ha-panel/native_noise.py</code></td>
+<td>The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython.</td>
 </tr>
 <tr>
 <td><code>examples/ha-panel/README.md</code></td>
