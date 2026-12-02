@@ -276,6 +276,20 @@ Entweder mit der Karte im Kartenleser des PCs, ganz oben auf der Karte, oder üb
 während es mit Studio verbunden ist: **Device → Upload Files…**, die Datei, Ordner **`/sd`**.
 Danach das Panel neu starten: Es liest die Datei beim Start.
 
+#### Die Datei eines Boards ändern
+
+Ein Board, das schon seine `ha_panel.json` hat, behält sie auf der Karte: Fang mit dieser an.
+Verbinde das Board mit Studio und öffne im Panel **Files** den Ordner `/sd` unter dem Board: Ein
+Doppelklick auf `ha_panel.json` öffnet sie in einem Tab mit `[board]`, und **Ctrl+S** schreibt sie
+zurück auf das Board; das Menü der Datei lädt sie stattdessen auf den Computer herunter, um sie im
+Simulator auszuprobieren oder eine Kopie zu behalten. Nach einer Änderung das Panel neu starten.
+
+!!! warning "Die Datei enthält den Schlüssel"
+    Mit einem `encryption_key` ist die Datei der Schlüssel des Panels: Halte die Kopien auf deinem
+    Computer privat. Lass den Schlüssel, wie er ist: Mit einem Schlüssel, den Home Assistant nicht
+    hat, oder ohne Schlüssel kann sich Home Assistant nicht mehr verbinden, bis du ihm auch den
+    neuen gibst.
+
 ### 7. Töne in deinen Automationen
 
 ```yaml
@@ -526,7 +540,8 @@ der eine halbe Stunde lang lief, kein über Wochen erprobtes Gerät:
 - Die Energie von heute über einen ganzen Tag, über Mitternacht hinweg.
 - Die Bildrate von LVGL selbst mit und ohne verbundenes Home Assistant (gemessen wurde
   stattdessen der Timer des Bildschirms).
-- `ha_panel.json` mit **Upload Files…** nach `/sd` auf dem echten ESP32 geschrieben. Ein Test
+- `ha_panel.json` mit **Upload Files…** nach `/sd` auf dem echten ESP32 geschrieben und dort im
+  Panel **Files** geöffnet und gespeichert. Ein Test
   macht es auf dem virtuellen Board der Tests (das MicroPython des Simulators hinter einer
   seriellen Schnittstelle, mit dem Protokoll eines Boards): Die Datei ersetzt die alte, der Rest
   der Karte bleibt, das Board wird nicht neu gestartet. Bisher hat der Autor die Datei mit der

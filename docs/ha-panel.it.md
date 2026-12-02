@@ -258,6 +258,19 @@ Con la scheda nel lettore del PC, nella cartella principale della scheda, oppure
 board collegata a Studio: **Dispositivo → Carica file…**, il file, cartella **`/sd`**. Poi riavvia
 il pannello: legge il file quando parte.
 
+#### Cambiare il file di una board
+
+Una board che ha già il suo `ha_panel.json` lo tiene sulla scheda: parti da quello. Collega la
+board a Studio e, nel pannello **File**, apri `/sd` sotto la board: un doppio clic su
+`ha_panel.json` lo apre in una tab segnata `[board]`, e **Ctrl+S** lo riscrive sulla board; il
+menu del file invece lo scarica sul computer, per provarlo nel simulatore o per tenerne una copia.
+Dopo una modifica, riavvia il pannello.
+
+!!! warning "Il file contiene la chiave"
+    Con una `encryption_key`, il file è la chiave del pannello: tieni riservate le copie sul tuo
+    computer. Lascia la chiave com'è: con una chiave che Home Assistant non ha, o senza chiave,
+    Home Assistant non riesce più a collegarsi, finché non gli dai anche la chiave nuova.
+
 ### 7. I suoni nelle tue automazioni
 
 ```yaml
@@ -499,7 +512,8 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:
 - L'energia di oggi su un giorno intero, passando la mezzanotte.
 - I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).
-- `ha_panel.json` scritto in `/sd` con **Carica file…** sulla ESP32 vera. Un test lo fa sulla
+- `ha_panel.json` scritto in `/sd` con **Carica file…** sulla ESP32 vera, e lì aperto e salvato
+  dal pannello **File**. Un test lo fa sulla
   board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
   protocollo di una board): il file sostituisce quello vecchio, il resto della scheda resta, la
   board non viene riavviata. Finora l'autore ha scritto il file con la scheda nel lettore del PC e

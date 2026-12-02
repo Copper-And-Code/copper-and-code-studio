@@ -255,6 +255,19 @@ Either with the card in the PC's reader, at the top of the card, or through the 
 connected to Studio: **Device → Upload Files…**, the file, folder **`/sd`**. Then restart the
 panel: it reads the file when it starts.
 
+#### Changing the file of a board
+
+A board that already has its `ha_panel.json` keeps it on the card: start from that one. Connect
+the board to Studio and, in the **Files** panel, open `/sd` under the board: a double click on
+`ha_panel.json` opens it in a tab marked `[board]`, and **Ctrl+S** writes it back to the board;
+the menu of the file downloads it to the computer instead, to try it in the simulator or to keep a
+copy. Restart the panel after a change.
+
+!!! warning "The file holds the key"
+    With an `encryption_key`, the file is the key of the panel: keep the copies on your computer
+    private. Leave the key as it is: a key that Home Assistant does not have, or none, and Home
+    Assistant can no longer connect, until you give it the new key too.
+
 ### 7. Sounds in your automations
 
 ```yaml
@@ -493,7 +506,8 @@ prototype that has run for half an hour, not as a device proven over weeks:
 - The energy of today over a whole day, across midnight.
 - The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).
-- `ha_panel.json` written to `/sd` with **Upload Files…** on the ESP32 itself. A test does it on
+- `ha_panel.json` written to `/sd` with **Upload Files…** on the ESP32 itself, and opened and
+  saved there from the **Files** panel. A test does it on
   the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
   the protocol of a board): the file replaces the old one, the rest of the card stays, the board
   is not restarted. Until now the author wrote the file with the card in the PC's reader and
