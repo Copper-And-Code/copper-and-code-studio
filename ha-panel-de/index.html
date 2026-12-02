@@ -1226,6 +1226,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#die-datei-eines-boards-andern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Datei eines Boards ändern
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1765,6 +1776,19 @@ Regel in einem eigenen Repository.</p>
 <p>Entweder mit der Karte im Kartenleser des PCs, ganz oben auf der Karte, oder über das Board,
 während es mit Studio verbunden ist: <strong>Device → Upload Files…</strong>, die Datei, Ordner <strong><code>/sd</code></strong>.
 Danach das Panel neu starten: Es liest die Datei beim Start.</p>
+<h4 id="die-datei-eines-boards-andern">Die Datei eines Boards ändern<a class="headerlink" href="#die-datei-eines-boards-andern" title="Permanent link">&para;</a></h4>
+<p>Ein Board, das schon seine <code>ha_panel.json</code> hat, behält sie auf der Karte: Fang mit dieser an.
+Verbinde das Board mit Studio und öffne im Panel <strong>Files</strong> den Ordner <code>/sd</code> unter dem Board: Ein
+Doppelklick auf <code>ha_panel.json</code> öffnet sie in einem Tab mit <code>[board]</code>, und <strong>Ctrl+S</strong> schreibt sie
+zurück auf das Board; das Menü der Datei lädt sie stattdessen auf den Computer herunter, um sie im
+Simulator auszuprobieren oder eine Kopie zu behalten. Nach einer Änderung das Panel neu starten.</p>
+<div class="admonition warning">
+<p class="admonition-title">Die Datei enthält den Schlüssel</p>
+<p>Mit einem <code>encryption_key</code> ist die Datei der Schlüssel des Panels: Halte die Kopien auf deinem
+Computer privat. Lass den Schlüssel, wie er ist: Mit einem Schlüssel, den Home Assistant nicht
+hat, oder ohne Schlüssel kann sich Home Assistant nicht mehr verbinden, bis du ihm auch den
+neuen gibst.</p>
+</div>
 <h3 id="7-tone-in-deinen-automationen">7. Töne in deinen Automationen<a class="headerlink" href="#7-tone-in-deinen-automationen" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Die Türklingel auf dem Panel</span>
 <span class="nt">automation</span><span class="p">:</span>
@@ -1994,7 +2018,8 @@ der eine halbe Stunde lang lief, kein über Wochen erprobtes Gerät:</p>
 <li>Die Energie von heute über einen ganzen Tag, über Mitternacht hinweg.</li>
 <li>Die Bildrate von LVGL selbst mit und ohne verbundenes Home Assistant (gemessen wurde
   stattdessen der Timer des Bildschirms).</li>
-<li><code>ha_panel.json</code> mit <strong>Upload Files…</strong> nach <code>/sd</code> auf dem echten ESP32 geschrieben. Ein Test
+<li><code>ha_panel.json</code> mit <strong>Upload Files…</strong> nach <code>/sd</code> auf dem echten ESP32 geschrieben und dort im
+  Panel <strong>Files</strong> geöffnet und gespeichert. Ein Test
   macht es auf dem virtuellen Board der Tests (das MicroPython des Simulators hinter einer
   seriellen Schnittstelle, mit dem Protokoll eines Boards): Die Datei ersetzt die alte, der Rest
   der Karte bleibt, das Board wird nicht neu gestartet. Bisher hat der Autor die Datei mit der

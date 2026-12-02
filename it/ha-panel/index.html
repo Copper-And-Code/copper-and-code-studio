@@ -712,6 +712,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cambiare-il-file-di-una-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiare il file di una board
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1584,6 +1595,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cambiare-il-file-di-una-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiare il file di una board
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2107,6 +2129,18 @@ repository.</p>
 <p>Con la scheda nel lettore del PC, nella cartella principale della scheda, oppure attraverso la
 board collegata a Studio: <strong>Dispositivo → Carica file…</strong>, il file, cartella <strong><code>/sd</code></strong>. Poi riavvia
 il pannello: legge il file quando parte.</p>
+<h4 id="cambiare-il-file-di-una-board">Cambiare il file di una board<a class="headerlink" href="#cambiare-il-file-di-una-board" title="Permanent link">&para;</a></h4>
+<p>Una board che ha già il suo <code>ha_panel.json</code> lo tiene sulla scheda: parti da quello. Collega la
+board a Studio e, nel pannello <strong>File</strong>, apri <code>/sd</code> sotto la board: un doppio clic su
+<code>ha_panel.json</code> lo apre in una tab segnata <code>[board]</code>, e <strong>Ctrl+S</strong> lo riscrive sulla board; il
+menu del file invece lo scarica sul computer, per provarlo nel simulatore o per tenerne una copia.
+Dopo una modifica, riavvia il pannello.</p>
+<div class="admonition warning">
+<p class="admonition-title">Il file contiene la chiave</p>
+<p>Con una <code>encryption_key</code>, il file è la chiave del pannello: tieni riservate le copie sul tuo
+computer. Lascia la chiave com'è: con una chiave che Home Assistant non ha, o senza chiave,
+Home Assistant non riesce più a collegarsi, finché non gli dai anche la chiave nuova.</p>
+</div>
 <h3 id="7-i-suoni-nelle-tue-automazioni">7. I suoni nelle tue automazioni<a class="headerlink" href="#7-i-suoni-nelle-tue-automazioni" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Il campanello sul pannello</span>
 <span class="nt">automation</span><span class="p">:</span>
@@ -2328,7 +2362,8 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:</p>
 <li>L'energia di oggi su un giorno intero, passando la mezzanotte.</li>
 <li>I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).</li>
-<li><code>ha_panel.json</code> scritto in <code>/sd</code> con <strong>Carica file…</strong> sulla ESP32 vera. Un test lo fa sulla
+<li><code>ha_panel.json</code> scritto in <code>/sd</code> con <strong>Carica file…</strong> sulla ESP32 vera, e lì aperto e salvato
+  dal pannello <strong>File</strong>. Un test lo fa sulla
   board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
   protocollo di una board): il file sostituisce quello vecchio, il resto della scheda resta, la
   board non viene riavviata. Finora l'autore ha scritto il file con la scheda nel lettore del PC e
