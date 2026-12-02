@@ -61,5 +61,5 @@ impostazioni restano: le foto stanno in `photos/`, che il kit non riempie, e le 
 nella flash. Firmware e file della flash vanno riscritti solo quando le note della release lo
 dicono.
 
-Chi ha i repository può fare lo stesso con `tools/esp32_sd.py` di Copper and Code Studio, che
+Chi ha i repository può fare lo stesso con `tools/board_sd.py` di Copper and Code Studio, che
 scrive solo quello che è cambiato, anche dalla porta seriale con la scheda nella board.

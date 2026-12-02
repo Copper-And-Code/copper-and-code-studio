@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The SD card and the kit of any board.** `tools/esp32_sd.py` and `tools/esp32_kit.py` are now `tools/board_sd.py` and `tools/board_kit.py`, with a plan for each board in `tools/kits/` (`--plan`, `esp32-4848s040` by default). A plan names where the board mounts its card, the texts of its kit, and one firmware or one for each version of the board. The kit of the ESP32-4848S040 made by the new tool is the same zip, byte for byte, as the one of 0.9.4.
+
+### Added
+
+- **A draft kit for the STM32H7_CORE V1.0 and V1.3** (`--plan stm32h7-core`): the firmware of both versions, `boot.py` and `main.py` on the card too (an STM32 runs them from the card when it has one), the shell and the programs of the board repository. The home does not run on these boards yet and no app of Studio has a 1024×600 page: the differences from the ESP32 are in [the development notes](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#the-stm32h7_core-v10-and-v13). Not tried on a board.
+
 ## 0.9.4 — 2026-12-02
 
 HA Panel, a Home Assistant wall panel for the ESP32-4848S040; the website in Italian too; Device → Install Firmware. The Windows package is that of 0.9.0.

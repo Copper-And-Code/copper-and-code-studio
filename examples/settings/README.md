@@ -60,13 +60,13 @@ is the same on every board. These are the lines of `/sd/home.json` for the examp
 Upload each app once from the Studio (**Device → Upload Project**), then add its line to the menu. Started
 from the Studio instead, an app has no home button: there is no menu to go back to.
 
-The apps can live on the SD card instead of the flash. [`tools/esp32_sd.py`](../../tools/esp32_sd.py)
+The apps can live on the SD card instead of the flash. [`tools/board_sd.py`](../../tools/board_sd.py)
 of this repository fills a card, in a PC or in the board, with the home, its programs and the
 examples made for this screen, each in a folder of `/sd/apps`, and writes the menu for them: see
 [Development](../../docs/development.md#the-sd-card-of-the-esp32-4848s040).
 
 At power-on the home starts the app chosen on **Start**, or, before a choice, the one the menu
-names in `"start"`: Forecast, on a card filled by `tools/esp32_sd.py`. For two seconds the screen
+names in `"start"`: Forecast, on a card filled by `tools/board_sd.py`. For two seconds the screen
 shows its name, and a touch then gives the shell instead. The home button of an app goes to the
 menu, with no shell behind it; the Shell tile of the menu starts the shell. The choice is kept in the flash, so a new card does not change it; a choice that is
 not on the card gives the shell.

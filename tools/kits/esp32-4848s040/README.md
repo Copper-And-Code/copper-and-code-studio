@@ -61,6 +61,6 @@ settings stay: photos are in `photos/`, which the kit does not fill, and the set
 the flash. The firmware and the flash files need writing again only when the notes of the
 release say so.
 
-Whoever has the repositories can do the same with `tools/esp32_sd.py` of Copper and Code
+Whoever has the repositories can do the same with `tools/board_sd.py` of Copper and Code
 Studio, which writes only what changed, also through the serial port with the card in the
 board.

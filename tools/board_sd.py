@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Fill a new SD card of the ESP32-4848S040, or bring one up to date.
+"""Fill a new SD card of a board, or bring one up to date.
 
 The card holds the home of the board (the shell and the touch menu of apps, from the repository
 copper-and-code-mcu-boards), the programs of its menu and the apps made with Copper and Code
 Studio: the examples of this repository, generated for the board as an upload does, each in a
-folder of its own in /sd/apps. What goes on the card, and the menu, are in esp32_sd.json next
-to this file: add an entry there and run the script again. Its "start" names the app of the menu
-that starts at power-on instead of the shell, until one is chosen in the Settings app.
+folder of its own in /sd/apps. What goes on the card, and the menu, are in a plan of kits/, next
+to this file, one for each board (--plan, esp32-4848s040 when it is not given): add an entry
+there and run the script again. Its "start" names the app of the menu that starts at power-on
+instead of the shell, until one is chosen in the Settings app.
 
-    tools/esp32_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD     # the card in this computer
-    tools/esp32_sd.py --boards ~/copper-and-code-mcu-boards --port /dev/ttyUSB0 # the card in the board
+    tools/board_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD     # the card in this computer
+    tools/board_sd.py --boards ~/copper-and-code-mcu-boards --port /dev/ttyUSB0 # the card in the board
+    tools/board_sd.py --plan stm32h7-core --boards ~/copper-and-code-mcu-boards /media/you/CARD
 
 Only the files that are missing or different are written. In the folder of a Studio app the files
 it no longer has are removed; nothing else on the card is removed or touched: photos, settings,
 programs and apps that are not in the list stay. The menu, /sd/home.json, is written from the
 list, and the one it replaces is kept as home.json.previous.
 
-On the board, in the flash, the home needs its main.py (examples/home of the board repository)
-and, for the Wi-Fi and the brightness, the boot.py and cac_settings.py of examples/settings.
+On the ESP32-4848S040, in the flash, the home needs its main.py (examples/home of the board
+repository) and, for the Wi-Fi and the brightness, the boot.py and cac_settings.py of
+examples/settings. An STM32 board runs boot.py and main.py from the card when it has one: there
+the plan puts them on the card.
 """
 
 import argparse
@@ -38,9 +42,10 @@ from copper_and_code_studio.core.boards import builtin_profiles, compatible, por
 from copper_and_code_studio.core.model import Project  # noqa: E402
 from copper_and_code_studio.gen.board_gen import _bytecode_file, generate_board, precompile_board  # noqa: E402
 
-PLAN = Path(__file__).with_name("esp32_sd.json")
+KITS = Path(__file__).with_name("kits")    # a plan for each board, and the texts of its kit
+PLAN = KITS / "esp32-4848s040.json"
 BOARDS_REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-mcu-boards"
-CARD = "/sd"            # where the board mounts the card
+CARD = "/sd"            # where the board mounts the card, unless the plan says otherwise
 APPS = "apps"           # programs and app folders, on the card
 MENU = "home.json"
 HASH_BATCH = 40         # files the board is asked about in one command
@@ -54,15 +59,34 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def load_plan(path=PLAN):
-    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+def plan_path(name):
+    """A plan file: a path, or the name of a plan of kits/ (esp32-4848s040, stm32h7-core)."""
+    path = Path(name)
+    if path.is_file():
+        return path
+    path = KITS / f"{name}.json"
+    if not path.is_file():
+        known = ", ".join(sorted(item.stem for item in KITS.glob("*.json")))
+        raise Problem(f"{name}: no such plan; the plans are {known}")
+    return path
+
+
+def load_plan(name=PLAN):
+    path = plan_path(name)
+    plan = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(plan.get("menu"), list) or not plan["menu"]:
         raise Problem(f"{path}: the menu is missing")
+    if not plan.get("board"):
+        raise Problem(f"{path}: the board is missing")
     return plan
 
 
+def card_of(plan):
+    return plan.get("card", CARD)
+
+
 def profile_of(plan):
-    wanted = plan.get("board", "esp32_4848s040_480")
+    wanted = plan["board"]
     profile = next((item for item in builtin_profiles() if item["id"] == wanted), None)
     if profile is None:
         raise Problem(f"unknown board {wanted!r} in the plan")
@@ -86,12 +110,12 @@ def entries(menu):
             yield entry
 
 
-def card_path(entry):
+def card_path(entry, card=CARD):
     """Where the menu finds an entry, on the board."""
     if "example" in entry:
-        return f"{CARD}/{APPS}/{entry['example']}/app_main.py"
+        return f"{card}/{APPS}/{entry['example']}/app_main.py"
     if "program" in entry:
-        return f"{CARD}/{APPS}/{Path(entry['program']).name}"
+        return f"{card}/{APPS}/{Path(entry['program']).name}"
     return entry["path"]  # something already on the board: only listed
 
 
@@ -106,7 +130,7 @@ def start_entry(plan):
     return entry
 
 
-def menu_text(menu, start=None):
+def menu_text(menu, start=None, card=CARD):
     """home.json as the home reads it, one entry on each line so that it is easy to read and to compare.
 
     start: the entry that starts at power-on, written as its path."""
@@ -115,12 +139,12 @@ def menu_text(menu, start=None):
             inner = ",\n".join(line(item, indent + "  ") for item in entry["apps"])
             italian = f', "name_it": {json.dumps(entry["name_it"])}' if entry.get("name_it") else ""
             return f'{indent}{{"name": {json.dumps(entry["name"])}{italian}, "apps": [\n{inner}\n{indent}]}}'
-        item = {"name": entry["name"], "path": card_path(entry)}
+        item = {"name": entry["name"], "path": card_path(entry, card)}
         if entry.get("name_it"):
             item["name_it"] = entry["name_it"]
         return indent + json.dumps(item)
 
-    head = f'{{"start": {json.dumps(card_path(start))},\n "apps": [\n' if start else '{"apps": [\n'
+    head = f'{{"start": {json.dumps(card_path(start, card))},\n "apps": [\n' if start else '{"apps": [\n'
     return head + ",\n".join(line(entry, "  ") for entry in menu) + "\n]}\n"
 
 
@@ -186,7 +210,7 @@ def build_card(plan, boards, staging, bytecode=None, say=print):
                 say(f"  {entry['example']}: {warning}")
             files.update({f"{folder}/{name}": staging / folder / name for name in names})
             folders.append(folder)
-    (staging / MENU).write_text(menu_text(plan["menu"], start_entry(plan)), encoding="utf-8", newline="\n")
+    (staging / MENU).write_text(menu_text(plan["menu"], start_entry(plan), card_of(plan)), encoding="utf-8", newline="\n")
     files[MENU] = staging / MENU
     return files, folders
 
@@ -245,22 +269,22 @@ class Folder:
 class Board:
     """The card in the board, through the serial port and the IDE's own device code."""
 
-    def __init__(self, port, profile, mounted=None, wait=8, session=None):
+    def __init__(self, port, profile, mounted=None, wait=8, session=None, card=CARD):
         from copper_and_code_studio.device.common import DeviceError
         from copper_and_code_studio.device.service import DeviceSession, mpremote_command
 
-        self.port, self.profile, self.wait = port, profile, wait
+        self.port, self.profile, self.wait, self.card = port, profile, wait, card
         self.error, self.command = DeviceError, mpremote_command
         self.session = session or DeviceSession()
         self._connect()
         if mounted is None:
             mounted = self._mounted()
-            if not mounted:  # after a soft reset main.py has not run, and it is main.py that mounts the card
+            if not mounted:  # after a soft reset main.py has not run, and on the ESP32 it is main.py that mounts the card
                 self._restart()
                 self._connect()
                 mounted = self._mounted()
         if not mounted:
-            raise Problem(f"the board does not have its card at {CARD}: is it in, and is the home's main.py in the flash?")
+            raise Problem(f"the board does not have its card at {card}: is it in, and is the home's main.py on the board?")
 
     def _connect(self):
         try:
@@ -269,7 +293,7 @@ class Board:
             raise Problem(f"{self.port}: {error}") from error
 
     def _mounted(self):
-        script = f"import os\na=os.statvfs('/')\ntry:\n b=os.statvfs({CARD!r})\n print('LMS_CARD=%d' % (a[2]!=b[2] or a[0]!=b[0]))\nexcept OSError:\n print('LMS_CARD=0')"
+        script = f"import os\na=os.statvfs('/')\ntry:\n b=os.statvfs({self.card!r})\n print('LMS_CARD=%d' % (a[2]!=b[2] or a[0]!=b[0]))\nexcept OSError:\n print('LMS_CARD=0')"
         return "LMS_CARD=1" in self.session.evaluate(script)
 
     def _restart(self):
@@ -279,7 +303,7 @@ class Board:
         time.sleep(self.wait)
 
     def describe(self):
-        return f"{CARD} of the board on {self.port}"
+        return f"{self.card} of the board on {self.port}"
 
     def bytecode(self):
         return self.info.get("mpy") if isinstance(self.info.get("mpy"), int) else None
@@ -294,9 +318,9 @@ _b=bytearray(4096)
 _m=memoryview(_b)
 for _p,_z in json.loads({json.dumps(batch)!r}).items():
  try:
-  if os.stat({CARD + '/'!r}+_p)[6]!=_z:continue
+  if os.stat({self.card + '/'!r}+_p)[6]!=_z:continue
   _d=hashlib.sha256()
-  with open({CARD + '/'!r}+_p,'rb') as _f:
+  with open({self.card + '/'!r}+_p,'rb') as _f:
    while True:
     _k=_f.readinto(_b)
     if not _k:break
@@ -315,13 +339,13 @@ print('LMS_CARD_FILES='+json.dumps(_r))"""
     def read(self, path):
         with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-card-") as temporary:
             try:
-                return self.session.read_file(f"{CARD}/{path}", Path(temporary) / "file").read_bytes()
+                return self.session.read_file(f"{self.card}/{path}", Path(temporary) / "file").read_bytes()
             except self.error:
                 return None
 
     def names(self, folder):
         try:
-            return sorted(entry["name"] for entry in self.session.list_dir(f"{CARD}/{folder}") if not entry["dir"])
+            return sorted(entry["name"] for entry in self.session.list_dir(f"{self.card}/{folder}") if not entry["dir"])
         except self.error:
             return []
 
@@ -335,19 +359,19 @@ print('LMS_CARD_FILES='+json.dumps(_r))"""
                 say(f"  {name}  ({sent * 100 // max(total, 1)}%)" if len(items) > 1 else f"  {name}")
 
         try:
-            self.session.upload_files([(source, path) for path, source in items], CARD, progress=progress)
+            self.session.upload_files([(source, path) for path, source in items], self.card, progress=progress)
         except self.error as error:
             raise Problem(f"copy to the board stopped: {error}") from error
 
     def write_bytes(self, path, data):
-        self.session.write_file(f"{CARD}/{path}", data)
+        self.session.write_file(f"{self.card}/{path}", data)
 
     def remove(self, path):
-        self.session.remove_path(f"{CARD}/{path}")
+        self.session.remove_path(f"{self.card}/{path}")
 
     def close(self, changed):
         try:
-            self.session.evaluate(f"import os\nos.umount({CARD!r})")  # what was written is on the card before the reset
+            self.session.evaluate(f"import os\nos.umount({self.card!r})")  # what was written is on the card before the reset
         except self.error:
             pass
         self._restart()  # the shell and the menu again, with the new list
@@ -378,11 +402,11 @@ def update_card(files, folders, target, dry_run=False, say=print):
 
 
 def main(arguments=None, say=print):
-    parser = argparse.ArgumentParser(description="Fill a new SD card of the ESP32-4848S040, or bring one up to date.", epilog=f"The list of what goes on the card is {PLAN.name}, next to this script.")
+    parser = argparse.ArgumentParser(description="Fill a new SD card of a board, or bring one up to date.", epilog=f"The plans of what goes on the card are in {KITS}.")
     parser.add_argument("card", nargs="?", help="the folder where the card is mounted on this computer")
     parser.add_argument("--port", help="the serial port of the board, with the card in it, instead of a folder")
     parser.add_argument("--boards", default=os.environ.get("CAC_MCU_BOARDS"), help=f"a copy of {BOARDS_REPOSITORY} (or the variable CAC_MCU_BOARDS)")
-    parser.add_argument("--plan", default=str(PLAN), help="another list of what goes on the card")
+    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of kits/ (esp32-4848s040, stm32h7-core) or a file")
     parser.add_argument("--source", action="store_true", help="Python sources instead of bytecode: slower to start, for a firmware of another MicroPython version")
     parser.add_argument("--dry-run", action="store_true", help="say what would be written and removed, and do nothing")
     options = parser.parse_args(arguments)
@@ -392,7 +416,7 @@ def main(arguments=None, say=print):
         if not options.boards:
             raise Problem(f"--boards is needed: a copy of {BOARDS_REPOSITORY}")
         plan = load_plan(options.plan)
-        target = Board(options.port, profile_of(plan)) if options.port else Folder(options.card)
+        target = Board(options.port, profile_of(plan), card=card_of(plan)) if options.port else Folder(options.card)
         written = removed = kept = 0
         try:
             with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-card-") as staging:
@@ -401,7 +425,7 @@ def main(arguments=None, say=print):
                     bytecode = target.bytecode() if options.port else local_bytecode_version(staging)
                     if bytecode is None:
                         say("No bytecode for this firmware: the apps go as sources.")
-                say(f"Building the card for {plan.get('board', 'esp32_4848s040_480')}...")
+                say(f"Building the card for {plan['board']}...")
                 files, folders = build_card(plan, options.boards, Path(staging) / "card", bytecode, say)
                 say(f"{len(files)} files, {sum(source.stat().st_size for source in files.values()) // 1024} kB, to {target.describe()}:")
                 written, removed, kept = update_card(files, folders, target, options.dry_run, say)
@@ -411,7 +435,7 @@ def main(arguments=None, say=print):
         say(f"{written} {verb}, {removed} {'to remove' if options.dry_run else 'removed'}, {kept} already there.")
         return 0
     except Problem as problem:
-        say(f"esp32_sd: {problem}")
+        say(f"board_sd: {problem}")
         return 1
 
 

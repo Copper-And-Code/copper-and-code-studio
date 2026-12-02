@@ -101,29 +101,56 @@ tools/manual_on_x.sh          # the same, and the self-test, on a real X display
 
 [How it is tested](testing.md) describes them, with the other checks and what none of them sees.
 
-## The SD card of the ESP32-4848S040
+## The SD card and the kit of a board
 
-`tools/esp32_sd.py` fills a new SD card for the ESP32-4848S040, or brings one up to date: the home of the board (the shell and the touch menu, from [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)), the programs of its menu, and the examples of this repository made for that screen, each generated as an upload does and put in a folder of `/sd/apps`. The menu, `/sd/home.json`, is written from the same list, `tools/esp32_sd.json`: to add an app, add a line there and run the script again. An entry can have a `"name_it"`, its name in the menu when the board speaks Italian. The list also puts `cac_settings.py` in `/sd/lib`, so that the home and the programs find the version with the language. Its `"start"` names the app of the first level of the menu that the home starts at power-on, Forecast, until another is chosen on the Start page of the Settings app.
+`tools/board_sd.py` fills a new SD card of a board, or brings one up to date: the home of the board (the shell and the touch menu, from [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)), the programs of its menu, and the examples of this repository made for that screen, each generated as an upload does and put in a folder of `/sd/apps`. What goes on the card is a plan of `tools/kits/`, one for each board, given with `--plan`: `esp32-4848s040`, the default, and `stm32h7-core`. The menu, `/sd/home.json`, is written from the same plan: to add an app, add a line there and run the script again. The plan names its board profile (`"board"`) and where the board mounts its card (`"card"`, `/sd`). An entry can have a `"name_it"`, its name in the menu when the board speaks Italian. The list also puts `cac_settings.py` in `/sd/lib`, so that the home and the programs find the version with the language. Its `"start"` names the app of the first level of the menu that the home starts at power-on, Forecast, until another is chosen on the Start page of the Settings app.
 
 ```bash
-tools/esp32_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD       # the card in this computer: seconds
-tools/esp32_sd.py --boards ~/copper-and-code-mcu-boards --port /dev/ttyUSB0   # the card in the board: minutes the first time
-tools/esp32_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD --dry-run
+tools/board_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD       # the card in this computer: seconds
+tools/board_sd.py --boards ~/copper-and-code-mcu-boards --port /dev/ttyUSB0   # the card in the board: minutes the first time
+tools/board_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD --dry-run
 ```
 
 Only the files that are missing or different are written. In the folder of an app the files it no longer has are removed; photos, settings and anything that is not in the list stay as they are. The menu that is replaced is kept as `home.json.previous`. Through the board the script restarts it at the end, so that the menu shows the new list.
 
-On the board, in the flash, the home needs its `main.py` (`examples/home` of the board repository) and, for the WiFi and the brightness, the `boot.py` and `cac_settings.py` of `examples/settings`. Tried on 24 November 2026: a folder on the PC; the card in the board, 101 files and 740 kB in a little more than four minutes; the twelve apps of the list started from the card through the home.
+On the ESP32-4848S040, in the flash, the home needs its `main.py` (`examples/home` of the board repository) and, for the WiFi and the brightness, the `boot.py` and `cac_settings.py` of `examples/settings`. Tried on 24 November 2026: a folder on the PC; the card in the board, 101 files and 740 kB in a little more than four minutes; the twelve apps of the list started from the card through the home.
 
 ### The kit
 
-For a person without the repositories, `tools/esp32_kit.py` puts everything in one zip, which a release carries as `esp32-4848s040-kit-<tag>.zip`:
+For a person without the repositories, `tools/board_kit.py` puts everything in one zip, which a release carries as `esp32-4848s040-kit-<tag>.zip`:
 
 ```bash
-tools/esp32_kit.py --boards ~/copper-and-code-mcu-boards dist/esp32-4848s040-kit-v0.9.0.zip
+tools/board_kit.py --boards ~/copper-and-code-mcu-boards dist/esp32-4848s040-kit-v0.9.4.zip
+tools/board_kit.py --plan stm32h7-core --boards ~/copper-and-code-mcu-boards dist/stm32h7-core-kit.zip
 ```
 
-Inside, under one folder: `firmware/`, the firmware of the board, downloaded from the release of the board repository that the `"kit"` section of `tools/esp32_sd.json` names and checked against that release's `SHA256SUMS` (`--firmware` gives a file already downloaded); `flash/`, the files of the flash (`main.py` of the home, `boot.py` and `cac_settings.py` of Settings, and the shell for a board with no card); `sd/`, the card as `tools/esp32_sd.py` writes it, with an empty `photos` folder. The texts come from `tools/esp32_kit/`: `README.md` and `LEGGIMI.md` say how to put the kit on a board, `GUIDE.md` and `GUIDA.md` how to use the board, for whoever receives it. The same sources give the same zip, byte for byte.
+Inside, under one folder: `firmware/`, the firmware of the board, one file or one for each version of the board, downloaded from the release of the board repository that the `"kit"` section of the plan names and checked against that release's `SHA256SUMS` (`--firmware`, once for each, gives files already downloaded); `flash/`, the files of the flash (`main.py` of the home, `boot.py` and `cac_settings.py` of Settings, and the shell for a board with no card); `sd/`, the card as `tools/board_sd.py` writes it, with the empty folders the plan names (`photos` on the ESP32). The texts are those the plan lists, from `tools/kits/<plan>/`: for the ESP32, `README.md` and `LEGGIMI.md` say how to put the kit on a board, `GUIDE.md` and `GUIDA.md` how to use the board, for whoever receives it. The same sources give the same zip, byte for byte: the kit of 0.9.4, made again by `board_kit.py`, is the same file as the one of the release. A plan with a `"draft"` note makes a kit all the same and says the note.
+
+### The STM32H7_CORE V1.0 and V1.3
+
+`tools/kits/stm32h7-core.json` is a draft. What differs from the ESP32-4848S040, from the board
+repository at `14c53f9` and MicroPython's `ports/stm32/main.c`:
+
+| | ESP32-4848S040 | STM32H7_CORE V1.0 and V1.3 |
+|---|---|---|
+| Screen | 480×480 | 1024×600, the same panel on both |
+| Firmware | one `.bin`, with esptool | `STM32H7_CORE-V10-*.dfu` and `-V13-*.dfu`, with dfu-util over the board's own USB; `.hex` too, for the UART bootloader |
+| The card | mounted by the home's `main.py` | mounted by the firmware at boot, at `/sd` (SDMMC2 on the V1.0, SDMMC1 on the V1.3); reads tried on both, writes not yet |
+| `boot.py` and `main.py` | from the flash | **from the card** when there is one (the card is then the current folder and the medium of USB storage), from `/flash` without: the plan puts them on the card and in the flash |
+| Flash | `/`, 16 MB | `/flash`, a 16 MB QSPI; `/` is not a folder that can be written; `cac_settings.py` already keeps its file in `/flash` |
+| Connection | serial port of the board | V1.0: its own USB; V1.3: its own USB too, or a USB-serial adapter on UART1 that resets it on DTR and RTS (`mpremote` does not work there, Studio's `stm32h7_uart` adapter does) |
+| Backlight, sound | dimmed, a speaker | on or off (any level above 0 is on), no buzzer on the V1.3 |
+| Network | WiFi | none yet: another agent is adding WiFi and Bluetooth |
+
+The card is the same for both versions: what Studio generates for the two profiles differs only in
+the adapter's name in `board_adapter.py` and the profile in `manifest.json`, which the app does not
+read. The plan builds it with the V1.3 profile, and the kit carries the firmware of both.
+
+What keeps the kit a draft: the home (`examples/home` of the board repository) writes
+`/home.next` in the root, which an STM32 cannot (it needs `/flash/home.next`), and it is laid out
+for the ESP32; no example of Studio has a 1024×600 page yet, so the menu has only the programs of
+the board repository, which fit any screen. The programs, the shell and the firmware are what was
+tried on these boards; the kit as a whole was not.
 
 ## The website in two languages
 

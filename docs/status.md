@@ -152,9 +152,12 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the firmware of the other boards has the `hashlib` it needs is not checked: without it every
   file is sent, as before.
 - **The kit of the ESP32-4848S040** is checked by tests (its content, the firmware checked against
-  the release, the same zip twice) and its card is the one `tools/esp32_sd.py` writes, tried on
+  the release, the same zip twice) and its card is the one `tools/board_sd.py` writes, tried on
   the board; a board set up from the kit alone, firmware erased and written again, is not tried
   yet.
+- **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
+  the tests check that it builds, with the firmware of both versions; the home does not run on
+  these boards yet, no app of Studio has a 1024×600 page, and nothing of it was tried on a board.
 
 ## What is not there
 

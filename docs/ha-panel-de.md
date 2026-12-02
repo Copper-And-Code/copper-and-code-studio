@@ -137,10 +137,10 @@ LVGL mit esptool auf das Board; esptool ist in Studio enthalten. Siehe
 ### 2. Die SD-Karte
 
 Die Apps des Boards, darunter HA Panel, liegen zusammen mit dem Menü des Boards auf der SD-Karte.
-`tools/esp32_sd.py` schreibt sie, mit der Karte im Kartenleser des PCs oder über das Board:
+`tools/board_sd.py` schreibt sie, mit der Karte im Kartenleser des PCs oder über das Board:
 
 ```bash
-python tools/esp32_sd.py --port /dev/ttyUSB0 --boards <eine Kopie von copper-and-code-mcu-boards>
+python tools/board_sd.py --port /dev/ttyUSB0 --boards <eine Kopie von copper-and-code-mcu-boards>
 ```
 
 Es schreibt nur, was fehlt oder sich geändert hat, und rührt deine eigenen Dateien auf der Karte
@@ -607,4 +607,4 @@ Apache-Lizenz 2.0 (`examples/ha-panel/ICONS-LICENSE.txt`).
 | `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Die Symbole der Hinweise, das Skript, das sie erzeugt, ihre Lizenz. |
 | `examples/ha-panel/README.md` | Die Kurzfassung dieser Seite (englisch). |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | Die Tests. |
-| `tools/esp32_sd.py`, `tools/esp32_sd.json` | Die SD-Karte des Boards, das Panel in seinem Menü. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | Die SD-Karte des Boards, das Panel in seinem Menü. |

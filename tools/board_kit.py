@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""The kit of the ESP32-4848S040: everything a board needs, in one zip, for a person without the repositories.
+"""The kit of a board: everything it needs, in one zip, for a person without the repositories.
 
-    tools/esp32_kit.py --boards ~/copper-and-code-mcu-boards dist/esp32-4848s040-kit.zip
+    tools/board_kit.py --boards ~/copper-and-code-mcu-boards dist/esp32-4848s040-kit.zip
+    tools/board_kit.py --plan stm32h7-core --boards ~/copper-and-code-mcu-boards dist/stm32h7-core-kit.zip
 
 The zip holds:
 
-    firmware/   MicroPython with LVGL for the board, from a release of copper-and-code-mcu-boards
+    firmware/   MicroPython with LVGL for the board, from a release of copper-and-code-mcu-boards:
+                one file, or one for each version of the board
     flash/      the files of the flash: main.py, which starts the home of the card, boot.py and
                 cac_settings.py for the WiFi and the settings, and the shell for a board with no card
-    sd/         the content of the SD card, as tools/esp32_sd.py writes it: the home, its
-                programs and the apps, the menu, an empty photos folder
-    README.md, LEGGIMI.md   how to put it on a board, in English and in Italian
-    GUIDE.md, GUIDA.md      how to use the board, for the person who receives it
+    sd/         the content of the SD card, as tools/board_sd.py writes it: the home, its
+                programs and the apps, the menu, the empty folders the plan names
+    the texts of the plan: how to put it on a board, and how to use the board
 
-What goes in it is the list of tools/esp32_sd.json, with its "kit" section. The firmware is
-downloaded from the release the list names and checked against that release's SHA256SUMS;
---firmware gives a file already downloaded instead.
+What goes in it is a plan of tools/kits/ (--plan, esp32-4848s040 when it is not given), with its
+"kit" section. The firmware is downloaded from the release the plan names and checked against
+that release's SHA256SUMS; --firmware gives a file already downloaded instead. A plan with a
+"draft" note makes a kit all the same, and says the note: such a kit is for trying, not giving.
 """
 
 import argparse
@@ -28,10 +30,9 @@ import urllib.request
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import esp32_sd  # noqa: E402
-from esp32_sd import BOARDS_REPOSITORY, PLAN, Problem, ROOT  # noqa: E402
+import board_sd  # noqa: E402
+from board_sd import BOARDS_REPOSITORY, KITS, PLAN, Problem, ROOT  # noqa: E402
 
-TEXTS = Path(__file__).with_name("esp32_kit")   # README.md, LEGGIMI.md, GUIDE.md, GUIDA.md
 DATE = (2026, 1, 1, 0, 0, 0)                     # every file of the zip: the same kit gives the same bytes
 
 
@@ -39,6 +40,12 @@ def _download(url):
     request = urllib.request.Request(url, headers={"User-Agent": "copper-and-code-studio-kit"})
     with urllib.request.urlopen(request, timeout=60) as answer:
         return answer.read()
+
+
+def firmwares(kit):
+    """The firmware files of a plan's kit: one, or a list of them."""
+    firmware = kit.get("firmware")
+    return [] if firmware is None else firmware if isinstance(firmware, list) else [firmware]
 
 
 def fetch_firmware(firmware, folder, download=_download, say=print):
@@ -59,11 +66,11 @@ def fetch_firmware(firmware, folder, download=_download, say=print):
 
 
 def kit_files(plan, boards, staging, firmware, bytecode, say=print):
-    """{path in the zip: local file} and the empty folders of the card."""
+    """{path in the zip: local file} and the empty folders of the card. firmware: a file, or a list."""
     kit = plan.get("kit") or {}
     staging, boards = Path(staging), Path(boards)
     files = {}
-    card, _folders = esp32_sd.build_card(plan, boards, staging / "card", bytecode, say)
+    card, _folders = board_sd.build_card(plan, boards, staging / "card", bytecode, say)
     files.update({f"sd/{path}": source for path, source in card.items()})
     for target, relative in kit.get("flashBoardFiles", {}).items():
         source = boards / relative
@@ -72,9 +79,10 @@ def kit_files(plan, boards, staging, firmware, bytecode, say=print):
         files[f"flash/{target}"] = source
     for target, relative in kit.get("flashStudioFiles", {}).items():
         files[f"flash/{target}"] = ROOT / relative
-    files[f"firmware/{Path(firmware).name}"] = Path(firmware)
-    for name in ("README.md", "LEGGIMI.md", "GUIDE.md", "GUIDA.md"):
-        files[name] = TEXTS / name
+    for item in firmware if isinstance(firmware, (list, tuple)) else [firmware]:
+        files[f"firmware/{Path(item).name}"] = Path(item)
+    for text in kit.get("texts", []):        # paths in tools/kits, put at the top of the zip
+        files[Path(text).name] = KITS / text
     for source in files.values():
         if not Path(source).is_file():
             raise Problem(f"{source}: not found")
@@ -96,24 +104,26 @@ def write_zip(path, files, folders, top):
 
 
 def main(arguments=None, say=print, download=_download):
-    parser = argparse.ArgumentParser(description="Make the kit of the ESP32-4848S040: firmware, flash and SD card in one zip.")
+    parser = argparse.ArgumentParser(description="Make the kit of a board: firmware, flash and SD card in one zip.")
     parser.add_argument("zip", help="the zip to write, such as dist/esp32-4848s040-kit.zip")
     parser.add_argument("--boards", default=os.environ.get("CAC_MCU_BOARDS"), help=f"a copy of {BOARDS_REPOSITORY} (or the variable CAC_MCU_BOARDS)")
-    parser.add_argument("--plan", default=str(PLAN), help="another list of what goes in the kit")
-    parser.add_argument("--firmware", help="the firmware file, already downloaded, instead of the one of the release the list names")
+    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of tools/kits (esp32-4848s040, stm32h7-core) or a file")
+    parser.add_argument("--firmware", action="append", help="a firmware file, already downloaded, instead of those of the release the plan names (once for each)")
     parser.add_argument("--source", action="store_true", help="Python sources on the card instead of bytecode")
     options = parser.parse_args(arguments)
     try:
         if not options.boards:
             raise Problem(f"--boards is needed: a copy of {BOARDS_REPOSITORY}")
-        plan = esp32_sd.load_plan(options.plan)
-        if "firmware" not in (plan.get("kit") or {}) and not options.firmware:
-            raise Problem("the list has no kit.firmware: give --firmware")
+        plan = board_sd.load_plan(options.plan)
+        if not firmwares(plan.get("kit") or {}) and not options.firmware:
+            raise Problem("the plan has no kit.firmware: give --firmware")
+        if plan.get("draft"):
+            say(f"A draft: {plan['draft']}")
         with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-kit-") as staging:
-            bytecode = None if options.source else esp32_sd.local_bytecode_version(staging)
+            bytecode = None if options.source else board_sd.local_bytecode_version(staging)
             if bytecode is None and not options.source:
                 say("No compiler for bytecode: the apps go as sources.")
-            firmware = options.firmware or fetch_firmware(plan["kit"]["firmware"], staging, download, say)
+            firmware = options.firmware or [fetch_firmware(item, staging, download, say) for item in firmwares(plan["kit"])]
             say("Building the card...")
             files, folders = kit_files(plan, options.boards, staging, firmware, bytecode, say)
             top = Path(options.zip).stem
@@ -122,7 +132,7 @@ def main(arguments=None, say=print, download=_download):
         say(f"{options.zip}: {len(files)} files, {size // 1024} kB.")
         return 0
     except Problem as problem:
-        say(f"esp32_kit: {problem}")
+        say(f"board_kit: {problem}")
         return 1
 
 

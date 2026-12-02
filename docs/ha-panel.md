@@ -126,10 +126,10 @@ to the board with esptool, which comes with Studio. See [Boards](boards.md#insta
 ### 2. The SD card
 
 The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
-`tools/esp32_sd.py` writes them, with the card in the PC's reader or through the board:
+`tools/board_sd.py` writes them, with the card in the PC's reader or through the board:
 
 ```bash
-python tools/esp32_sd.py --port /dev/ttyUSB0 --boards <a copy of copper-and-code-mcu-boards>
+python tools/board_sd.py --port /dev/ttyUSB0 --boards <a copy of copper-and-code-mcu-boards>
 ```
 
 It writes only what is missing or different, and never touches your files on the card.
@@ -568,4 +568,4 @@ subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
 | `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | The icons of the notices, the script that makes them, their licence. |
 | `examples/ha-panel/README.md` | The short version of this page. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | The tests. |
-| `tools/esp32_sd.py`, `tools/esp32_sd.json` | The SD card of the board, the panel in its menu. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | The SD card of the board, the panel in its menu. |

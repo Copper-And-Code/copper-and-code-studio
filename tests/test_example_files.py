@@ -59,7 +59,7 @@ def test_example_code_defines_each_function_once(path):
 
 
 def _card_examples():
-    plan = json.loads((Path(__file__).parents[1] / "tools" / "esp32_sd.json").read_text(encoding="utf-8"))
+    plan = json.loads((Path(__file__).parents[1] / "tools" / "kits" / "esp32-4848s040.json").read_text(encoding="utf-8"))
 
     def walk(menu):
         for entry in menu:
