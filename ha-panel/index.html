@@ -1785,7 +1785,7 @@
 
 <h1 id="ha-panel-a-home-assistant-wall-panel-in-micropython">HA Panel: a Home Assistant wall panel in MicroPython<a class="headerlink" href="#ha-panel-a-home-assistant-wall-panel-in-micropython" title="Permanent link">&para;</a></h1>
 <p><a href="https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/">Italiano</a> · <a href="https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/">Deutsch</a></p>
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
 
 <p>HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
@@ -1991,8 +1991,8 @@ ESPHome; without one it is plaintext: see <a href="#security">Security</a>.</p>
 to the board with esptool, which comes with Studio. See <a href="../boards/#installing-the-firmware">Boards</a>.</p>
 <h3 id="2-the-sd-card">2. The SD card<a class="headerlink" href="#2-the-sd-card" title="Permanent link">&para;</a></h3>
 <p>The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
-<code>tools/esp32_sd.py</code> writes them, with the card in the PC's reader or through the board:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/esp32_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;a<span class="w"> </span>copy<span class="w"> </span>of<span class="w"> </span>copper-and-code-mcu-boards&gt;
+<code>tools/board_sd.py</code> writes them, with the card in the PC's reader or through the board:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/board_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;a<span class="w"> </span>copy<span class="w"> </span>of<span class="w"> </span>copper-and-code-mcu-boards&gt;
 </code></pre></div>
 <p>It writes only what is missing or different, and never touches your files on the card.</p>
 <h3 id="3-the-wifi">3. The WiFi<a class="headerlink" href="#3-the-wifi" title="Permanent link">&para;</a></h3>
@@ -2128,6 +2128,10 @@ Assistant, the switches were about a hundred, and the plugs among them about ten
 each room. A relay that Home Assistant shows as a light can go in <code>plugs</code>: the panel switches each
 card with the actions of its own entity. A lamp on a <code>switch.*</code> entity goes in <code>plugs</code> too, with
 <code>"confirm": false</code>, because a card of <code>lights</code> dims with <code>light.turn_on</code>.</p>
+<p><a href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en"><strong>Make your ha_panel.json</strong></a>, a page of the web site, writes the file for you: paste
+the result of the template there, or open it as a file. The page ticks the entities by the rules
+above, and you change what you want. It keeps the key of an <code>ha_panel.json</code> you already have, or
+makes a new one. Then it downloads the file. Nothing is sent: it all happens in your browser.</p>
 <p>Write the file by hand, or paste the result into any AI assistant, with the table above and a line
 on what you want, and ask it to write <code>ha_panel.json</code>: it needs no access to your Home Assistant
 for that.</p>
@@ -2444,7 +2448,7 @@ subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
 <td>The tests.</td>
 </tr>
 <tr>
-<td><code>tools/esp32_sd.py</code>, <code>tools/esp32_sd.json</code></td>
+<td><code>tools/board_sd.py</code>, <code>tools/kits/esp32-4848s040.json</code></td>
 <td>The SD card of the board, the panel in its menu.</td>
 </tr>
 </tbody>

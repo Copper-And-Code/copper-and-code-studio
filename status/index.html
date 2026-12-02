@@ -1694,9 +1694,12 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the firmware of the other boards has the <code>hashlib</code> it needs is not checked: without it every
   file is sent, as before.</li>
 <li><strong>The kit of the ESP32-4848S040</strong> is checked by tests (its content, the firmware checked against
-  the release, the same zip twice) and its card is the one <code>tools/esp32_sd.py</code> writes, tried on
+  the release, the same zip twice) and its card is the one <code>tools/board_sd.py</code> writes, tried on
   the board; a board set up from the kit alone, firmware erased and written again, is not tried
   yet.</li>
+<li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
+  the tests check that it builds, with the firmware of both versions; the home does not run on
+  these boards yet, no app of Studio has a 1024×600 page, and nothing of it was tried on a board.</li>
 </ul>
 <h2 id="what-is-not-there">What is not there<a class="headerlink" href="#what-is-not-there" title="Permanent link">&para;</a></h2>
 <ul>

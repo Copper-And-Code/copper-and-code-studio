@@ -1785,7 +1785,7 @@
 
 <h1 id="ha-panel-un-pannello-a-muro-per-home-assistant-in-micropython">HA Panel: un pannello a muro per Home Assistant in MicroPython<a class="headerlink" href="#ha-panel-un-pannello-a-muro-per-home-assistant-in-micropython" title="Permanent link">&para;</a></h1>
 <p><a href="https://copper-and-code.github.io/copper-and-code-studio/ha-panel/">English</a> · <a href="https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/">Deutsch</a></p>
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
 
 <p>HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
@@ -1992,8 +1992,8 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 sulla board con esptool, che è incluso in Studio. Vedi la <a href="../boards/">guida alle board</a>.</p>
 <h3 id="2-la-scheda-sd">2. La scheda SD<a class="headerlink" href="#2-la-scheda-sd" title="Permanent link">&para;</a></h3>
 <p>Le app della board, HA Panel compreso, stanno sulla SD, con il menu della board.
-<code>tools/esp32_sd.py</code> le scrive, con la scheda nel lettore del PC o attraverso la board:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/esp32_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;una<span class="w"> </span>copia<span class="w"> </span>di<span class="w"> </span>copper-and-code-mcu-boards&gt;
+<code>tools/board_sd.py</code> le scrive, con la scheda nel lettore del PC o attraverso la board:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/board_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;una<span class="w"> </span>copia<span class="w"> </span>di<span class="w"> </span>copper-and-code-mcu-boards&gt;
 </code></pre></div>
 <p>Scrive solo ciò che manca o è diverso, e non tocca mai i tuoi file sulla scheda.</p>
 <h3 id="3-il-wifi">3. Il WiFi<a class="headerlink" href="#3-il-wifi" title="Permanent link">&para;</a></h3>
@@ -2130,6 +2130,10 @@ Lascia fuori:</p>
 che Home Assistant mostra come luce può andare in <code>plugs</code>: il pannello accende e spegne ogni scheda
 con le azioni della sua entità. Anche una lampada su un'entità <code>switch.*</code> va in <code>plugs</code>, con
 <code>"confirm": false</code>, perché una scheda di <code>lights</code> regola la luminosità con <code>light.turn_on</code>.</p>
+<p><a href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it"><strong>Crea il tuo ha_panel.json</strong></a>, una pagina del sito web, scrive il file per te: incolla
+lì il risultato del modello, o aprilo come file. La pagina spunta le entità con le regole qui sopra,
+e tu cambi quello che vuoi. Tiene la chiave di un <code>ha_panel.json</code> che hai già, o ne crea una nuova.
+Poi scarica il file. Non viene inviato niente: tutto avviene nel tuo browser.</p>
 <p>Scrivi il file a mano, oppure incolla il risultato in un assistente AI qualsiasi, con la tabella
 qui sopra e una riga su ciò che vuoi, e chiedigli di scrivere <code>ha_panel.json</code>: per questo non gli
 serve l'accesso al tuo Home Assistant.</p>
@@ -2450,7 +2454,7 @@ sottoinsieme di Material Design Icons di Pictogrammers, con la licenza Apache 2.
 <td>I test.</td>
 </tr>
 <tr>
-<td><code>tools/esp32_sd.py</code>, <code>tools/esp32_sd.json</code></td>
+<td><code>tools/board_sd.py</code>, <code>tools/kits/esp32-4848s040.json</code></td>
 <td>La scheda SD della board, il pannello nel suo menu.</td>
 </tr>
 </tbody>
