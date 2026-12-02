@@ -1789,7 +1789,8 @@
 
 <p>HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
-then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
+then on the panel shows your lights, plugs, rooms, weather and energy, runs your scenes and
+automations, switches them with a tap,
 shows the notices your automations send, with answers that go back to them, and plays sounds.</p>
 <p>The panel is not ESPHome firmware. It is a MicroPython app made with
 <a href="../">Copper and Code Studio</a>: the screen is designed and simulated on the PC, and a small
@@ -1808,7 +1809,9 @@ ESPHome firmware.</p>
 the <a href="../videos/">Videos page</a>. The project is in
 <a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel"><code>examples/ha-panel</code></a>.</p>
 <h2 id="what-it-shows">What it shows<a class="headerlink" href="#what-it-shows" title="Permanent link">&para;</a></h2>
-<p>Six tabs, at the top of the screen. A status line says whether Home Assistant is connected.</p>
+<p>Up to seven tabs at the top of the screen, an icon each. A tab with nothing to show is hidden;
+with five tabs or fewer every tab has its name under its icon, with more only the tab shown. A
+status line says whether Home Assistant is connected.</p>
 <table>
 <thead>
 <tr>
@@ -1840,6 +1843,10 @@ the <a href="../videos/">Videos page</a>. The project is in
 <tr>
 <td><img alt="Energy" src="../images/ha-panel-energy.png" width="240" /></td>
 <td><strong>Energy.</strong> Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself.</td>
+</tr>
+<tr>
+<td><img alt="Scenes" src="../images/ha-panel-scenes.png" width="240" /></td>
+<td><strong>Scenes.</strong> A button for each scene or script, with its icon from Home Assistant: a tap runs it, and a script stays lit while it runs. Under them the automations: when each one last ran, <strong>▶</strong> to run it now and a switch to turn it on or off; both ask first.</td>
 </tr>
 <tr>
 <td><img alt="The order of the cards" src="../images/ha-panel-order.png" width="240" /></td>
@@ -1893,7 +1900,7 @@ performs actions only for a device whose options allow it.</p>
 </tr>
 <tr>
 <td>Page (select)</td>
-<td>The tab shown: Lights, Plugs, Climate, Weather, Energy, Alerts.</td>
+<td>The tab shown: Lights, Plugs, Climate, Weather, Energy, Scenes, Alerts. A hidden tab is not shown.</td>
 </tr>
 <tr>
 <td>Next page (button)</td>
@@ -1945,7 +1952,7 @@ performs actions only for a device whose options allow it.</p>
 </tr>
 <tr>
 <td><code>esphome.copper_panel_show_page</code></td>
-<td><code>page</code>: Lights, Plugs, Climate, Weather, Energy or Alerts</td>
+<td><code>page</code>: Lights, Plugs, Climate, Weather, Energy, Scenes or Alerts</td>
 </tr>
 <tr>
 <td><code>esphome.copper_panel_show_qr</code></td>
@@ -2014,7 +2021,7 @@ Home Assistant</em> and the address of the board. (Settings can also make it the
 <h3 id="6-your-entities-ha_paneljson">6. Your entities: <code>ha_panel.json</code><a class="headerlink" href="#6-your-entities-ha_paneljson" title="Permanent link">&para;</a></h3>
 <p>The panel shows invented entities until you tell it yours, in <strong><code>ha_panel.json</code> at the top of the
 SD card</strong>. Write it on the PC with the card in its reader; an update of the app does not touch
-it. Every key may be left out:</p>
+it. A key left out hides its tab (Alerts always stays):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"living-room-panel"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"lights"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"light.kitchen"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light.hall"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hall"</span><span class="p">}],</span>
@@ -2023,7 +2030,9 @@ it. Every key may be left out:</p>
 <span class="w">             </span><span class="nt">"humidity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.kitchen_humidity"</span><span class="p">}],</span>
 <span class="w">  </span><span class="nt">"weather"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather.home"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.house_power"</span><span class="p">,</span><span class="w"> </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.solar_power"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"energy"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.house_energy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.solar_energy"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"energy"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.house_energy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.solar_energy"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scenes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"scene.good_night"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"script.leaving_home"</span><span class="p">,</span><span class="w"> </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:home-export-outline"</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"automations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"automation.garden_lights"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automation.watering"</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirm"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}]</span>
 <span class="p">}</span>
 </code></pre></div>
 <table>
@@ -2063,6 +2072,14 @@ it. Every key may be left out:</p>
 <td>Up to two sensors in kWh; <code>daily</code> for a meter that only counts up.</td>
 </tr>
 <tr>
+<td><code>scenes</code></td>
+<td>Buttons, in this order: <code>scene.*</code> and <code>script.*</code>. Options: <code>name</code>, <code>icon</code> (an <code>mdi:</code> icon, instead of Home Assistant's; the panel has about seventy, and a default for the others), <code>confirm</code> (<code>true</code> to ask first).</td>
+</tr>
+<tr>
+<td><code>automations</code></td>
+<td>Cards, in this order: <code>automation.*</code>. Options: <code>name</code>, <code>confirm</code> (<strong>▶</strong> and the switch ask unless <code>false</code>).</td>
+</tr>
+<tr>
 <td><code>quiet_hours</code></td>
 <td><code>["22:00", "07:00"]</code>: in these hours only alarms sound.</td>
 </tr>
@@ -2071,7 +2088,10 @@ it. Every key may be left out:</p>
 <p>The entity ids are in Home Assistant under <strong>Settings → Devices &amp; services → Entities</strong>, or
 <strong>Developer tools → States</strong>. An entity that does not exist shows <em>Unavailable</em> or <code>--</code>. A file
 that is not right is named on the status line, with the first problem, and what can be read of it
-is used.</p>
+is used. A file without any entity shows the invented ones, as the panel does before it has a file.</p>
+<p><strong>▶</strong> of an automation runs it with <code>automation.trigger</code>, as the button of Home Assistant does:
+its actions, without its triggers and <strong>without its conditions</strong>. An automation that should only
+run at night runs by day too, when you ask it.</p>
 <h4 id="finding-the-entity-ids">Finding the entity ids<a class="headerlink" href="#finding-the-entity-ids" title="Permanent link">&para;</a></h4>
 <p>The list of entities in Home Assistant is long, and the panel needs only some of them. Home
 Assistant can sort them for you: open <strong>Developer tools → Template</strong>, paste this template, and the
@@ -2085,6 +2105,8 @@ result on the right lists them by the key of <code>ha_panel.json</code> they go 
   <span class="s1">'weather'</span><span class="o">:</span> <span class="nv">states.weather</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
   <span class="s1">'power'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'power'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
   <span class="s1">'energy'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'energy'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'scenes'</span><span class="o">:</span> <span class="o">(</span><span class="nv">states.scene</span> <span class="o">|</span> <span class="nf">list</span><span class="o">)</span> <span class="o">+</span> <span class="o">(</span><span class="nv">states.script</span> <span class="o">|</span> <span class="nf">list</span><span class="o">),</span>
+  <span class="s1">'automations'</span><span class="o">:</span> <span class="nv">states.automation</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
 <span class="o">}</span> <span class="cp">%}</span>
 <span class="cp">{%</span>- <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">items</span> <span class="k">in</span> <span class="nv">groups.items</span><span class="o">()</span> <span class="cp">%}</span>
 <span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:</span>
@@ -2212,7 +2234,7 @@ washing machine's door opens), and <code>esphome.copper_panel_show_qr</code> sho
 <li><strong>Sounds.</strong> Info plays <em>notify</em>, warning a <em>chime</em>, alarm the <em>alarm</em>, again every 10 s until it
   is answered, for at most 2 minutes. In the <code>quiet_hours</code> of <code>ha_panel.json</code> only alarms sound.
   A WAV file goes to <code>sounds/</code> on the card (PCM, 16 bit); a file that is not there plays a chime.</li>
-<li><strong>Icons.</strong> 64 icons for the house, from Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
+<li><strong>Icons.</strong> 73 icons for the house, from Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
   <code>window-open-variant</code>, <code>garage-open</code>, <code>lock</code>, <code>washing-machine</code>, <code>tumble-dryer</code>, <code>dishwasher</code>,
   <code>fridge</code>, <code>fire</code>, <code>smoke-detector</code>, <code>water-alert</code>, <code>thermometer</code>, <code>package-variant-closed</code>,
   <code>mailbox</code>, <code>trash-can</code>, <code>recycle</code>, <code>car</code>, <code>battery-alert</code>, <code>wifi-off</code>, <code>weather-lightning</code>,
@@ -2259,12 +2281,14 @@ the list to your house:</p>
 From Home Assistant, only read: never call an action and never change anything.
 Find the entity ids of my lights, my plugs, the temperature and humidity sensors of each room,
 the weather entity, and the power (W) and energy (kWh) sensors. Leave out cameras, batteries,
-updates and the switches that are not plugs.
+updates and the switches that are not plugs. Then my scenes and scripts, and the automations
+that make sense to run by hand.
 
 Write ha_panel.json next to project.json, with the keys of the README of the example:
 - lights and plugs in the order of the rooms, with short names where Home Assistant's are long;
 - at most two power sensors, "history": true on the one of the whole house;
 - at most two energy sensors, "daily": true on the meters that only count up;
+- scenes and automations with "confirm": true where a tap by mistake would matter;
 - no "encryption_key": I add it myself.
 
 Run the panel in the simulator and show me each tab. Then tell me which entities you left out
@@ -2337,7 +2361,7 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 </tr>
 <tr>
 <td>The panel</td>
-<td>19 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it, the file next to the project read in the simulator, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
+<td>21 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, <code>ha_panel.json</code> and the order written back to it, the file next to the project read in the simulator, scenes, scripts and automations run and switched, when an automation last ran, a tab with nothing to show hidden, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel.</td>
 </tr>
 <tr>
 <td>On a board</td>
@@ -2357,6 +2381,7 @@ prototype that has run for half an hour, not as a device proven over weeks:</p>
 <li>The energy of today over a whole day, across midnight.</li>
 <li>The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).</li>
+<li>The Scenes tab with the scenes, scripts and automations of a real Home Assistant.</li>
 <li><code>ha_panel.json</code> written to <code>/sd</code> with <strong>Upload Files…</strong> on the ESP32 itself, and opened and
   saved there from the <strong>Files</strong> panel. A test does it on
   the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
@@ -2375,7 +2400,8 @@ that was judged good enough.)</p>
   a key (the provisioning of newer ESPHome devices): the key is written in <code>ha_panel.json</code>.</li>
 <li>Up to two powers and two energies; the cards of lights, plugs and rooms are as many as you list.</li>
 <li>The day of the energy follows Home Assistant's standard time, so in summer it starts at 1:00.
-  The first day counts from when the board first sees the meter.</li>
+  The first day counts from when the board first sees the meter. The time an automation last ran
+  is in standard time too: in summer it shows one hour less.</li>
 <li>The fonts of the board have no accented letters: the Italian texts are written without them.</li>
 </ul>
 <h2 id="names-and-licences">Names and licences<a class="headerlink" href="#names-and-licences" title="Permanent link">&para;</a></h2>

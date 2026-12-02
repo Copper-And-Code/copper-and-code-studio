@@ -1790,7 +1790,7 @@
 <p>HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
 ESPHome, con il suo indirizzo, e da quel momento il pannello mostra luci, prese, stanze, meteo ed
-energia, li comanda con un tocco, mostra gli avvisi che mandano le tue automazioni, con risposte che
+energia, avvia le tue scene e automazioni, li comanda con un tocco, mostra gli avvisi che mandano le tue automazioni, con risposte che
 tornano a loro, e suona.</p>
 <p>Il pannello non è un firmware ESPHome. È un'app MicroPython fatta con
 <a href="../">Copper and Code Studio</a>: lo schermo si disegna e si prova sul PC, e un piccolo modulo,
@@ -1809,7 +1809,9 @@ valori inventati, o guardalo costruire e partire nella
 <a href="https://copper-and-code.github.io/copper-and-code-studio/videos/">pagina dei video</a>. Il progetto
 è in <a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel"><code>examples/ha-panel</code></a>.</p>
 <h2 id="cosa-mostra">Cosa mostra<a class="headerlink" href="#cosa-mostra" title="Permanent link">&para;</a></h2>
-<p>Sei schede, in alto sullo schermo. Una riga di stato dice se Home Assistant è collegato.</p>
+<p>Fino a sette schede in alto sullo schermo, ognuna con un'icona. Una scheda che non ha niente da
+mostrare è nascosta; con cinque schede o meno ogni scheda ha il suo nome sotto l'icona, con di più
+solo la scheda mostrata. Una riga di stato dice se Home Assistant è collegato.</p>
 <table>
 <thead>
 <tr>
@@ -1841,6 +1843,10 @@ valori inventati, o guardalo costruire e partire nella
 <tr>
 <td><img alt="Energia" src="../../images/ha-panel-energy.png" /></td>
 <td><strong>Energia.</strong> Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board.</td>
+</tr>
+<tr>
+<td><img alt="Scenari" src="../../images/ha-panel-scenes.png" /></td>
+<td><strong>Scenari.</strong> Un pulsante per ogni scena o script, con la sua icona di Home Assistant: un tocco lo avvia, e uno script resta acceso finché gira. Sotto, le automazioni: quando è partita l'ultima volta, <strong>▶</strong> per avviarla subito e un interruttore per attivarla o disattivarla; tutti e due chiedono prima.</td>
 </tr>
 <tr>
 <td><img alt="L'ordine delle schede" src="../../images/ha-panel-order.png" /></td>
@@ -1894,7 +1900,7 @@ un dispositivo le cui opzioni lo permettono.</p>
 </tr>
 <tr>
 <td>Page (selezione)</td>
-<td>La scheda mostrata: Lights, Plugs, Climate, Weather, Energy, Alerts.</td>
+<td>La scheda mostrata: Lights, Plugs, Climate, Weather, Energy, Scenes, Alerts. Una scheda nascosta non viene mostrata.</td>
 </tr>
 <tr>
 <td>Next page (pulsante)</td>
@@ -1947,7 +1953,7 @@ dispositivo:</p>
 </tr>
 <tr>
 <td><code>esphome.copper_panel_show_page</code></td>
-<td><code>page</code>: Lights, Plugs, Climate, Weather, Energy o Alerts</td>
+<td><code>page</code>: Lights, Plugs, Climate, Weather, Energy, Scenes o Alerts</td>
 </tr>
 <tr>
 <td><code>esphome.copper_panel_show_qr</code></td>
@@ -2015,7 +2021,7 @@ Assistant</em> e l'indirizzo della board. (Settings può anche farlo partire all
 <h3 id="6-le-tue-entita-ha_paneljson">6. Le tue entità: <code>ha_panel.json</code><a class="headerlink" href="#6-le-tue-entita-ha_paneljson" title="Permanent link">&para;</a></h3>
 <p>Il pannello mostra entità inventate finché non gli dici le tue, in <strong><code>ha_panel.json</code> nella radice
 della scheda SD</strong>. Scrivilo sul PC con la scheda nel lettore; un aggiornamento dell'app non lo
-tocca. Ogni chiave si può omettere:</p>
+tocca. Una chiave omessa nasconde la sua scheda (Avvisi resta sempre):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pannello-soggiorno"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"lights"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"light.cucina"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light.ingresso"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ingresso"</span><span class="p">}],</span>
@@ -2024,7 +2030,9 @@ tocca. Ogni chiave si può omettere:</p>
 <span class="w">             </span><span class="nt">"humidity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.cucina_umidita"</span><span class="p">}],</span>
 <span class="w">  </span><span class="nt">"weather"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather.casa"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.potenza_casa"</span><span class="p">,</span><span class="w"> </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.potenza_solare"</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"energy"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.energia_casa"</span><span class="p">,</span><span class="w"> </span><span class="nt">"daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.energia_solare"</span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"energy"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.energia_casa"</span><span class="p">,</span><span class="w"> </span><span class="nt">"daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w"> </span><span class="s2">"sensor.energia_solare"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scenes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"scene.buonanotte"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"script.esco_di_casa"</span><span class="p">,</span><span class="w"> </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:home-export-outline"</span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"automations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"automation.luci_giardino"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automation.irrigazione"</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirm"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}]</span>
 <span class="p">}</span>
 </code></pre></div>
 <table>
@@ -2064,6 +2072,14 @@ tocca. Ogni chiave si può omettere:</p>
 <td>Fino a due sensori in kWh; <code>daily</code> per un contatore che conta solo in avanti.</td>
 </tr>
 <tr>
+<td><code>scenes</code></td>
+<td>Pulsanti, in questo ordine: <code>scene.*</code> e <code>script.*</code>. Opzioni: <code>name</code>, <code>icon</code> (un'icona <code>mdi:</code>, al posto di quella di Home Assistant; il pannello ne ha una settantina, e una predefinita per le altre), <code>confirm</code> (<code>true</code> per chiedere prima).</td>
+</tr>
+<tr>
+<td><code>automations</code></td>
+<td>Schede, in questo ordine: <code>automation.*</code>. Opzioni: <code>name</code>, <code>confirm</code> (<strong>▶</strong> e l'interruttore chiedono, a meno di <code>false</code>).</td>
+</tr>
+<tr>
 <td><code>quiet_hours</code></td>
 <td><code>["22:00", "07:00"]</code>: in queste ore suonano solo gli allarmi.</td>
 </tr>
@@ -2072,7 +2088,11 @@ tocca. Ogni chiave si può omettere:</p>
 <p>Gli id delle entità sono in Home Assistant in <strong>Impostazioni → Dispositivi e servizi → Entità</strong>, o
 in <strong>Strumenti per sviluppatori → Stati</strong>. Un'entità che non esiste mostra <em>Non disponibile</em> o
 <code>--</code>. Un file scritto male viene nominato sulla riga di stato, con il primo problema, e il
-pannello usa la parte che riesce a leggere.</p>
+pannello usa la parte che riesce a leggere. Un file senza nessuna entità mostra quelle inventate,
+come fa il pannello prima di avere un file.</p>
+<p><strong>▶</strong> di un'automazione la avvia con <code>automation.trigger</code>, come il pulsante di Home Assistant: le
+sue azioni, senza i suoi attivatori e <strong>senza le sue condizioni</strong>. Un'automazione che dovrebbe
+partire solo di notte parte anche di giorno, se glielo chiedi.</p>
 <h4 id="trovare-gli-id-delle-entita">Trovare gli id delle entità<a class="headerlink" href="#trovare-gli-id-delle-entita" title="Permanent link">&para;</a></h4>
 <p>L'elenco delle entità di Home Assistant è lungo, e al pannello ne servono solo alcune. Home
 Assistant può ordinarle per te: apri <strong>Strumenti per sviluppatori → Modello</strong>, incolla questo
@@ -2086,6 +2106,8 @@ una per riga, come <em>area | id dell'entità | nome</em>:</p>
   <span class="s1">'weather'</span><span class="o">:</span> <span class="nv">states.weather</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
   <span class="s1">'power'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'power'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
   <span class="s1">'energy'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'energy'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'scenes'</span><span class="o">:</span> <span class="o">(</span><span class="nv">states.scene</span> <span class="o">|</span> <span class="nf">list</span><span class="o">)</span> <span class="o">+</span> <span class="o">(</span><span class="nv">states.script</span> <span class="o">|</span> <span class="nf">list</span><span class="o">),</span>
+  <span class="s1">'automations'</span><span class="o">:</span> <span class="nv">states.automation</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
 <span class="o">}</span> <span class="cp">%}</span>
 <span class="cp">{%</span>- <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">items</span> <span class="k">in</span> <span class="nv">groups.items</span><span class="o">()</span> <span class="cp">%}</span>
 <span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:</span>
@@ -2216,7 +2238,7 @@ lo sportello della lavatrice), e <code>esphome.copper_panel_show_qr</code> mostr
   non gli si risponde, per al massimo 2 minuti. Nelle <code>quiet_hours</code> di <code>ha_panel.json</code> suonano solo
   gli allarmi. Un file WAV va in <code>sounds/</code> sulla scheda (PCM, 16 bit); un file che non c'è suona un
   chime.</li>
-<li><strong>Icone.</strong> 64 icone per la casa, da Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
+<li><strong>Icone.</strong> 73 icone per la casa, da Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
   <code>window-open-variant</code>, <code>garage-open</code>, <code>lock</code>, <code>washing-machine</code>, <code>tumble-dryer</code>, <code>dishwasher</code>,
   <code>fridge</code>, <code>fire</code>, <code>smoke-detector</code>, <code>water-alert</code>, <code>thermometer</code>, <code>package-variant-closed</code>,
   <code>mailbox</code>, <code>trash-can</code>, <code>recycle</code>, <code>car</code>, <code>battery-alert</code>, <code>wifi-off</code>, <code>weather-lightning</code>,
@@ -2266,12 +2288,14 @@ Adatta l'elenco alla tua casa:</p>
 Da Home Assistant leggi soltanto: non chiamare mai un'azione e non cambiare niente.
 Trova gli id delle mie luci, delle mie prese, dei sensori di temperatura e umidità di ogni
 stanza, dell'entità del meteo e dei sensori di potenza (W) e di energia (kWh). Lascia fuori
-telecamere, batterie, aggiornamenti e gli switch che non sono prese.
+telecamere, batterie, aggiornamenti e gli switch che non sono prese. Poi le mie scene e i miei
+script, e le automazioni che ha senso avviare a mano.
 
 Scrivi ha_panel.json accanto a project.json, con le chiavi del README dell'esempio:
 - luci e prese nell'ordine delle stanze, con nomi brevi dove quelli di Home Assistant sono lunghi;
 - al massimo due sensori di potenza, "history": true su quello di tutta la casa;
 - al massimo due sensori di energia, "daily": true sui contatori che contano solo in avanti;
+- scene e automazioni con "confirm": true dove un tocco per sbaglio conterebbe;
 - niente "encryption_key": la aggiungo io.
 
 Avvia il pannello nel simulatore e mostrami ogni scheda. Poi dimmi quali entità hai lasciato
@@ -2342,7 +2366,7 @@ schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi succe
 </tr>
 <tr>
 <td>Il pannello</td>
-<td>19 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, <code>ha_panel.json</code> e l'ordine riscritto nel file, il file accanto al progetto letto nel simulatore, una chiave nel file che cifra e una sbagliata che ferma il server, gli avvisi (l'elenco, la finestra, le risposte, l'allarme ripetuto, la chiusura a tempo, salvati sulla scheda e riletti, tolti), le ore di silenzio, un file WAV che manca, il codice QR, le azioni e l'evento degli avvisi con il client al posto di Home Assistant; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel.</td>
+<td>21 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, <code>ha_panel.json</code> e l'ordine riscritto nel file, il file accanto al progetto letto nel simulatore, scene, script e automazioni avviati e accesi o spenti, quando un'automazione è partita l'ultima volta, una scheda senza niente da mostrare nascosta, una chiave nel file che cifra e una sbagliata che ferma il server, gli avvisi (l'elenco, la finestra, le risposte, l'allarme ripetuto, la chiusura a tempo, salvati sulla scheda e riletti, tolti), le ore di silenzio, un file WAV che manca, il codice QR, le azioni e l'evento degli avvisi con il client al posto di Home Assistant; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel.</td>
 </tr>
 <tr>
 <td>Su una board</td>
@@ -2362,6 +2386,7 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:</p>
 <li>L'energia di oggi su un giorno intero, passando la mezzanotte.</li>
 <li>I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).</li>
+<li>La scheda Scenari con le scene, gli script e le automazioni di un Home Assistant vero.</li>
 <li><code>ha_panel.json</code> scritto in <code>/sd</code> con <strong>Carica file…</strong> sulla ESP32 vera, e lì aperto e salvato
   dal pannello <strong>File</strong>. Un test lo fa sulla
   board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
@@ -2381,7 +2406,8 @@ un pannello a muro è stato giudicato sufficiente.)</p>
   chiave si scrive in <code>ha_panel.json</code>.</li>
 <li>Fino a due potenze e due energie; le schede di luci, prese e stanze sono quante ne elenchi.</li>
 <li>Il giorno dell'energia segue l'ora solare di Home Assistant, quindi d'estate comincia all'1. Il
-  primo giorno conta da quando la board vede il contatore per la prima volta.</li>
+  primo giorno conta da quando la board vede il contatore per la prima volta. Anche l'ora in cui
+  un'automazione è partita l'ultima volta è in ora solare: d'estate segna un'ora in meno.</li>
 <li>I font della board non hanno lettere accentate: i testi italiani sono scritti senza.</li>
 </ul>
 <h2 id="nomi-e-licenze">Nomi e licenze<a class="headerlink" href="#nomi-e-licenze" title="Permanent link">&para;</a></h2>
