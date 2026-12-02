@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from copper_and_code_studio.gen.project_gen import generate_project
-from copper_and_code_studio.platform import CREATE_NO_WINDOW, RUNTIME_ENTRY, run_background, runtime_environment, runtime_path
+from copper_and_code_studio.platform import CREATE_NO_WINDOW, RUNTIME_ENTRY, project_environment, run_background, runtime_environment, runtime_path
 
 RENDER_TIMEOUT = 5
 
@@ -42,8 +42,10 @@ def render_page(project, page_index):
     return render_with_log(project, page_index)[0]
 
 
-def render_with_log(project, page_index, design_only=True):
-    """Pixels of the page and output of the runtime. With design_only=False the project code runs too."""
+def render_with_log(project, page_index, design_only=True, project_dir=None):
+    """Pixels of the page and output of the runtime. With design_only=False the project code runs too.
+
+    project_dir: the folder of the project file, for the app to read its own files (see Session)."""
     if not runtime_path().exists():
         return None, "runtime not built"
     with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-preview-", ignore_cleanup_errors=True) as temporary:
@@ -53,7 +55,7 @@ def render_with_log(project, page_index, design_only=True):
         except (OSError, ValueError) as exc:
             return None, str(exc)
         frame = directory / "frame.raw"
-        environment = runtime_environment(LVSIM_HEADLESS="1", LVSIM_FRAMES="1", LVSIM_TICK_MS="0", LVSIM_DUMP=str(frame))
+        environment = runtime_environment(LVSIM_HEADLESS="1", LVSIM_FRAMES="1", LVSIM_TICK_MS="0", LVSIM_DUMP=str(frame), **project_environment(project_dir))
         try:
             done = run_background([str(runtime_path()), *RUNTIME_ENTRY], RENDER_TIMEOUT, cwd=directory, env=environment, creationflags=CREATE_NO_WINDOW)
             pixels = frame.read_bytes() if frame.exists() else None

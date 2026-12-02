@@ -173,13 +173,15 @@ def _run_step(session, project, step, run):
         raise ScriptError(f"Unknown step action {action!r}")
 
 
-def play(project, page_index, steps, clock="virtual", seed=None, design_only=False):
-    """Run the script and return the report; images is a list of (label, RGB565 pixels)."""
+def play(project, page_index, steps, clock="virtual", seed=None, design_only=False, project_dir=None):
+    """Run the script and return the report; images is a list of (label, RGB565 pixels).
+
+    project_dir: see Session."""
     check_script(steps, clock)
     if seed is not None and (isinstance(seed, bool) or not isinstance(seed, int)):
         raise ScriptError("seed is a whole number")
     run = {"images": [], "values": [], "failure": None}
-    with Session(project, page_index, design_only=design_only, clock=clock, seed=seed) as session:
+    with Session(project, page_index, design_only=design_only, clock=clock, seed=seed, project_dir=project_dir) as session:
         _run_steps(session, project, steps, run)
         running = session.running
         redraw = session.redraw()

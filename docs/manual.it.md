@@ -311,6 +311,7 @@ Se l'errore nasce in un modulo, la prima riga è quella del modulo; il gestore c
 - **Shift+F5** la ferma, **Esegui → Riavvia** la fa ripartire.
 - Il mouse fa da dito, la tastiera funziona e il Buzzer suona dall'altoparlante del computer.
 - I `print` del tuo codice compaiono nel pannello **Output**.
+- L'app conosce la cartella del progetto da `os.getenv("LVSIM_PROJECT_DIR")`, per leggerci un suo file, come una configurazione che una board tiene sulla scheda. Solo il simulatore la dà, quando l'app parte dall'IDE o dal server MCP; i test visivi e i loro scenari girano senza, così le loro immagini sono le stesse su ogni computer. [HA Panel](ha-panel.md#provare-il-file-nel-simulatore) legge così il suo `ha_panel.json`.
 
 Mentre il simulatore è avviato il progetto è in sola lettura: una barra sopra l'editor lo ricorda, e il pulsante **Ferma e modifica** ferma l'app. Un errore in un gestore non ferma l'app, quindi dopo un errore il simulatore di solito è ancora avviato.
 

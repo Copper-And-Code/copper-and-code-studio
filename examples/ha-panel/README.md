@@ -69,7 +69,9 @@ Settings, Devices & services, Entities. An entity that Home Assistant does not h
 *Unavailable* or `--`.
 
 A board keeps its own list in **`ha_panel.json` on the SD card**, written on a PC with the card in
-its reader, or by an AI agent through the MCP server of Studio. An update of the app on the card leaves it alone. Every
+its reader, or sent with Device → Upload Files… to `/sd`. Put the same file next to `project.json`
+to try it in the simulator of Studio (from the IDE or the MCP server; the visual tests ignore it).
+The guide shows how to find the entity ids, by hand or with an AI agent. An update of the app on the card leaves it alone. Every
 key may be left out, and its tab keeps the examples:
 
 ```json

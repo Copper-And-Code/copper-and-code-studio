@@ -551,9 +551,9 @@ def validate(arguments):
 
 
 def render_page(arguments):
-    _path, project = _load(arguments)
+    path, project = _load(arguments)
     index = project.pages.index(_page(project, arguments.get("page")))
-    pixels, log = render_with_log(project, index, design_only=arguments.get("design_only", False))
+    pixels, log = render_with_log(project, index, design_only=arguments.get("design_only", False), project_dir=path.parent)
     if pixels is None:
         raise ToolError(f"Rendering failed: {log[-500:]}")
     return _png_content(project, pixels)
@@ -565,9 +565,9 @@ def _png_content(project, pixels):
 
 
 def simulate(arguments):
-    _path, project = _load(arguments)
+    path, project = _load(arguments)
     index = project.pages.index(_page(project, arguments.get("page")))
-    result = play(project, index, arguments.get("steps", []), arguments.get("clock", "virtual"), arguments.get("seed"), arguments.get("design_only", False))
+    result = play(project, index, arguments.get("steps", []), arguments.get("clock", "virtual"), arguments.get("seed"), arguments.get("design_only", False), path.parent)
     images = result.pop("images")
     report = {**result, "console": result["console"][-4000:], "images": [label for label, _pixels in images]}
     return Content([{"type": "text", "text": _text(report)}, *(_png_content(project, pixels) for _label, pixels in images)])

@@ -192,6 +192,69 @@ The entity ids are in Home Assistant under **Settings → Devices & services →
 that is not right is named on the status line, with the first problem, and what can be read of it
 is used.
 
+#### Finding the entity ids
+
+The list of entities in Home Assistant is long, and the panel needs only some of them. Home
+Assistant can sort them for you: open **Developer tools → Template**, paste this template, and the
+result on the right lists them by the key of `ha_panel.json` they go in, one a line, as
+*area | entity id | name*:
+
+```jinja
+{%- set groups = {
+  'lights': states.light | list,
+  'plugs': states.switch | list,
+  'temperature': states.sensor | selectattr('attributes.device_class', 'eq', 'temperature') | list,
+  'humidity': states.sensor | selectattr('attributes.device_class', 'eq', 'humidity') | list,
+  'weather': states.weather | list,
+  'power': states.sensor | selectattr('attributes.device_class', 'eq', 'power') | list,
+  'energy': states.sensor | selectattr('attributes.device_class', 'eq', 'energy') | list,
+} %}
+{%- for key, items in groups.items() %}
+{{ key }}:
+{%- for s in items | sort(attribute='entity_id') %}
+  {{ area_name(s.entity_id) or '-' }} | {{ s.entity_id }} | {{ s.name }}
+{%- endfor %}
+{% endfor %}
+```
+
+The lists hold more than the panel wants, more so in a house with cameras: tried on a real Home
+Assistant, the switches were about a hundred, and the plugs among them about ten. Leave out:
+
+- the settings of devices that Home Assistant shows as switches and lights: recording, sirens,
+  notifications, infrared, status LEDs, child locks, the mute of a voice assistant;
+- the panel's own entities, such as its backlight and its touch sounds;
+- the temperature *of a device* (a motion or door sensor measures its own), and the energy
+  *returned* of a meter that has both directions.
+
+The area and the name make the choice quick, and they pair the temperature and the humidity of
+each room. A relay that Home Assistant shows as a light can go in `plugs`: the panel switches each
+card with the actions of its own entity. A lamp on a `switch.*` entity goes in `plugs` too, with
+`"confirm": false`, because a card of `lights` dims with `light.turn_on`.
+
+Write the file by hand, or paste the result into any AI assistant, with the table above and a line
+on what you want, and ask it to write `ha_panel.json`: it needs no access to your Home Assistant
+for that.
+
+#### Trying the file in the simulator
+
+Open the project of the panel in Studio, `examples/ha-panel` or your copy of it, put
+`ha_panel.json` **next to `project.json`**, and run it in the simulator. The simulator has no
+Home Assistant, so the states are invented, but the cards, the rooms and their names are yours,
+and a file that is not right is named on the status line, as on the board. The simulator writes
+the order of the cards back to that file, as the board does. Studio gives the folder of the
+project to the app only when you run it from the IDE or from its MCP server; the visual tests of
+the example run without it, and keep the invented entities.
+
+!!! warning "Your entities stay out of the repository"
+    The `.gitignore` of Studio leaves out every file named `ha_panel.json`, so the entities of a
+    real home cannot be committed by mistake. Keep the same rule in a repository of your own.
+
+#### Putting the file on the card
+
+Either with the card in the PC's reader, at the top of the card, or through the board while it is
+connected to Studio: **Device → Upload Files…**, the file, folder **`/sd`**. Then restart the
+panel: it reads the file when it starts.
+
 ### 7. Sounds in your automations
 
 ```yaml
@@ -305,26 +368,63 @@ app in the simulator and plays touches with assertions, records visual tests, me
 RAM, and uploads to a board. The agent does not guess what the screen looks like: it sees it.
 
 **On the side of Home Assistant**, an agent reads the entities, their names, ids, states and
-device classes, either through Home Assistant's own **MCP Server** integration, which shows it the
+device classes, either through Home Assistant's own **Model Context Protocol** integration, which shows it the
 entities you expose to it, or through a skill or a tool of the agent that reads Home Assistant's
 API with a token. That is the part a person finds tedious, finding forty entity ids in a long
 list, and the part an agent does well.
 
-Put together, a request such as
+### Connecting the agent to Home Assistant
 
-> *Read my lights, plugs, temperature and humidity sensors, weather and energy meters from Home
-> Assistant. Leave out the cameras and the batteries. Write the `ha_panel.json` of my wall panel,
-> try it in the simulator, and tell me which entities are unavailable.*
+With Home Assistant's own **Model Context Protocol** integration:
 
-becomes a panel with your entities, checked in the simulator before it reaches the wall. The agent
-can also change the panel itself: a new tab, another layout, a 1024×600 screen. Every change goes
-through the simulator and the tests first.
+1. **Settings → Devices & services → Add integration → Model Context Protocol**.
+2. **Settings → System → AI**: enable the Model Context Protocol card, then **Configure** next to
+   **Main URL** and turn on **Read-only**. The agent then gets only the tools that change nothing.
+   The read-only option applies to the main URL only: the individual URLs listed on that page are
+   never read-only, so give the agent the main URL (it ends in `/api/mcp`).
+3. Add that URL to the MCP servers of your agent, and sign in when it asks: Home Assistant uses
+   OAuth. Some agents connect to MCP servers over HTTPS only. A cloud assistant needs your Home
+   Assistant reachable from the internet.
+4. Under the voice assistants settings, expose to them the entities the panel may show: the tools
+   that read the house see only exposed entities.
+
+Home Assistant's page of the integration has the details for each kind of client. A skill or a
+tool of the agent that reads the REST API with a long-lived access token (from your profile in
+Home Assistant, **Security**) works as well; keep its token to reading too.
+
+### A request to start from
+
+With the two MCP servers connected, a request like this one gives the agent all it needs. Change
+the list to your house:
+
+```text
+Open the Studio project examples/ha-panel with the Studio MCP server.
+
+From Home Assistant, only read: never call an action and never change anything.
+Find the entity ids of my lights, my plugs, the temperature and humidity sensors of each room,
+the weather entity, and the power (W) and energy (kWh) sensors. Leave out cameras, batteries,
+updates and the switches that are not plugs.
+
+Write ha_panel.json next to project.json, with the keys of the README of the example:
+- lights and plugs in the order of the rooms, with short names where Home Assistant's are long;
+- at most two power sensors, "history": true on the one of the whole house;
+- at most two energy sensors, "daily": true on the meters that only count up;
+- no "encryption_key": I add it myself.
+
+Run the panel in the simulator and show me each tab. Then tell me which entities you left out
+and why, and which ones have no state or are unavailable in Home Assistant.
+Do not upload anything to the board: I will copy the file to the SD card myself.
+```
+
+The agent ends with a file checked in the simulator before it reaches the wall. The agent can also
+change the panel itself: a new tab, another layout, a 1024×600 screen. Every change goes through
+the simulator and the tests first.
 
 !!! warning "Keep the agent to reading"
-    An agent connected to Home Assistant can usually also *control* what you expose to it. Ask it
-    to read only, expose only what the panel needs, and do the actions yourself. That is how
-    this panel was built: the agent never switched anything in the house; the owner did every
-    tap.
+    An agent connected to Home Assistant can usually also *control* what you expose to it. Turn on
+    **Read-only**, ask it to read only, expose only what the panel needs, and do the actions
+    yourself. That is how this panel was built: the agent never switched anything in the house;
+    the owner did every tap.
 
 **How this panel was made.** An AI agent (Claude Code) wrote `native_api`, the panel and the
 tests through the MCP server of Studio, from a plan written with the author and over many of the
@@ -380,7 +480,7 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 | | How |
 |---|---|
 | The protocol | 23 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. `native_noise` passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi. |
-| The panel | 18 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel. |
+| The panel | 19 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, the file next to the project read in the simulator, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel. |
 | On a board | 30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md). |
 | 30 minutes on a board | 1 December 2026, the same board, its entities in `ha_panel.json` on the card. **WiFi switched off for about a minute:** the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. **Home Assistant restarted:** the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then **encrypted**, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. Then **notices** from Home Assistant: a notice with two answers, and the answer's event received by Home Assistant; the short `notify`. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md). |
 
@@ -393,6 +493,11 @@ prototype that has run for half an hour, not as a device proven over weeks:
 - The energy of today over a whole day, across midnight.
 - The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).
+- `ha_panel.json` written to `/sd` with **Upload Files…** on the ESP32 itself. A test does it on
+  the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
+  the protocol of a board): the file replaces the old one, the rest of the card stays, the board
+  is not restarted. Until now the author wrote the file with the card in the PC's reader and
+  through the REPL.
 
 An improvement seen in the tests: the panel redraws every card at once when Home Assistant
 connects, which makes the 227 ms. (It takes 90 s to notice a WiFi that is gone; on a wall panel

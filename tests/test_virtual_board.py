@@ -227,3 +227,27 @@ def test_a_board_unplugged_during_a_copy_gives_an_error_not_a_hang(session, boar
     with pytest.raises(DeviceError):
         session.upload_files([(big, "big.bin")], "/flash")
     assert time.monotonic() - started < 20
+
+
+def test_a_file_uploaded_to_the_card_replaces_its_own_and_leaves_the_rest(tmp_path):
+    """The step of the HA Panel guide: Device → Upload Files…, ha_panel.json, folder /sd. The card
+    already has an older file and the apps: the new file replaces the old one, nothing else changes,
+    and the board is not restarted."""
+    old = '{"lights": ["light.old"]}'
+    with VirtualBoard(tmp_path / "board", {"/sd/ha_panel.json": old, "/sd/home.json": "{}", "/sd/apps/snake.py": "print('snake')\n"}) as board:
+        session = DeviceSession(interrupt=lambda port: None)
+        session.port = board.port
+        session.profile = next(profile for profile in builtin_profiles() if profile["id"].startswith("esp32"))
+        try:
+            local = tmp_path / "ha_panel.json"
+            local.write_text('{"lights": ["light.kitchen", {"entity": "light.hall", "name": "Hall"}], "weather": "weather.home"}')
+            running_app(session)
+            resets = board.resets
+            result = session.upload_files([(local, "ha_panel.json")], "/sd")
+            assert result["files"] == ["/sd/ha_panel.json"]
+            assert board.file("/sd/ha_panel.json") == local.read_bytes()
+            assert board.file("/sd/home.json") == b"{}" and board.file("/sd/apps/snake.py") == b"print('snake')\n"
+            assert not board.exists("/sd/ha_panel.json.lms-part")
+            assert board.resets == resets and app_alive(session)
+        finally:
+            session.disconnect()

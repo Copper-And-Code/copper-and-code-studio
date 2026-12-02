@@ -526,6 +526,25 @@ def test_the_panel_reads_its_file_and_keeps_the_order_in_it():
 
 
 @needs_runtime
+def test_the_simulator_reads_the_file_next_to_the_project(tmp_path, monkeypatch):
+    """From the IDE and the MCP server, the app finds ha_panel.json in the folder of project.json;
+    without that folder, as in the visual tests, it keeps the invented entities, even when the
+    shell has LVSIM_PROJECT_DIR."""
+    (tmp_path / "ha_panel.json").write_text(json.dumps({"lights": ["light.porch", {"entity": "light.desk", "name": "Desk"}]}))
+    lights = "[entry[0] for entry in ha_app.entities if entry[1] == 'light']"
+    steps = [{"action": "wait", "ms": 100},
+             {"action": "assert", "expr": f"{lights} == ['light.porch', 'light.desk'] and ha_app.config_source == 'file'"},
+             {"action": "assert", "expr": "ha_app.ui.light2_name.get_text() == 'Desk'"}]
+    report = play(Project.load(PROJECT), 0, steps, project_dir=tmp_path)
+    assert report["passed"], (report["failure"], report["console"])
+    monkeypatch.setenv("LVSIM_PROJECT_DIR", str(tmp_path))
+    steps = [{"action": "wait", "ms": 100},
+             {"action": "assert", "expr": f"{lights} == ['light.living_room', 'light.kitchen', 'light.hall'] and ha_app.config_source == ''"}]
+    report = play(Project.load(PROJECT), 0, steps)
+    assert report["passed"], (report["failure"], report["console"])
+
+
+@needs_runtime
 def test_an_encryption_key_in_the_file_encrypts_and_a_wrong_one_stops_the_server():
     pytest.importorskip("aioesphomeapi")
     key = base64.b64encode(bytes(range(32))).decode()

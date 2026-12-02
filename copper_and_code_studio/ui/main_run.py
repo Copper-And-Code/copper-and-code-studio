@@ -10,7 +10,7 @@ from copper_and_code_studio.build.compiler import CompileError, compile_python, 
 from copper_and_code_studio.build.program import flash_dir, prepare_program, program_board, reset_flash
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.gen.project_gen import generate_project
-from copper_and_code_studio.platform import IS_WINDOWS
+from copper_and_code_studio.platform import IS_WINDOWS, project_environment
 
 
 # A complete traceback: the frame lines, indented, then the exception line.
@@ -49,7 +49,7 @@ class RunMixin:
         self.output.appendPlainText(tr("{target} compilation completed", target="MicroPython"))
         self.tabs.setCurrentWidget(self.sim_panel)
         try:
-            self.sim_panel.start(output)
+            self.sim_panel.start(output, environment=project_environment(self._project_dir()))
         except (OSError, RuntimeError) as exc:
             self.append_error(str(exc))
             return False

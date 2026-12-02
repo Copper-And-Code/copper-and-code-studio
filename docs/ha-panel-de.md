@@ -210,6 +210,72 @@ genannt, und das Panel verwendet, was sich lesen lässt.
 Die Schriften des Boards haben keine Umlaute: Schreib Namen auf dem Bildschirm am besten ohne ä, ö,
 ü und ß (zum Beispiel „Kueche“).
 
+#### Die Entitäts-IDs finden
+
+Die Liste der Entitäten in Home Assistant ist lang, und das Panel braucht nur einige davon. Home
+Assistant kann sie für dich sortieren: Öffne **Entwicklerwerkzeuge → Template**, füge diese
+Vorlage ein, und das Ergebnis rechts listet sie nach dem Schlüssel von `ha_panel.json`, in den sie
+gehören, eine pro Zeile, als *Bereich | Entitäts-ID | Name*:
+
+```jinja
+{%- set groups = {
+  'lights': states.light | list,
+  'plugs': states.switch | list,
+  'temperature': states.sensor | selectattr('attributes.device_class', 'eq', 'temperature') | list,
+  'humidity': states.sensor | selectattr('attributes.device_class', 'eq', 'humidity') | list,
+  'weather': states.weather | list,
+  'power': states.sensor | selectattr('attributes.device_class', 'eq', 'power') | list,
+  'energy': states.sensor | selectattr('attributes.device_class', 'eq', 'energy') | list,
+} %}
+{%- for key, items in groups.items() %}
+{{ key }}:
+{%- for s in items | sort(attribute='entity_id') %}
+  {{ area_name(s.entity_id) or '-' }} | {{ s.entity_id }} | {{ s.name }}
+{%- endfor %}
+{% endfor %}
+```
+
+Die Listen enthalten mehr, als das Panel braucht, erst recht in einem Haus mit Kameras: Auf einem
+echten Home Assistant ausprobiert, waren es etwa hundert Schalter, und Steckdosen darunter etwa
+zehn. Lass weg:
+
+- die Einstellungen von Geräten, die Home Assistant als Schalter und Lichter zeigt: Aufnahme,
+  Sirenen, Benachrichtigungen, Infrarot, Status-LEDs, Kindersicherungen, die Stummschaltung eines
+  Sprachassistenten;
+- die Entitäten des Panels selbst, etwa seine Hintergrundbeleuchtung und seine Touch-Töne;
+- die Temperatur *eines Geräts* (ein Bewegungs- oder Türsensor misst seine eigene) und die
+  *zurückgespeiste* Energie eines Zählers, der in beide Richtungen misst.
+
+Bereich und Name machen die Wahl schnell und ordnen Temperatur und Feuchte jedes Raums einander
+zu. Ein Relais, das Home Assistant als Licht zeigt, kann in `plugs`: Das Panel schaltet jede Karte
+mit den Aktionen ihrer eigenen Entität. Auch eine Lampe an einer `switch.*`-Entität gehört in
+`plugs`, mit `"confirm": false`, weil eine Karte von `lights` mit `light.turn_on` dimmt.
+
+Schreib die Datei von Hand, oder füge das Ergebnis in einen beliebigen KI-Assistenten ein, mit der
+Tabelle oben und einer Zeile dazu, was du willst, und bitte ihn, `ha_panel.json` zu schreiben:
+Dafür braucht er keinen Zugang zu deinem Home Assistant.
+
+#### Die Datei im Simulator ausprobieren
+
+Öffne das Projekt des Panels in Studio, `examples/ha-panel` oder deine Kopie davon, leg
+`ha_panel.json` **neben `project.json`** und starte es im Simulator. Der Simulator hat kein Home
+Assistant, die Zustände sind also erfunden, aber die Karten, die Räume und ihre Namen sind deine,
+und eine fehlerhafte Datei wird in der Statuszeile genannt, wie auf dem Board. Der Simulator
+schreibt die Reihenfolge der Karten in diese Datei zurück, wie das Board. Studio gibt der App den
+Ordner des Projekts nur, wenn du sie aus der IDE oder über ihren MCP-Server startest; die visuellen
+Tests des Beispiels laufen ohne ihn und behalten die erfundenen Entitäten.
+
+!!! warning "Deine Entitäten bleiben außerhalb des Repositorys"
+    Die `.gitignore` von Studio schließt jede Datei namens `ha_panel.json` aus, damit die
+    Entitäten eines echten Zuhauses nicht aus Versehen in einen Commit geraten. Behalte dieselbe
+    Regel in einem eigenen Repository.
+
+#### Die Datei auf die Karte bringen
+
+Entweder mit der Karte im Kartenleser des PCs, ganz oben auf der Karte, oder über das Board,
+während es mit Studio verbunden ist: **Device → Upload Files…**, die Datei, Ordner **`/sd`**.
+Danach das Panel neu starten: Es liest die Datei beim Start.
+
 ### 7. Töne in deinen Automationen
 
 ```yaml
@@ -329,25 +395,63 @@ Tests auf, misst Flash und RAM und lädt auf ein Board. Der Agent muss nicht rat
 Bildschirm aussieht: Er sieht ihn.
 
 **Auf der Seite von Home Assistant** liest ein Agent die Entitäten mit Namen, IDs, Zuständen und
-Geräteklassen, entweder über die Integration **„MCP Server“** von Home Assistant, die ihm die
+Geräteklassen, entweder über die Integration **„Model Context Protocol“** von Home Assistant, die ihm die
 freigegebenen Entitäten zeigt, oder über einen Skill oder ein Werkzeug des Agenten, das die API
 von Home Assistant mit einem Token liest. Für einen Menschen ist das der mühsame Teil, vierzig
 Entitäts-IDs in einer langen Liste zu finden, und genau der Teil, den ein Agent gut kann.
 
-Zusammen wird aus einer Bitte wie
+### Den Agenten mit Home Assistant verbinden
 
-> *Lies aus Home Assistant meine Lichter, Steckdosen, Temperatur- und Feuchtesensoren, das Wetter
-> und die Energiezähler. Lass die Kameras und die Batterien weg. Schreib die `ha_panel.json` für
-> mein Wandpanel, probier sie im Simulator aus und sag mir, welche Entitäten nicht verfügbar
-> sind.*
+Mit der Integration **„Model Context Protocol“** von Home Assistant:
 
-ein Panel mit deinen Entitäten, im Simulator geprüft, bevor es an die Wand kommt. Der Agent kann
+1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Model Context Protocol**.
+2. **Einstellungen → System → KI**: Aktiviere die Karte Model Context Protocol, dann
+   **Konfigurieren** neben der **Haupt-URL** und schalte **Nur lesen** (*Read-only*) ein. Der
+   Agent bekommt dann nur die Werkzeuge, die nichts ändern. Nur lesen gilt nur für die Haupt-URL:
+   Die einzelnen URLs auf derselben Seite sind nie schreibgeschützt, gib dem Agenten also die
+   Haupt-URL (sie endet auf `/api/mcp`).
+3. Füge diese URL zu den MCP-Servern deines Agenten hinzu und melde dich an, wenn er fragt: Home
+   Assistant verwendet OAuth. Manche Agenten verbinden sich mit MCP-Servern nur über HTTPS. Ein
+   Assistent in der Cloud braucht dein Home Assistant aus dem Internet erreichbar.
+4. Gib in den Einstellungen der Sprachassistenten die Entitäten frei, die das Panel zeigen darf:
+   Die Werkzeuge, die das Haus lesen, sehen nur freigegebene Entitäten.
+
+Die Seite der Integration auf der Website von Home Assistant hat die Einzelheiten für jede Art von
+Client. Ein Skill oder ein Werkzeug des Agenten, das die REST-API mit einem langlebigen
+Zugriffstoken liest (aus deinem Profil in Home Assistant, **Sicherheit**), geht ebenso; auch dann
+nur lesend.
+
+### Eine Bitte zum Anfangen
+
+Mit beiden MCP-Servern verbunden, gibt eine Bitte wie diese dem Agenten alles, was er braucht.
+Pass die Liste an dein Zuhause an:
+
+```text
+Öffne das Studio-Projekt examples/ha-panel mit dem MCP-Server von Studio.
+
+Aus Home Assistant nur lesen: Rufe nie eine Aktion auf und ändere nichts.
+Finde die IDs meiner Lichter, meiner Steckdosen, der Temperatur- und Feuchtesensoren jedes
+Raums, der Wetter-Entität und der Leistungs- (W) und Energiesensoren (kWh). Lass Kameras,
+Batterien, Updates und die Schalter weg, die keine Steckdosen sind.
+
+Schreib ha_panel.json neben project.json, mit den Schlüsseln aus dem README des Beispiels:
+- Lichter und Steckdosen in der Reihenfolge der Räume, mit kurzen Namen ohne ä, ö, ü und ß;
+- höchstens zwei Leistungssensoren, "history": true beim Sensor des ganzen Hauses;
+- höchstens zwei Energiesensoren, "daily": true bei Zählern, die nur hochzählen;
+- kein "encryption_key": den trage ich selbst ein.
+
+Starte das Panel im Simulator und zeig mir jeden Tab. Sag mir dann, welche Entitäten du
+weggelassen hast und warum, und welche in Home Assistant keinen Zustand haben oder nicht
+verfügbar sind. Lade nichts auf das Board: Die Datei kopiere ich selbst auf die SD-Karte.
+```
+
+Am Ende hat der Agent eine im Simulator geprüfte Datei, bevor sie an die Wand kommt. Der Agent kann
 auch das Panel selbst ändern: ein neuer Tab, ein anderes Layout, ein 1024×600-Bildschirm. Jede
 Änderung geht zuerst durch den Simulator und die Tests.
 
 > **Lass den Agenten nur lesen.** Ein Agent, der mit Home Assistant verbunden ist, kann meist auch
-> *steuern*, was du ihm freigibst. Bitte ihn, nur zu lesen, gib nur frei, was das Panel braucht,
-> und führe Aktionen selbst aus. So ist dieses Panel entstanden: Der Agent hat im Haus nie etwas
+> *steuern*, was du ihm freigibst. Schalte **Nur lesen** ein, bitte ihn, nur zu lesen, gib nur
+> frei, was das Panel braucht, und führe Aktionen selbst aus. So ist dieses Panel entstanden: Der Agent hat im Haus nie etwas
 > geschaltet; jede Berührung kam vom Besitzer.
 
 **Wie dieses Panel entstanden ist.** Ein KI-Agent (Claude Code) hat `native_api`, das Panel und
@@ -409,7 +513,7 @@ kosten wenig.
 | | Wie |
 |---|---|
 | Das Protokoll | 23 Tests lassen `native_api` im MicroPython des Simulators gegen **aioesphomeapi** laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, auch optionalen, die Ereignisse des Boards, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust; mit Schlüssel derselbe Client verschlüsselt, ein Client ohne Schlüssel und einer mit einem anderen Schlüssel, die jeweils einen Hinweis bekommen, fehlerhafte verschlüsselte Nachrichten, 20 verschlüsselte Neuverbindungen ohne Speicherverlust. `native_noise` besteht die Testvektoren von RFC 7748 und RFC 8439, und sein Handshake funktioniert mit dem von aioesphomeapi. |
-| Das Panel | 18 Tests steuern das Panel im Simulator, mit demselben Client anstelle von Home Assistant: Zustände erreichen die Widgets, Berührungen werden zu Aktionen, die Entitäten des Boards folgen Befehlen, die Vorhersage wird abgefragt und angezeigt, die Energie von heute über Mitternacht, der Ton, `ha_panel.json` und die dorthin zurückgeschriebene Reihenfolge, ein Schlüssel darin, der verschlüsselt, und ein falscher, der den Server anhält, die Hinweise (die Liste, das Fenster, die Antworten, der wiederholte Alarm, das Schließen nach Zeit, auf der Karte gespeichert und wieder gelesen, entfernt), die Ruhezeiten, eine fehlende WAV-Datei, der QR-Code, die Aktionen und das Ereignis der Hinweise mit dem Client anstelle von Home Assistant; jedes Bedienelement der Demo; die Bilder der Tabs Pixel für Pixel verglichen. |
+| Das Panel | 19 Tests steuern das Panel im Simulator, mit demselben Client anstelle von Home Assistant: Zustände erreichen die Widgets, Berührungen werden zu Aktionen, die Entitäten des Boards folgen Befehlen, die Vorhersage wird abgefragt und angezeigt, die Energie von heute über Mitternacht, der Ton, `ha_panel.json` und die dorthin zurückgeschriebene Reihenfolge, die Datei neben dem Projekt im Simulator gelesen, ein Schlüssel darin, der verschlüsselt, und ein falscher, der den Server anhält, die Hinweise (die Liste, das Fenster, die Antworten, der wiederholte Alarm, das Schließen nach Zeit, auf der Karte gespeichert und wieder gelesen, entfernt), die Ruhezeiten, eine fehlende WAV-Datei, der QR-Code, die Aktionen und das Ereignis der Hinweise mit dem Client anstelle von Home Assistant; jedes Bedienelement der Demo; die Bilder der Tabs Pixel für Pixel verglichen. |
 | Auf einem Board | 30. November 2026, das ESP32-4848S040 und Home Assistant 2026.11.3 des Autors: 9 Lichter, 9 Steckdosen, 5 Räume, das Wetter mit Vorhersage, ein Zweikanal-Zähler, die Reihenfolge der Karten und der Ton, so wie der Autor sie gesehen und gehört hat. Von der Berührung bis zum neuen Zustand aus Home Assistant: etwa 0,2 s (die erste 1,3 s). Der 20-ms-Timer des Bildschirms: im Mittel 24 ms, höchstens 64 ms. 4,4 MB freier Speicher. [Das Protokoll](log/2026-11-30-ha-panel-esp32.md) (englisch). |
 | 30 Minuten auf einem Board | 1. Dezember 2026, dasselbe Board, seine Entitäten in `ha_panel.json` auf der Karte. **WLAN etwa eine Minute aus:** Das Panel bemerkte es nach 90 s Stille und wurde abgedunkelt; das Board verband sich von selbst wieder mit dem WLAN, und Home Assistant verband sich von selbst wieder, etwa anderthalb Minuten nachdem das WLAN zurück war. **Home Assistant neu gestartet:** Das Panel bemerkte es sofort, Home Assistant verband sich 41 s später wieder. Speicher: 1,5 kB weniger nach 30 Minuten und zwei Neuverbindungen. Der Timer des Bildschirms: im Mittel 22,7 ms, höchstens 38 ms, 149 ms um eine Neuverbindung herum. Der Bildschirm steht höchstens 227 ms, wenn sich Home Assistant verbindet (0,7 s vor der Änderung, die die Arbeit verteilt). Danach **verschlüsselt**, mit dem Home Assistant des Autors: eine unverschlüsselte Verbindung abgewiesen, der Schlüssel in Home Assistant eingegeben, der Handshake in etwa 2 s, das Panel verbunden. Danach **Hinweise** aus Home Assistant: ein Hinweis mit zwei Antworten, und das Ereignis der Antwort kam in Home Assistant an; das kurze `notify`. [Das Protokoll](log/2026-12-01-ha-panel-esp32.md) (englisch). |
 
@@ -422,6 +526,11 @@ der eine halbe Stunde lang lief, kein über Wochen erprobtes Gerät:
 - Die Energie von heute über einen ganzen Tag, über Mitternacht hinweg.
 - Die Bildrate von LVGL selbst mit und ohne verbundenes Home Assistant (gemessen wurde
   stattdessen der Timer des Bildschirms).
+- `ha_panel.json` mit **Upload Files…** nach `/sd` auf dem echten ESP32 geschrieben. Ein Test
+  macht es auf dem virtuellen Board der Tests (das MicroPython des Simulators hinter einer
+  seriellen Schnittstelle, mit dem Protokoll eines Boards): Die Datei ersetzt die alte, der Rest
+  der Karte bleibt, das Board wird nicht neu gestartet. Bisher hat der Autor die Datei mit der
+  Karte im Kartenleser des PCs und über die REPL geschrieben.
 
 Dazu eine Verbesserung aus den Tests: Beim Verbinden von Home Assistant zeichnet das Panel alle
 Karten auf einmal neu, daher die 227 ms. (Es braucht 90 s, um ein verschwundenes WLAN zu bemerken;

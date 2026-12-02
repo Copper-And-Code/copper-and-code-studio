@@ -311,6 +311,7 @@ If the error starts in a module, the first line is that of the module; the handl
 - **Shift+F5** stops it, **Run → Restart** starts it again.
 - The mouse acts as a finger, the keyboard works and the Buzzer sounds from the computer speaker.
 - The `print` calls of your code appear in the **Output** panel.
+- The app learns the folder of the project from `os.getenv("LVSIM_PROJECT_DIR")`, to read a file of its own there, such as a configuration that a board keeps on its card. Only the simulator gives it, when the app runs from the IDE or from the MCP server; the visual tests and their scenarios run without it, so their pictures are the same on every computer. [HA Panel](ha-panel.md#trying-the-file-in-the-simulator) reads its `ha_panel.json` this way.
 
 While the simulator is running the project is read-only: a bar above the editor says so, and the **Stop and Edit** button stops the app. An error in a handler does not stop the app, so after an error the simulator is usually still running.
 

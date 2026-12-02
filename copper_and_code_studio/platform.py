@@ -24,7 +24,7 @@ RUNTIME_ENTRY = ["-X", f"heapsize={RUNTIME_HEAP}", "-c", "import main; main.main
 
 
 LVSIM_VARIABLES = ("LVSIM_SOCKET", "LVSIM_CONNECT", "LVSIM_TOKEN", "LVSIM_HEADLESS", "LVSIM_DUMP", "LVSIM_FRAMES", "LVSIM_TICK_MS",
-                   "LVSIM_WIDTH", "LVSIM_HEIGHT", "LMS_FLASH", "LMS_ENTRY", "LMS_CODE", "LMS_BOARD")
+                   "LVSIM_WIDTH", "LVSIM_HEIGHT", "LVSIM_PROJECT_DIR", "LMS_FLASH", "LMS_ENTRY", "LMS_CODE", "LMS_BOARD")
 
 
 def runtime_environment(**settings):
@@ -34,6 +34,12 @@ def runtime_environment(**settings):
     """
     environment = {name: value for name, value in os.environ.items() if name not in LVSIM_VARIABLES}
     return {**environment, "MICROPYPATH": ".", **settings}
+
+
+def project_environment(project_dir):
+    """LVSIM_PROJECT_DIR for the runtime: the folder of the project file, where an app run in the
+    simulator may read files of its own. None gives nothing, so the app runs the same everywhere."""
+    return {"LVSIM_PROJECT_DIR": str(Path(project_dir).resolve())} if project_dir else {}
 
 
 def root_dir():

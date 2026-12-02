@@ -11,7 +11,7 @@ import threading
 import time
 
 from copper_and_code_studio.build.preview import prepare_page
-from copper_and_code_studio.platform import CREATE_NO_WINDOW, RUNTIME_ENTRY, runtime_environment, runtime_path
+from copper_and_code_studio.platform import CREATE_NO_WINDOW, RUNTIME_ENTRY, project_environment, runtime_environment, runtime_path
 from copper_and_code_studio.sim.protocol import Decoder, MessageType, encode_key, encode_pointer, encode_quit
 
 START_TIMEOUT = 5
@@ -218,7 +218,10 @@ class Session:
     and faster than real time. clock="real": the game runs as in the IDE panel.
     """
 
-    def __init__(self, project, page_index=0, design_only=False, clock="virtual", seed=None):
+    def __init__(self, project, page_index=0, design_only=False, clock="virtual", seed=None, project_dir=None):
+        """project_dir: the folder of the project file, given to the app as LVSIM_PROJECT_DIR, so that
+        it can read files of its own there (a configuration, say). Left out, as in the visual tests
+        and the saved scenarios, the app finds none and runs the same everywhere."""
         if clock not in ("virtual", "real"):
             raise ValueError(f"unknown clock {clock!r}")
         self.project = project
@@ -226,6 +229,7 @@ class Session:
         self.design_only = design_only
         self.virtual = clock == "virtual"
         self.seed = seed
+        self.project_dir = project_dir
         self._now = 0
         self._started = time.monotonic()
         self._input = [0, 0, 0, 0, 0]
@@ -288,7 +292,7 @@ class Session:
         token = secrets.token_bytes(16)
         with socket.create_server(("127.0.0.1", 0)) as server:
             server.settimeout(START_TIMEOUT)
-            environment = runtime_environment(LVSIM_CONNECT=f"127.0.0.1:{server.getsockname()[1]}", LVSIM_TOKEN=token.hex())
+            environment = runtime_environment(LVSIM_CONNECT=f"127.0.0.1:{server.getsockname()[1]}", LVSIM_TOKEN=token.hex(), **project_environment(self.project_dir))
             self._process = subprocess.Popen([str(runtime_path()), *RUNTIME_ENTRY], cwd=directory, env=environment, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=CREATE_NO_WINDOW)
             self._printer = threading.Thread(target=self._read_output, daemon=True)
             self._printer.start()
