@@ -21,13 +21,13 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 > **Highlight: [a Home Assistant wall panel](docs/ha-panel.md).**
 > <img src="docs/images/ha-panel-notice.png" width="200" align="right" alt="A notice of HA Panel over the screen, with two answers">
 > A 4-inch ESP32 touch screen that Home Assistant adds like any ESPHome device: lights, plugs,
-> rooms, weather and energy in tabs, notices with answers that go back to your automations, sounds,
+> rooms, weather, energy, scenes and automations in tabs, notices with answers that go back to your automations, sounds,
 > and an encrypted connection. MicroPython speaking the ESPHome native API, built by an AI agent
 > through the MCP server, tried on a board with a real Home Assistant: a working prototype.
 >
 > [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Status: 0.9.3 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
+> **Status: 0.9.4 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
 
 ## If you are evaluating this project
 

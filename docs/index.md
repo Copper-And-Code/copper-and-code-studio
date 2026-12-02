@@ -10,7 +10,7 @@ Copper and Code Studio is a desktop IDE for building graphical interfaces with L
 ## A Home Assistant wall panel
 
 **HA Panel** turns a 4-inch ESP32 touch screen into a device that Home Assistant adds like any
-ESPHome device: lights, plugs, rooms, weather and energy in tabs, notices with answers that go
+ESPHome device: lights, plugs, rooms, weather, energy, scenes and automations in tabs, notices with answers that go
 back to your automations, sounds, and an encrypted connection. It is MicroPython, speaking the
 ESPHome native API, and it was built by an AI agent through the MCP server of Studio.
 
@@ -38,7 +38,7 @@ On the PC the same MicroPython is a program of the operating system: an applicat
 
 ![The IDE with an industrial monitor running in its simulator, and the Files panel](images/ide-simulator.png)
 
-> **Status: 0.9.3 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](status.md) describes each area.
+> **Status: 0.9.4 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](status.md) describes each area.
 
 <div class="home-grid" markdown>
 <div class="home-card" markdown>

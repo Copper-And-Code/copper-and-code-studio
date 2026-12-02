@@ -1,6 +1,6 @@
 The icons of the HA Panel, ha_icons.ttf and the same font inside project.json, are a subset of
 the Material Design Icons font 6.9.96 by Pictogrammers (https://pictogrammers.com/library/mdi/),
-converted by make_icons.py: 64 icons kept at their code points, nothing else changed. They are
+converted by make_icons.py: 73 icons kept at their code points, nothing else changed. They are
 under the Apache License 2.0, below, not under the MIT licence of the example. Brand and logo icons,
 which that licence does not cover, are not among them.
 

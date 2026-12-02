@@ -6,7 +6,8 @@
 
 HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
-then on the panel shows your lights, plugs, rooms, weather and energy, switches them with a tap,
+then on the panel shows your lights, plugs, rooms, weather and energy, runs your scenes and
+automations, switches them with a tap,
 shows the notices your automations send, with answers that go back to them, and plays sounds.
 
 The panel is not ESPHome firmware. It is a MicroPython app made with
@@ -29,7 +30,9 @@ the [Videos page](videos.md). The project is in
 
 ## What it shows
 
-Six tabs, at the top of the screen. A status line says whether Home Assistant is connected.
+Up to seven tabs at the top of the screen, an icon each. A tab with nothing to show is hidden;
+with five tabs or fewer every tab has its name under its icon, with more only the tab shown. A
+status line says whether Home Assistant is connected.
 
 | | |
 |---|---|
@@ -39,6 +42,7 @@ Six tabs, at the top of the screen. A status line says whether Home Assistant is
 | ![Climate](images/ha-panel-climate.png){ width="240" } | **Climate.** A card for each room: temperature and humidity, from any two sensors. |
 | ![Weather](images/ha-panel-weather.png){ width="240" } | **Weather.** The conditions now, from a `weather` entity, and five days of forecast. The panel asks Home Assistant for them with the action `weather.get_forecasts` when it connects and every 30 minutes. A day shows the chance of rain, or the rain in mm when the weather service gives only that (met.no, the default of Home Assistant). |
 | ![Energy](images/ha-panel-energy.png){ width="240" } | **Energy.** Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself. |
+| ![Scenes](images/ha-panel-scenes.png){ width="240" } | **Scenes.** A button for each scene or script, with its icon from Home Assistant: a tap runs it, and a script stays lit while it runs. Under them the automations: when each one last ran, **▶** to run it now and a switch to turn it on or off; both ask first. |
 | ![The order of the cards](images/ha-panel-order.png){ width="240" } | **The order of the cards.** A long press on a light or a plug shows arrows; **Done** keeps the new order on the board. |
 | ![Alerts](images/ha-panel-alerts.png){ width="240" } | **Alerts.** The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; **Clear all** empties the list. The last 20 are kept on the SD card. See [Notices](#8-notices). |
 | ![A notice over the screen](images/ha-panel-notice.png){ width="240" } | **A notice over the screen.** The colour of its level (info, warning, alarm), a large icon, the title, the message, **OK** and up to two answers. An answer goes back to Home Assistant as an event. An alarm sounds again every 10 s until it is answered. |
@@ -75,7 +79,7 @@ performs actions only for a device whose options allow it.
 | Entity | What it does |
 |---|---|
 | Backlight (light) | The brightness of the screen, for a dimmer panel at night. |
-| Page (select) | The tab shown: Lights, Plugs, Climate, Weather, Energy, Alerts. |
+| Page (select) | The tab shown: Lights, Plugs, Climate, Weather, Energy, Scenes, Alerts. A hidden tab is not shown. |
 | Next page (button) | The next tab. |
 | Volume (number) | 0 to 100; 0 is silence. |
 | Touch sounds (switch) | A click at each tap. |
@@ -91,7 +95,7 @@ and these **actions of the board**, for scripts and automations, named after the
 | `esphome.copper_panel_notify` | `title`, `message` |
 | `esphome.copper_panel_notify_full` | `title`, `message`, `icon`, `level`, `sound`, `popup`, `timeout`, `buttons`, `id`: see [Notices](#8-notices) |
 | `esphome.copper_panel_dismiss` | `id`; empty: every notice |
-| `esphome.copper_panel_show_page` | `page`: Lights, Plugs, Climate, Weather, Energy or Alerts |
+| `esphome.copper_panel_show_page` | `page`: Lights, Plugs, Climate, Weather, Energy, Scenes or Alerts |
 | `esphome.copper_panel_show_qr` | `text`, `title`, `timeout` (seconds; 0: until OK) |
 | `esphome.copper_panel_play_sound` | `name`: `chime`, `doorbell`, `notify`, `alarm` or `error` |
 | `esphome.copper_panel_play_tone` | `frequency` (Hz), `duration_ms` (up to 5000) |
@@ -161,7 +165,7 @@ The status line turns green: *Home Assistant*.
 
 The panel shows invented entities until you tell it yours, in **`ha_panel.json` at the top of the
 SD card**. Write it on the PC with the card in its reader; an update of the app does not touch
-it. Every key may be left out:
+it. A key left out hides its tab (Alerts always stays):
 
 ```json
 {
@@ -172,7 +176,9 @@ it. Every key may be left out:
              "humidity": "sensor.kitchen_humidity"}],
   "weather": "weather.home",
   "power": [{"entity": "sensor.house_power", "history": true}, "sensor.solar_power"],
-  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"]
+  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"],
+  "scenes": ["scene.good_night", {"entity": "script.leaving_home", "icon": "mdi:home-export-outline"}],
+  "automations": ["automation.garden_lights", {"entity": "automation.watering", "confirm": false}]
 }
 ```
 
@@ -185,12 +191,18 @@ it. Every key may be left out:
 | `weather` | A `weather.*` entity. |
 | `power` | Up to two sensors in W or kW; `history` draws the last hour. |
 | `energy` | Up to two sensors in kWh; `daily` for a meter that only counts up. |
+| `scenes` | Buttons, in this order: `scene.*` and `script.*`. Options: `name`, `icon` (an `mdi:` icon, instead of Home Assistant's; the panel has about seventy, and a default for the others), `confirm` (`true` to ask first). |
+| `automations` | Cards, in this order: `automation.*`. Options: `name`, `confirm` (**▶** and the switch ask unless `false`). |
 | `quiet_hours` | `["22:00", "07:00"]`: in these hours only alarms sound. |
 
 The entity ids are in Home Assistant under **Settings → Devices & services → Entities**, or
 **Developer tools → States**. An entity that does not exist shows *Unavailable* or `--`. A file
 that is not right is named on the status line, with the first problem, and what can be read of it
-is used.
+is used. A file without any entity shows the invented ones, as the panel does before it has a file.
+
+**▶** of an automation runs it with `automation.trigger`, as the button of Home Assistant does:
+its actions, without its triggers and **without its conditions**. An automation that should only
+run at night runs by day too, when you ask it.
 
 #### Finding the entity ids
 
@@ -208,6 +220,8 @@ result on the right lists them by the key of `ha_panel.json` they go in, one a l
   'weather': states.weather | list,
   'power': states.sensor | selectattr('attributes.device_class', 'eq', 'power') | list,
   'energy': states.sensor | selectattr('attributes.device_class', 'eq', 'energy') | list,
+  'scenes': (states.scene | list) + (states.script | list),
+  'automations': states.automation | list,
 } %}
 {%- for key, items in groups.items() %}
 {{ key }}:
@@ -360,7 +374,7 @@ washing machine's door opens), and `esphome.copper_panel_show_qr` shows a code:
 - **Sounds.** Info plays *notify*, warning a *chime*, alarm the *alarm*, again every 10 s until it
   is answered, for at most 2 minutes. In the `quiet_hours` of `ha_panel.json` only alarms sound.
   A WAV file goes to `sounds/` on the card (PCM, 16 bit); a file that is not there plays a chime.
-- **Icons.** 64 icons for the house, from Material Design Icons: `bell`, `doorbell`, `door-open`,
+- **Icons.** 73 icons for the house, from Material Design Icons: `bell`, `doorbell`, `door-open`,
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
   `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
   `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
@@ -416,12 +430,14 @@ Open the Studio project examples/ha-panel with the Studio MCP server.
 From Home Assistant, only read: never call an action and never change anything.
 Find the entity ids of my lights, my plugs, the temperature and humidity sensors of each room,
 the weather entity, and the power (W) and energy (kWh) sensors. Leave out cameras, batteries,
-updates and the switches that are not plugs.
+updates and the switches that are not plugs. Then my scenes and scripts, and the automations
+that make sense to run by hand.
 
 Write ha_panel.json next to project.json, with the keys of the README of the example:
 - lights and plugs in the order of the rooms, with short names where Home Assistant's are long;
 - at most two power sensors, "history": true on the one of the whole house;
 - at most two energy sensors, "daily": true on the meters that only count up;
+- scenes and automations with "confirm": true where a tap by mistake would matter;
 - no "encryption_key": I add it myself.
 
 Run the panel in the simulator and show me each tab. Then tell me which entities you left out
@@ -493,7 +509,7 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 | | How |
 |---|---|
 | The protocol | 23 tests run `native_api` in the MicroPython of the simulator against **aioesphomeapi**, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. `native_noise` passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi. |
-| The panel | 19 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, the file next to the project read in the simulator, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel. |
+| The panel | 21 tests drive the panel in the simulator, with the same client in the place of Home Assistant: states reach the widgets, taps become actions, the board's entities follow commands, the forecast is asked and shown, the energy of today across midnight, the sound, `ha_panel.json` and the order written back to it, the file next to the project read in the simulator, scenes, scripts and automations run and switched, when an automation last ran, a tab with nothing to show hidden, a key in it that encrypts and a wrong one that stops the server, the notices (the list, the window, answers, the repeated alarm, the timeout, kept on the card and read again, dismissed), the quiet hours, a WAV file that is missing, the QR code, the actions and the event of the notices with the client in the place of Home Assistant; every control of the demo; the pictures of the tabs compared pixel by pixel. |
 | On a board | 30 November 2026, the author's ESP32-4848S040 and Home Assistant 2026.11.3: 9 lights, 9 plugs, 5 rooms, the weather with its forecast, a two-channel meter, the order of the cards and the sound, as the author saw and heard them. A tap to the new state from Home Assistant: about 0.2 s (the first one 1.3 s). The screen's 20 ms timer: 24 ms on average, 64 ms at most. 4.4 MB of memory free. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-11-30-ha-panel-esp32.md). |
 | 30 minutes on a board | 1 December 2026, the same board, its entities in `ha_panel.json` on the card. **WiFi switched off for about a minute:** the panel noticed after 90 s of silence and dimmed; the board joined the WiFi again by itself and Home Assistant connected again by itself, about a minute and a half after the WiFi came back. **Home Assistant restarted:** the panel noticed at once, and Home Assistant connected again 41 s later. Memory: 1.5 kB less after 30 minutes and two reconnections. The screen's timer: 22.7 ms on average, 38 ms at most, 149 ms around a reconnection. The screen stops for at most 227 ms when Home Assistant connects (0.7 s before the change that spreads the work). Then **encrypted**, with the author's Home Assistant: a plaintext connection turned away, the key entered in Home Assistant, the handshake in about 2 s, the panel linked. Then **notices** from Home Assistant: a notice with two answers, and the answer's event received by Home Assistant; the short `notify`. [The log](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/log/2026-12-01-ha-panel-esp32.md). |
 
@@ -506,6 +522,7 @@ prototype that has run for half an hour, not as a device proven over weeks:
 - The energy of today over a whole day, across midnight.
 - The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).
+- The Scenes tab with the scenes, scripts and automations of a real Home Assistant.
 - `ha_panel.json` written to `/sd` with **Upload Files…** on the ESP32 itself, and opened and
   saved there from the **Files** panel. A test does it on
   the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
@@ -524,7 +541,8 @@ that was judged good enough.)
   a key (the provisioning of newer ESPHome devices): the key is written in `ha_panel.json`.
 - Up to two powers and two energies; the cards of lights, plugs and rooms are as many as you list.
 - The day of the energy follows Home Assistant's standard time, so in summer it starts at 1:00.
-  The first day counts from when the board first sees the meter.
+  The first day counts from when the board first sees the meter. The time an automation last ran
+  is in standard time too: in summer it shows one hour less.
 - The fonts of the board have no accented letters: the Italian texts are written without them.
 
 ## Names and licences

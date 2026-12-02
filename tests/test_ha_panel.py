@@ -48,8 +48,8 @@ def test_every_entity_has_its_widgets_and_demo_values():
     ids = [entity_id for entity_id, _kind, _prefix, _options in data["ENTITIES"]]
     assert len(ids) == len(set(ids)) and set(data["DEMO"]) == set(ids)
     for entity_id, kind, prefix, options in data["ENTITIES"]:
-        if kind in ("light", "switch", "temperature", "humidity"):       # cards made by the app
-            assert {"lights_tab", "plugs_tab", "climate_tab"} <= names and not any(name.startswith(prefix) for name in names)
+        if kind in ("light", "switch", "temperature", "humidity", "scene", "automation"):       # cards made by the app
+            assert {"lights_tab", "plugs_tab", "climate_tab", "scenes_tab"} <= names and not any(name.startswith(prefix) for name in names)
             continue
         wanted = {"weather": ["temp", "condition", "details"], "energy": [],
                   "power": ["chart", "chart_top"] if options.get("history") else []}[kind]
@@ -75,12 +75,18 @@ def test_states_as_text_become_what_the_widgets_show():
 
 def test_a_board_can_have_its_own_lights_and_plugs():
     merged = entities()["merged"]
-    assert merged(None) == entities()["ENTITIES"] and merged([["x"], "bad", 3]) == entities()["ENTITIES"]
-    own = merged([["light.a", "light"], ["light.b", "light", "", {"name": "B"}], ["switch.c", "switch"]])
-    kinds = [(entity_id, kind, prefix) for entity_id, kind, prefix, _options in own if kind in ("light", "switch")]
-    assert kinds == [("light.a", "light", "light1"), ("light.b", "light", "light2"), ("switch.c", "switch", "plug1")]
+    examples = entities()["ENTITIES"]
+    assert merged(None) == examples and merged([["x"], "bad", 3]) == examples
+    mine = [["light.a", "light"], ["light.b", "light", "", {"name": "B"}], ["switch.c", "switch"], ["scene.d", "scene"], ["automation.e", "automation"]]
+    own = merged(mine)
+    kinds = [(entity_id, kind, prefix) for entity_id, kind, prefix, _options in own]
+    assert kinds == [("light.a", "light", "light1"), ("light.b", "light", "light2"), ("switch.c", "switch", "plug1"),
+                     ("scene.d", "scene", "scene1"), ("automation.e", "automation", "automation1")]     # nothing invented: the other tabs hide
     assert dict((entity_id, options) for entity_id, _kind, _prefix, options in own)["light.b"] == {"name": "B"}
-    assert [entry for entry in own if entry[1] == "weather"] == [entry for entry in entities()["ENTITIES"] if entry[1] == "weather"]
+    # A list of the first boards, in cac_settings: the examples of the kinds it does not name, but no invented routines.
+    legacy = merged(mine[:3], legacy=True)
+    assert [entry for entry in legacy if entry[1] == "weather"] == [entry for entry in examples if entry[1] == "weather"]
+    assert not [entry for entry in legacy if entry[1] in ("scene", "automation")]
 
 
 def test_the_forecast_and_its_days():
@@ -297,7 +303,7 @@ def test_the_panel_follows_home_assistant_and_asks_it_for_actions():
             assert {entity.object_id: type(entity).__name__ for entity in found} == {
                 "backlight": "LightInfo", "page": "SelectInfo", "next_page": "ButtonInfo", "volume": "NumberInfo", "touch_sounds": "SwitchInfo",
                 "chime": "ButtonInfo", "unread_notices": "SensorInfo", "last_notice": "TextSensorInfo"}
-            assert next(entity for entity in found if entity.object_id == "page").options == ["Lights", "Plugs", "Climate", "Weather", "Energy", "Alerts"]
+            assert next(entity for entity in found if entity.object_id == "page").options == ["Lights", "Plugs", "Climate", "Weather", "Energy", "Scenes", "Alerts"]
             services = {service.name: service for service in services}
             assert {name: [arg.name for arg in service.args] for name, service in services.items()} == {
                 "play_sound": ["name"], "play_tone": ["frequency", "duration_ms"], "stop_sound": [],
@@ -381,7 +387,9 @@ def test_the_panel_follows_home_assistant_and_asks_it_for_actions():
             home.call(home.client.select_command, key_of("page"), "Energy")
             until(session, "ha_app.tab == 4")
             home.call(home.client.button_command, key_of("next_page"))
-            until(session, "ha_app.tab == 5")                                   # Energy, then Alerts
+            until(session, "ha_app.tab == 5")                                   # Energy, then Scenes
+            home.call(home.client.button_command, key_of("next_page"))
+            until(session, "ha_app.tab == 6")                                   # Alerts
             home.call(home.client.button_command, key_of("next_page"))
             until(session, "ha_app.tab == 0")
             home.call(home.client.light_command, key_of("backlight"), state=True, brightness=0.4)
@@ -412,7 +420,92 @@ def test_the_pages_and_the_tabs_scenario_match_their_baselines():
     project = Project.load(PROJECT)
     results = run_visual_tests(project, baseline_dir(PROJECT, project))
     assert [(result.page, result.status) for result in results if result.status != PASSED] == []
-    assert len(results) == 11
+    assert len(results) == 12
+
+
+def obj_center(session, name):
+    """Where a widget the app made is on the screen."""
+    return tuple(value(session, f"(lambda a: (ha_app.ui.{name}.get_coords(a), ((a.x1 + a.x2) // 2, (a.y1 + a.y2) // 2))[1])(lv.area_t())"))
+
+
+@needs_runtime
+def test_scenes_and_automations_ask_home_assistant(monkeypatch):
+    pytest.importorskip("aioesphomeapi")
+    ran = time.time() - 3600                                 # an hour ago: today, or yesterday just after midnight
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(ran))
+    local = int(ran) + ha_offset()
+    day = "today" if local // 86400 == (int(time.time()) + ha_offset()) // 86400 else "yesterday"
+    monkeypatch.setitem(HOME, ("scene.good_night", "friendly_name"), "Good night")
+    monkeypatch.setitem(HOME, ("script.leaving_home", ""), "on")                      # a script that is running
+    monkeypatch.setitem(HOME, ("script.leaving_home", "friendly_name"), "Leaving home")
+    monkeypatch.setitem(HOME, ("automation.garden_lights_at_sunset", ""), "on")
+    monkeypatch.setitem(HOME, ("automation.garden_lights_at_sunset", "friendly_name"), "Garden lights")
+    monkeypatch.setitem(HOME, ("automation.garden_lights_at_sunset", "last_triggered"), stamp)
+    monkeypatch.setitem(HOME, ("automation.watering", ""), "off")
+    monkeypatch.setitem(HOME, ("automation.watering", "last_triggered"), "None")
+    project = Project.load(PROJECT)
+    port = free_port()
+    with Session(project, 0, clock="real") as session:
+        session.wait(0.2)
+        assert value(session, f"ha_app.listen({port})") is True
+        home = HomeAssistant(session, port)
+        try:
+            home.run(home.client.connect(login=False))
+            home.subscribe()
+            until(session, "ha_app.ui.automation1_name.get_text() == 'Garden lights'")
+            assert ("scene.good_night", "icon") in home.asked and ("automation.watering", "last_triggered") in home.asked
+            session.tap(*center(project, "tab_scenes"))
+            until(session, "ha_app.tab == 5")
+            assert value(session, "ha_app.ui.scene3_card.get_style_bg_color(0).red") == 0xE0          # the accent: running
+            assert value(session, "ha_app.ui.scene1_card.get_style_bg_color(0).red") == 0x1E
+            hours = time.strftime("%H:%M", time.gmtime(local))
+            assert texts(session, "automation1_state", "automation3_state") == [f"Last run {day} {hours}", "Off  Never run"]
+
+            # A scene runs at once; an automation asks first, then runs, or is turned off.
+            session.tap(*obj_center(session, "scene1_card"))
+            until(session, "ha_app.ui.status.get_text() == 'Started: Good night'")
+            session.tap(*obj_center(session, "automation1_run"))
+            until(session, "ha_app._confirm is not None")
+            assert texts(session, "confirm_text") == ["Run Garden lights?"]
+            session.tap(325, 285)
+            session.tap(*obj_center(session, "automation1_switch"))
+            until(session, "ha_app._confirm is not None")
+            assert texts(session, "confirm_text") == ["Turn off Garden lights?"]
+            session.tap(325, 285)
+            home.run(asyncio.sleep(0.3))
+            assert [(call.service, dict(call.data)) for call in home.calls] == [
+                ("scene.turn_on", {"entity_id": "scene.good_night"}),
+                ("automation.trigger", {"entity_id": "automation.garden_lights_at_sunset"}),
+                ("automation.turn_off", {"entity_id": "automation.garden_lights_at_sunset"})]
+
+            # Home Assistant runs it: when it ran moves on.
+            home.call(home.client.send_home_assistant_state, "automation.watering", "last_triggered", stamp)
+            until(session, f"ha_app.ui.automation3_state.get_text() == 'Off  Last run {day} {hours}'")
+        finally:
+            home.close()
+        assert "Traceback" not in session._read_console()
+
+
+def test_a_tab_with_nothing_to_show_is_hidden(tmp_path):
+    """A file with lights and scenes only: the other tabs go, the five left share the bar, with
+    their names; Home Assistant cannot show a hidden one, and Next page skips them."""
+    (tmp_path / "ha_panel.json").write_text(json.dumps({"lights": ["light.a"], "scenes": ["scene.b", "script.c"]}))
+    steps = [
+        {"action": "wait", "ms": 100},
+        {"action": "assert", "expr": "ha_app.visible == [0, 5, 6]"},
+        {"action": "assert", "expr": "[ha_app.ui.tab_plugs.has_flag(lv.obj.FLAG.HIDDEN), ha_app.ui.tab_scenes.has_flag(lv.obj.FLAG.HIDDEN)] == [True, False]"},
+        {"action": "assert", "expr": "ha_app.ui.tab_scenes.get_x() == 165 and ha_app.ui.tab_scenes.get_width() == 149"},
+        {"action": "assert", "expr": "not ha_app.ui.tab_alerts.get_child(0).has_flag(lv.obj.FLAG.HIDDEN)"},     # every name shows
+        {"action": "exec", "code": "ha_app._show_page('Weather')"},
+        {"action": "assert", "expr": "ha_app.tab == 0"},
+        {"action": "exec", "code": "ha_app.show_tab(ha_app.tab + 1)"},
+        {"action": "assert", "expr": "ha_app.tab == 5 and not ha_app.ui.scenes_tab.has_flag(lv.obj.FLAG.HIDDEN)"},
+        {"action": "assert", "expr": "ha_app.ui.scene2_name.get_text() == 'script.c' and ha_app.ui.automations_caption is None"},
+        {"action": "exec", "code": "ha_app.show_tab(ha_app.tab + 1)\nha_app.show_tab(ha_app.tab + 1)"},
+        {"action": "assert", "expr": "ha_app.tab == 0"},
+    ]
+    report = play(Project.load(PROJECT), 0, steps, project_dir=tmp_path)
+    assert report["passed"], (report["failure"], report["console"])
 
 
 @needs_runtime
@@ -585,7 +678,7 @@ def test_notices_in_the_alerts_tab_the_window_and_the_qr_code():
         {"action": "wait", "ms": 200},
         {"action": "assert", "expr": "ha_app.ui.alerts_badge.get_text() == '2' and len(ha_app.ha_notify.notices) == 3"},
         tap("tab_alerts"), {"action": "wait", "ms": 100},
-        {"action": "assert", "expr": "ha_app.tab == 5 and not ha_app.ui.alerts_tab.has_flag(lv.obj.FLAG.HIDDEN)"},
+        {"action": "assert", "expr": "ha_app.tab == 6 and not ha_app.ui.alerts_tab.has_flag(lv.obj.FLAG.HIDDEN)"},
         {"action": "assert", "expr": "ha_app.ui.alerts_tab.get_child_count() == 4 and ha_app.ui.alerts_count.get_text() == '2 unread'"},
         # an alarm: the window, its sound, again every 10 s until it is answered
         {"action": "exec", "code": alarm}, {"action": "wait", "ms": 100},

@@ -114,6 +114,18 @@
         },
         {
           "action": "tap",
+          "widget": "tab_scenes"
+        },
+        {
+          "action": "wait",
+          "ms": 300
+        },
+        {
+          "action": "screenshot",
+          "label": "scenes"
+        },
+        {
+          "action": "tap",
           "widget": "tab_alerts"
         },
         {

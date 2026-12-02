@@ -1,8 +1,8 @@
 {
   "id": "ha-panel",
   "name": "HA Panel",
-  "description": "A wall panel for Home Assistant: lights, plugs, rooms, weather and energy in five tabs, with invented values here; on the board it is a device that Home Assistant adds, over the ESPHome native API.",
-  "description_it": "Un pannello a muro per Home Assistant: luci, prese, stanze, meteo ed energia in cinque schede, qui con valori inventati; sulla board è un dispositivo che Home Assistant aggiunge, con la ESPHome native API.",
+  "description": "A wall panel for Home Assistant: lights, plugs, rooms, weather, energy, scenes and automations in seven tabs, with invented values here; on the board it is a device that Home Assistant adds, over the ESPHome native API.",
+  "description_it": "Un pannello a muro per Home Assistant: luci, prese, stanze, meteo, energia, scene e automazioni in sette schede, qui con valori inventati; sulla board è un dispositivo che Home Assistant aggiunge, con la ESPHome native API.",
   "kind": "application",
   "page": null,
   "prompt": null,

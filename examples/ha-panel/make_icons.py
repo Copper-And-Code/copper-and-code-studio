@@ -1,4 +1,4 @@
-"""Make ha_icons.ttf, the icons of the panel's notices: a subset of the Material Design Icons font
+"""Make ha_icons.ttf, the icons of the panel's tabs, routines and notices: a subset of the Material Design Icons font
 (Pictogrammers, Apache 2.0) with the icons named in ICONS, at their usual code points, and print
 their names and code points for ha_notify.
 
@@ -26,7 +26,9 @@ tumble-dryer dishwasher fridge stove coffee lightbulb power-plug fire smoke-dete
 thermometer snowflake weather-sunny weather-rainy weather-lightning weather-windy umbrella
 package-variant-closed mailbox doorbell trash-can recycle car battery-alert wifi-off server cellphone
 calendar clock-outline pill motion-sensor cctv account dog flower solar-power flash gift robot-vacuum fan
-radiator air-conditioner leaf heart message-text""".split()
+radiator air-conditioner leaf heart message-text
+play-circle script-text-play weather-partly-cloudy weather-night movie-open bed sofa home-export-outline
+home-import-outline""".split()
 
 
 def main():

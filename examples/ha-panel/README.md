@@ -1,6 +1,7 @@
 # HA Panel
 
-A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in six tabs:
+A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in up to seven tabs, an icon
+each; a tab with nothing to show is hidden, and with five tabs or fewer every tab has its name:
 
 - **Lights**: a card for each light, with a switch, and a slider when the light has a brightness;
 - **Plugs**: a card for each plug or relay, with a switch that asks first: *Turn off Heater?*,
@@ -14,6 +15,9 @@ A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in six tabs:
   option `daily` makes the board work out the energy since midnight: it keeps the meter at
   midnight in `cac_settings.json`. The day is that of Home Assistant's standard time, so in
   summer it starts at 1:00; the first day counts from when the board first sees the meter;
+- **Scenes**: a button for each scene or script, with its icon, run with a tap (a script stays lit
+  while it runs); under them the automations, with when they last ran, ▶ to run one now
+  (`automation.trigger`, which skips its conditions) and a switch, both asking first;
 - **Alerts**: the notices Home Assistant sends, with an icon, a level (info, warning, alarm), a
   sound and up to two answers; the important ones over the whole screen. An answer fires the event
   `esphome.copper_panel_answer`; an alarm sounds again every 10 s until it is answered; in the
@@ -71,8 +75,9 @@ Settings, Devices & services, Entities. An entity that Home Assistant does not h
 A board keeps its own list in **`ha_panel.json` on the SD card**, written on a PC with the card in
 its reader, or sent with Device → Upload Files… to `/sd`. Put the same file next to `project.json`
 to try it in the simulator of Studio (from the IDE or the MCP server; the visual tests ignore it).
-The guide shows how to find the entity ids, by hand or with an AI agent. An update of the app on the card leaves it alone. Every
-key may be left out, and its tab keeps the examples:
+The guide shows how to find the entity ids, by hand or with an AI agent. An update of the app on
+the card leaves it alone. A key left out hides its tab (Alerts always stays); a file without any
+entity shows the examples:
 
 ```json
 {
@@ -83,7 +88,9 @@ key may be left out, and its tab keeps the examples:
              "humidity": "sensor.kitchen_humidity"}],
   "weather": "weather.home",
   "power": [{"entity": "sensor.house_power", "history": true}, "sensor.solar_power"],
-  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"]
+  "energy": [{"entity": "sensor.house_energy", "daily": true}, "sensor.solar_energy"],
+  "scenes": ["scene.good_night", {"entity": "script.leaving_home", "icon": "mdi:home-export-outline"}],
+  "automations": ["automation.garden_lights", {"entity": "automation.watering", "confirm": false}]
 }
 ```
 
@@ -92,6 +99,10 @@ key may be left out, and its tab keeps the examples:
 - `lights` and `plugs` are cards in this order; the long press and the arrows write the new order
   back to the file. A plug asks before it is switched unless `"confirm": false`.
 - `power` and `energy` take two entities each; `"daily": true` is for a meter that only counts up.
+- `scenes` are buttons (`scene.*`, `script.*`), run at once unless `"confirm": true`; `"icon"`
+  takes an `mdi:` icon of `ha_icons.ttf`. `automations` ask before ▶ and the switch unless
+  `"confirm": false`.
+- `name` is shown instead of the name in Home Assistant.
 - A file that is not right is named on the status line for a few seconds, with the first problem;
   what can be read of it is used.
 
@@ -139,6 +150,6 @@ off until Home Assistant turns it on again.
 
 The panel is in English or Italian, the language chosen on the Display page of Settings.
 
-The icons of the notices (`ha_icons.ttf`, 64 icons of Material Design Icons by Pictogrammers) are
+The icons of the notices (`ha_icons.ttf`, 73 icons of Material Design Icons by Pictogrammers) are
 under the Apache License 2.0, not MIT: see `ICONS-LICENSE.txt`. `make_icons.py` makes the font again
 with other icons.
