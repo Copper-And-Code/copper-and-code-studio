@@ -676,6 +676,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Le tue entità: ha_panel.json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trovare-gli-id-delle-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trovare gli id delle entità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provare-il-file-nel-simulatore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provare il file nel simulatore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mettere-il-file-sulla-scheda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettere il file sulla scheda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -713,6 +752,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Con un agente AI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collegare-lagente-a-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegare l'agente a Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-richiesta-da-cui-partire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una richiesta da cui partire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1481,6 +1548,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Le tue entità: ha_panel.json">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trovare-gli-id-delle-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trovare gli id delle entità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provare-il-file-nel-simulatore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provare il file nel simulatore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mettere-il-file-sulla-scheda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettere il file sulla scheda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1518,6 +1624,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Con un agente AI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collegare-lagente-a-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegare l'agente a Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-richiesta-da-cui-partire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una richiesta da cui partire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1917,6 +2051,62 @@ tocca. Ogni chiave si può omettere:</p>
 in <strong>Strumenti per sviluppatori → Stati</strong>. Un'entità che non esiste mostra <em>Non disponibile</em> o
 <code>--</code>. Un file scritto male viene nominato sulla riga di stato, con il primo problema, e il
 pannello usa la parte che riesce a leggere.</p>
+<h4 id="trovare-gli-id-delle-entita">Trovare gli id delle entità<a class="headerlink" href="#trovare-gli-id-delle-entita" title="Permanent link">&para;</a></h4>
+<p>L'elenco delle entità di Home Assistant è lungo, e al pannello ne servono solo alcune. Home
+Assistant può ordinarle per te: apri <strong>Strumenti per sviluppatori → Modello</strong>, incolla questo
+modello, e il risultato a destra le elenca divise per la chiave di <code>ha_panel.json</code> in cui vanno,
+una per riga, come <em>area | id dell'entità | nome</em>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">{%</span>- <span class="k">set</span> <span class="nv">groups</span> <span class="o">=</span> <span class="o">{</span>
+  <span class="s1">'lights'</span><span class="o">:</span> <span class="nv">states.light</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'plugs'</span><span class="o">:</span> <span class="nv">states.switch</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'temperature'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'temperature'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'humidity'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'humidity'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'weather'</span><span class="o">:</span> <span class="nv">states.weather</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'power'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'power'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+  <span class="s1">'energy'</span><span class="o">:</span> <span class="nv">states.sensor</span> <span class="o">|</span> <span class="nf">selectattr</span><span class="o">(</span><span class="s1">'attributes.device_class'</span><span class="o">,</span> <span class="s1">'eq'</span><span class="o">,</span> <span class="s1">'energy'</span><span class="o">)</span> <span class="o">|</span> <span class="nf">list</span><span class="o">,</span>
+<span class="o">}</span> <span class="cp">%}</span>
+<span class="cp">{%</span>- <span class="k">for</span> <span class="nv">key</span><span class="o">,</span> <span class="nv">items</span> <span class="k">in</span> <span class="nv">groups.items</span><span class="o">()</span> <span class="cp">%}</span>
+<span class="cp">{{</span> <span class="nv">key</span> <span class="cp">}}</span><span class="x">:</span>
+<span class="cp">{%</span>- <span class="k">for</span> <span class="nv">s</span> <span class="k">in</span> <span class="nv">items</span> <span class="o">|</span> <span class="nf">sort</span><span class="o">(</span><span class="nv">attribute</span><span class="o">=</span><span class="s1">'entity_id'</span><span class="o">)</span> <span class="cp">%}</span>
+<span class="x">  </span><span class="cp">{{</span> <span class="nv">area_name</span><span class="o">(</span><span class="nv">s.entity_id</span><span class="o">)</span> <span class="k">or</span> <span class="s1">'-'</span> <span class="cp">}}</span><span class="x"> | </span><span class="cp">{{</span> <span class="nv">s.entity_id</span> <span class="cp">}}</span><span class="x"> | </span><span class="cp">{{</span> <span class="nv">s.name</span> <span class="cp">}}</span>
+<span class="cp">{%</span>- <span class="k">endfor</span> <span class="cp">%}</span>
+<span class="cp">{%</span> <span class="k">endfor</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>Gli elenchi contengono più di quanto serve al pannello, tanto più in una casa con telecamere:
+provato su un Home Assistant vero, gli switch erano un centinaio, e le prese fra loro una decina.
+Lascia fuori:</p>
+<ul>
+<li>le impostazioni dei dispositivi che Home Assistant mostra come switch e luci: registrazione,
+  sirene, notifiche, infrarossi, LED di stato, blocco bambini, il muto di un assistente vocale;</li>
+<li>le entità del pannello stesso, come la sua retroilluminazione e i suoni dei tocchi;</li>
+<li>la temperatura <em>di un dispositivo</em> (un sensore di movimento o di porta misura la propria), e
+  l'energia <em>restituita</em> di un contatore che misura nei due sensi.</li>
+</ul>
+<p>L'area e il nome rendono la scelta rapida, e abbinano temperatura e umidità di ogni stanza. Un relè
+che Home Assistant mostra come luce può andare in <code>plugs</code>: il pannello accende e spegne ogni scheda
+con le azioni della sua entità. Anche una lampada su un'entità <code>switch.*</code> va in <code>plugs</code>, con
+<code>"confirm": false</code>, perché una scheda di <code>lights</code> regola la luminosità con <code>light.turn_on</code>.</p>
+<p>Scrivi il file a mano, oppure incolla il risultato in un assistente AI qualsiasi, con la tabella
+qui sopra e una riga su ciò che vuoi, e chiedigli di scrivere <code>ha_panel.json</code>: per questo non gli
+serve l'accesso al tuo Home Assistant.</p>
+<h4 id="provare-il-file-nel-simulatore">Provare il file nel simulatore<a class="headerlink" href="#provare-il-file-nel-simulatore" title="Permanent link">&para;</a></h4>
+<p>Apri in Studio il progetto del pannello, <code>examples/ha-panel</code> o la tua copia, metti
+<code>ha_panel.json</code> <strong>accanto a <code>project.json</code></strong> e avvialo nel simulatore. Il simulatore non ha Home
+Assistant, quindi gli stati sono inventati, ma le schede, le stanze e i loro nomi sono i tuoi, e
+un file scritto male viene nominato sulla riga di stato, come sulla board. Il simulatore riscrive
+in quel file l'ordine delle schede, come fa la board. Studio passa all'app la cartella del
+progetto solo quando la avvii dall'IDE o dal suo server MCP; i test visivi dell'esempio girano
+senza, e tengono le entità inventate.</p>
+<div class="admonition warning">
+<p class="admonition-title">Le tue entità restano fuori dal repository</p>
+<p>Il <code>.gitignore</code> di Studio esclude ogni file che si chiama <code>ha_panel.json</code>, così le entità di
+una casa vera non possono finire in un commit per sbaglio. Tieni la stessa regola in un tuo
+repository.</p>
+</div>
+<h4 id="mettere-il-file-sulla-scheda">Mettere il file sulla scheda<a class="headerlink" href="#mettere-il-file-sulla-scheda" title="Permanent link">&para;</a></h4>
+<p>Con la scheda nel lettore del PC, nella cartella principale della scheda, oppure attraverso la
+board collegata a Studio: <strong>Dispositivo → Carica file…</strong>, il file, cartella <strong><code>/sd</code></strong>. Poi riavvia
+il pannello: legge il file quando parte.</p>
 <h3 id="7-i-suoni-nelle-tue-automazioni">7. I suoni nelle tue automazioni<a class="headerlink" href="#7-i-suoni-nelle-tue-automazioni" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Il campanello sul pannello</span>
 <span class="nt">automation</span><span class="p">:</span>
@@ -2012,23 +2202,55 @@ progetto, scrive i moduli Python, disegna le pagine con il vero LVGL, fa girare 
 simulatore e ci gioca con tocchi e verifiche, registra i test visivi, misura flash e RAM, e carica
 sulla board. L'agente non tira a indovinare com'è lo schermo: lo vede.</p>
 <p><strong>Dal lato di Home Assistant</strong> un agente legge le entità, con nomi, id, stati e classi dei
-dispositivi, attraverso l'integrazione <strong>MCP Server</strong> di Home Assistant, che gli mostra le entità
+dispositivi, attraverso l'integrazione <strong>Model Context Protocol</strong> di Home Assistant, che gli mostra le entità
 che gli esponi, oppure con una skill o uno strumento dell'agente che legge l'API di Home Assistant
 con un token. È la parte noiosa per una persona, trovare quaranta id in un lungo elenco, e quella
 in cui un agente è bravo.</p>
-<p>Messi insieme, una richiesta come</p>
-<blockquote>
-<p><em>Leggi da Home Assistant le mie luci, prese, sensori di temperatura e umidità, il meteo e i
-misuratori di energia. Lascia fuori le telecamere e le batterie. Scrivi l'<code>ha_panel.json</code> del
-mio pannello a muro, provalo nel simulatore e dimmi quali entità non sono disponibili.</em></p>
-</blockquote>
-<p>diventa un pannello con le tue entità, provato nel simulatore prima di arrivare sul muro.
-L'agente può anche cambiare il pannello stesso: una nuova scheda, un'altra disposizione, uno
-schermo 1024×600. Ogni modifica passa prima dal simulatore e dai test.</p>
+<h3 id="collegare-lagente-a-home-assistant">Collegare l'agente a Home Assistant<a class="headerlink" href="#collegare-lagente-a-home-assistant" title="Permanent link">&para;</a></h3>
+<p>Con l'integrazione <strong>Model Context Protocol</strong> di Home Assistant:</p>
+<ol>
+<li><strong>Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Model Context Protocol</strong>.</li>
+<li><strong>Impostazioni → Sistema → AI</strong>: attiva la scheda Model Context Protocol, poi <strong>Configura</strong>
+   accanto all'<strong>URL principale</strong> e accendi <strong>Sola lettura</strong> (<em>Read-only</em>). L'agente riceve così
+   solo gli strumenti che non cambiano niente. La sola lettura vale soltanto per l'URL
+   principale: gli URL singoli elencati nella stessa pagina non sono mai in sola lettura, quindi
+   dai all'agente l'URL principale (finisce con <code>/api/mcp</code>).</li>
+<li>Aggiungi quell'URL ai server MCP del tuo agente, e accedi quando lo chiede: Home Assistant usa
+   OAuth. Alcuni agenti si collegano ai server MCP solo in HTTPS. Un assistente nel cloud ha
+   bisogno che il tuo Home Assistant sia raggiungibile da internet.</li>
+<li>Nelle impostazioni degli assistenti vocali, esponi le entità che il pannello può mostrare: gli
+   strumenti che leggono la casa vedono solo le entità esposte.</li>
+</ol>
+<p>La pagina dell'integrazione sul sito di Home Assistant ha i dettagli per ogni tipo di client. Va
+bene anche una skill o uno strumento dell'agente che legge l'API REST con un token di accesso a
+lunga durata (dal tuo profilo in Home Assistant, <strong>Sicurezza</strong>); anche in quel caso, solo lettura.</p>
+<h3 id="una-richiesta-da-cui-partire">Una richiesta da cui partire<a class="headerlink" href="#una-richiesta-da-cui-partire" title="Permanent link">&para;</a></h3>
+<p>Con i due server MCP collegati, una richiesta come questa dà all'agente tutto ciò che serve.
+Adatta l'elenco alla tua casa:</p>
+<div class="highlight"><pre><span></span><code>Apri il progetto di Studio examples/ha-panel con il server MCP di Studio.
+
+Da Home Assistant leggi soltanto: non chiamare mai un'azione e non cambiare niente.
+Trova gli id delle mie luci, delle mie prese, dei sensori di temperatura e umidità di ogni
+stanza, dell'entità del meteo e dei sensori di potenza (W) e di energia (kWh). Lascia fuori
+telecamere, batterie, aggiornamenti e gli switch che non sono prese.
+
+Scrivi ha_panel.json accanto a project.json, con le chiavi del README dell'esempio:
+- luci e prese nell'ordine delle stanze, con nomi brevi dove quelli di Home Assistant sono lunghi;
+- al massimo due sensori di potenza, "history": true su quello di tutta la casa;
+- al massimo due sensori di energia, "daily": true sui contatori che contano solo in avanti;
+- niente "encryption_key": la aggiungo io.
+
+Avvia il pannello nel simulatore e mostrami ogni scheda. Poi dimmi quali entità hai lasciato
+fuori e perché, e quali non hanno uno stato o non sono disponibili in Home Assistant.
+Non caricare niente sulla board: copio io il file sulla scheda SD.
+</code></pre></div>
+<p>L'agente finisce con un file provato nel simulatore prima di arrivare sul muro. L'agente può anche
+cambiare il pannello stesso: una nuova scheda, un'altra disposizione, uno schermo 1024×600. Ogni
+modifica passa prima dal simulatore e dai test.</p>
 <blockquote>
 <p><strong>Fai solo leggere l'agente.</strong> Un agente collegato a Home Assistant di solito può anche
-<em>comandare</em> ciò che gli esponi. Chiedigli di leggere soltanto, esponi solo ciò che serve al
-pannello, e le azioni falle tu. Così è stato costruito questo pannello: l'agente non ha mai
+<em>comandare</em> ciò che gli esponi. Accendi <strong>Sola lettura</strong>, chiedigli di leggere soltanto, esponi
+solo ciò che serve al pannello, e le azioni falle tu. Così è stato costruito questo pannello: l'agente non ha mai
 acceso o spento niente in casa; ogni tocco l'ha fatto il proprietario.</p>
 </blockquote>
 <p><strong>Come è nato questo pannello.</strong> Un agente AI (Claude Code) ha scritto <code>native_api</code>, il pannello e
@@ -2086,7 +2308,7 @@ schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi succe
 </tr>
 <tr>
 <td>Il pannello</td>
-<td>18 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, <code>ha_panel.json</code> e l'ordine riscritto nel file, una chiave nel file che cifra e una sbagliata che ferma il server, gli avvisi (l'elenco, la finestra, le risposte, l'allarme ripetuto, la chiusura a tempo, salvati sulla scheda e riletti, tolti), le ore di silenzio, un file WAV che manca, il codice QR, le azioni e l'evento degli avvisi con il client al posto di Home Assistant; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel.</td>
+<td>19 test guidano il pannello nel simulatore, con lo stesso client al posto di Home Assistant: gli stati arrivano ai widget, i tocchi diventano azioni, le entità della board seguono i comandi, le previsioni vengono chieste e mostrate, l'energia di oggi a cavallo della mezzanotte, il suono, <code>ha_panel.json</code> e l'ordine riscritto nel file, il file accanto al progetto letto nel simulatore, una chiave nel file che cifra e una sbagliata che ferma il server, gli avvisi (l'elenco, la finestra, le risposte, l'allarme ripetuto, la chiusura a tempo, salvati sulla scheda e riletti, tolti), le ore di silenzio, un file WAV che manca, il codice QR, le azioni e l'evento degli avvisi con il client al posto di Home Assistant; ogni controllo della demo; le immagini delle schede confrontate pixel per pixel.</td>
 </tr>
 <tr>
 <td>Su una board</td>
@@ -2106,6 +2328,11 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:</p>
 <li>L'energia di oggi su un giorno intero, passando la mezzanotte.</li>
 <li>I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).</li>
+<li><code>ha_panel.json</code> scritto in <code>/sd</code> con <strong>Carica file…</strong> sulla ESP32 vera. Un test lo fa sulla
+  board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
+  protocollo di una board): il file sostituisce quello vecchio, il resto della scheda resta, la
+  board non viene riavviata. Finora l'autore ha scritto il file con la scheda nel lettore del PC e
+  attraverso il REPL.</li>
 </ul>
 <p>Un miglioramento emerso dalle prove: quando Home Assistant si collega il pannello ridisegna tutte
 le schede in una volta, da cui i 227 ms. (Impiega 90 s ad accorgersi che il WiFi non c'è più; per

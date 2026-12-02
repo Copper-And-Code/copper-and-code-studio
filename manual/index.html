@@ -2397,6 +2397,7 @@
 <li><strong>Shift+F5</strong> stops it, <strong>Run → Restart</strong> starts it again.</li>
 <li>The mouse acts as a finger, the keyboard works and the Buzzer sounds from the computer speaker.</li>
 <li>The <code>print</code> calls of your code appear in the <strong>Output</strong> panel.</li>
+<li>The app learns the folder of the project from <code>os.getenv("LVSIM_PROJECT_DIR")</code>, to read a file of its own there, such as a configuration that a board keeps on its card. Only the simulator gives it, when the app runs from the IDE or from the MCP server; the visual tests and their scenarios run without it, so their pictures are the same on every computer. <a href="../ha-panel/#trying-the-file-in-the-simulator">HA Panel</a> reads its <code>ha_panel.json</code> this way.</li>
 </ul>
 <p>While the simulator is running the project is read-only: a bar above the editor says so, and the <strong>Stop and Edit</strong> button stops the app. An error in a handler does not stop the app, so after an error the simulator is usually still running.</p>
 <h3 id="programs-without-pages">Programs without pages<a class="headerlink" href="#programs-without-pages" title="Permanent link">&para;</a></h3>

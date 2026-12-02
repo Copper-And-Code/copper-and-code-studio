@@ -2397,6 +2397,7 @@
 <li><strong>Shift+F5</strong> la ferma, <strong>Esegui → Riavvia</strong> la fa ripartire.</li>
 <li>Il mouse fa da dito, la tastiera funziona e il Buzzer suona dall'altoparlante del computer.</li>
 <li>I <code>print</code> del tuo codice compaiono nel pannello <strong>Output</strong>.</li>
+<li>L'app conosce la cartella del progetto da <code>os.getenv("LVSIM_PROJECT_DIR")</code>, per leggerci un suo file, come una configurazione che una board tiene sulla scheda. Solo il simulatore la dà, quando l'app parte dall'IDE o dal server MCP; i test visivi e i loro scenari girano senza, così le loro immagini sono le stesse su ogni computer. <a href="../ha-panel/#provare-il-file-nel-simulatore">HA Panel</a> legge così il suo <code>ha_panel.json</code>.</li>
 </ul>
 <p>Mentre il simulatore è avviato il progetto è in sola lettura: una barra sopra l'editor lo ricorda, e il pulsante <strong>Ferma e modifica</strong> ferma l'app. Un errore in un gestore non ferma l'app, quindi dopo un errore il simulatore di solito è ancora avviato.</p>
 <h3 id="programmi-senza-pagine">Programmi senza pagine<a class="headerlink" href="#programmi-senza-pagine" title="Permanent link">&para;</a></h3>
