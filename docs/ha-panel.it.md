@@ -2,7 +2,7 @@
 
 [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
 
 HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
@@ -246,6 +246,11 @@ L'area e il nome rendono la scelta rapida, e abbinano temperatura e umidità di 
 che Home Assistant mostra come luce può andare in `plugs`: il pannello accende e spegne ogni scheda
 con le azioni della sua entità. Anche una lampada su un'entità `switch.*` va in `plugs`, con
 `"confirm": false`, perché una scheda di `lights` regola la luminosità con `light.turn_on`.
+
+[**Crea il tuo ha_panel.json**](https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it), una pagina del sito web, scrive il file per te: incolla
+lì il risultato del modello, o aprilo come file. La pagina spunta le entità con le regole qui sopra,
+e tu cambi quello che vuoi. Tiene la chiave di un `ha_panel.json` che hai già, o ne crea una nuova.
+Poi scarica il file. Non viene inviato niente: tutto avviene nel tuo browser.
 
 Scrivi il file a mano, oppure incolla il risultato in un assistente AI qualsiasi, con la tabella
 qui sopra e una riga su ciò che vuoi, e chiedigli di scrivere `ha_panel.json`: per questo non gli

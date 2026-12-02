@@ -2,7 +2,7 @@
 
 [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
 
 HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
@@ -244,6 +244,11 @@ The area and the name make the choice quick, and they pair the temperature and t
 each room. A relay that Home Assistant shows as a light can go in `plugs`: the panel switches each
 card with the actions of its own entity. A lamp on a `switch.*` entity goes in `plugs` too, with
 `"confirm": false`, because a card of `lights` dims with `light.turn_on`.
+
+[**Make your ha_panel.json**](https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en), a page of the web site, writes the file for you: paste
+the result of the template there, or open it as a file. The page ticks the entities by the rules
+above, and you change what you want. It keeps the key of an `ha_panel.json` you already have, or
+makes a new one. Then it downloads the file. Nothing is sent: it all happens in your browser.
 
 Write the file by hand, or paste the result into any AI assistant, with the table above and a line
 on what you want, and ask it to write `ha_panel.json`: it needs no access to your Home Assistant

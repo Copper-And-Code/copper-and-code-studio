@@ -2,7 +2,7 @@
 
 [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Der Code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=de">Deine ha_panel.json erstellen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Der Code</a></p>
 
 *Diese Übersetzung wurde mit einem KI-Assistenten erstellt und noch nicht von Muttersprachlern
 geprüft. Im Zweifel gilt die [englische Fassung](ha-panel.md).*
@@ -264,6 +264,12 @@ Bereich und Name machen die Wahl schnell und ordnen Temperatur und Feuchte jedes
 zu. Ein Relais, das Home Assistant als Licht zeigt, kann in `plugs`: Das Panel schaltet jede Karte
 mit den Aktionen ihrer eigenen Entität. Auch eine Lampe an einer `switch.*`-Entität gehört in
 `plugs`, mit `"confirm": false`, weil eine Karte von `lights` mit `light.turn_on` dimmt.
+
+[**Deine ha_panel.json erstellen**](https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=de), eine Seite der Website, schreibt die Datei für dich:
+Füge dort das Ergebnis der Vorlage ein, oder öffne es als Datei. Die Seite hakt die Entitäten nach
+den Regeln oben an, und du änderst, was du willst. Sie behält den Schlüssel einer `ha_panel.json`,
+die du schon hast, oder erzeugt einen neuen. Dann lädt sie die Datei herunter. Nichts wird
+gesendet: Alles geschieht in deinem Browser.
 
 Schreib die Datei von Hand, oder füge das Ergebnis in einen beliebigen KI-Assistenten ein, mit der
 Tabelle oben und einer Zeile dazu, was du willst, und bitte ihn, `ha_panel.json` zu schreiben:
