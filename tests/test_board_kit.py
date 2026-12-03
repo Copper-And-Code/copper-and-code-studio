@@ -140,4 +140,4 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
     for text in kit["texts"]:
         assert names[0] in (board_sd.KITS / text).read_text()
     assert plan["boardFiles"]["lib/keynav.py"] == "examples/home/keynav.py"
-    assert [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry] == ["settings", "eim-01"]
+    assert [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry] == ["settings", "forecast", "clock", "eim-01", "photo-frame", "ha-panel"]

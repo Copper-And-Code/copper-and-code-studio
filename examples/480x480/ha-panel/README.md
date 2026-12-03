@@ -1,7 +1,8 @@
 # HA Panel
 
 A wall panel for Home Assistant on the ESP32-4848S040 (480×480), in up to seven tabs, an icon
-each; a tab with nothing to show is hidden, and with five tabs or fewer every tab has its name:
+each (the same panel for the 1024×600 of the STM32H7_CORE is in
+[examples/1024x600/ha-panel](../../1024x600/ha-panel/README.md)); a tab with nothing to show is hidden, and with five tabs or fewer every tab has its name:
 
 - **Lights**: a card for each light, with a switch, and a slider when the light has a brightness;
 - **Plugs**: a card for each plug or relay, with a switch that asks first: *Turn off Heater?*,

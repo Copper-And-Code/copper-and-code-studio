@@ -120,3 +120,22 @@ def test_without_sockets_the_module_loads_and_the_server_does_not_start(tmp_path
     with pytest.raises(OSError):
         server.start()
     assert server._listener is None
+
+
+def test_size_takes_photos_of_the_display_of_a_wider_screen(server):
+    module, _server, port, _notes, folder = server
+    module.size(1024, 600)
+    assert (module.WIDTH, module.HEIGHT, module.PHOTO_BYTES) == (1024, 600, 12 + 1024 * 600 * 2)
+    status, page = request(port, "GET", "/", pin=None)
+    assert status == 200 and b"W = 1024, H = 600" in page
+    status, _body = request(port, "PUT", "/photo/wide.bin", photo(module, 7))
+    assert status in (200, 201) and (folder / "wide.bin").stat().st_size == module.PHOTO_BYTES
+    status, _body = request(port, "GET", "/list")
+    assert json.loads(_body)["width"] == 1024
+
+
+def test_the_photo_frame_at_1024x600_has_the_same_web_server():
+    wide = Path(__file__).parents[1] / "examples" / "1024x600" / "photo-frame" / "project.json"
+    sources = [{m["name"]: m["source"] for m in json.loads(path.read_text(encoding="utf-8"))["modules"]}["photo_web"]
+               for path in (PROJECT, wide)]
+    assert sources[0] == sources[1]

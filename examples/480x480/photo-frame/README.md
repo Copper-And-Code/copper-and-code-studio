@@ -1,6 +1,7 @@
 # Photo Frame
 
-A digital photo frame for the ESP32-4848S040 (480×480): the photos of `/sd/photos` on the SD card,
+A digital photo frame for the ESP32-4848S040 (480×480; the same app for the 1024×600 of the
+STM32H7_CORE is in [examples/1024x600/photo-frame](../../1024x600/photo-frame/README.md)): the photos of `/sd/photos` on the SD card,
 one every 10 seconds in a random order with no repeats; a swipe to the left or to the right goes
 to the next or the previous one. A touch shows the time, the name of the photo and **Options**.
 At night, from 22:00 to 5:30, the display goes off; a touch turns it on for a minute. Photos

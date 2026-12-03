@@ -1,6 +1,7 @@
 # Clock
 
-An analog clock for a 480×480 touch screen, made for the ESP32-4848S040: a dark round face with a
+An analog clock for a 480×480 touch screen, made for the ESP32-4848S040 (the same app for the
+1024×600 of the STM32H7_CORE is in [examples/1024x600/clock](../../1024x600/clock/README.md)): a dark round face with a
 tick for each minute, the numbers, the hands of the hours and of the minutes, a thin orange second
 hand, and the date in English or Italian.
 

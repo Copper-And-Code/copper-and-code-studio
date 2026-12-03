@@ -150,7 +150,8 @@ read. The plan builds it with the V1.3 profile, and the kit carries the firmware
 What keeps the kit a draft: the home for these boards (`/flash/home.next`, tiles for 1024 px,
 `keynav.py` for the keyboard and gamepad) is on the branch `home-stm32` of the board repository,
 not on its `main` yet; the V13LINK firmware is not in a release, so it is given with `--firmware`;
-of Studio's examples only Settings (with a Bluetooth page) and EIM-01 have a 1024×600 page so far.
+of Studio's examples only Settings (with a Bluetooth page), Forecast, Clock, EIM-01, Photo Frame and HA Panel have a
+1024×600 page so far.
 The programs, the shell and the firmware are what was tried on these boards; the home, the apps and
 the kit as a whole were tried in the simulator only.
 

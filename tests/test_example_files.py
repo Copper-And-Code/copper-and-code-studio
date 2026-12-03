@@ -107,3 +107,14 @@ def test_no_function_hides_the_translator(path):
             local = any(isinstance(n.ctx, ast.Store) for n in names) or any(isinstance(a, ast.arg) and a.arg == "t" for a in ast.walk(node))
             called = any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "t" for c in ast.walk(node))
             assert not (local and called), getattr(node, "name", "lambda")
+
+
+@pytest.mark.parametrize("name", ["clock", "forecast", "photo-frame", "ha-panel"])
+def test_an_app_at_1024x600_has_the_code_of_the_one_at_480x480(name):
+    """The same code at both sizes: it adapts to the screen, so a fix goes to one place."""
+    small, wide = (json.loads((ROOT / size / name / "project.json").read_text(encoding="utf-8"))
+                   for size in ("480x480", "1024x600"))
+    assert {m["name"]: m["source"] for m in small.get("modules", [])} == {m["name"]: m["source"] for m in wide.get("modules", [])}
+    assert small["code"]["handlers"] == wide["code"]["handlers"]
+    differences = [line for line in set(small["code"]["module"].splitlines()) ^ set(wide["code"]["module"].splitlines())]
+    assert len(differences) <= 4, differences          # the comment at the top may name the board
