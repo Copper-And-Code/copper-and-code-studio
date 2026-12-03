@@ -61,13 +61,13 @@ def test_manager_lists_adds_and_removes_and_the_toolbox_follows(qtbot, tmp_path,
     dialog = BlocksDialog(window.document, window)
     qtbot.addWidget(dialog)
     dialog.blocksChanged.connect(window._blocks_changed)
-    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output"]
+    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output", "Gamepad"]
     assert not dialog.remove_button.isEnabled()  # a block shipped with the IDE cannot be removed
     select(dialog, "Digital Input")
     assert "simulate(value)" in dialog.details.toPlainText() and "its own module" in dialog.details.toPlainText()
 
     assert dialog.install_folder(str(source_folder(tmp_path)))
-    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output", "Relay"] and dialog.selected().id == "relay"
+    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output", "Gamepad", "Relay"] and dialog.selected().id == "relay"
     assert dialog.remove_button.isEnabled() and "a stand-in" in dialog.details.toPlainText()
     toolbox = window.findChild(Toolbox)
     assert "relay" in [item.toolTip() for item in toolbox.widget_items()]
@@ -117,7 +117,7 @@ def test_reload_reports_folders_that_are_not_blocks(qtbot, tmp_path, user_folder
     qtbot.addWidget(dialog)
     dialog.reload()
     assert dialog.problems.isVisibleTo(dialog) and "half" in dialog.problems.text() and "not valid JSON" in dialog.problems.text()
-    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output"]
+    assert names(dialog) == ["Buzzer", "Digital Input", "Digital Output", "Gamepad"]
 
 
 def test_mcp_lists_the_blocks_and_says_which_the_project_uses(tmp_path, monkeypatch):
@@ -130,7 +130,7 @@ def test_mcp_lists_the_blocks_and_says_which_the_project_uses(tmp_path, monkeypa
     mcp_server.set_enabled(True)
 
     listed = {block["id"]: block for block in payload(call("list_blocks"))}
-    assert set(listed) == {"buzzer", "digital_input", "digital_output"}
+    assert set(listed) == {"buzzer", "digital_input", "digital_output", "gamepad"}
     key = listed["digital_input"]
     assert key["origin"] == "standard" and key["simulated"] is True
     assert {"name": "pull", "type": "select", "options": ["up", "down", "none"], "default": "up"} in key["properties"]
@@ -148,4 +148,4 @@ def test_mcp_lists_the_blocks_and_says_which_the_project_uses(tmp_path, monkeypa
     assert described["digital_output"]["block"] is True and described["digital_output"]["methods"] == ["on", "off", "toggle", "set", "value"]
     assert "block" not in described["label"]
     assert payload(call("suggest_code", project=str(path), widget="led"))["Turn the output on."] == "ui.led.on()"
-    assert len(payload(call("list_blocks", project=str(path)))) == 3
+    assert len(payload(call("list_blocks", project=str(path)))) == 4

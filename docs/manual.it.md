@@ -163,12 +163,17 @@ I componenti non si vedono sulla pagina: compaiono nel pannello **Componenti** i
   - Proprietà `pin`, `pull` (la resistenza interna), `active_low` e `debounce` in millisecondi.
   - Eventi **PRESSED**, **RELEASED** e **CHANGED**; nel gestore `e` è l'ingresso stesso: `e.value()`.
   - Nel simulatore l'ingresso cambia solo quando il codice chiama `ui.digital_input1.simulate(True)`.
+- **Gamepad** (sotto **Hardware**): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link.
+  - Pulsanti `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"select"`, `"start"`.
+  - Eventi **PRESSED** e **RELEASED**; nel gestore `e.button()` dice quale pulsante. Nel codice: `ui.gamepad1.pressed("a")`, `.stick()` (la levetta sinistra, da -100 a 100), `.connected()`.
+  - Proprietà `keyboard`: anche le frecce della tastiera, Z o Spazio (A), X (B), A (X), S (Y), Q (L), W (R), Invio (Start), Tab o Backspace (Select) sono pulsanti. Proprietà `stick`: la levetta sinistra muove la croce.
+  - Nel simulatore il gamepad è la tastiera del computer, con gli stessi tasti. Su una board senza il modulo del companion il blocco non fa nulla e lo dice una volta nella console.
 
 Il pin è come MicroPython lo chiama su quella board: un numero, come `25`, oppure un nome, come `PA5` sulle board STM32. L'IDE non sa quali pin usa il display: scegline uno libero.
 
 ### Blocchi
 
-Buzzer, Digital Output e Digital Input sono *blocchi*: cartelle con una descrizione (`block.json`) e moduli MicroPython. Altre persone possono scrivere blocchi, e tu puoi aggiungerli:
+Buzzer, Digital Output, Digital Input e Gamepad sono *blocchi*: cartelle con una descrizione (`block.json`) e moduli MicroPython. Altre persone possono scrivere blocchi, e tu puoi aggiungerli:
 
 - **Impostazioni → Gestione blocchi…** elenca i blocchi, da dove viene ciascuno, autore e licenza, e quali componenti del progetto aperto lo usano.
 - **Aggiungi da cartella…** installa il blocco di una cartella che hai scaricato; **Rimuovi** elimina uno che hai installato; **Ricarica** rilegge la cartella dei blocchi; **Apri cartella dei blocchi** la mostra.
