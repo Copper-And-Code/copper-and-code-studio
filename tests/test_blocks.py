@@ -32,7 +32,7 @@ def test_the_buzzer_is_a_block_and_the_components_are_unchanged():
     buzzer = standard_blocks()["buzzer"]
     assert buzzer.origin == "standard" and buzzer.manifest["instances"] == "one"
     assert COMPONENTS["buzzer"] == {"type": "buzzer", "name": "Buzzer", "icon": "🔔", "category": "Components", "defaultProps": {}, "properties": []}
-    assert list(COMPONENTS) == ["buzzer", "digital_input", "digital_output", "timer"] and BUZZER_METHODS == ("beep", "off", "tone")
+    assert list(COMPONENTS) == ["buzzer", "digital_input", "digital_output", "gamepad", "timer"] and BUZZER_METHODS == ("beep", "off", "tone")
     assert validate(buzzer.manifest, set(buzzer.files)) == []
 
 
