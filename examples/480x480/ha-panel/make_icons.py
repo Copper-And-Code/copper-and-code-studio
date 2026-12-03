@@ -2,7 +2,7 @@
 (Pictogrammers, Apache 2.0) with the icons named in ICONS, at their usual code points, and print
 their names and code points for ha_notify.
 
-    python3 examples/ha-panel/make_icons.py [mdi-webfont.ttf charmap.json]
+    python3 examples/480x480/ha-panel/make_icons.py [mdi-webfont.ttf charmap.json]
 
 By default the font is the one QtAwesome brings (materialdesignicons 6.9.96), in the IDE's venv.
 It needs fontTools (pip install fonttools). Then add the font again to the project, in place of the

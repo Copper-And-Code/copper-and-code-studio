@@ -21,7 +21,7 @@ from sweep import QT_NOISE, ROOT, Empty, Sweep, wait
 
 pytestmark = pytest.mark.manual
 
-EXAMPLES = sorted(path.parent.name for path in (ROOT / "examples").glob("*/project.json"))
+EXAMPLES = sorted(path.parent.relative_to(ROOT / "examples").as_posix() for path in (ROOT / "examples").glob("[0-9]*x[0-9]*/*/project.json"))
 ERRORS = ("Traceback", "Error:", "Exception")
 
 

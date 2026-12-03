@@ -1,4 +1,4 @@
-# The showreel of Clock: python -m tools.showreel examples/clock
+# The showreel of Clock: python -m tools.showreel examples/480x480/clock
 [video]
 title = "Clock"
 subtitle = "An analog clock for a 480×480 ESP32 screen, built in Copper and Code Studio"

@@ -118,7 +118,7 @@ def _weather():
     from copper_and_code_studio.core.model import Project
     from virtual_board import ROOT
 
-    project = Project.load(ROOT / "examples" / "weather" / "project.json")
+    project = Project.load(ROOT / "examples" / "480x480" / "weather" / "project.json")
     project.board = esp32_profile()
     return project
 

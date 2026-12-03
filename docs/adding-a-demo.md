@@ -2,13 +2,13 @@
 
 ## 1. Create and check the project
 
-Create `examples/<id>/project.json` by hand, in the IDE, or through the MCP server. Use a lower-case folder name made of letters, numbers, and hyphens; it becomes the public URL.
+Create `examples/<size>/<id>/project.json` by hand, in the IDE, or through the MCP server. `<size>` is the screen the project is drawn for, as `480x480` or `1024x600`: the board kits take their apps from the folder of their screen. Use a lower-case folder name made of letters, numbers, and hyphens; it becomes the public URL, so it must not be the id of a demo at another size.
 
 The demo must be original: do not copy the name, characters, graphics, or levels of an existing game. All visible text, widget names, and comments must be in English. Open the project in the simulator and check that it starts without errors or unexpected warnings.
 
 ## 2. Describe the demo
 
-Create `examples/<id>/demo.json` next to the project:
+Create `examples/<size>/<id>/demo.json` next to the project:
 
 ```json
 {
@@ -30,7 +30,7 @@ Create `examples/<id>/demo.json` next to the project:
 - `page` is the page used for the thumbnail, or `null` for the initial page.
 - `order` is a unique integer that controls the gallery order.
 - If no prompt exists, set `prompt` to `null` and explain that in `prompt_note`. Never present a reconstructed prompt as the original.
-- A prompt written afterwards, one that asks for the same result as the work that made the demo, is allowed only when `prompt_note` says so in its first words: "Not the original prompt", how the demo was actually made, and that the prompt was written afterwards. `examples/sysmon` is such a case.
+- A prompt written afterwards, one that asks for the same result as the work that made the demo, is allowed only when `prompt_note` says so in its first words: "Not the original prompt", how the demo was actually made, and that the prompt was written afterwards. `examples/1024x600/sysmon` is such a case.
 - If the demo was changed after the prompt produced it, keep the prompt and say what changed, and who changed it, in `prompt_note`.
 
 ### A program without pages

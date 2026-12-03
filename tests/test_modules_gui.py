@@ -457,7 +457,7 @@ def test_running_and_generating_never_rewrite_the_modules(qtbot, tmp_path, answe
 
 
 def test_projects_without_modules_look_and_save_as_before(qtbot, tmp_path):
-    example = ROOT / "examples" / "breakout" / "project.json"
+    example = ROOT / "examples" / "1024x600" / "breakout" / "project.json"
     data = json.loads(example.read_text(encoding="utf-8"))
     path = tmp_path / "progetto.json"
     path.write_text(json.dumps(data), encoding="utf-8")

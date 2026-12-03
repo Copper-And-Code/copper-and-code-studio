@@ -144,7 +144,7 @@ def test_command_line_exit_codes(tmp_path, capsys):
 @needs_runtime
 @pytest.mark.parametrize("name", ("tictactoe", "simon", "snake", "breakout"))
 def test_examples_render_the_same_twice(tmp_path, name):
-    root = Path(__file__).parents[1] / "examples" / name
+    root = Path(__file__).parents[1] / "examples" / "1024x600" / name
     project = Project.load(root / "project.json")
     assert run_visual_tests(project, tmp_path, update=True)[0].status == UPDATED
     assert run_visual_tests(project, tmp_path)[0].status == PASSED

@@ -3,8 +3,8 @@
 
 The card holds the home of the board (the shell and the touch menu of apps, from the repository
 copper-and-code-mcu-boards), the programs of its menu and the apps made with Copper and Code
-Studio: the examples of this repository, generated for the board as an upload does, each in a
-folder of its own in /sd/apps. What goes on the card, and the menu, are in a plan of kits/, next
+Studio: the examples of this repository made for the board's screen (examples/480x480 for a
+480x480 board), generated for the board as an upload does, each in a folder of its own in /sd/apps. What goes on the card, and the menu, are in a plan of kits/, next
 to this file, one for each board (--plan, esp32-4848s040 when it is not given): add an entry
 there and run the script again. Its "start" names the app of the menu that starts at power-on
 instead of the shell, until one is chosen in the Settings app.
@@ -20,7 +20,7 @@ list, and the one it replaces is kept as home.json.previous.
 
 On the ESP32-4848S040, in the flash, the home needs its main.py (examples/home of the board
 repository) and, for the Wi-Fi and the brightness, the boot.py and cac_settings.py of
-examples/settings. An STM32 board runs boot.py and main.py from the card when it has one: there
+examples/480x480/settings. An STM32 board runs boot.py and main.py from the card when it has one: there
 the plan puts them on the card.
 """
 
@@ -163,15 +163,22 @@ def check_plan(plan):
     start_entry(plan)
 
 
+def example_folder(profile):
+    """The folder of the examples made for the screen of a board, as 480x480."""
+    return f"{profile['logicalWidth']}x{profile['logicalHeight']}"
+
+
 def build_app(example, profile, folder, bytecode):
-    """A Studio example as an upload puts it on the board, in folder. Returns its file names and warnings."""
-    source = ROOT / "examples" / example / "project.json"
+    """A Studio example as an upload puts it on the board, in folder. Returns its file names and warnings.
+    The examples are in a folder for each screen size: the one of the board is chosen."""
+    folder_name = f"examples/{example_folder(profile)}/{example}"
+    source = ROOT / folder_name / "project.json"
     if not source.is_file():
-        raise Problem(f"examples/{example}: there is no such example in this repository")
+        raise Problem(f"{folder_name}: there is no such example in this repository")
     project = Project.load(source)
     project.board = profile
     if not compatible(project, profile):
-        raise Problem(f"examples/{example}: made for another screen size, not {profile['logicalWidth']}x{profile['logicalHeight']}")
+        raise Problem(f"{folder_name}: made for another screen size, not {example_folder(profile)}")
     generated = generate_board(project, profile, folder, asset_files=True)
     if bytecode is not None:
         generated = precompile_board(generated, folder, bytecode)

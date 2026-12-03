@@ -1,4 +1,4 @@
-# The showreel of Weather: python -m tools.showreel examples/weather
+# The showreel of Weather: python -m tools.showreel examples/480x480/weather
 [video]
 title = "Weather"
 subtitle = "Built and run in Copper and Code Studio"

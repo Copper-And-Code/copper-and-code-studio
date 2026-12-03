@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1] / "examples"
-PROJECTS = sorted(ROOT.glob("*/project.json"))
+PROJECTS = sorted(ROOT.glob("[0-9]*x[0-9]*/*/project.json"))
 TEXT_PROPS = ("text", "placeholder", "options")
 
 
@@ -13,13 +13,13 @@ def builtin_glyph(ch):
     return ch == "\n" or " " <= ch <= "~" or ch in "°•" or "" <= ch <= ""
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_opens_on_the_simulator(path):
     # A board as run target makes F5 ask for a serial port: an example must start in the simulator.
     assert "runTarget" not in json.loads(path.read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_texts_have_glyphs_of_the_builtin_font(path):
     missing = []
     for page in json.loads(path.read_text(encoding="utf-8"))["pages"]:
@@ -34,7 +34,7 @@ def test_example_texts_have_glyphs_of_the_builtin_font(path):
     assert not missing, missing
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_draws_what_it_asks(path):
     # Font sizes the board lacks fill the Output panel with warnings when the example starts.
     from copper_and_code_studio.core.model import Project
@@ -42,7 +42,7 @@ def test_example_draws_what_it_asks(path):
     assert Project.load(path).text_warnings() == []
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_code_defines_each_function_once(path):
     """The handler of an event is a function named after its widget and event: a function of the
     project with the same name is replaced by it, and a handler that calls it then calls itself.
@@ -77,7 +77,7 @@ def test_every_app_of_the_card_speaks_english_and_italian(name):
     each text of its pages with it, so each must be there, in letters the board's fonts have."""
     import ast
 
-    project = json.loads((ROOT / name / "project.json").read_text(encoding="utf-8"))
+    project = json.loads((ROOT / "480x480" / name / "project.json").read_text(encoding="utf-8"))
     code = project["code"]["module"]
     assert "cac_settings.language()" in code or "cac_settings.translator(IT)" in code, name
     if "cac_settings.translator(IT)" not in code:
@@ -91,7 +91,7 @@ def test_every_app_of_the_card_speaks_english_and_italian(name):
     assert "translate_once()" in json.dumps(project["code"]["handlers"])
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_no_function_hides_the_translator(path):
     """t is the translator of the app: a function that makes a local t of its own and calls t() breaks."""
     import ast

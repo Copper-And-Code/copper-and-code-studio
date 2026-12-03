@@ -94,8 +94,9 @@ def test_what_is_wrong_is_said_in_one_line(tmp_path, boards, capsys):
     plan = tmp_path / "plan.json"
     plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Snake", "program": "examples/missing.py"}]}))
     assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "not found" in said[-1]
-    plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Eim", "example": "eim-01"}]}))   # an example for another screen
-    assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "another screen size" in said[-1]
+    plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Sysmon", "example": "sysmon"}]}))   # made for 1024x600 only
+    assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1
+    assert "examples/480x480/sysmon: there is no such example" in said[-1]
     plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Snake", "program": "examples/snake.py"}, {"name": "Snake too", "example": "snake"}]}))
     assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "same name" in said[-1]
     plan.write_text(json.dumps({**PLAN, "start": "Star Guard"}))   # in the folder Games: not an app of power-on
@@ -141,7 +142,7 @@ def test_the_list_in_the_repository_names_examples_for_this_board():
     examples = [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry]
     assert len(examples) >= 8
     for example in examples:
-        project = Project.load(ROOT / "examples" / example / "project.json")
+        project = Project.load(ROOT / "examples" / board_sd.example_folder(profile) / example / "project.json")
         assert compatible(project, profile), example
 
 

@@ -70,7 +70,9 @@ class ProgramDemo:
 
 def load_demos(root=ROOT):
     demos = []
-    for metadata_path in sorted((root / "examples").glob("*/demo.json")):
+    # examples/shell/demo.json, and the projects in a folder for each screen size: examples/480x480/clock
+    paths = [*(root / "examples").glob("*/demo.json"), *(root / "examples").glob("[0-9]*x[0-9]*/*/demo.json")]
+    for metadata_path in sorted(paths):
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         expected = PROGRAM_FIELDS if metadata.get("kind") == "program" else FIELDS
         if not expected <= set(metadata) <= expected | OPTIONAL_FIELDS:
@@ -90,6 +92,7 @@ def load_demos(root=ROOT):
             raise ValueError(f"{metadata_path}: prompt_note must be a string or null")
         if metadata["prompt"] is None and not metadata["prompt_note"]:
             raise ValueError(f"{metadata_path}: a missing prompt needs prompt_note")
+        metadata["folder"] = metadata_path.parent.relative_to(root).as_posix()  # for the link to its source
         if metadata["kind"] == "program":
             entry = metadata_path.parent / str(metadata["entry"])
             if Path(str(metadata["entry"])).name != metadata["entry"] or entry.suffix != ".py" or not entry.is_file():
@@ -103,6 +106,9 @@ def load_demos(root=ROOT):
         if metadata["page"] is not None and metadata["page"] not in names:
             raise ValueError(f"{metadata_path}: page must be null or one of {names}")
         demos.append((metadata, project))
+    identifiers = [metadata["id"] for metadata, _project in demos]
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Demo ids must be unique: they are the addresses of the demos on the site")
     orders = [metadata["order"] for metadata, _project in demos]
     if len(orders) != len(set(orders)):
         raise ValueError("Demo order values must be unique")
@@ -261,7 +267,7 @@ def gallery(demos, language="en"):
 </dl>
 <div class="demo-actions">
 <a class="md-button md-button--primary" href="{base}{identifier}/">{words["play"]}</a>
-<a class="md-button" href="{REPOSITORY}/tree/main/examples/{identifier}">{words["source"]}</a>
+<a class="md-button" href="{REPOSITORY}/tree/main/{metadata['folder']}">{words["source"]}</a>
 </div>
 <details><summary>{words["prompt"]}</summary><p class="demo-prompt">{html.escape(prompt)}</p>{note}</details>
 </article>''')
@@ -510,7 +516,7 @@ def main():
         raise SystemExit("Browser runtime not found: run runtime/build_web.sh before building the site")
     demos = load_demos(root)
     if not demos:
-        raise SystemExit("No examples/*/demo.json files found")
+        raise SystemExit("No examples/<size>/*/demo.json files found")
     output = root / "build/site"
     staging = root / "build/site-demos"
     web_staging = root / "build/site-web"

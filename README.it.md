@@ -73,7 +73,7 @@ python3 -m venv .venv
 .venv/bin/copper-and-code-studio
 ```
 
-Poi **File → Apri** e `examples/eim-01/project.json`, e F5. La lingua si cambia da **Impostazioni → Lingua**. Requisiti, Windows, pacchetti e suite di test sono in [Building, testing and packaging](docs/development.md).
+Poi **File → Apri** e `examples/1024x600/eim-01/project.json`, e F5. La lingua si cambia da **Impostazioni → Lingua**. Requisiti, Windows, pacchetti e suite di test sono in [Building, testing and packaging](docs/development.md).
 
 Per vedere l'IDE usarsi da solo, con il rapporto di ogni passo:
 

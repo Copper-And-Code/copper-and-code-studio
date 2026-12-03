@@ -12,7 +12,7 @@
     "bin/edit.py": "examples/shell/edit.py"
   },
   "studioFiles": {
-    "lib/cac_settings.py": "examples/settings/cac_settings.py"
+    "lib/cac_settings.py": "examples/480x480/settings/cac_settings.py"
   },
   "kit": {
     "firmware": {"release": "v0.1.8", "file": "ESP32_4848S040-v0.1.8.bin"},
@@ -24,8 +24,8 @@
       "OFL.txt": "examples/shell/OFL.txt"
     },
     "flashStudioFiles": {
-      "boot.py": "examples/settings/boot.py",
-      "cac_settings.py": "examples/settings/cac_settings.py"
+      "boot.py": "examples/480x480/settings/boot.py",
+      "cac_settings.py": "examples/480x480/settings/cac_settings.py"
     },
     "cardFolders": ["photos"],
     "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"]
@@ -34,7 +34,7 @@
     {"name": "Settings", "example": "settings", "name_it": "Impostazioni"},
     {"name": "Forecast", "example": "forecast", "name_it": "Meteo"},
     {"name": "Clock", "example": "clock", "name_it": "Orologio"},
-    {"name": "EIM-01", "example": "eim-01-480"},
+    {"name": "EIM-01", "example": "eim-01"},
     {"name": "FTP Server", "example": "ftp-server", "name_it": "Server FTP"},
     {"name": "Photo Frame", "example": "photo-frame", "name_it": "Cornice"},
     {"name": "HA Panel", "example": "ha-panel", "name_it": "Pannello HA"},

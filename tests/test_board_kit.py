@@ -17,7 +17,7 @@ PLAN = {
     "kit": {
         "firmware": {"release": "v9.9.9", "file": "ESP32_4848S040-v9.9.9.bin"},
         "flashBoardFiles": {"main.py": "examples/home/main.py"},
-        "flashStudioFiles": {"boot.py": "examples/settings/boot.py", "cac_settings.py": "examples/settings/cac_settings.py"},
+        "flashStudioFiles": {"boot.py": "examples/480x480/settings/boot.py", "cac_settings.py": "examples/480x480/settings/cac_settings.py"},
         "cardFolders": ["photos"],
         "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"],
     },
@@ -68,8 +68,8 @@ def test_the_kit_has_firmware_flash_card_and_texts_under_one_folder(tmp_path, bo
         inside = {name[len("kit-test/"):]: name for name in names}
         assert archive.read(inside["firmware/ESP32_4848S040-v9.9.9.bin"]) == FIRMWARE + b"ESP32_4848S040-v9.9.9.bin"
         assert archive.read(inside["flash/main.py"]) == b"# main.py of the flash\n"
-        assert archive.read(inside["flash/cac_settings.py"]) == (ROOT / "examples/settings/cac_settings.py").read_bytes()
-        assert archive.read(inside["flash/boot.py"]) == (ROOT / "examples/settings/boot.py").read_bytes()
+        assert archive.read(inside["flash/cac_settings.py"]) == (ROOT / "examples/480x480/settings/cac_settings.py").read_bytes()
+        assert archive.read(inside["flash/boot.py"]) == (ROOT / "examples/480x480/settings/boot.py").read_bytes()
         assert {"sd/home.json", "sd/lib/home.py", "sd/apps/snake.py", "sd/apps/settings/app_main.py", "sd/photos/"} <= set(inside)
         assert json.loads(archive.read(inside["sd/home.json"]))["start"] == "/sd/apps/settings/app_main.py"
         for text in ("README.md", "LEGGIMI.md", "GUIDE.md", "GUIDA.md"):

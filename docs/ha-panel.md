@@ -2,7 +2,7 @@
 
 [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel">The code</a></p>
 
 HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
@@ -26,7 +26,7 @@ and let an AI agent build it with you through the [MCP server](mcp.md) of Studio
 
 [Try it in your browser](../demos/ha-panel/), with invented values, or watch it built and run on
 the [Videos page](videos.md). The project is in
-[`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
+[`examples/480x480/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel).
 
 ## What it shows
 
@@ -256,7 +256,7 @@ for that.
 
 #### Trying the file in the simulator
 
-Open the project of the panel in Studio, `examples/ha-panel` or your copy of it, put
+Open the project of the panel in Studio, `examples/480x480/ha-panel` or your copy of it, put
 `ha_panel.json` **next to `project.json`**, and run it in the simulator. The simulator has no
 Home Assistant, so the states are invented, but the cards, the rooms and their names are yours,
 and a file that is not right is named on the status line, as on the board. The simulator writes
@@ -383,7 +383,7 @@ washing machine's door opens), and `esphome.copper_panel_show_qr` shows a code:
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
   `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
   `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
-  `motion-sensor`, `cctv`, `pill`, `calendar` and more: `examples/ha-panel/make_icons.py` lists
+  `motion-sensor`, `cctv`, `pill`, `calendar` and more: `examples/480x480/ha-panel/make_icons.py` lists
   them, and makes the font again with others.
 - **The screen** goes to full brightness while a notice is over it.
 - **After an update of the panel**, Home Assistant may keep the old fields of an action in its
@@ -430,7 +430,7 @@ With the two MCP servers connected, a request like this one gives the agent all 
 the list to your house:
 
 ```text
-Open the Studio project examples/ha-panel with the Studio MCP server.
+Open the Studio project examples/480x480/ha-panel with the Studio MCP server.
 
 From Home Assistant, only read: never call an action and never change anything.
 Find the entity ids of my lights, my plugs, the temperature and humidity sensors of each room,
@@ -556,16 +556,16 @@ that was judged good enough.)
 not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
 with this panel are its own, not ESPHome's or Home Assistant's. The icons of the notices are a
 subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
-(`examples/ha-panel/ICONS-LICENSE.txt`).
+(`examples/480x480/ha-panel/ICONS-LICENSE.txt`).
 
 ## Files
 
 | File | |
 |---|---|
-| `examples/ha-panel/project.json` | The project: the page, the code and the Python modules. |
-| `examples/ha-panel/native_api.py` | The protocol, also as a file, to reuse in other MicroPython apps. |
-| `examples/ha-panel/native_noise.py` | The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython. |
-| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | The icons of the notices, the script that makes them, their licence. |
-| `examples/ha-panel/README.md` | The short version of this page. |
+| `examples/480x480/ha-panel/project.json` | The project: the page, the code and the Python modules. |
+| `examples/480x480/ha-panel/native_api.py` | The protocol, also as a file, to reuse in other MicroPython apps. |
+| `examples/480x480/ha-panel/native_noise.py` | The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython. |
+| `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | The icons of the notices, the script that makes them, their licence. |
+| `examples/480x480/ha-panel/README.md` | The short version of this page. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | The tests. |
 | `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | The SD card of the board, the panel in its menu. |

@@ -1,4 +1,4 @@
-# The showreel of Snake: python -m tools.showreel examples/snake
+# The showreel of Snake: python -m tools.showreel examples/1024x600/snake
 [video]
 title = "Snake"
 subtitle = "A game in MicroPython and LVGL, built in Copper and Code Studio"

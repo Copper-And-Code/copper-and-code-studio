@@ -5,7 +5,7 @@ what happens. The videos of the [Videos page](https://copper-and-code.github.io/
 and the GIF at the top of the README are made with it.
 
 ```bash
-.venv/bin/python -m tools.showreel examples/eim-01
+.venv/bin/python -m tools.showreel examples/1024x600/eim-01
 # build/showreel/eim-01/: eim-01.mp4, eim-01.webm, eim-01.gif, eim-01-poster.png
 ```
 
@@ -44,7 +44,7 @@ step it grabs the window and draws the balloon, the highlight and the cursor on 
 
 ## The storyboard
 
-`examples/<name>/showreel.toml`. Without it the tool makes a default one: title, a new project,
+`examples/<size>/<name>/showreel.toml`, as `examples/480x480/clock/showreel.toml`. Without it the tool makes a default one: title, a new project,
 three widgets dragged from the Toolbox, the rest of the first page, a handler typed, the other
 pages, Start, four seconds of the run, end card. `--print-storyboard` writes it out to start from.
 
@@ -108,5 +108,5 @@ them it leaves the page out and says so. To make them:
 
 ```bash
 for example in eim-01 weather snake block-drop crossword clock; do .venv/bin/python -m tools.showreel examples/$example; done
-.venv/bin/python -m tools.showreel examples/eim-01 --storyboard examples/eim-01/showreel-short.toml --name eim-01-short --no-webm
+.venv/bin/python -m tools.showreel examples/1024x600/eim-01 --storyboard examples/1024x600/eim-01/showreel-short.toml --name eim-01-short --no-webm
 ```

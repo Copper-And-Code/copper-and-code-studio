@@ -1,4 +1,4 @@
-"""The FTP server of examples/ftp-server, run in CPython on localhost against Python's ftplib."""
+"""The FTP server of examples/480x480/ftp-server, run in CPython on localhost against Python's ftplib."""
 import ftplib
 import io
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-PROJECT = Path(__file__).parents[1] / "examples" / "ftp-server" / "project.json"
+PROJECT = Path(__file__).parents[1] / "examples" / "480x480" / "ftp-server" / "project.json"
 
 
 def micropython_time():

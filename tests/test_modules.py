@@ -18,7 +18,7 @@ def _project_with_module():
 
 
 def test_project_without_modules_is_written_exactly_as_before(tmp_path):
-    for path in sorted((ROOT / "examples").glob("*/project.json")):
+    for path in sorted((ROOT / "examples").glob("[0-9]*x[0-9]*/*/project.json")):
         project = Project.load(path)
         data = project.to_dict()
         if project.modules:  # the weather example has one: it is covered by the round trip below

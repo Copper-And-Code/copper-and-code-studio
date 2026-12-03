@@ -1,5 +1,5 @@
 # Run by the MicroPython runtime of the simulator for tests/test_native_api.py: a server of
-# examples/ha-panel/native_api.py with one entity of each kind. Each thing that happens is printed
+# examples/480x480/ha-panel/native_api.py with one entity of each kind. Each thing that happens is printed
 # on one line, for the test to read.
 #
 #   lvsim-runtime native_api_harness.py PORT [SILENCE_MS [BUDGET_MS [ENCRYPTION_KEY]]]

@@ -1,4 +1,4 @@
-"""examples/ha-panel/native_api.py, the ESPHome native API spoken by a board, run in the MicroPython
+"""examples/480x480/ha-panel/native_api.py, the ESPHome native API spoken by a board, run in the MicroPython
 runtime of the simulator. The client is aioesphomeapi, the library Home Assistant itself uses, and
 raw sockets for what a well-behaved client never sends."""
 import asyncio
@@ -16,7 +16,7 @@ import pytest
 ROOT = Path(__file__).parents[1]
 RUNTIME = ROOT / "runtime/out/lvsim-runtime"
 HARNESS = Path(__file__).with_name("native_api_harness.py")
-MODULE = ROOT / "examples/ha-panel/native_api.py"
+MODULE = ROOT / "examples/480x480/ha-panel/native_api.py"
 pytestmark = pytest.mark.skipif(not RUNTIME.exists(), reason="native runtime not built")
 aioesphomeapi = pytest.importorskip("aioesphomeapi")
 

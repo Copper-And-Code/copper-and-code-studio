@@ -2,7 +2,7 @@
 
 [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=de">Deine ha_panel.json erstellen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Der Code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Video ansehen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Im Browser ausprobieren</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=de">Deine ha_panel.json erstellen</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Alle Beispiele</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel">Der Code</a></p>
 
 *Diese Übersetzung wurde mit einem KI-Assistenten erstellt und noch nicht von Muttersprachlern
 geprüft. Im Zweifel gilt die [englische Fassung](ha-panel.md).*
@@ -30,7 +30,7 @@ Studio bauen lassen.
 [Im Browser ausprobieren](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/),
 mit erfundenen Werten, oder auf der
 [Video-Seite](https://copper-and-code.github.io/copper-and-code-studio/videos/) zusehen, wie es
-gebaut wird und läuft. Das Projekt liegt in [`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
+gebaut wird und läuft. Das Projekt liegt in [`examples/480x480/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel).
 
 ## Was es zeigt
 
@@ -277,7 +277,7 @@ Dafür braucht er keinen Zugang zu deinem Home Assistant.
 
 #### Die Datei im Simulator ausprobieren
 
-Öffne das Projekt des Panels in Studio, `examples/ha-panel` oder deine Kopie davon, leg
+Öffne das Projekt des Panels in Studio, `examples/480x480/ha-panel` oder deine Kopie davon, leg
 `ha_panel.json` **neben `project.json`** und starte es im Simulator. Der Simulator hat kein Home
 Assistant, die Zustände sind also erfunden, aber die Karten, die Räume und ihre Namen sind deine,
 und eine fehlerhafte Datei wird in der Statuszeile genannt, wie auf dem Board. Der Simulator
@@ -409,7 +409,7 @@ Code:
   `dishwasher`, `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`,
   `package-variant-closed`, `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`,
   `weather-lightning`, `motion-sensor`, `cctv`, `pill`, `calendar` und weitere:
-  `examples/ha-panel/make_icons.py` listet sie auf und erzeugt die Schrift mit anderen neu.
+  `examples/480x480/ha-panel/make_icons.py` listet sie auf und erzeugt die Schrift mit anderen neu.
 - **Der Bildschirm** geht auf volle Helligkeit, solange ein Hinweis darüber liegt.
 - **Nach einem Update des Panels** kann Home Assistant die alten Felder einer Aktion im Formular
   behalten: Lade die Seite neu und, wenn das nicht reicht, die ESPHome-Integration des Geräts.
@@ -461,7 +461,7 @@ Mit beiden MCP-Servern verbunden, gibt eine Bitte wie diese dem Agenten alles, w
 Pass die Liste an dein Zuhause an:
 
 ```text
-Öffne das Studio-Projekt examples/ha-panel mit dem MCP-Server von Studio.
+Öffne das Studio-Projekt examples/480x480/ha-panel mit dem MCP-Server von Studio.
 
 Aus Home Assistant nur lesen: Rufe nie eine Aktion auf und ändere nichts.
 Finde die IDs meiner Lichter, meiner Steckdosen, der Temperatur- und Feuchtesensoren jedes
@@ -595,16 +595,16 @@ für ein Wandpanel wurde das als ausreichend beurteilt.)
 weder ESPHome noch „ESPHome-kompatibel“. Die Nachrichtendefinitionen stammen aus aioesphomeapi
 (MIT). Probleme mit diesem Panel sind seine eigenen, nicht die von ESPHome oder Home Assistant.
 Die Symbole der Hinweise sind eine Teilmenge der Material Design Icons von Pictogrammers, unter der
-Apache-Lizenz 2.0 (`examples/ha-panel/ICONS-LICENSE.txt`).
+Apache-Lizenz 2.0 (`examples/480x480/ha-panel/ICONS-LICENSE.txt`).
 
 ## Dateien
 
 | Datei | |
 |---|---|
-| `examples/ha-panel/project.json` | Das Projekt: die Seite, der Code und die Python-Module. |
-| `examples/ha-panel/native_api.py` | Das Protokoll, auch als Datei, zur Wiederverwendung in anderen MicroPython-Apps. |
-| `examples/ha-panel/native_noise.py` | Die Verschlüsselung: X25519, ChaCha20-Poly1305 und der Noise-Handshake, in MicroPython. |
-| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Die Symbole der Hinweise, das Skript, das sie erzeugt, ihre Lizenz. |
-| `examples/ha-panel/README.md` | Die Kurzfassung dieser Seite (englisch). |
+| `examples/480x480/ha-panel/project.json` | Das Projekt: die Seite, der Code und die Python-Module. |
+| `examples/480x480/ha-panel/native_api.py` | Das Protokoll, auch als Datei, zur Wiederverwendung in anderen MicroPython-Apps. |
+| `examples/480x480/ha-panel/native_noise.py` | Die Verschlüsselung: X25519, ChaCha20-Poly1305 und der Noise-Handshake, in MicroPython. |
+| `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Die Symbole der Hinweise, das Skript, das sie erzeugt, ihre Lizenz. |
+| `examples/480x480/ha-panel/README.md` | Die Kurzfassung dieser Seite (englisch). |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | Die Tests. |
 | `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | Die SD-Karte des Boards, das Panel in seinem Menü. |

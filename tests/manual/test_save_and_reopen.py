@@ -25,7 +25,7 @@ from test_monkey import step
 pytestmark = pytest.mark.manual
 
 ROUNDS = int(os.environ.get("LMS_REOPEN_ROUNDS", "6"))
-EXAMPLES = sorted(path.parent.name for path in (ROOT / "examples").glob("*/project.json"))
+EXAMPLES = sorted(path.parent.relative_to(ROOT / "examples").as_posix() for path in (ROOT / "examples").glob("[0-9]*x[0-9]*/*/project.json"))
 
 
 def project_text(project):

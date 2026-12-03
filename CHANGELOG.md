@@ -4,6 +4,7 @@
 
 ### Changed
 
+- **The examples in a folder for each screen size**: `examples/480x480/` and `examples/1024x600/`, with the same name for an app drawn for both sizes (`eim-01-480` is now `examples/480x480/eim-01`). The kit of a board takes the apps of its menu from the folder of its screen, so a plan names `clock`, not a path. The examples of the shell and of the blocks stay where they were, and the addresses of the demos on the site do not change. On a card brought up to date for the ESP32-4848S040, EIM-01 moves from `/sd/apps/eim-01-480` to `/sd/apps/eim-01`.
 - **The SD card and the kit of any board.** `tools/esp32_sd.py` and `tools/esp32_kit.py` are now `tools/board_sd.py` and `tools/board_kit.py`, with a plan for each board in `tools/kits/` (`--plan`, `esp32-4848s040` by default). A plan names where the board mounts its card, the texts of its kit, and one firmware or one for each version of the board. The kit of the ESP32-4848S040 made by the new tool is the same zip, byte for byte, as the one of 0.9.4.
 
 ### Added
@@ -162,7 +163,7 @@ Fixes to the examples and to the C export, the System Monitor example, and docum
 
 ### Added
 
-- **System Monitor** (`examples/sysmon`), the seventh demo of the website: CPU, memory and disk from `/proc`, a chart, and the busiest processes from `ps` through `os.system`; on a board or in the browser it shows what MicroPython knows there. Its gallery entry carries a prompt for an agent, written afterwards and marked as such.
+- **System Monitor** (`examples/1024x600/sysmon`), the seventh demo of the website: CPU, memory and disk from `/proc`, a chart, and the busiest processes from `ps` through `os.system`; on a board or in the browser it shows what MicroPython knows there. Its gallery entry carries a prompt for an agent, written afterwards and marked as such.
 - **Documentation:** [files, commands and the network on the PC](docs/pc-programs.md), what MicroPython can do in the simulator and the executables; [running on a Chromebook](docs/chromebook.md); the IDE in the browser, work in progress, in the README and on the website; [the files for the IDE in the browser](https://github.com/Copper-And-Code/lvgl-mpy-studio/blob/main/docs/packaging.md) in a release.
 
 ### Changed
@@ -211,7 +212,7 @@ The first release with packages: an AppImage for Linux and a portable package fo
 
 - The self-test accepts a relative `--output` folder: the projects are saved through the file dialog, which read a relative path from its own folder.
 - The page of a game exported for the browser declares English as its language.
-- The recorded MCP session is checked again against its own result, `examples/weather/mcp-result.json`. The Weather example had been reworked for the website, with icons and a new layout, and no longer matched; the pages now say which version is which.
+- The recorded MCP session is checked again against its own result, `examples/480x480/weather/mcp-result.json`. The Weather example had been reworked for the website, with icons and a new layout, and no longer matched; the pages now say which version is which.
 - The tests import `tools/build_site.py` also when started as `pytest`, as continuous integration does.
 
 ## 0.6.0 — 2026-11-12
@@ -221,7 +222,7 @@ The first release with packages: an AppImage for Linux and a portable package fo
 - **Hardware blocks.** Two new components under **Hardware** in the toolbox: **Digital Output** (a pin on or off: LED, relay) and **Digital Input** (a pin that is read, with debounce and the events PRESSED, RELEASED and CHANGED). The pin is typed as a number or as a name such as `PA5`. They work in the simulator, where the output writes its changes in the Output panel and the input is set from code with `simulate()`. Both were tried on the STM32H7_CORE board, with its two LEDs and its two keys.
 - **Blocks from other people.** **Settings → Manage Blocks…** lists the blocks with their origin, author and licence, adds one from a folder, removes it, reloads them and opens the blocks folder; the toolbox follows at once. A project keeps a copy of such blocks, so it opens on a computer that lacks them; a project that uses blocks is saved as version 4, which earlier IDEs refuse instead of misreading. The module a block provides for the simulator runs on the PC, like the code of a project: use blocks from people you trust.
 - **Pages for whoever evaluates the project**: the stack from the display controller to the agent, how the project was built and by whom, what is verified and how, and a case study. The README is now a front page; its reference material moved to `docs/development.md`.
-- **`examples/eim-01`**: an industrial monitor of 5 pages and 256 widgets with simulated data, built by an AI agent through the MCP server, with a 480×480 version and visual tests.
+- **`examples/1024x600/eim-01`**: an industrial monitor of 5 pages and 256 widgets with simulated data, built by an AI agent through the MCP server, with a 480×480 version and visual tests.
 - **Help → Online Documentation** (F1) opens the pages of the project, `https://copper-and-code.github.io/lvgl-mpy-studio/`; the address is also in the About window. The English documentation and five playable browser demos are published on GitHub Pages.
 - **Writing a block.** `docs/blocks.md` builds one step by step, and `examples/blocks/blinker` is the finished example, ready to install.
 - MCP: `list_blocks` describes the blocks with their properties, methods and events; `project_info` says which blocks the project uses.
@@ -260,7 +261,7 @@ The first release with packages: an AppImage for Linux and a portable package fo
 
 - **Images.** A picture chosen for an Image widget is converted to PNG, made no larger than the screen and stored inside the project file. It is drawn in the simulator, on boards, in executables, in the browser version and in the C export. MCP tools `add_image` and `remove_image`; `project_info` lists the images. Pictures that cost much memory, and image widgets whose picture is missing, are reported as warnings. Until now a chosen file path was written into the generated code and never drawn, and a project with assets could not be uploaded to a board.
 - **Fonts.** A TrueType or OpenType file chosen for the `font` property is stored in the project and converted to LVGL's format for each size in use, by a converter written for the IDE on top of Qt: no Node.js or other tool is needed. Compared with LVGL's built-in Montserrat, made by the official converter from the same file, the metrics are the same and fewer than two pixels in a thousand differ, by one level of sixteen. Kerning is converted too, with the same values wherever the built-in font has it. On upload a warning says when the fonts would take more than half the free RAM of the board. MCP tools `add_font` and `remove_font`. The C export includes them too, loaded from memory, which needs `LV_USE_FS_MEMFS`.
-- **From a prompt to an app.** `examples/weather` is a weather station built by an AI agent through the MCP server, with the recorded session of its 24 tool calls; `docs/mcp-demo.md` describes it and a test replays it.
+- **From a prompt to an app.** `examples/480x480/weather` is a weather station built by an AI agent through the MCP server, with the recorded session of its 24 tool calls; `docs/mcp-demo.md` describes it and a test replays it.
 - MCP: `list_widget_types` takes `names_only` and `types` and returns the default values; `list_boards` returns the font sizes of each board.
 - A font size the target lacks and characters outside the built-in font are reported as warnings, by the MCP tools and when generating.
 

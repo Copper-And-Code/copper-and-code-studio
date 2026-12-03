@@ -2,7 +2,7 @@
 
 [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel">Il codice</a></p>
 
 HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
@@ -26,7 +26,7 @@ e farlo costruire insieme a te da un agente AI attraverso il [server MCP](mcp.md
 [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/), con
 valori inventati, o guardalo costruire e partire nella
 [pagina dei video](https://copper-and-code.github.io/copper-and-code-studio/videos/). Il progetto
-è in [`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
+è in [`examples/480x480/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel).
 
 ## Cosa mostra
 
@@ -258,7 +258,7 @@ serve l'accesso al tuo Home Assistant.
 
 #### Provare il file nel simulatore
 
-Apri in Studio il progetto del pannello, `examples/ha-panel` o la tua copia, metti
+Apri in Studio il progetto del pannello, `examples/480x480/ha-panel` o la tua copia, metti
 `ha_panel.json` **accanto a `project.json`** e avvialo nel simulatore. Il simulatore non ha Home
 Assistant, quindi gli stati sono inventati, ma le schede, le stanze e i loro nomi sono i tuoi, e
 un file scritto male viene nominato sulla riga di stato, come sulla board. Il simulatore riscrive
@@ -387,7 +387,7 @@ lo sportello della lavatrice), e `esphome.copper_panel_show_qr` mostra un codice
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
   `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
   `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
-  `motion-sensor`, `cctv`, `pill`, `calendar` e altre: `examples/ha-panel/make_icons.py` le elenca e
+  `motion-sensor`, `cctv`, `pill`, `calendar` e altre: `examples/480x480/ha-panel/make_icons.py` le elenca e
   rifà il font con altre.
 - **Lo schermo** va alla massima luminosità finché un avviso è sopra.
 - **Dopo un aggiornamento del pannello** Home Assistant può tenere i campi vecchi di un'azione nel
@@ -438,7 +438,7 @@ Con i due server MCP collegati, una richiesta come questa dà all'agente tutto c
 Adatta l'elenco alla tua casa:
 
 ```text
-Apri il progetto di Studio examples/ha-panel con il server MCP di Studio.
+Apri il progetto di Studio examples/480x480/ha-panel con il server MCP di Studio.
 
 Da Home Assistant leggi soltanto: non chiamare mai un'azione e non cambiare niente.
 Trova gli id delle mie luci, delle mie prese, dei sensori di temperatura e umidità di ogni
@@ -563,16 +563,16 @@ un pannello a muro è stato giudicato sufficiente.)
 "compatibili ESPHome". Le definizioni dei messaggi vengono da aioesphomeapi (MIT). I problemi visti
 con questo pannello sono suoi, non di ESPHome o di Home Assistant. Le icone degli avvisi sono un
 sottoinsieme di Material Design Icons di Pictogrammers, con la licenza Apache 2.0
-(`examples/ha-panel/ICONS-LICENSE.txt`).
+(`examples/480x480/ha-panel/ICONS-LICENSE.txt`).
 
 ## File
 
 | File | |
 |---|---|
-| `examples/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
-| `examples/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
-| `examples/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
-| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
-| `examples/ha-panel/README.md` | La versione breve di questa pagina. |
+| `examples/480x480/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
+| `examples/480x480/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
+| `examples/480x480/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
+| `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
+| `examples/480x480/ha-panel/README.md` | La versione breve di questa pagina. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | I test. |
 | `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | La scheda SD della board, il pannello nel suo menu. |

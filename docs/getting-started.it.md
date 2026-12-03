@@ -20,7 +20,7 @@ I requisiti completi e le istruzioni per Windows e per i pacchetti sono in [Buil
 
 ## Aprire un progetto completo
 
-Scegli **File → Apri**, seleziona `examples/eim-01/project.json` e premi **F5**. Il simulatore esegue il monitor industriale con il vero runtime LVGL, compresi il tocco e il suono.
+Scegli **File → Apri**, seleziona `examples/1024x600/eim-01/project.json` e premi **F5**. Il simulatore esegue il monitor industriale con il vero runtime LVGL, compresi il tocco e il suono.
 
 ## Creare il primo progetto
 

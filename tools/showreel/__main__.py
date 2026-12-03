@@ -10,7 +10,7 @@ from . import storyboard as boards
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m tools.showreel", description="Record the real IDE building and running an example.")
-    parser.add_argument("example", type=Path, help="an example folder, for example examples/eim-01")
+    parser.add_argument("example", type=Path, help="an example folder, for example examples/1024x600/eim-01")
     parser.add_argument("--out", type=Path, help="output folder (default build/showreel/<example>)")
     parser.add_argument("--storyboard", type=Path, help="a storyboard file (default <example>/showreel.toml, or a default one)")
     parser.add_argument("--name", help="base name of the files written (default the example's folder name)")

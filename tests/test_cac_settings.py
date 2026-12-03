@@ -1,4 +1,4 @@
-"""cac_settings, the WiFi networks that the example apps share on a board (examples/settings)."""
+"""cac_settings, the WiFi networks that the example apps share on a board (examples/480x480/settings)."""
 import importlib.util
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 EXAMPLES = Path(__file__).parents[1] / "examples"
-SOURCE = EXAMPLES / "settings" / "cac_settings.py"
+SOURCE = EXAMPLES / "480x480" / "settings" / "cac_settings.py"
 
 
 @pytest.fixture
@@ -69,7 +69,7 @@ class FakeStation:
 def test_every_app_has_the_same_cac_settings():
     source = SOURCE.read_text(encoding="utf-8")
     copies = 0
-    for path in sorted(EXAMPLES.glob("*/project.json")):
+    for path in sorted(EXAMPLES.glob("[0-9]*x[0-9]*/*/project.json")):
         modules = {m["name"]: m["source"] for m in json.loads(path.read_text(encoding="utf-8")).get("modules", [])}
         if "cac_settings" in modules:
             copies += 1

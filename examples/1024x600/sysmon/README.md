@@ -26,7 +26,7 @@ The example was made by an agent in a conversation with the author, not from a s
 This is a prompt that asks for the same result through the [MCP server](../../docs/mcp.md):
 
 > Build a system monitor for the STM32H7_CORE V1.3 (1024×600) as an LVGL MPY Studio project in
-> `examples/sysmon`. On a Linux PC it shows three gauges, CPU, memory and disk, read from
+> `examples/1024x600/sysmon`. On a Linux PC it shows three gauges, CPU, memory and disk, read from
 > `/proc/stat`, `/proc/meminfo` and `os.statvfs("/")`; the distribution, kernel and uptime at the
 > top; a chart of the CPU over the last 60 seconds, refreshed every second; and a Processes
 > button that runs `ps` through `os.system` and lists the five busiest processes. Put the reading

@@ -113,7 +113,7 @@ tools/board_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD --dry-ru
 
 Only the files that are missing or different are written. In the folder of an app the files it no longer has are removed; photos, settings and anything that is not in the list stay as they are. The menu that is replaced is kept as `home.json.previous`. Through the board the script restarts it at the end, so that the menu shows the new list.
 
-On the ESP32-4848S040, in the flash, the home needs its `main.py` (`examples/home` of the board repository) and, for the WiFi and the brightness, the `boot.py` and `cac_settings.py` of `examples/settings`. Tried on 24 November 2026: a folder on the PC; the card in the board, 101 files and 740 kB in a little more than four minutes; the twelve apps of the list started from the card through the home.
+On the ESP32-4848S040, in the flash, the home needs its `main.py` (`examples/home` of the board repository) and, for the WiFi and the brightness, the `boot.py` and `cac_settings.py` of `examples/480x480/settings`. Tried on 24 November 2026: a folder on the PC; the card in the board, 101 files and 740 kB in a little more than four minutes; the twelve apps of the list started from the card through the home.
 
 ### The kit
 

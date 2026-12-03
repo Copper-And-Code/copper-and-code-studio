@@ -1,4 +1,4 @@
-"""The web server of examples/photo-frame (photo_web), run in CPython on localhost."""
+"""The web server of examples/480x480/photo-frame (photo_web), run in CPython on localhost."""
 import json
 import struct
 import threading
@@ -11,7 +11,7 @@ import pytest
 
 from test_ftp_server_example import _without_sockets, micropython_os, micropython_time
 
-PROJECT = Path(__file__).parents[1] / "examples" / "photo-frame" / "project.json"
+PROJECT = Path(__file__).parents[1] / "examples" / "480x480" / "photo-frame" / "project.json"
 
 
 def load_module():

@@ -266,7 +266,7 @@ class Example(State):
     name = "example"
 
     def build(self):
-        self.open(example_copy(self.tmp_path, "weather") / "project.json")
+        self.open(example_copy(self.tmp_path, "480x480/weather") / "project.json")
         self.change_once()
         self.select_two()
 
@@ -280,7 +280,7 @@ class Simulating(State):
         return document.path == self.path and document.undo_stack.index() == self.base and self.window.sim_panel.running and not self.window.sim_panel.program
 
     def build(self):
-        self.open(example_copy(self.tmp_path, "weather") / "project.json")
+        self.open(example_copy(self.tmp_path, "480x480/weather") / "project.json")
         self.change_once()
         assert self.window.run_project(), "Start failed: " + self.window.output.toPlainText()[-500:]
         assert wait(lambda: self.window.sim_panel.running, 20), "the simulator did not start"
@@ -504,7 +504,7 @@ def run_action(window, watcher, qtbot, name, action, warnings, trigger=None):
 def make_files(tmp_path):
     """What the file dialogs choose when the answer is OK."""
     folder = tmp_path / "files"
-    shutil.copytree(ROOT / "examples" / "weather", folder / "project", ignore=shutil.ignore_patterns("build", "visual"))
+    shutil.copytree(ROOT / "examples" / "480x480" / "weather", folder / "project", ignore=shutil.ignore_patterns("build", "visual"))
     (folder / "program").mkdir()
     (folder / "program" / "main.py").write_text("print('sweep')\n", encoding="utf-8")
     picture = next((path for path in sorted((ROOT / "examples").rglob("*.png")) if "visual" not in path.parts and path.stat().st_size < 200_000), None)

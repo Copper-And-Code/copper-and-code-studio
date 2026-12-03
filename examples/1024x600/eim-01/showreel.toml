@@ -1,4 +1,4 @@
-# The showreel of EIM-01: python -m tools.showreel examples/eim-01
+# The showreel of EIM-01: python -m tools.showreel examples/1024x600/eim-01
 [video]
 title = "EIM-01 industrial monitor"
 subtitle = "Built and run in Copper and Code Studio"

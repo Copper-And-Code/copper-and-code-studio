@@ -20,7 +20,7 @@ The full requirements and the Windows and packaging instructions are in [Buildin
 
 ## Open a complete project
 
-Choose **File → Open**, select `examples/eim-01/project.json`, and press **F5**. The simulator runs the industrial monitor with the real LVGL runtime, including touch input and sound.
+Choose **File → Open**, select `examples/1024x600/eim-01/project.json`, and press **F5**. The simulator runs the industrial monitor with the real LVGL runtime, including touch input and sound.
 
 ## Create your first project
 
