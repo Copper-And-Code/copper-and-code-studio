@@ -156,8 +156,11 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the board; a board set up from the kit alone, firmware erased and written again, is not tried
   yet.
 - **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
-  the tests check that it builds, with the firmware of both versions; the home does not run on
-  these boards yet, no app of Studio has a 1024×600 page, and nothing of it was tried on a board.
+  the tests check that it builds, with the firmware of both versions. The home for these boards,
+  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of
+  the board repository; Settings (with a Bluetooth page) and EIM-01 are its only apps of Studio at
+  1024×600; the firmware with the companion is not in a release. Tried in the simulator, with a
+  stand-in for the companion; nothing of it on a board.
 
 ## What is not there
 

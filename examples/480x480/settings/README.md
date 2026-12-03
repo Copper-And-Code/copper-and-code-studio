@@ -28,6 +28,8 @@ flash can read them.
 | `boot.py` | connects at power-on, so that every app finds the network ready |
 | `project.json` | the Settings app, for the ESP32-4848S040 (480×480) |
 
+The same app for the STM32H7_CORE (1024×600), with a page for the Bluetooth keyboard and gamepad, is in [examples/1024x600/settings](../../1024x600/settings/README.md).
+
 ## On a board
 
 1. **Device → Upload Files…**: `boot.py` and `cac_settings.py` to the root of the flash, `/` on

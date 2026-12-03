@@ -1,7 +1,11 @@
 # The kit of the STM32H7_CORE V1.0 and V1.3
 
-**A draft, for trying only.** The home of the board does not run on these boards yet, and
-no app of Copper and Code Studio has a page for their screen yet: the menu has a few games.
+**A draft, for trying only, not tried on a board yet.** The menu has Settings, with a page for
+Bluetooth, EIM-01 and a few games: the other apps of Copper and Code Studio have no page for this
+screen yet. On the version 1.3 with a Copper and Code Link companion, a Bluetooth keyboard and
+gamepad work next to the touch screen: the arrows or the D-pad move the focus, Enter or A
+presses, Esc or B goes back, F12 or the gamepad's Home goes to the menu. That needs the firmware
+V13LINK, which is not in a release yet.
 
 Everything an STM32H7_CORE board (an STM32H743 with a 7" 1024×600 touch screen, version 1.0
 or 1.3) needs, in one zip. Made with

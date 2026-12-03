@@ -123,7 +123,8 @@ def test_the_kit_of_the_repository_names_files_that_exist():
 
 
 def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
-    """A draft for now: the firmware of both versions, the files of the flash and of the card, its texts."""
+    """A draft for now: the firmware of both versions, the files of the flash and of the card, its texts,
+    the home with the Bluetooth keyboard and gamepad, and the apps of Studio that have a 1024x600 page."""
     plan = board_sd.load_plan("stm32h7-core")
     board_sd.check_plan(plan)
     profile = board_sd.profile_of(plan)
@@ -138,4 +139,5 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
         assert (ROOT / relative).is_file()
     for text in kit["texts"]:
         assert names[0] in (board_sd.KITS / text).read_text()
-    assert [entry for entry in board_sd.entries(plan["menu"]) if "example" in entry] == []   # no app has a 1024x600 page yet
+    assert plan["boardFiles"]["lib/keynav.py"] == "examples/home/keynav.py"
+    assert [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry] == ["settings", "eim-01"]

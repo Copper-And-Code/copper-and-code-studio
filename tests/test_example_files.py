@@ -59,7 +59,8 @@ def test_example_code_defines_each_function_once(path):
 
 
 def _card_examples():
-    plan = json.loads((Path(__file__).parents[1] / "tools" / "kits" / "esp32-4848s040.json").read_text(encoding="utf-8"))
+    """The apps of Studio in the menu of each kit, as examples/<size>/<name>."""
+    kits = {"esp32-4848s040": "480x480", "stm32h7-core": "1024x600"}
 
     def walk(menu):
         for entry in menu:
@@ -68,7 +69,11 @@ def _card_examples():
             elif "example" in entry:
                 yield entry["example"]
 
-    return sorted(set(walk(plan["menu"])))
+    found = set()
+    for kit, size in kits.items():
+        plan = json.loads((Path(__file__).parents[1] / "tools" / "kits" / f"{kit}.json").read_text(encoding="utf-8"))
+        found.update(f"{size}/{name}" for name in walk(plan["menu"]))
+    return sorted(found)
 
 
 @pytest.mark.parametrize("name", _card_examples())
@@ -77,7 +82,7 @@ def test_every_app_of_the_card_speaks_english_and_italian(name):
     each text of its pages with it, so each must be there, in letters the board's fonts have."""
     import ast
 
-    project = json.loads((ROOT / "480x480" / name / "project.json").read_text(encoding="utf-8"))
+    project = json.loads((ROOT / name / "project.json").read_text(encoding="utf-8"))
     code = project["code"]["module"]
     assert "cac_settings.language()" in code or "cac_settings.translator(IT)" in code, name
     if "cac_settings.translator(IT)" not in code:

@@ -9,6 +9,7 @@
 
 ### Added
 
+- **Settings at 1024×600** (`examples/1024x600/settings`), for the STM32H7_CORE: the same app laid out for the wider screen, with a **Bluetooth** page that lists, pairs and forgets the keyboard and gamepad of a Copper and Code Link companion (the V1.3 with the V13LINK firmware). In the kit of the STM32H7_CORE with EIM-01, now in English and Italian at 1024×600 too. Tried in the simulator only.
 - **A draft kit for the STM32H7_CORE V1.0 and V1.3** (`--plan stm32h7-core`): the firmware of both versions, `boot.py` and `main.py` on the card too (an STM32 runs them from the card when it has one), the shell and the programs of the board repository. The home does not run on these boards yet and no app of Studio has a 1024×600 page: the differences from the ESP32 are in [the development notes](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#the-stm32h7_core-v10-and-v13). Not tried on a board.
 
 ## 0.9.4 — 2026-12-02

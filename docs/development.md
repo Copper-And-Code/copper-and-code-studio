@@ -140,17 +140,19 @@ repository at `14c53f9` and MicroPython's `ports/stm32/main.c`:
 | Flash | `/`, 16 MB | `/flash`, a 16 MB QSPI; `/` is not a folder that can be written; `cac_settings.py` already keeps its file in `/flash` |
 | Connection | serial port of the board | V1.0: its own USB; V1.3: its own USB too, or a USB-serial adapter on UART1 that resets it on DTR and RTS (`mpremote` does not work there, Studio's `stm32h7_uart` adapter does) |
 | Backlight, sound | dimmed, a speaker | on or off (any level above 0 is on), no buzzer on the V1.3 |
-| Network | WiFi | none yet: another agent is adding WiFi and Bluetooth |
+| Network | WiFi | V1.3 with the V13LINK firmware: WiFi, a Bluetooth keyboard and gamepad through a Copper and Code Link companion (a Pico W on USART2); the firmware freezes `network` and `socket` over the link, so the apps use them as on the ESP32 |
+| Input | touch | touch; on the V1.3 with the companion, a Bluetooth keyboard and gamepad too, in the home and in the apps (`keynav.py` of the home) |
 
 The card is the same for both versions: what Studio generates for the two profiles differs only in
 the adapter's name in `board_adapter.py` and the profile in `manifest.json`, which the app does not
 read. The plan builds it with the V1.3 profile, and the kit carries the firmware of both.
 
-What keeps the kit a draft: the home (`examples/home` of the board repository) writes
-`/home.next` in the root, which an STM32 cannot (it needs `/flash/home.next`), and it is laid out
-for the ESP32; no example of Studio has a 1024×600 page yet, so the menu has only the programs of
-the board repository, which fit any screen. The programs, the shell and the firmware are what was
-tried on these boards; the kit as a whole was not.
+What keeps the kit a draft: the home for these boards (`/flash/home.next`, tiles for 1024 px,
+`keynav.py` for the keyboard and gamepad) is on the branch `home-stm32` of the board repository,
+not on its `main` yet; the V13LINK firmware is not in a release, so it is given with `--firmware`;
+of Studio's examples only Settings (with a Bluetooth page) and EIM-01 have a 1024×600 page so far.
+The programs, the shell and the firmware are what was tried on these boards; the home, the apps and
+the kit as a whole were tried in the simulator only.
 
 ## The website in two languages
 
