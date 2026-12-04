@@ -81,8 +81,9 @@ def test_examples_have_distinct_ids():
     from pathlib import Path
 
     root = Path(__file__).parents[1] / "examples"
-    ids = [Project.load(root / name).projectId for name in ("tictactoe/project.json", "simon/project.json", "snake/project.json", "breakout/project.json", "demo.json")]
-    assert all(ids) and len(set(ids)) == len(ids)
+    paths = [*sorted(root.glob("[0-9]*x[0-9]*/*/project.json")), root / "demo.json"]
+    ids = [Project.load(path).projectId for path in paths]
+    assert len(paths) > 20 and all(ids) and len(set(ids)) == len(ids)
 
 
 def test_failed_save_as_keeps_the_id(tmp_path, monkeypatch):

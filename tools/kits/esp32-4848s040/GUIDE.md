@@ -96,5 +96,5 @@ the top edge and the home button.
   first two seconds), **touch the screen**: the shell opens; touch it again for the menu, then
   change the app in **Settings → Start**.
 - **Forecast or Clock without data:** check the WiFi in **Settings**.
-- **The memory card** (the SD at the back) holds the apps and the photos: do not take it out
-  while the screen is on.
+- **The memory card** (the SD at the back), if there is one, holds the photos: do not take it
+  out while the screen is on. Without it the photos are in the board, about twenty of them.

@@ -18,7 +18,7 @@ pytestmark = pytest.mark.skipif(not runtime_path().exists(), reason="runtime not
 
 
 def load(name, size):
-    project = Project.from_dict(json.loads((ROOT / name / "project.json").read_text(encoding="utf-8")))
+    project = Project.from_dict(json.loads((ROOT / "1024x600" / name / "project.json").read_text(encoding="utf-8")))
     project.set_display_size(*size)
     return project
 

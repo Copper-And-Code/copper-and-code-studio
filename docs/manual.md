@@ -163,12 +163,17 @@ Components are not visible on the page: they appear in the **Components** panel 
   - Properties `pin`, `pull` (the internal resistor), `active_low` and `debounce` in milliseconds.
   - Events **PRESSED**, **RELEASED** and **CHANGED**; in the handler, `e` is the input itself: `e.value()`.
   - In the simulator the input changes only when the code calls `ui.digital_input1.simulate(True)`.
+- **Gamepad** (under **Hardware**): the buttons of a Bluetooth gamepad, or of a Bluetooth keyboard, on a board with a Copper and Code Link companion.
+  - Buttons `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"select"`, `"start"`.
+  - Events **PRESSED** and **RELEASED**; in the handler `e.button()` says which button. In code: `ui.gamepad1.pressed("a")`, `.stick()` (the left stick, -100 to 100), `.connected()`.
+  - Property `keyboard`: the keyboard's arrows, Z or Space (A), X (B), A (X), S (Y), Q (L), W (R), Enter (Start), Tab or Backspace (Select) are buttons too. Property `stick`: the left stick moves the D-pad.
+  - In the simulator the computer's keyboard is the gamepad, with the same keys. On a board without the companion's module the block does nothing and says so once in the console.
 
 The pin is what MicroPython calls it on that board: a number, such as `25`, or a name, such as `PA5` on the STM32 boards. The IDE does not know which pins the display uses: choose one that is free.
 
 ### Blocks
 
-Buzzer, Digital Output and Digital Input are *blocks*: folders with a description (`block.json`) and MicroPython modules. Other people can write blocks, and you can add them:
+Buzzer, Digital Output, Digital Input and Gamepad are *blocks*: folders with a description (`block.json`) and MicroPython modules. Other people can write blocks, and you can add them:
 
 - **Settings → Manage Blocks…** lists the blocks, where each comes from, its author and licence, and which components of the open project use it.
 - **Add from Folder…** installs the block in a folder you downloaded; **Remove** deletes one you installed; **Reload** reads the blocks folder again; **Open Blocks Folder** shows it.

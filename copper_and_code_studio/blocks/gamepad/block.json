@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "block",
+  "id": "gamepad",
+  "version": "1.0.0",
+  "name": "Gamepad",
+  "description": "The buttons of a Bluetooth gamepad or keyboard, through a Copper and Code Link companion; in the simulator, the computer's keyboard.",
+  "author": "Nunzio Raciti",
+  "license": "MIT",
+  "icon": "mdi6.gamepad-variant",
+  "category": "Hardware",
+  "instances": "many",
+  "properties": [
+    {"name": "keyboard", "type": "boolean", "label": "Keyboard Keys", "default": true},
+    {"name": "stick", "type": "boolean", "label": "Left Stick as D-pad", "default": true}
+  ],
+  "methods": [
+    {"name": "pressed", "arguments": "button", "help": "True while the button is held: \"up\", \"down\", \"left\", \"right\", \"a\", \"b\", \"x\", \"y\", \"l\", \"r\", \"select\" or \"start\"."},
+    {"name": "button", "arguments": "", "help": "The button of the last PRESSED or RELEASED event."},
+    {"name": "stick", "arguments": "", "help": "The left stick as (x, y), each from -100 to 100; right and down are positive. (0, 0) with no gamepad."},
+    {"name": "connected", "arguments": "", "help": "True while a Bluetooth gamepad is connected (in the simulator: always)."},
+    {"name": "simulate", "arguments": "button, value", "help": "Behave as if the button had been pressed (True) or released (False): for tests."}
+  ],
+  "events": [
+    {"name": "PRESSED", "help": "A button was pressed; button() says which"},
+    {"name": "RELEASED", "help": "A button was released; button() says which"}
+  ],
+  "simulator": "simulator.py",
+  "board": [{"file": "board.py"}]
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-FOLDER = Path(__file__).parents[1] / "examples" / "photo-frame"
+FOLDER = Path(__file__).parents[1] / "examples" / "480x480" / "photo-frame"
 sys.path.insert(0, str(FOLDER))
 import convert_photos  # noqa: E402
 

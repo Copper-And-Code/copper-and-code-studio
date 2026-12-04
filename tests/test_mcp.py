@@ -332,7 +332,7 @@ def test_simulation_reports_a_handler_error(project):
 
 @needs_runtime
 def test_simulation_plays_a_real_game(enabled):
-    example = str(Path(__file__).parent.parent / "examples" / "breakout" / "project.json")
+    example = str(Path(__file__).parent.parent / "examples" / "1024x600" / "breakout" / "project.json")
     data, images = report(call("simulate", project=example, steps=[{"action": "wait", "ms": 200}, {"action": "screenshot"}, {"action": "tap", "x": 512, "y": 300}, {"action": "wait", "ms": 2000}]))
     assert data["running"] and not data["traceback"] and data["frames"] > 5
     assert data["tones"] and images[0] != images[1]
@@ -601,7 +601,7 @@ def test_probe_steps_need_their_text(project):
 
 @needs_runtime
 def test_virtual_clock_repeats_a_run_exactly(enabled):
-    example = str(Path(__file__).parent.parent / "examples" / "breakout" / "project.json")
+    example = str(Path(__file__).parent.parent / "examples" / "1024x600" / "breakout" / "project.json")
     steps = [{"action": "tap", "x": 512, "y": 300}, {"action": "wait", "ms": 1500}, {"action": "screenshot"}, {"action": "drag", "x": 512, "y": 560, "x_to": 200, "y_to": 560, "ms": 400}, {"action": "wait", "ms": 1500}]
     first = call("simulate", project=example, steps=steps)
     second = call("simulate", project=example, steps=steps)

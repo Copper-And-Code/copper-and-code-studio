@@ -1,7 +1,7 @@
 """The "from a prompt to an app" demo: an agent's whole session, replayed against the server.
 
-examples/weather/mcp-session.json holds the tool calls in order; examples/weather/mcp-result.json is
-what they produce. examples/weather/project.json is that result reworked later, with icons. If a tool changes so that the session no longer builds the same app, this fails.
+examples/480x480/weather/mcp-session.json holds the tool calls in order; examples/480x480/weather/mcp-result.json is
+what they produce. examples/480x480/weather/project.json is that result reworked later, with icons. If a tool changes so that the session no longer builds the same app, this fails.
 """
 
 import json
@@ -13,7 +13,7 @@ from copper_and_code_studio import mcp_server
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.platform import runtime_path
 
-EXAMPLE = Path(__file__).parents[1] / "examples" / "weather"
+EXAMPLE = Path(__file__).parents[1] / "examples" / "480x480" / "weather"
 
 pytestmark = pytest.mark.skipif(not runtime_path().exists(), reason="runtime not built")
 

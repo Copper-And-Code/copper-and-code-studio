@@ -101,7 +101,7 @@ def test_a_long_session_does_not_grow(qtbot, tmp_path, monkeypatch):
     if not runtime_path().exists():
         pytest.skip("runtime not built")
     folders = []
-    for name in ("weather", "snake"):
+    for name in ("480x480/weather", "1024x600/snake"):
         folder = tmp_path / "soak" / name
         shutil.copytree(ROOT / "examples" / name, folder, ignore=shutil.ignore_patterns("build", "visual", "*.mp4"))
         folders.append(folder / "project.json")

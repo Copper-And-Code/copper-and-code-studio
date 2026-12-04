@@ -1,10 +1,11 @@
 {
   "board": "stm32h7_core_v1_3_1024x600",
   "card": "/sd",
-  "draft": "the home of the board repository does not run on these boards yet (it writes /home.next in the root, which an STM32 cannot), and no app of Studio has a 1024x600 page yet: the menu has the programs only",
+  "draft": "the home for these boards, with the Bluetooth keyboard and gamepad (keynav.py), is on the branch home-stm32 of the board repository, not on its main yet; the firmware with the Copper and Code Link companion (V13LINK) is not in a release yet: give it with --firmware; only Settings, Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel of Studio's apps, and of its games Block Drop, Crossword and Fifteen, have a 1024x600 page yet",
   "boardFiles": {
     "main.py": "examples/home/main.py",
     "lib/home.py": "examples/home/home.py",
+    "lib/keynav.py": "examples/home/keynav.py",
     "lib/shell.py": "examples/shell/shell.py",
     "lib/ansiterm.py": "examples/shell/ansiterm.py",
     "lib/ansifont.py": "examples/shell/ansifont.py",
@@ -13,13 +14,13 @@
     "bin/edit.py": "examples/shell/edit.py"
   },
   "studioFiles": {
-    "boot.py": "examples/settings/boot.py",
-    "lib/cac_settings.py": "examples/settings/cac_settings.py"
+    "boot.py": "examples/480x480/settings/boot.py",
+    "lib/cac_settings.py": "examples/480x480/settings/cac_settings.py"
   },
   "kit": {
     "firmware": [
-      {"release": "v0.1.8", "file": "STM32H7_CORE-V10-v0.1.8.dfu"},
-      {"release": "v0.1.8", "file": "STM32H7_CORE-V13-v0.1.8.dfu"}
+      {"release": "v0.1.10", "file": "STM32H7_CORE-V10-v0.1.10.dfu"},
+      {"release": "v0.1.10", "file": "STM32H7_CORE-V13-v0.1.10.dfu"}
     ],
     "flashBoardFiles": {
       "main.py": "examples/home/main.py",
@@ -29,19 +30,29 @@
       "OFL.txt": "examples/shell/OFL.txt"
     },
     "flashStudioFiles": {
-      "boot.py": "examples/settings/boot.py",
-      "cac_settings.py": "examples/settings/cac_settings.py"
+      "boot.py": "examples/480x480/settings/boot.py",
+      "cac_settings.py": "examples/480x480/settings/cac_settings.py"
     },
-    "cardFolders": [],
+    "cardFolders": ["photos"],
     "texts": ["stm32h7-core/README.md", "stm32h7-core/LEGGIMI.md"]
   },
   "menu": [
+    {"name": "Settings", "example": "settings", "name_it": "Impostazioni"},
+    {"name": "Forecast", "example": "forecast", "name_it": "Meteo"},
+    {"name": "Clock", "example": "clock", "name_it": "Orologio"},
+    {"name": "EIM-01", "example": "eim-01"},
+    {"name": "FTP Server", "example": "ftp-server", "name_it": "Server FTP"},
+    {"name": "Photo Frame", "example": "photo-frame", "name_it": "Cornice"},
+    {"name": "HA Panel", "example": "ha-panel", "name_it": "Pannello HA"},
     {"name": "Games", "name_it": "Giochi", "apps": [
       {"name": "Snake", "program": "examples/snake.py"},
       {"name": "Breakout", "program": "examples/breakout.py"},
       {"name": "Pong", "program": "examples/pong.py"},
       {"name": "Simon", "program": "examples/simon.py"},
-      {"name": "Tic-tac-toe", "program": "examples/tictactoe.py", "name_it": "Tris"}
+      {"name": "Tic-tac-toe", "program": "examples/tictactoe.py", "name_it": "Tris"},
+      {"name": "Block Drop", "example": "block-drop"},
+      {"name": "Crossword", "example": "crossword", "name_it": "Cruciverba"},
+      {"name": "Fifteen", "example": "fifteen", "name_it": "Quindici"}
     ]}
   ]
 }

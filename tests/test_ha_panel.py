@@ -1,4 +1,4 @@
-"""examples/ha-panel: the Home Assistant panel. Its data (which widget shows which entity), its demo
+"""examples/480x480/ha-panel: the Home Assistant panel. Its data (which widget shows which entity), its demo
 mode, and the whole panel in the simulator with aioesphomeapi, the client Home Assistant uses, in
 the place of Home Assistant: the states it sends reach the widgets, a tap asks it for an action,
 and it commands the board's own entities."""
@@ -19,7 +19,7 @@ from copper_and_code_studio.sim.script import _widget_center, play
 from copper_and_code_studio.sim.session import Session
 
 ROOT = Path(__file__).parents[1]
-EXAMPLE = ROOT / "examples" / "ha-panel"
+EXAMPLE = ROOT / "examples" / "480x480" / "ha-panel"
 PROJECT = EXAMPLE / "project.json"
 needs_runtime = pytest.mark.skipif(not runtime_path().exists(), reason="native runtime not built")
 

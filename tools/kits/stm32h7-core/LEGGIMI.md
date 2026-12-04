@@ -1,8 +1,11 @@
 # Il kit della STM32H7_CORE V1.0 e V1.3
 
-**Una bozza, solo per provare.** La home della board non funziona ancora su queste board, e
-nessuna app di Copper and Code Studio ha ancora una pagina per il loro schermo: il menu ha
-qualche gioco.
+**Una bozza, solo per provare, non ancora provata su una board.** Il menu ha Impostazioni, con
+una pagina per il Bluetooth, Meteo, Orologio, EIM-01, Server FTP, Cornice, Pannello HA e alcuni giochi: le altre app di Copper and Code Studio non
+hanno ancora una pagina per questo schermo. Sulla versione 1.3 con un companion Copper and Code
+Link, una tastiera e un gamepad Bluetooth funzionano accanto al touch: le frecce o la croce
+spostano il focus, Invio o A premono, Esc o B tornano indietro, F12 o il tasto Home del gamepad
+portano al menu. Serve il firmware V13LINK, che non è ancora in una release.
 
 Tutto quello che serve a una board STM32H7_CORE (una STM32H743 con uno schermo touch da 7"
 1024×600, versione 1.0 o 1.3), in un solo zip. Fatto con
@@ -26,7 +29,8 @@ tieni premuto BOOT0, premi e rilascia RESET, rilascia BOOT0. Poi, con il file de
 versione:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.8.dfu
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu    # versione 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.10.dfu    # versione 1.3
 ```
 
 Premi RESET quando ha finito. Copper and Code Studio fa lo stesso con **Dispositivo →
@@ -49,3 +53,13 @@ mpremote connect PORTA reset
 
 Una scheda microSD fino a 32 GB, formattata FAT32. Copia **il contenuto** di `sd/` nella radice
 della scheda, non la cartella. Inseriscila nella board con la board spenta.
+
+Per aggiornare la scheda più avanti senza toglierla: apri **Server FTP** sulla board, imposta
+*The clients see* su *Flash and SD card* e, da un PC sulla stessa rete WiFi, con il repository di
+Copper and Code Studio e una copia del repository delle board:
+
+```bash
+python tools/board_sd.py --plan stm32h7-core --boards COPIA-DEL-REPOSITORY-DELLE-BOARD --ftp INDIRIZZO-SULLO-SCHERMO
+```
+
+Chiede la password mostrata sullo schermo e scrive solo ciò che è nuovo o cambiato.

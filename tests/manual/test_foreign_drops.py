@@ -27,7 +27,7 @@ def payloads(folder):
     image.save(str(folder / "picture.png"))
     (folder / "font.ttf").write_bytes(b"\0\1\0\0not really a font")
     (folder / "main.py").write_text("print('dropped')\n", encoding="utf-8")
-    (folder / "project.json").write_text((ROOT / "examples" / "weather" / "project.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (folder / "project.json").write_text((ROOT / "examples" / "480x480" / "weather" / "project.json").read_text(encoding="utf-8"), encoding="utf-8")
     (folder / "a folder").mkdir()
     found = {}
     for name in ("picture.png", "font.ttf", "main.py", "project.json", "a folder"):

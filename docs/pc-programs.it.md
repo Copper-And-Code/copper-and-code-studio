@@ -9,7 +9,7 @@ Così il simulatore e gli eseguibili sono più di un'anteprima: un chiosco su un
 di prova che pilota strumenti da un pannello LVGL, un cruscotto che legge un log, o la parte PC di
 un progetto per board, scritti nello stesso MicroPython.
 
-L'esempio [`examples/sysmon`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/sysmon)
+L'esempio [`examples/1024x600/sysmon`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/1024x600/sysmon)
 è un cruscotto di questo tipo: CPU, memoria e disco letti da `/proc`, un grafico, e i processi più
 attivi presi da `ps` eseguito con `os.system`. Su una board lo stesso progetto mostra ciò che
 MicroPython sa lì.

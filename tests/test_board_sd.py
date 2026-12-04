@@ -87,15 +87,16 @@ def test_a_second_run_writes_only_what_changed_and_leaves_the_rest_of_the_card(t
 
 def test_what_is_wrong_is_said_in_one_line(tmp_path, boards, capsys):
     said = []
-    assert board_sd.main(["--boards", str(boards)], said.append) == 1 and "one of the two" in said[-1]
+    assert board_sd.main(["--boards", str(boards)], said.append) == 1 and "one of the three" in said[-1]
     assert board_sd.main([str(tmp_path / "nowhere"), "--boards", str(boards)], said.append) == 1 and "not a folder" in said[-1]
     card = tmp_path / "card"
     card.mkdir()
     plan = tmp_path / "plan.json"
     plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Snake", "program": "examples/missing.py"}]}))
     assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "not found" in said[-1]
-    plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Eim", "example": "eim-01"}]}))   # an example for another screen
-    assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "another screen size" in said[-1]
+    plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Sysmon", "example": "sysmon"}]}))   # made for 1024x600 only
+    assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1
+    assert "examples/480x480/sysmon: there is no such example" in said[-1]
     plan.write_text(json.dumps({**PLAN, "start": None, "menu": [{"name": "Snake", "program": "examples/snake.py"}, {"name": "Snake too", "example": "snake"}]}))
     assert board_sd.main([str(card), "--boards", str(boards), "--plan", str(plan)], said.append) == 1 and "same name" in said[-1]
     plan.write_text(json.dumps({**PLAN, "start": "Star Guard"}))   # in the folder Games: not an app of power-on
@@ -141,7 +142,7 @@ def test_the_list_in_the_repository_names_examples_for_this_board():
     examples = [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry]
     assert len(examples) >= 8
     for example in examples:
-        project = Project.load(ROOT / "examples" / example / "project.json")
+        project = Project.load(ROOT / "examples" / board_sd.example_folder(profile) / example / "project.json")
         assert compatible(project, profile), example
 
 
@@ -174,3 +175,127 @@ def test_a_card_in_the_board_is_brought_up_to_date_through_the_serial_port(tmp_p
         assert board_sd.update_card(files, folders, board, say=said.append) == (1, 1, len(files) - 1)
         assert virtual.file("/sd/apps/snake.py") == b"print('snake')\n" and not virtual.exists("/sd/apps/settings/lms_image_old.png")
         board.session.disconnect()
+
+
+@pytest.fixture
+def ftp_board(tmp_path):
+    """The FTP Server app of the board, its server run in CPython: a folder with the flash and the card."""
+    import threading
+    import time
+
+    from test_ftp_server_example import free_port, load_server
+
+    board = tmp_path / "board"
+    (board / "flash").mkdir(parents=True)
+    (board / "sd").mkdir()
+    servers = []
+
+    def serve(root):
+        port = free_port()
+        instance = load_server().Server(root=str(root), user="mpy", password="123456", port=port, note=lambda who, what: None)
+        instance.start()
+        stop = threading.Event()
+
+        def run():
+            while not stop.is_set():
+                instance.poll(10)
+                time.sleep(0.002)
+
+        thread = threading.Thread(target=run, daemon=True)
+        thread.start()
+        servers.append((instance, stop, thread))
+        return f"127.0.0.1:{port}"
+
+    yield board, serve
+    for instance, stop, thread in servers:
+        stop.set()
+        thread.join(2)
+        instance.stop()
+
+
+def test_a_card_in_the_board_is_brought_up_to_date_through_its_ftp_server(tmp_path, boards, ftp_board):
+    board, serve = ftp_board
+    card = board / "sd"
+    (card / "photos").mkdir()
+    (card / "photos" / "one.bin").write_bytes(b"a photo")
+    (card / "home.json").write_text('{"apps": []}\n')
+    address = serve(board)                     # the clients see the flash and the card
+    files, folders, _said = fill(tmp_path, boards)
+
+    def run(**options):
+        target = board_sd.Ftp(address, "123456")
+        try:
+            return board_sd.update_card(files, folders, target, say=lambda line: None, **options)
+        finally:
+            target.close(True)
+
+    assert run() == (len(files), 0, 0)
+    for path, source in files.items():
+        assert (card / path).read_bytes() == source.read_bytes(), path
+    assert (card / "home.json.previous").read_text() == '{"apps": []}\n'
+    assert run() == (0, 0, len(files))         # read back and compared: nothing to write
+
+    (boards / "examples" / "snake.py").write_text("print('snake, changed')\n")
+    (card / "apps" / "settings" / "lms_font_old.bin").write_bytes(b"a font the app no longer has")
+    files, folders, _said = fill(tmp_path, boards, name="again")
+    assert run(dry_run=True) == (1, 1, len(files) - 1)
+    assert run() == (1, 1, len(files) - 1)
+    assert (card / "apps" / "snake.py").read_text() == "print('snake, changed')\n"
+    assert not (card / "apps" / "settings" / "lms_font_old.bin").exists()
+    assert (card / "photos" / "one.bin").read_bytes() == b"a photo"
+    assert not list(board.rglob("*.part")) and not list((board / "flash").iterdir())
+
+
+def test_through_ftp_the_card_alone_works_and_the_apps_alone_are_refused(tmp_path, boards, ftp_board):
+    board, serve = ftp_board
+    (board / "sd" / "apps").mkdir()
+    (board / "sd" / "lib").mkdir()
+    address = serve(board / "sd")              # the clients see the card alone
+    target = board_sd.Ftp(address, "123456")
+    assert target.root == "" and "ftp://" in target.describe()
+    target.close(False)
+    with pytest.raises(board_sd.Problem, match="neither the card"):
+        board_sd.Ftp(serve(board / "sd" / "apps"), "123456")
+    with pytest.raises(board_sd.Problem, match="FTP Server app open"):
+        board_sd.Ftp(address, "wrong")
+
+
+def test_the_script_takes_the_card_through_ftp(tmp_path, boards, ftp_board, monkeypatch):
+    board, serve = ftp_board
+    address = serve(board)
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps(dict(PLAN, start=None, menu=[{"name": "Mine", "path": "/sd/mine/main.py"}])))
+    monkeypatch.setenv("CAC_FTP_PASSWORD", "123456")
+    said = []
+    assert board_sd.main(["--boards", str(boards), "--plan", str(plan), "--source", "--ftp", "ftp://" + address], said.append) == 0, said
+    assert (board / "sd" / "home.json").is_file() and (board / "sd" / "lib" / "home.py").read_text() == "# the home\n"
+    assert said[-1].endswith("0 removed, 0 already there.")
+    said.clear()
+    assert board_sd.main(["--boards", str(boards), "--plan", str(plan), "--ftp", address, "/media/card"], said.append) == 1
+    assert "one of the three" in said[-1]
+
+
+def test_on_a_board_whose_home_is_in_the_flash_the_menu_and_the_apps_go_there(tmp_path, boards, ftp_board):
+    """The ESP32-4848S040: "card" is "" in its plan, the home and the apps in the flash; through the
+    FTP Server only when its clients see the flash, which has the home's main.py."""
+    board, serve = ftp_board
+    flash = board / "flash"
+    (flash / "main.py").write_text("# the home's main.py\n")
+    (flash / "sd" / "photos").mkdir(parents=True)          # a card with the photos, left alone
+    (flash / "sd" / "photos" / "one.bin").write_bytes(b"a photo")
+    plan = dict(PLAN, card="")
+    files, folders = board_sd.build_card(plan, boards, tmp_path / "staging", None, lambda line: None)
+    menu = json.loads(files["home.json"].read_text())
+    assert menu["start"] == "/apps/settings/app_main.py"
+    assert board_sd.card_path({"example": "clock"}, "") == "/apps/clock/app_main.py"
+    target = board_sd.Ftp(serve(flash), "123456", card="")
+    assert target.describe().startswith("the flash of the board")
+    try:
+        assert board_sd.update_card(files, folders, target, say=lambda line: None) == (len(files), 0, 0)
+    finally:
+        target.close(True)
+    for path, source in files.items():
+        assert (flash / path).read_bytes() == source.read_bytes(), path
+    assert (flash / "sd" / "photos" / "one.bin").read_bytes() == b"a photo" and (flash / "main.py").is_file()
+    with pytest.raises(board_sd.Problem, match="does not show the flash"):
+        board_sd.Ftp(serve(flash / "sd"), "123456", card="")   # the clients see the card alone

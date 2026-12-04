@@ -1,7 +1,11 @@
 # The kit of the STM32H7_CORE V1.0 and V1.3
 
-**A draft, for trying only.** The home of the board does not run on these boards yet, and
-no app of Copper and Code Studio has a page for their screen yet: the menu has a few games.
+**A draft, for trying only, not tried on a board yet.** The menu has Settings, with a page for
+Bluetooth, Forecast, Clock, EIM-01, FTP Server, Photo Frame, HA Panel and some games: the other apps of Copper and Code Studio have no page for this
+screen yet. On the version 1.3 with a Copper and Code Link companion, a Bluetooth keyboard and
+gamepad work next to the touch screen: the arrows or the D-pad move the focus, Enter or A
+presses, Esc or B goes back, F12 or the gamepad's Home goes to the menu. That needs the firmware
+V13LINK, which is not in a release yet.
 
 Everything an STM32H7_CORE board (an STM32H743 with a 7" 1024×600 touch screen, version 1.0
 or 1.3) needs, in one zip. Made with
@@ -24,7 +28,8 @@ With a USB data cable on the board's own USB port, the board in DFU mode: hold B
 and release RESET, release BOOT0. Then, with the file of your version:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.8.dfu
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu    # version 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.10.dfu    # version 1.3
 ```
 
 Press RESET when it has finished. Copper and Code Studio does the same with **Device →
@@ -47,3 +52,13 @@ mpremote connect PORT reset
 
 A microSD card of up to 32 GB, formatted FAT32. Copy **the content** of `sd/` to the top of the
 card, not the folder itself. Put it in the board with the board unplugged.
+
+To bring the card up to date later without taking it out: open **FTP Server** on the board, set
+*The clients see* to *Flash and SD card*, and on a PC on the same WiFi, with Copper and Code Studio's
+repository and a copy of the board repository:
+
+```bash
+python tools/board_sd.py --plan stm32h7-core --boards COPY-OF-THE-BOARD-REPOSITORY --ftp ADDRESS-ON-THE-SCREEN
+```
+
+It asks the password shown on the screen, and writes only what is new or changed.

@@ -2,7 +2,7 @@
 
 [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">Il codice</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Guarda il video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Provalo nel browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=it">Crea il tuo ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">Tutti gli esempi</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel">Il codice</a></p>
 
 HA Panel trasforma uno schermo touch da 4 pollici, 480×480, con un ESP32-S3 (l'ESP32-4848S040), in
 un pannello a muro per Home Assistant. Home Assistant lo aggiunge come un qualsiasi dispositivo
@@ -26,7 +26,7 @@ e farlo costruire insieme a te da un agente AI attraverso il [server MCP](mcp.md
 [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/), con
 valori inventati, o guardalo costruire e partire nella
 [pagina dei video](https://copper-and-code.github.io/copper-and-code-studio/videos/). Il progetto
-è in [`examples/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel).
+è in [`examples/480x480/ha-panel`](https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel).
 
 ## Cosa mostra
 
@@ -44,7 +44,7 @@ solo la scheda mostrata. Una riga di stato dice se Home Assistant è collegato.
 | ![Energia](images/ha-panel-energy.png) | **Energia.** Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board. |
 | ![Scenari](images/ha-panel-scenes.png) | **Scenari.** Un pulsante per ogni scena o script, con la sua icona di Home Assistant: un tocco lo avvia, e uno script resta acceso finché gira. Sotto, le automazioni: quando è partita l'ultima volta, **▶** per avviarla subito e un interruttore per attivarla o disattivarla; tutti e due chiedono prima. |
 | ![L'ordine delle schede](images/ha-panel-order.png) | **L'ordine delle schede.** Una pressione lunga su una luce o una presa mostra le frecce; **Fatto** salva il nuovo ordine sulla board. |
-| ![Avvisi](images/ha-panel-alerts.png) | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla scheda SD. Vedi [Avvisi](#8-avvisi). |
+| ![Avvisi](images/ha-panel-alerts.png) | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla board. Vedi [Avvisi](#8-avvisi). |
 | ![Un avviso sullo schermo](images/ha-panel-notice.png) | **Un avviso sullo schermo.** Il colore del livello (info, attenzione, allarme), un'icona grande, il titolo, il messaggio, **OK** e fino a due risposte. Una risposta torna a Home Assistant come evento. Un allarme suona di nuovo ogni 10 s finché non gli si risponde. |
 | ![Un codice QR](images/ha-panel-qr.png) | **Un codice QR**, a tutto schermo: il WiFi degli ospiti, un link. |
 
@@ -111,7 +111,7 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 
 ## Cosa serve
 
-- Una **ESP32-4848S040** (480×480, ESP32-S3), con una scheda SD. Oggi è l'unica board con WiFi
+- Una **ESP32-4848S040** (480×480, ESP32-S3); la scheda SD non serve. Oggi è l'unica board con WiFi
   supportata da Studio; è prevista una versione 1024×600 per una board STM32H743.
 - **Home Assistant** con l'integrazione **ESPHome** (è già inclusa).
 - **Copper and Code Studio**, per installare il firmware e cambiare il pannello, oppure il kit
@@ -124,16 +124,16 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 In Studio: **Dispositivo → Installa firmware…**, board ESP32-4848S040. Scrive MicroPython con LVGL
 sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](boards.it.md).
 
-### 2. La scheda SD
+### 2. Le app
 
-Le app della board, HA Panel compreso, stanno sulla SD, con il menu della board.
-`tools/board_sd.py` le scrive, con la scheda nel lettore del PC o attraverso la board:
+Le app della board, HA Panel compreso, stanno nella sua flash, con il menu della board. Il kit le
+ha nella cartella `flash/`; `tools/board_sd.py` le scrive attraverso la board:
 
 ```bash
 python tools/board_sd.py --port /dev/ttyUSB0 --boards <una copia di copper-and-code-mcu-boards>
 ```
 
-Scrive solo ciò che manca o è diverso, e non tocca mai i tuoi file sulla scheda.
+Scrive solo ciò che manca o è diverso, e non tocca mai i tuoi file.
 
 ### 3. Il WiFi
 
@@ -164,7 +164,8 @@ La riga di stato diventa verde: *Home Assistant*.
 ### 6. Le tue entità: `ha_panel.json`
 
 Il pannello mostra entità inventate finché non gli dici le tue, in **`ha_panel.json` nella radice
-della scheda SD**. Scrivilo sul PC con la scheda nel lettore; un aggiornamento dell'app non lo
+della flash** della board, `/ha_panel.json`. Mandalo con **Dispositivo → Carica file…** di Studio,
+o con l'app Server FTP della board; un aggiornamento dell'app non lo
 tocca. Una chiave omessa nasconde la sua scheda (Avvisi resta sempre):
 
 ```json
@@ -258,7 +259,7 @@ serve l'accesso al tuo Home Assistant.
 
 #### Provare il file nel simulatore
 
-Apri in Studio il progetto del pannello, `examples/ha-panel` o la tua copia, metti
+Apri in Studio il progetto del pannello, `examples/480x480/ha-panel` o la tua copia, metti
 `ha_panel.json` **accanto a `project.json`** e avvialo nel simulatore. Il simulatore non ha Home
 Assistant, quindi gli stati sono inventati, ma le schede, le stanze e i loro nomi sono i tuoi, e
 un file scritto male viene nominato sulla riga di stato, come sulla board. Il simulatore riscrive
@@ -271,16 +272,16 @@ senza, e tengono le entità inventate.
     una casa vera non possono finire in un commit per sbaglio. Tieni la stessa regola in un tuo
     repository.
 
-#### Mettere il file sulla scheda
+#### Mettere il file sulla board
 
-Con la scheda nel lettore del PC, nella cartella principale della scheda, oppure attraverso la
-board collegata a Studio: **Dispositivo → Carica file…**, il file, cartella **`/sd`**. Poi riavvia
-il pannello: legge il file quando parte.
+Attraverso la board collegata a Studio: **Dispositivo → Carica file…**, il file, cartella
+**`/`**, la cartella principale della flash. Oppure via WiFi, con l'app FTP Server della board.
+Poi riavvia il pannello: legge il file quando parte.
 
 #### Cambiare il file di una board
 
-Una board che ha già il suo `ha_panel.json` lo tiene sulla scheda: parti da quello. Collega la
-board a Studio e, nel pannello **File**, apri `/sd` sotto la board: un doppio clic su
+Una board che ha già il suo `ha_panel.json` lo tiene nella sua flash: parti da quello. Collega la
+board a Studio e, nel pannello **File**, apri `/` sotto la board: un doppio clic su
 `ha_panel.json` lo apre in una tab segnata `[board]`, e **Ctrl+S** lo riscrive sulla board; il
 menu del file invece lo scarica sul computer, per provarlo nel simulatore o per tenerne una copia.
 Dopo una modifica, riavvia il pannello.
@@ -343,7 +344,7 @@ Con tutto (`notify_full`; Home Assistant vuole ogni campo):
     icon: mdi:washing-machine      # un nome mdi:; uno che il pannello non ha mostra una campanella
     level: info                    # info, warning o alarm
     sound: ""                      # vuoto: il suono del livello; chime, doorbell, notify, alarm,
-                                   # error, none, o un WAV della scheda: sounds/<nome>.wav
+                                   # error, none, o un WAV della board: sounds/<nome>.wav
     popup: true                    # a tutto schermo
     timeout: 0                     # secondi prima che la finestra si chiuda da sola; 0: resta
     buttons: "Visto|Dopo"          # fino a due risposte, separate da |; vuoto: solo OK
@@ -381,13 +382,13 @@ lo sportello della lavatrice), e `esphome.copper_panel_show_qr` mostra un codice
 
 - **Suoni.** Info suona *notify*, warning un *chime*, alarm l'*allarme*, di nuovo ogni 10 s finché
   non gli si risponde, per al massimo 2 minuti. Nelle `quiet_hours` di `ha_panel.json` suonano solo
-  gli allarmi. Un file WAV va in `sounds/` sulla scheda (PCM, 16 bit); un file che non c'è suona un
+  gli allarmi. Un file WAV va in `sounds/` nella flash (PCM, 16 bit); un file che non c'è suona un
   chime.
 - **Icone.** 73 icone per la casa, da Material Design Icons: `bell`, `doorbell`, `door-open`,
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
   `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
   `mailbox`, `trash-can`, `recycle`, `car`, `battery-alert`, `wifi-off`, `weather-lightning`,
-  `motion-sensor`, `cctv`, `pill`, `calendar` e altre: `examples/ha-panel/make_icons.py` le elenca e
+  `motion-sensor`, `cctv`, `pill`, `calendar` e altre: `examples/480x480/ha-panel/make_icons.py` le elenca e
   rifà il font con altre.
 - **Lo schermo** va alla massima luminosità finché un avviso è sopra.
 - **Dopo un aggiornamento del pannello** Home Assistant può tenere i campi vecchi di un'azione nel
@@ -438,7 +439,7 @@ Con i due server MCP collegati, una richiesta come questa dà all'agente tutto c
 Adatta l'elenco alla tua casa:
 
 ```text
-Apri il progetto di Studio examples/ha-panel con il server MCP di Studio.
+Apri il progetto di Studio examples/480x480/ha-panel con il server MCP di Studio.
 
 Da Home Assistant leggi soltanto: non chiamare mai un'azione e non cambiare niente.
 Trova gli id delle mie luci, delle mie prese, dei sensori di temperatura e umidità di ogni
@@ -455,7 +456,7 @@ Scrivi ha_panel.json accanto a project.json, con le chiavi del README dell'esemp
 
 Avvia il pannello nel simulatore e mostrami ogni scheda. Poi dimmi quali entità hai lasciato
 fuori e perché, e quali non hanno uno stato o non sono disponibili in Home Assistant.
-Non caricare niente sulla board: copio io il file sulla scheda SD.
+Non caricare niente sulla board: copio io il file.
 ```
 
 L'agente finisce con un file provato nel simulatore prima di arrivare sul muro. L'agente può anche
@@ -490,7 +491,7 @@ collegarsi alla porta 6053, leggere ciò che il pannello mostra, comandare le en
 In entrambi i casi nessuno può far agire Home Assistant attraverso la board: Home Assistant esegue
 azioni solo attraverso il proprio collegamento, per il dispositivo le cui opzioni lo permettono.
 Sulla board non c'è nessun token e nessuna password di Home Assistant. La chiave sta in
-`ha_panel.json` sulla scheda SD: chi può estrarre la scheda può leggerla.
+`ha_panel.json` nella flash della board: chi può collegarla a un computer può leggerla.
 
 ### Cifratura
 
@@ -534,10 +535,10 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:
 - I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).
 - La scheda Scenari con le scene, gli script e le automazioni di un Home Assistant vero.
-- `ha_panel.json` scritto in `/sd` con **Carica file…** sulla ESP32 vera, e lì aperto e salvato
+- `ha_panel.json` scritto nella flash con **Carica file…** sulla ESP32 vera, e lì aperto e salvato
   dal pannello **File**. Un test lo fa sulla
   board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
-  protocollo di una board): il file sostituisce quello vecchio, il resto della scheda resta, la
+  protocollo di una board): il file sostituisce quello vecchio, gli altri file restano, la
   board non viene riavviata. Finora l'autore ha scritto il file con la scheda nel lettore del PC e
   attraverso il REPL.
 
@@ -563,16 +564,16 @@ un pannello a muro è stato giudicato sufficiente.)
 "compatibili ESPHome". Le definizioni dei messaggi vengono da aioesphomeapi (MIT). I problemi visti
 con questo pannello sono suoi, non di ESPHome o di Home Assistant. Le icone degli avvisi sono un
 sottoinsieme di Material Design Icons di Pictogrammers, con la licenza Apache 2.0
-(`examples/ha-panel/ICONS-LICENSE.txt`).
+(`examples/480x480/ha-panel/ICONS-LICENSE.txt`).
 
 ## File
 
 | File | |
 |---|---|
-| `examples/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
-| `examples/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
-| `examples/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
-| `examples/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
-| `examples/ha-panel/README.md` | La versione breve di questa pagina. |
+| `examples/480x480/ha-panel/project.json` | Il progetto: la pagina, il codice e i moduli Python. |
+| `examples/480x480/ha-panel/native_api.py` | Il protocollo, anche come file, da riusare in altre app MicroPython. |
+| `examples/480x480/ha-panel/native_noise.py` | La cifratura: X25519, ChaCha20-Poly1305 e l'handshake Noise, in MicroPython. |
+| `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
+| `examples/480x480/ha-panel/README.md` | La versione breve di questa pagina. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | I test. |
-| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | La scheda SD della board, il pannello nel suo menu. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | I file della board, il pannello nel suo menu. |

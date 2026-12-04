@@ -424,7 +424,7 @@ def test_opening_projects_does_not_keep_the_pages_of_the_last(qtbot, tmp_path):
 
     root = Path(__file__).parents[1] / "examples"
     paths = []
-    for name in ("weather", "snake"):
+    for name in ("480x480/weather", "1024x600/snake"):
         shutil.copytree(root / name, tmp_path / name, ignore=shutil.ignore_patterns("build", "visual", "*.mp4"))
         paths.append(tmp_path / name / "project.json")
     window = MainWindow()

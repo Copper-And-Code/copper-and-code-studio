@@ -9,7 +9,7 @@ from copper_and_code_studio.platform import runtime_path
 from tools.showreel import storyboard
 
 ROOT = Path(__file__).parents[1]
-EXAMPLES = sorted(path.parent for path in (ROOT / "examples").glob("*/project.json"))
+EXAMPLES = sorted(path.parent for path in (ROOT / "examples").glob("[0-9]*x[0-9]*/*/project.json"))
 needs_runtime = pytest.mark.skipif(not runtime_path().exists(), reason="runtime not built")
 
 
@@ -21,7 +21,7 @@ def test_every_example_has_a_storyboard_that_loads(example):
 
 
 def test_the_default_storyboard_types_a_handler_of_a_widget_on_the_first_page():
-    project = json.loads((ROOT / "examples/weather/project.json").read_text(encoding="utf-8"))
+    project = json.loads((ROOT / "examples/480x480/weather/project.json").read_text(encoding="utf-8"))
     board = storyboard.default(project)
     code = next(step for step in board["step"] if step["do"] == "code")
     assert project["code"]["handlers"][code["handler"]]["widget"] in {widget["name"] for widget in project["pages"][0]["widgets"]}
@@ -42,7 +42,7 @@ def test_mistakes_in_a_storyboard_are_named(data, message):
 
 
 def test_only_keeps_one_phase():
-    board = storyboard.load(ROOT / "examples/snake")
+    board = storyboard.load(ROOT / "examples/1024x600/snake")
     design = [step["do"] for step in storyboard.only(board, "design")["step"]]
     run = [step["do"] for step in storyboard.only(board, "run")["step"]]
     assert "start" not in design and design[-1] == "end"
@@ -68,7 +68,7 @@ def test_a_replay_rebuilds_the_example_and_runs_it(tmp_path):
     ]})
     ide = Ide(tuple(board["video"]["window"]))
     timeline = Timeline(tmp_path / "frames", 25)
-    player = Player(ide, timeline, board, ROOT / "examples/weather", tmp_path / "work", log=lambda text: None)
+    player = Player(ide, timeline, board, ROOT / "examples/480x480/weather", tmp_path / "work", log=lambda text: None)
     try:
         player.play()
     finally:
@@ -78,7 +78,7 @@ def test_a_replay_rebuilds_the_example_and_runs_it(tmp_path):
     assert {"title", "create", "start", "end"} <= set(timeline.marks)
     from PySide6.QtGui import QImage
     assert QImage(str(timeline.path(timeline.count - 1))).size().toTuple() == (1200, 800)
-    original = json.loads((ROOT / "examples/weather/project.json").read_text(encoding="utf-8"))
+    original = json.loads((ROOT / "examples/480x480/weather/project.json").read_text(encoding="utf-8"))
     rebuilt = json.loads((tmp_path / "work/project.json").read_text(encoding="utf-8"))
     assert rebuilt["code"] == original["code"]          # the typed handler is the example's, to the character
     city = next(widget for widget in rebuilt["pages"][0]["widgets"] if widget["name"] == "city")

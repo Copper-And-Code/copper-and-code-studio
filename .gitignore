@@ -26,6 +26,7 @@ runtime/modules/lvsim
 /codex_resume.sh
 /claude_resume.sh
 /examples/*/dist/
+/examples/*/*/dist/
 # The entities of a real home, next to a project to try it in the simulator: never in the repository
 ha_panel.json
 

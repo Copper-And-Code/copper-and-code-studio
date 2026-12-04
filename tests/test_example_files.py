@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1] / "examples"
-PROJECTS = sorted(ROOT.glob("*/project.json"))
+PROJECTS = sorted(ROOT.glob("[0-9]*x[0-9]*/*/project.json"))
 TEXT_PROPS = ("text", "placeholder", "options")
 
 
@@ -13,13 +13,13 @@ def builtin_glyph(ch):
     return ch == "\n" or " " <= ch <= "~" or ch in "°•" or "" <= ch <= ""
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_opens_on_the_simulator(path):
     # A board as run target makes F5 ask for a serial port: an example must start in the simulator.
     assert "runTarget" not in json.loads(path.read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_texts_have_glyphs_of_the_builtin_font(path):
     missing = []
     for page in json.loads(path.read_text(encoding="utf-8"))["pages"]:
@@ -34,7 +34,7 @@ def test_example_texts_have_glyphs_of_the_builtin_font(path):
     assert not missing, missing
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_draws_what_it_asks(path):
     # Font sizes the board lacks fill the Output panel with warnings when the example starts.
     from copper_and_code_studio.core.model import Project
@@ -42,7 +42,7 @@ def test_example_draws_what_it_asks(path):
     assert Project.load(path).text_warnings() == []
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_example_code_defines_each_function_once(path):
     """The handler of an event is a function named after its widget and event: a function of the
     project with the same name is replaced by it, and a handler that calls it then calls itself.
@@ -59,7 +59,8 @@ def test_example_code_defines_each_function_once(path):
 
 
 def _card_examples():
-    plan = json.loads((Path(__file__).parents[1] / "tools" / "kits" / "esp32-4848s040.json").read_text(encoding="utf-8"))
+    """The apps of Studio in the menu of each kit, as examples/<size>/<name>."""
+    kits = {"esp32-4848s040": "480x480", "stm32h7-core": "1024x600"}
 
     def walk(menu):
         for entry in menu:
@@ -68,7 +69,11 @@ def _card_examples():
             elif "example" in entry:
                 yield entry["example"]
 
-    return sorted(set(walk(plan["menu"])))
+    found = set()
+    for kit, size in kits.items():
+        plan = json.loads((Path(__file__).parents[1] / "tools" / "kits" / f"{kit}.json").read_text(encoding="utf-8"))
+        found.update(f"{size}/{name}" for name in walk(plan["menu"]))
+    return sorted(found)
 
 
 @pytest.mark.parametrize("name", _card_examples())
@@ -91,7 +96,7 @@ def test_every_app_of_the_card_speaks_english_and_italian(name):
     assert "translate_once()" in json.dumps(project["code"]["handlers"])
 
 
-@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("path", PROJECTS, ids=lambda p: f"{p.parent.parent.name}/{p.parent.name}")
 def test_no_function_hides_the_translator(path):
     """t is the translator of the app: a function that makes a local t of its own and calls t() breaks."""
     import ast
@@ -102,3 +107,14 @@ def test_no_function_hides_the_translator(path):
             local = any(isinstance(n.ctx, ast.Store) for n in names) or any(isinstance(a, ast.arg) and a.arg == "t" for a in ast.walk(node))
             called = any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "t" for c in ast.walk(node))
             assert not (local and called), getattr(node, "name", "lambda")
+
+
+@pytest.mark.parametrize("name", ["clock", "forecast", "ftp-server", "photo-frame", "ha-panel", "block-drop", "crossword", "fifteen"])
+def test_an_app_at_1024x600_has_the_code_of_the_one_at_480x480(name):
+    """The same code at both sizes: it adapts to the screen, so a fix goes to one place."""
+    small, wide = (json.loads((ROOT / size / name / "project.json").read_text(encoding="utf-8"))
+                   for size in ("480x480", "1024x600"))
+    assert {m["name"]: m["source"] for m in small.get("modules", [])} == {m["name"]: m["source"] for m in wide.get("modules", [])}
+    assert small["code"]["handlers"] == wide["code"]["handlers"]
+    differences = [line for line in set(small["code"]["module"].splitlines()) ^ set(wide["code"]["module"].splitlines())]
+    assert len(differences) <= 4, differences          # the comment at the top may name the board

@@ -70,7 +70,7 @@ python3 -m venv .venv
 .venv/bin/copper-and-code-studio
 ```
 
-Then **File → Open** and `examples/eim-01/project.json`, and F5. Requirements, Windows, packages and the test suite are in [Building, testing and packaging](docs/development.md).
+Then **File → Open** and `examples/1024x600/eim-01/project.json`, and F5. Requirements, Windows, packages and the test suite are in [Building, testing and packaging](docs/development.md).
 
 To see the IDE use itself, with a report of each step:
 

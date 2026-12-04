@@ -1,0 +1,91 @@
+# The showreel of HA Panel: python -m tools.showreel examples/480x480/ha-panel
+[video]
+title = "HA Panel"
+subtitle = "A Home Assistant wall panel for a 480×480 ESP32 screen, built in Copper and Code Studio"
+gif = { from = "start", seconds = 12 }
+poster = "wait"
+
+[[step]]
+do = "title"
+
+[[step]]
+do = "create"
+balloon = "A new project for the ESP32-4848S040, 480×480"
+anchor = "toolbar.resolution"
+
+[[step]]
+do = "add"
+widgets = ["bg", "title", "status", "tab_lights", "tab_plugs", "tab_climate", "tab_weather", "tab_energy"]
+balloon = "A title, a status line and five tabs"
+anchor = "toolbox"
+
+[[step]]
+do = "fill"
+page = "Panel"
+per_frame = 3
+balloon = "The cards of lights, plugs and rooms are made by the code, from a list of entities"
+anchor = "canvas"
+
+[[step]]
+do = "code"
+handler = "tab_weather_clicked"
+balloon = "A tab is a button: the panel shows its cards"
+anchor = "code.editor"
+
+[[step]]
+do = "start"
+balloon = "Start: in the simulator, invented values; on the board, Home Assistant's"
+anchor = "simulator"
+
+[[step]]
+do = "wait"
+seconds = 1.5
+
+[[step]]
+do = "tap"
+x = 420
+y = 267
+balloon = "On the board a tap asks Home Assistant to turn the light on"
+anchor = "simulator"
+hold = 1.5
+
+[[step]]
+do = "tap"
+widget = "tab_plugs"
+hold = 1
+
+[[step]]
+do = "tap"
+x = 420
+y = 245
+balloon = "A plug asks first"
+anchor = "simulator"
+hold = 1.5
+
+[[step]]
+do = "tap"
+x = 325
+y = 285
+hold = 1.2
+
+[[step]]
+do = "tap"
+widget = "tab_climate"
+hold = 1.5
+
+[[step]]
+do = "tap"
+widget = "tab_weather"
+balloon = "Five days of forecast, asked to Home Assistant"
+anchor = "simulator"
+hold = 2
+
+[[step]]
+do = "tap"
+widget = "tab_energy"
+balloon = "The power of the last hour, drawn by the board"
+anchor = "simulator"
+hold = 2
+
+[[step]]
+do = "end"

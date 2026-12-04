@@ -1,8 +1,8 @@
 # Case study: EIM-01, an industrial monitor
 
 EIM-01 is the largest application built with Copper and Code Studio so far: an operator panel that
-watches a temperature and controls a fan. It is in `examples/eim-01`, for a 1024×600 display,
-and in `examples/eim-01-480` with a layout of its own for 480×480.
+watches a temperature and controls a fan. It is in `examples/1024x600/eim-01`, for a 1024×600 display,
+and in `examples/480x480/eim-01` with a layout of its own for 480×480.
 
 **It was built by an AI agent, from a prompt, through the [MCP server](mcp.md)**: the agent
 created the project, placed the widgets, wrote the code, rendered the pages, played the
@@ -58,7 +58,7 @@ samples, validation of each value received, the alarm states, the fan ramp.
   replayed on a simulated clock, so that every run is the same:
 
   ```bash
-  copper-and-code-studio test examples/eim-01/project.json
+  copper-and-code-studio test examples/1024x600/eim-01/project.json
   ```
 
   It makes 17 comparisons between pages and scenarios, to the pixel.
