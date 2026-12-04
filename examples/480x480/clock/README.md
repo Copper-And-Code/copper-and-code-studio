@@ -7,7 +7,7 @@ hand, and the date in English or Italian.
 
 At night the face turns dark red and the backlight goes down to 15%, so that the clock does not
 light the room. The night is that of the [Forecast](../forecast/README.md) example, from its
-`/sd/weather.json`, or 22:00 to 7:00 without it; by day the brightness is the one of the
+`weather.json` in the folder of the home, or 22:00 to 7:00 without it; by day the brightness is the one of the
 [Settings](../settings/README.md) example.
 
 The time comes from the network (NTP) through the networks of the Settings example, and is

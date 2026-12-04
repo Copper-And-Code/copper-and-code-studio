@@ -147,3 +147,23 @@ def test_the_language_is_english_unless_italian_is_chosen(settings):
     assert t("Save") == "Salva" and t("Other") == "Other"
     settings.set_section("general", {"language": "fr"})   # a language the apps do not speak
     assert settings.language() == "en"
+
+
+def test_the_home_and_the_photos_are_in_the_flash_of_an_esp32_and_on_the_card_of_an_stm32(settings, monkeypatch):
+    import types
+
+    assert settings.home() == "/sd" and settings.photos() == "/sd/photos"   # on a PC: a folder that is not there
+    folders = {"/": ["boot.py", "main.py", "lib", "apps"], "/sd": []}
+
+    def listdir(path):
+        if path not in folders:
+            raise OSError(2)
+        return folders[path]
+
+    monkeypatch.setattr(settings, "sys", types.SimpleNamespace(platform="esp32"))
+    monkeypatch.setattr(settings, "os", types.SimpleNamespace(listdir=listdir, statvfs=lambda path: (4096, 4096, 1000, 900)))
+    assert settings.home() == "" and not settings.card() and settings.photos() == "/photos"   # an ESP32 without a card
+    folders["/"].append("sd")
+    assert settings.card() and settings.photos() == "/sd/photos"                              # with one
+    folders["/"] = ["flash", "sd"]
+    assert settings.home() == "/sd" and settings.photos() == "/sd/photos"                     # an STM32

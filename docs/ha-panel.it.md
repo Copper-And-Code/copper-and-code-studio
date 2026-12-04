@@ -44,7 +44,7 @@ solo la scheda mostrata. Una riga di stato dice se Home Assistant è collegato.
 | ![Energia](images/ha-panel-energy.png) | **Energia.** Due potenze attuali (casa e fotovoltaico, o due canali di un misuratore), la prima anche nell'ultima ora come grafico, e due energie di oggi. Per un contatore che conta solo in avanti (quasi tutti), l'energia da mezzanotte la calcola la board. |
 | ![Scenari](images/ha-panel-scenes.png) | **Scenari.** Un pulsante per ogni scena o script, con la sua icona di Home Assistant: un tocco lo avvia, e uno script resta acceso finché gira. Sotto, le automazioni: quando è partita l'ultima volta, **▶** per avviarla subito e un interruttore per attivarla o disattivarla; tutti e due chiedono prima. |
 | ![L'ordine delle schede](images/ha-panel-order.png) | **L'ordine delle schede.** Una pressione lunga su una luce o una presa mostra le frecce; **Fatto** salva il nuovo ordine sulla board. |
-| ![Avvisi](images/ha-panel-alerts.png) | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla scheda SD. Vedi [Avvisi](#8-avvisi). |
+| ![Avvisi](images/ha-panel-alerts.png) | **Avvisi.** Gli avvisi che manda Home Assistant: icona, titolo, ora e messaggio, quelli non letti segnati con il colore del loro livello, il loro numero sulla linguetta. Un tocco ne riapre uno; **Cancella tutti** svuota l'elenco. Gli ultimi 20 restano sulla board. Vedi [Avvisi](#8-avvisi). |
 | ![Un avviso sullo schermo](images/ha-panel-notice.png) | **Un avviso sullo schermo.** Il colore del livello (info, attenzione, allarme), un'icona grande, il titolo, il messaggio, **OK** e fino a due risposte. Una risposta torna a Home Assistant come evento. Un allarme suona di nuovo ogni 10 s finché non gli si risponde. |
 | ![Un codice QR](images/ha-panel-qr.png) | **Un codice QR**, a tutto schermo: il WiFi degli ospiti, un link. |
 
@@ -111,7 +111,7 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 
 ## Cosa serve
 
-- Una **ESP32-4848S040** (480×480, ESP32-S3), con una scheda SD. Oggi è l'unica board con WiFi
+- Una **ESP32-4848S040** (480×480, ESP32-S3); la scheda SD non serve. Oggi è l'unica board con WiFi
   supportata da Studio; è prevista una versione 1024×600 per una board STM32H743.
 - **Home Assistant** con l'integrazione **ESPHome** (è già inclusa).
 - **Copper and Code Studio**, per installare il firmware e cambiare il pannello, oppure il kit
@@ -124,16 +124,16 @@ volta, così lo schermo mantiene il suo ritmo. Con una chiave di cifratura il co
 In Studio: **Dispositivo → Installa firmware…**, board ESP32-4848S040. Scrive MicroPython con LVGL
 sulla board con esptool, che è incluso in Studio. Vedi la [guida alle board](boards.it.md).
 
-### 2. La scheda SD
+### 2. Le app
 
-Le app della board, HA Panel compreso, stanno sulla SD, con il menu della board.
-`tools/board_sd.py` le scrive, con la scheda nel lettore del PC o attraverso la board:
+Le app della board, HA Panel compreso, stanno nella sua flash, con il menu della board. Il kit le
+ha nella cartella `flash/`; `tools/board_sd.py` le scrive attraverso la board:
 
 ```bash
 python tools/board_sd.py --port /dev/ttyUSB0 --boards <una copia di copper-and-code-mcu-boards>
 ```
 
-Scrive solo ciò che manca o è diverso, e non tocca mai i tuoi file sulla scheda.
+Scrive solo ciò che manca o è diverso, e non tocca mai i tuoi file.
 
 ### 3. Il WiFi
 
@@ -164,7 +164,8 @@ La riga di stato diventa verde: *Home Assistant*.
 ### 6. Le tue entità: `ha_panel.json`
 
 Il pannello mostra entità inventate finché non gli dici le tue, in **`ha_panel.json` nella radice
-della scheda SD**. Scrivilo sul PC con la scheda nel lettore; un aggiornamento dell'app non lo
+della flash** della board, `/ha_panel.json`. Mandalo con **Dispositivo → Carica file…** di Studio,
+o con l'app Server FTP della board; un aggiornamento dell'app non lo
 tocca. Una chiave omessa nasconde la sua scheda (Avvisi resta sempre):
 
 ```json

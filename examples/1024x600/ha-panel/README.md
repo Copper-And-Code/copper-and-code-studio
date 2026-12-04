@@ -8,7 +8,7 @@ windows over the screen (a question, a notice, a QR code) are as big as on the 4
 the middle.
 
 Everything else is as in the [480×480 panel](../../480x480/ha-panel/README.md): `ha_panel.json`
-on the SD card with the board's own entities and its encryption key, the actions and the sounds.
+on the SD card (`/sd/ha_panel.json`) with the board's own entities and its encryption key, the actions and the sounds.
 
 On the STM32H7_CORE V1.3 the network is a Copper and Code Link companion, with the V13LINK
 firmware: Home Assistant connects to the panel on port 6053 through the companion's TCP server.

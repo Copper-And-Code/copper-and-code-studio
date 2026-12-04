@@ -2,7 +2,7 @@
 
 The [Photo Frame](../../480x480/photo-frame/README.md) on the 1024×600 screen of the STM32H7_CORE:
 the same code. The photos are LVGL images of 1024×600 in RGB565, about 1.2 MB each, in
-`/sd/photos`:
+`/sd/photos` on the SD card:
 
 - from a phone, with **Options → Add photos**: the page on the phone cuts them to the size of this
   display, and sends them to the board through its Copper and Code Link companion (V13LINK

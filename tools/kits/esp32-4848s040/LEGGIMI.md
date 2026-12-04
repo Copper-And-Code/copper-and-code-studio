@@ -9,8 +9,8 @@ In inglese: [README.md](README.md). Come si usa la board una volta preparata: [G
 | Cartella | Cos'è | Dove va |
 |---|---|---|
 | `firmware/` | MicroPython 1.29 con LVGL 9.5 per questa board | nella flash della board, con `esptool` |
-| `flash/` | `main.py`, che avvia la home della scheda; `boot.py` e `cac_settings.py`, per il WiFi e le impostazioni; la shell, per una board senza scheda | nella flash della board, con `mpremote` |
-| `sd/` | la home e il suo menu, le app, i giochi, una cartella `photos` vuota | una scheda microSD, FAT32 |
+| `flash/` | tutto il resto: `main.py`, `boot.py` e `cac_settings.py`, la home e il suo menu, le app, i giochi, la shell | nella flash della board, con `mpremote` |
+| `sd/` | una cartella `photos` vuota | una scheda microSD, FAT32: solo per le foto, e solo se la vuoi |
 
 Serve un computer con Python 3 e un cavo USB-C che porti i dati. La board si vede come porta
 seriale: `/dev/ttyUSB0` su Linux, `COM3` o simile su Windows (Gestione dispositivi, "Porte"),
@@ -32,21 +32,24 @@ Chrome o Edge: Connect, Erase Flash, poi il file all'indirizzo `0x0`.
 
 ## 2. I file della flash
 
+Tutto il contenuto di `flash/`, cartelle comprese, nella cartella principale della flash
+(qualche minuto):
+
 ```bash
 pip install mpremote
 cd flash
-mpremote connect PORTA cp main.py boot.py cac_settings.py shell.py ansiterm.py ansifont.py OFL.txt :
+mpremote connect PORTA cp -r main.py boot.py cac_settings.py home.json apps bin lib :
 mpremote connect PORTA reset
 ```
 
 Si può fare anche con [Thonny](https://thonny.org/): interprete "MicroPython (ESP32)" su quella
-porta, poi ogni file con **Upload to /**.
+porta, poi il contenuto di `flash/` con **Upload to /**.
 
-## 3. La scheda SD
+## 3. La scheda SD, per le foto
 
-Una microSD fino a 32 GB, formattata FAT32. Copia **il contenuto** di `sd/` nella cartella
-principale della scheda, non la cartella stessa: in cima alla scheda devono esserci `home.json`,
-`apps/`, `bin/`, `lib/` e `photos/`. Inseriscila con la board staccata.
+Non serve: senza scheda le foto della Cornice vanno nella flash, che ne tiene una ventina. Con
+una microSD fino a 32 GB, formattata FAT32, con una cartella `photos` in cima, vanno sulla
+scheda. Inseriscila con la board staccata.
 
 ## 4. L'accensione
 
@@ -56,10 +59,10 @@ alto, casetta, Settings): **WiFi** per la rete, **Schermo** per la lingua, ingle
 
 ## Aggiornare
 
-Con un kit più nuovo: copia il contenuto del suo `sd/` sulla scheda, sostituendo i file. Foto e
-impostazioni restano: le foto stanno in `photos/`, che il kit non riempie, e le impostazioni
-nella flash. Firmware e file della flash vanno riscritti solo quando le note della release lo
-dicono.
+Con un kit più nuovo: copia di nuovo il contenuto del suo `flash/`, come al punto 2. Foto e
+impostazioni restano: le foto stanno in `photos/`, che il kit non riempie, e le impostazioni in
+file che il kit non ha. Il firmware va riscritto solo quando le note della release lo dicono.
 
 Chi ha i repository può fare lo stesso con `tools/board_sd.py` di Copper and Code Studio, che
-scrive solo quello che è cambiato, anche dalla porta seriale con la scheda nella board.
+scrive solo quello che è cambiato: dalla porta seriale (`--port`), o via WiFi con l'app Server
+FTP aperta sulla board (`--ftp`).

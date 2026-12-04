@@ -49,7 +49,7 @@ Texte auf dem Bildschirm sind englisch oder italienisch (siehe unten).
 | ![Energy](images/ha-panel-energy.png) | **Energy (Energie).** Zwei aktuelle Leistungen (Haus und Solar oder zwei Kanäle eines Zählers), die erste zusätzlich als Diagramm der letzten Stunde, und zwei Energiewerte von heute. Bei einem Zähler, der nur hochzählt (die meisten), rechnet das Board die Energie seit Mitternacht selbst aus. |
 | ![Szenen](images/ha-panel-scenes.png) | **Szenen.** Eine Schaltfläche für jede Szene und jedes Skript, mit ihrem Symbol aus Home Assistant: Eine Berührung startet sie, und ein Skript bleibt hervorgehoben, solange es läuft. Darunter die Automationen: wann sie zuletzt liefen, **▶**, um sie sofort zu starten, und ein Schalter, um sie ein- oder auszuschalten; beide fragen vorher nach. |
 | ![Die Reihenfolge der Karten](images/ha-panel-order.png) | **Die Reihenfolge der Karten.** Langes Drücken auf ein Licht oder eine Steckdose zeigt Pfeile; **Done** speichert die neue Reihenfolge auf dem Board. |
-| ![Alerts](images/ha-panel-alerts.png) | **Alerts (Hinweise).** Die Hinweise, die Home Assistant schickt: Symbol, Titel, Uhrzeit und Text, die ungelesenen in der Farbe ihrer Stufe markiert, ihre Zahl auf dem Tab. Eine Berührung öffnet einen erneut; **Clear all** leert die Liste. Die letzten 20 bleiben auf der SD-Karte. Siehe [Hinweise](#8-hinweise). |
+| ![Alerts](images/ha-panel-alerts.png) | **Alerts (Hinweise).** Die Hinweise, die Home Assistant schickt: Symbol, Titel, Uhrzeit und Text, die ungelesenen in der Farbe ihrer Stufe markiert, ihre Zahl auf dem Tab. Eine Berührung öffnet einen erneut; **Clear all** leert die Liste. Die letzten 20 bleiben auf dem Board. Siehe [Hinweise](#8-hinweise). |
 | ![Ein Hinweis über dem Bildschirm](images/ha-panel-notice.png) | **Ein Hinweis über dem Bildschirm.** Die Farbe seiner Stufe (info, warning, alarm), ein großes Symbol, der Titel, der Text, **OK** und bis zu zwei Antworten. Eine Antwort geht als Ereignis an Home Assistant zurück. Ein Alarm ertönt alle 10 s erneut, bis jemand antwortet. |
 | ![Ein QR-Code](images/ha-panel-qr.png) | **Ein QR-Code** über den ganzen Bildschirm: das WLAN für Gäste, ein Link. |
 
@@ -119,7 +119,7 @@ Verbindung **verschlüsselt** wie bei ESPHome, ohne ist sie unverschlüsselt: si
 
 ## Was du brauchst
 
-- Ein **ESP32-4848S040** (480×480, ESP32-S3) mit einer SD-Karte. Es ist heute das einzige Board
+- Ein **ESP32-4848S040** (480×480, ESP32-S3); eine SD-Karte ist nicht nötig. Es ist heute das einzige Board
   mit WLAN, das Studio unterstützt; eine 1024×600-Version für ein STM32H743-Board ist geplant.
 - **Home Assistant** mit der **ESPHome**-Integration (sie ist eingebaut).
 - **Copper and Code Studio**, um die Firmware zu installieren und das Panel zu ändern, oder das
@@ -134,17 +134,17 @@ In Studio: **Device → Install Firmware…**, Board ESP32-4848S040. Studio schr
 LVGL mit esptool auf das Board; esptool ist in Studio enthalten. Siehe
 [Boards](boards.md#installing-the-firmware) (englisch).
 
-### 2. Die SD-Karte
+### 2. Die Apps
 
-Die Apps des Boards, darunter HA Panel, liegen zusammen mit dem Menü des Boards auf der SD-Karte.
-`tools/board_sd.py` schreibt sie, mit der Karte im Kartenleser des PCs oder über das Board:
+Die Apps des Boards, darunter HA Panel, liegen zusammen mit dem Menü des Boards in seinem Flash.
+Das Kit hat sie im Ordner `flash/`; `tools/board_sd.py` schreibt sie über das Board:
 
 ```bash
 python tools/board_sd.py --port /dev/ttyUSB0 --boards <eine Kopie von copper-and-code-mcu-boards>
 ```
 
-Es schreibt nur, was fehlt oder sich geändert hat, und rührt deine eigenen Dateien auf der Karte
-nie an.
+Es schreibt nur, was fehlt oder sich geändert hat, und rührt deine eigenen Dateien nie
+an.
 
 ### 3. Das WLAN
 
@@ -178,7 +178,8 @@ Die Statuszeile wird grün: *Home Assistant*.
 ### 6. Deine Entitäten: `ha_panel.json`
 
 Das Panel zeigt erfundene Entitäten, bis du ihm deine nennst, in **`ha_panel.json` im
-Hauptverzeichnis der SD-Karte**. Schreib die Datei am PC mit der Karte im Kartenleser; ein Update
+Hauptverzeichnis des Flash** des Boards, `/ha_panel.json`. Schick sie mit **Device → Upload
+Files…** von Studio oder mit der App FTP Server des Boards; ein Update
 der App lässt sie unverändert. Ein fehlender Schlüssel blendet seinen Tab aus (Alerts bleibt immer):
 
 ```json

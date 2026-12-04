@@ -12,7 +12,7 @@ shell: one of the apps of its menu, not those of a folder such as Games, or the 
 They live in one file in the flash, `cac_settings.json`:
 
 ```json
-{"version": 1, "wifi": [{"ssid": "Home", "password": "..."}], "display": {"brightness": 70}, "general": {"language": "en"}, "home": {"start": "/sd/apps/forecast/app_main.py"}}
+{"version": 1, "wifi": [{"ssid": "Home", "password": "..."}], "display": {"brightness": 70}, "general": {"language": "en"}, "home": {"start": "/apps/forecast/app_main.py"}}
 ```
 
 `cac_settings.section("display")` and `cac_settings.set_section("display", ...)` read and write a
@@ -50,7 +50,7 @@ power-on, or else a shell on the display, and on a tap a menu of apps, with fold
 reads the same `cac_settings.json`: it sets the brightness and connects before it starts an app.
 
 The Studio installs an app in `/lms_apps/app_<id>/`, where the id comes from the project, so it
-is the same on every board. These are the lines of `/sd/home.json` for the examples:
+is the same on every board. These are the lines of the menu, `home.json`, for the examples:
 
 ```json
 {"name": "Settings", "path": "/lms_apps/app_265fef53d674/app_main.py"},
@@ -62,10 +62,12 @@ is the same on every board. These are the lines of `/sd/home.json` for the examp
 Upload each app once from the Studio (**Device → Upload Project**), then add its line to the menu. Started
 from the Studio instead, an app has no home button: there is no menu to go back to.
 
-The apps can live on the SD card instead of the flash. [`tools/board_sd.py`](../../tools/board_sd.py)
-of this repository fills a card, in a PC or in the board, with the home, its programs and the
-examples made for this screen, each in a folder of `/sd/apps`, and writes the menu for them: see
-[Development](../../docs/development.md#the-sd-card-of-the-esp32-4848s040).
+The home and its menu, `home.json`, are in the folder of the home: the flash on the
+ESP32-4848S040 (`/home.json`, the apps in `/apps`), the SD card on an STM32 board, whose flash is
+small (`/sd/home.json`, `/sd/apps`). [`tools/board_sd.py`](../../tools/board_sd.py) of this
+repository writes there the home, its programs and the examples made for the screen, each in a
+folder of `apps`, and the menu for them: see
+[Development](../../docs/development.md#the-home-of-a-board-and-its-kit).
 
 At power-on the home starts the app chosen on **Start**, or, before a choice, the one the menu
 names in `"start"`: Forecast, on a card filled by `tools/board_sd.py`. For two seconds the screen

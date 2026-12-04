@@ -44,7 +44,7 @@ status line says whether Home Assistant is connected.
 | ![Energy](images/ha-panel-energy.png){ width="240" } | **Energy.** Two powers now (house and solar, or two channels of a meter), the first one over the last hour as a chart, and two energies of today. For a meter that only counts up (most of them), the board works out the energy since midnight itself. |
 | ![Scenes](images/ha-panel-scenes.png){ width="240" } | **Scenes.** A button for each scene or script, with its icon from Home Assistant: a tap runs it, and a script stays lit while it runs. Under them the automations: when each one last ran, **▶** to run it now and a switch to turn it on or off; both ask first. |
 | ![The order of the cards](images/ha-panel-order.png){ width="240" } | **The order of the cards.** A long press on a light or a plug shows arrows; **Done** keeps the new order on the board. |
-| ![Alerts](images/ha-panel-alerts.png){ width="240" } | **Alerts.** The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; **Clear all** empties the list. The last 20 are kept on the SD card. See [Notices](#8-notices). |
+| ![Alerts](images/ha-panel-alerts.png){ width="240" } | **Alerts.** The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; **Clear all** empties the list. The last 20 are kept on the board. See [Notices](#8-notices). |
 | ![A notice over the screen](images/ha-panel-notice.png){ width="240" } | **A notice over the screen.** The colour of its level (info, warning, alarm), a large icon, the title, the message, **OK** and up to two answers. An answer goes back to Home Assistant as an event. An alarm sounds again every 10 s until it is answered. |
 | ![A QR code](images/ha-panel-qr.png){ width="240" } | **A QR code**, over the whole screen: the WiFi of the guests, a link. |
 
@@ -110,7 +110,7 @@ ESPHome; without one it is plaintext: see [Security](#security).
 
 ## What you need
 
-- An **ESP32-4848S040** (480×480, ESP32-S3), with an SD card. It is the only board with WiFi that
+- An **ESP32-4848S040** (480×480, ESP32-S3); an SD card is not needed. It is the only board with WiFi that
   Studio supports today; a 1024×600 version for an STM32H743 board is planned.
 - **Home Assistant** with the **ESPHome** integration (it is built in).
 - **Copper and Code Studio**, to install the firmware and to change the panel, or the ready-made
@@ -123,16 +123,16 @@ ESPHome; without one it is plaintext: see [Security](#security).
 In Studio: **Device → Install Firmware…**, board ESP32-4848S040. It writes MicroPython with LVGL
 to the board with esptool, which comes with Studio. See [Boards](boards.md#installing-the-firmware).
 
-### 2. The SD card
+### 2. The apps
 
-The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
-`tools/board_sd.py` writes them, with the card in the PC's reader or through the board:
+The apps of the board, HA Panel among them, live in its flash, with the home menu of the board.
+The kit has them in its `flash/` folder; `tools/board_sd.py` writes them through the board:
 
 ```bash
 python tools/board_sd.py --port /dev/ttyUSB0 --boards <a copy of copper-and-code-mcu-boards>
 ```
 
-It writes only what is missing or different, and never touches your files on the card.
+It writes only what is missing or different, and never touches your files.
 
 ### 3. The WiFi
 
@@ -164,8 +164,8 @@ The status line turns green: *Home Assistant*.
 ### 6. Your entities: `ha_panel.json`
 
 The panel shows invented entities until you tell it yours, in **`ha_panel.json` at the top of the
-SD card**. Write it on the PC with the card in its reader; an update of the app does not touch
-it. A key left out hides its tab (Alerts always stays):
+flash** of the board, `/ha_panel.json`. Send it with **Device → Upload Files…** of Studio, or with
+the FTP Server app of the board; an update of the app does not touch it. A key left out hides its tab (Alerts always stays):
 
 ```json
 {

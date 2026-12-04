@@ -12,12 +12,12 @@ ROOT = Path(__file__).parents[1]
 FIRMWARE = b"\xe9 not really a firmware"
 PLAN = {
     "board": "esp32_4848s040_480",
+    "card": "",
     "start": "Settings",
-    "boardFiles": {"lib/home.py": "examples/home/home.py"},
+    "boardFiles": {"main.py": "examples/home/main.py", "lib/home.py": "examples/home/home.py"},
+    "studioFiles": {"boot.py": "examples/480x480/settings/boot.py", "cac_settings.py": "examples/480x480/settings/cac_settings.py"},
     "kit": {
         "firmware": {"release": "v9.9.9", "file": "ESP32_4848S040-v9.9.9.bin"},
-        "flashBoardFiles": {"main.py": "examples/home/main.py"},
-        "flashStudioFiles": {"boot.py": "examples/480x480/settings/boot.py", "cac_settings.py": "examples/480x480/settings/cac_settings.py"},
         "cardFolders": ["photos"],
         "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"],
     },
@@ -70,8 +70,10 @@ def test_the_kit_has_firmware_flash_card_and_texts_under_one_folder(tmp_path, bo
         assert archive.read(inside["flash/main.py"]) == b"# main.py of the flash\n"
         assert archive.read(inside["flash/cac_settings.py"]) == (ROOT / "examples/480x480/settings/cac_settings.py").read_bytes()
         assert archive.read(inside["flash/boot.py"]) == (ROOT / "examples/480x480/settings/boot.py").read_bytes()
-        assert {"sd/home.json", "sd/lib/home.py", "sd/apps/snake.py", "sd/apps/settings/app_main.py", "sd/photos/"} <= set(inside)
-        assert json.loads(archive.read(inside["sd/home.json"]))["start"] == "/sd/apps/settings/app_main.py"
+        # the home, its menu and the apps in the flash; on the card only a folder for the photos
+        assert {"flash/home.json", "flash/lib/home.py", "flash/apps/snake.py", "flash/apps/settings/app_main.py", "sd/photos/"} <= set(inside)
+        assert [name for name in inside if name.startswith("sd/")] == ["sd/photos/"]
+        assert json.loads(archive.read(inside["flash/home.json"]))["start"] == "/apps/settings/app_main.py"
         for text in ("README.md", "LEGGIMI.md", "GUIDE.md", "GUIDA.md"):
             assert archive.read(inside[text]) == (ROOT / "tools/kits/esp32-4848s040" / text).read_bytes()
 
@@ -110,8 +112,10 @@ def test_the_kit_of_the_repository_names_files_that_exist():
     plan = board_sd.load_plan("esp32-4848s040")
     kit = plan["kit"]
     assert kit["firmware"]["file"].startswith("ESP32_4848S040-") and kit["firmware"]["release"] in kit["firmware"]["file"]
-    assert {"main.py", "shell.py"} <= set(kit["flashBoardFiles"]) and {"boot.py", "cac_settings.py"} <= set(kit["flashStudioFiles"])
-    for relative in kit["flashStudioFiles"].values():
+    # the home and its apps in the flash, which has room for them: main.py, boot.py, cac_settings.py with them
+    assert plan["card"] == "" and "flashBoardFiles" not in kit and "flashStudioFiles" not in kit
+    assert plan["boardFiles"]["main.py"] == "examples/home/main.py" and {"boot.py", "cac_settings.py"} <= set(plan["studioFiles"])
+    for relative in plan["studioFiles"].values():
         assert (ROOT / relative).is_file()
     # the texts name the firmware of the list, and the guides the names of the menu
     for text in ("README.md", "LEGGIMI.md"):
@@ -141,3 +145,12 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
         assert names[0] in (board_sd.KITS / text).read_text()
     assert plan["boardFiles"]["lib/keynav.py"] == "examples/home/keynav.py"
     assert [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry] == ["settings", "forecast", "clock", "eim-01", "ftp-server", "photo-frame", "ha-panel", "block-drop", "crossword", "fifteen"]
+
+
+def test_the_texts_of_the_esp32_kit_copy_everything_its_flash_folder_has(tmp_path):
+    """The mpremote line of README and LEGGIMI names each file and folder at the top of flash/."""
+    plan = board_sd.load_plan("esp32-4848s040")
+    tops = {path.split("/")[0] for path in plan["boardFiles"]} | {path.split("/")[0] for path in plan["studioFiles"]} | {"home.json", "apps"}
+    for text in ("README.md", "LEGGIMI.md"):
+        line = next(line for line in (ROOT / "tools/kits/esp32-4848s040" / text).read_text().splitlines() if " cp -r " in line)
+        assert set(line.split(" cp -r ")[1].rstrip(" :").split()) == tops, text

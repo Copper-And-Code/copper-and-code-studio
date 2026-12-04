@@ -98,5 +98,5 @@ alto e casetta.
   due secondi), **tocca lo schermo**: si apre la shell; toccala ancora per il menu, poi cambia
   l'app in **Impostazioni → Avvio**.
 - **Meteo o Orologio senza dati:** controlla il WiFi in **Impostazioni**.
-- **La scheda di memoria** (la SD sul retro) contiene le app e le foto: non toglierla mentre è
-  acceso.
+- **La scheda di memoria** (la SD sul retro), se c'è, contiene le foto: non toglierla mentre è
+  acceso. Senza scheda le foto stanno nella board, una ventina.

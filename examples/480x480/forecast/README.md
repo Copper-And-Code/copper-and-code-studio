@@ -3,7 +3,7 @@
 A weather station for the ESP32-4848S040 (480×480; the same app for the 1024×600 of the
 STM32H7_CORE is in [examples/1024x600/forecast](../../1024x600/forecast/README.md)): the weather of now and of five days from
 [Open-Meteo](https://open-meteo.com/), for up to five places, swiped left and right. It keeps its
-settings on the SD card or in the flash, dims the backlight at night and speaks English or
+settings in `weather.json` in the folder of the home: the flash of this board, dims the backlight at night and speaks English or
 Italian, the language chosen on the Display page of Settings.
 
 The WiFi networks are those of the [Settings](../settings/README.md) app, in

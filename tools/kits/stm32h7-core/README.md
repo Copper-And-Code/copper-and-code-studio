@@ -51,3 +51,13 @@ mpremote connect PORT reset
 
 A microSD card of up to 32 GB, formatted FAT32. Copy **the content** of `sd/` to the top of the
 card, not the folder itself. Put it in the board with the board unplugged.
+
+To bring the card up to date later without taking it out: open **FTP Server** on the board, set
+*The clients see* to *Flash and SD card*, and on a PC on the same WiFi, with Copper and Code Studio's
+repository and a copy of the board repository:
+
+```bash
+python tools/board_sd.py --plan stm32h7-core --boards COPY-OF-THE-BOARD-REPOSITORY --ftp ADDRESS-ON-THE-SCREEN
+```
+
+It asks the password shown on the screen, and writes only what is new or changed.

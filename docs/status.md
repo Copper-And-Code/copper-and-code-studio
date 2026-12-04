@@ -152,9 +152,11 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the firmware of the other boards has the `hashlib` it needs is not checked: without it every
   file is sent, as before.
 - **The kit of the ESP32-4848S040** is checked by tests (its content, the firmware checked against
-  the release, the same zip twice) and its card is the one `tools/board_sd.py` writes, tried on
-  the board; a board set up from the kit alone, firmware erased and written again, is not tried
-  yet.
+  the release, the same zip twice). Since 4 December 2026 it needs no SD card: the home, its menu
+  and the apps are in the flash, and a card holds only the photos. Tried on a new board: firmware
+  written by Studio with the flash erased, the kit's `flash/` copied as its README says, the home
+  started. The apps one by one, the WiFi and the photos in the flash are not tried yet on that
+  board; the Photo Frame with a card holding only the photos neither.
 - **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of

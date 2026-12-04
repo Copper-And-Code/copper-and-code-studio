@@ -13,6 +13,10 @@
 # The networks are kept from the most recently used. Passwords are in clear text, like in
 # MicroPython's own examples: whoever can read the flash can read them.
 #
+# home() is the folder of the board's home and its apps, where the apps keep their files: the flash
+# on the ESP32-4848S040, the SD card on an STM32; photos() is the folder of the photos, on the card
+# when there is one.
+#
 # Copy the same file into every app that uses it (in the IDE: a Python module of the project).
 import json
 import os
@@ -40,6 +44,35 @@ def path():
     except OSError:
         pass
     return "/cac_settings.json"
+
+
+def home():
+    """The folder of the board's home, its menu and its apps, where the apps keep their files too:
+    the flash, "", on a board whose flash has room for them (the ESP32-4848S040); the SD card,
+    "/sd", on a board whose flash is small and is /flash (an STM32). In the simulator and on a PC,
+    "/sd", which is not there: an app finds none of its files and writes none."""
+    if sys.platform in ("linux", "darwin", "win32"):
+        return "/sd"
+    try:
+        if "flash" in os.listdir("/"):
+            return "/sd"
+    except OSError:
+        pass
+    return ""
+
+
+def card():
+    """True when the board has an SD card mounted at /sd."""
+    try:
+        return "sd" in os.listdir("/") and bool(os.statvfs("/sd")[2])
+    except OSError:
+        return False
+
+
+def photos():
+    """The folder of the photos: on the SD card when there is one, it has room for many; else in the
+    home's folder, in the flash of an ESP32."""
+    return "/sd/photos" if card() else home() + "/photos"
 
 
 def load():

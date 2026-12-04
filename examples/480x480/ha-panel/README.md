@@ -73,8 +73,10 @@ The entity ids in `ha_entities` are invented (`light.living_room`, `switch.washi
 Settings, Devices & services, Entities. An entity that Home Assistant does not have shows
 *Unavailable* or `--`.
 
-A board keeps its own list in **`ha_panel.json` on the SD card**, written on a PC with the card in
-its reader, or sent with Device → Upload Files… to `/sd`. Put the same file next to `project.json`
+A board keeps its own list in **`ha_panel.json` in the folder of its home**: the flash of the
+ESP32-4848S040 (`/ha_panel.json`), the SD card of an STM32 board (`/sd/ha_panel.json`). Send it
+with Device → Upload Files… or with the [FTP Server](../ftp-server/README.md) example, or, for a
+card, write it on a PC with the card in its reader. Put the same file next to `project.json`
 to try it in the simulator of Studio (from the IDE or the MCP server; the visual tests ignore it).
 The guide shows how to find the entity ids, by hand or with an AI agent. An update of the app on
 the card leaves it alone. A key left out hides its tab (Alerts always stays); a file without any
@@ -140,7 +142,7 @@ Without a key the connection is plaintext: anyone on the home network can connec
 read what the panel shows, command the panel's own entities and play sounds with its actions.
 Either way nobody can make Home Assistant act through the board: Home Assistant performs actions
 only for the device whose options allow it, through its own connection. No token and no Home
-Assistant password is on the board; the key is on its SD card.
+Assistant password is on the board; the key is in its `ha_panel.json`.
 
 ## Not yet
 

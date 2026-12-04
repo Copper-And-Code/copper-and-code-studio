@@ -11,6 +11,7 @@ instead of the shell, until one is chosen in the Settings app.
 
     tools/board_sd.py --boards ~/copper-and-code-mcu-boards /media/you/CARD     # the card in this computer
     tools/board_sd.py --boards ~/copper-and-code-mcu-boards --port /dev/ttyUSB0 # the card in the board
+    tools/board_sd.py --boards ~/copper-and-code-mcu-boards --ftp 192.168.1.60  # the card in the board, by WiFi
     tools/board_sd.py --plan stm32h7-core --boards ~/copper-and-code-mcu-boards /media/you/CARD
 
 Only the files that are missing or different are written. In the folder of a Studio app the files
@@ -22,6 +23,12 @@ On the ESP32-4848S040, in the flash, the home needs its main.py (examples/home o
 repository) and, for the Wi-Fi and the brightness, the boot.py and cac_settings.py of
 examples/480x480/settings. An STM32 board runs boot.py and main.py from the card when it has one: there
 the plan puts them on the card.
+
+With --ftp the card stays in the board and the files go over the network, to the board's FTP
+Server app (examples/<size>/ftp-server), open on its screen with the folder the clients see set to
+Flash and SD card, or SD card: the address and the password are on that screen. This is the way
+for the STM32H7_CORE V1.3, whose serial port mpremote cannot use. The FTP Server's own files are
+written as well, and are new at its next start.
 """
 
 import argparse
@@ -45,7 +52,7 @@ from copper_and_code_studio.gen.board_gen import _bytecode_file, generate_board,
 KITS = Path(__file__).with_name("kits")    # a plan for each board, and the texts of its kit
 PLAN = KITS / "esp32-4848s040.json"
 BOARDS_REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-mcu-boards"
-CARD = "/sd"            # where the board mounts the card, unless the plan says otherwise
+CARD = "/sd"            # where the home and its apps are, unless the plan says otherwise: "" is the flash
 APPS = "apps"           # programs and app folders, on the card
 MENU = "home.json"
 HASH_BATCH = 40         # files the board is asked about in one command
@@ -284,6 +291,8 @@ class Board:
         self.error, self.command = DeviceError, mpremote_command
         self.session = session or DeviceSession()
         self._connect()
+        if not card:
+            mounted = True  # the flash: always there
         if mounted is None:
             mounted = self._mounted()
             if not mounted:  # after a soft reset main.py has not run, and on the ESP32 it is main.py that mounts the card
@@ -310,7 +319,7 @@ class Board:
         time.sleep(self.wait)
 
     def describe(self):
-        return f"{self.card} of the board on {self.port}"
+        return f"{self.card or 'the flash'} of the board on {self.port}"
 
     def bytecode(self):
         return self.info.get("mpy") if isinstance(self.info.get("mpy"), int) else None
@@ -377,11 +386,151 @@ print('LMS_CARD_FILES='+json.dumps(_r))"""
         self.session.remove_path(f"{self.card}/{path}")
 
     def close(self, changed):
+        if self.card:
+            try:
+                self.session.evaluate(f"import os\nos.umount({self.card!r})")  # what was written is on the card before the reset
+            except self.error:
+                pass
+        self._restart()  # the shell and the menu again, with the new list
+
+
+class Ftp:
+    """The card in the board, through the board's FTP Server app (examples/<size>/ftp-server) over the
+    network: the card stays in the board. One connection at a time, as the Copper and Code Link
+    companion of the STM32H7_CORE V1.3 has room for one client. The server has no command for a
+    checksum: a file of the same size as the kit's is read back and compared."""
+
+    def __init__(self, address, password, user="mpy", card=CARD, timeout=30, connect=None):
+        import ftplib
+
+        self.error = ftplib.all_errors
+        host, _, port = address.removeprefix("ftp://").rstrip("/").partition(":")
+        self.address = f"{host}:{port or 21}"
         try:
-            self.session.evaluate(f"import os\nos.umount({self.card!r})")  # what was written is on the card before the reset
+            self.ftp = (connect or ftplib.FTP)()
+            self.ftp.connect(host, int(port or 21), timeout=timeout)
+            self.ftp.login(user, password)
+        except self.error as error:
+            raise Problem(f"ftp://{self.address}: {error}. Is the FTP Server app open on the board, with this password?") from error
+        self.listed, self.sizes = {}, {}   # what was listed: {folder: {name: kind}}, {path: size}
+        top = self._list("/")
+        # what the clients see, chosen on the board: the flash and the card (the card is a folder of
+        # it), or the card alone; not only the apps
+        name = card.strip("/")
+        if not card:  # the flash, where the home's main.py is: not a card that the clients see alone
+            if top.get("main.py") != "file":
+                raise Problem(f"ftp://{self.address} does not show the flash: on the board, set The clients see to Flash and SD card")
+            self.root = ""
+        elif top.get(name) == "dir":
+            self.root = "/" + name
+        elif "home.json" in top or top.get("apps") == "dir" and top.get("lib") == "dir":
+            self.root = ""
+        else:
+            raise Problem(f"ftp://{self.address} shows neither the card nor {card}: on the board, set The clients see to Flash and SD card, or SD card")
+        self.card = card
+
+    def _list(self, folder):
+        """{name: "file" or "dir"} of a folder, with the sizes of its files in self.sizes."""
+        if folder in self.listed:
+            return self.listed[folder]
+        found = {}
+        try:
+            for name, facts in self.ftp.mlsd(folder, facts=["type", "size"]):
+                kind = facts.get("type", "")
+                if kind in ("file", "dir"):
+                    found[name] = kind
+                    if kind == "file":
+                        self.sizes[f"{folder.rstrip('/')}/{name}"] = int(facts.get("size", -1))
+        except self.error:
+            pass  # no such folder
+        self.listed[folder] = found
+        return found
+
+    def _path(self, path):
+        return f"{self.root}/{path}"
+
+    def describe(self):
+        return f"{self.card or 'the flash'} of the board at ftp://{self.address}"
+
+    def digests(self, sizes):
+        found = {}
+        for path, size in sizes.items():
+            full = self._path(path)
+            self._list(full.rsplit("/", 1)[0] or "/")
+            if self.sizes.get(full) == size:
+                data = self._get(full)
+                if data is not None:
+                    found[path] = digest(data)
+        return found
+
+    def _get(self, full):
+        chunks = []
+        try:
+            self.ftp.retrbinary(f"RETR {full}", chunks.append)
+        except self.error:
+            return None
+        return b"".join(chunks)
+
+    def read(self, path):
+        return self._get(self._path(path))
+
+    def names(self, folder):
+        return sorted(name for name, kind in self._list(self._path(folder)).items() if kind == "file")
+
+    def _folders(self, full):
+        """Make the folders of a path that are missing, from the top."""
+        parts = full.strip("/").split("/")[:-1]
+        for depth in range(1, len(parts) + 1):
+            folder = "/" + "/".join(parts[:depth])
+            parent = folder.rsplit("/", 1)[0] or "/"
+            if self._list(parent).get(parts[depth - 1]) != "dir":
+                try:
+                    self.ftp.mkd(folder)
+                except self.error:
+                    pass  # made by somebody else in the meantime
+                self.listed[parent][parts[depth - 1]] = "dir"
+                self.listed[folder] = {}
+
+    def _put(self, full, data):
+        """A file written whole: first as .part, so a broken connection leaves the old file, not half a new one."""
+        import io
+
+        self._folders(full)
+        part = full + ".part"
+        try:
+            self.ftp.storbinary(f"STOR {part}", io.BytesIO(data))
+            try:
+                self.ftp.delete(full)  # a FAT card does not rename over a file
+            except self.error:
+                pass
+            self.ftp.rename(part, full)
+        except self.error as error:
+            raise Problem(f"copy to ftp://{self.address} stopped at {full}: {error}") from error
+
+    def write(self, items, say):
+        total = sum(source.stat().st_size for _path, source in items)
+        sent = 0
+        for path, source in items:
+            data = source.read_bytes()
+            self._put(self._path(path), data)
+            sent += len(data)
+            if len(items) > 1:
+                say(f"  {path}  ({sent * 100 // max(total, 1)}%)")
+
+    def write_bytes(self, path, data):
+        self._put(self._path(path), data)
+
+    def remove(self, path):
+        try:
+            self.ftp.delete(self._path(path))
         except self.error:
             pass
-        self._restart()  # the shell and the menu again, with the new list
+
+    def close(self, changed):
+        try:
+            self.ftp.quit()
+        except self.error:
+            self.ftp.close()
 
 
 def update_card(files, folders, target, dry_run=False, say=print):
@@ -412,18 +561,30 @@ def main(arguments=None, say=print):
     parser = argparse.ArgumentParser(description="Fill a new SD card of a board, or bring one up to date.", epilog=f"The plans of what goes on the card are in {KITS}.")
     parser.add_argument("card", nargs="?", help="the folder where the card is mounted on this computer")
     parser.add_argument("--port", help="the serial port of the board, with the card in it, instead of a folder")
+    parser.add_argument("--ftp", metavar="ADDRESS", help="the address of the board's FTP Server app (ftp://192.168.1.60 on its screen), with the card in the board, instead of a folder")
+    parser.add_argument("--password", default=os.environ.get("CAC_FTP_PASSWORD"), help="the password on the screen of the FTP Server app (or the variable CAC_FTP_PASSWORD; asked when missing)")
     parser.add_argument("--boards", default=os.environ.get("CAC_MCU_BOARDS"), help=f"a copy of {BOARDS_REPOSITORY} (or the variable CAC_MCU_BOARDS)")
     parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of kits/ (esp32-4848s040, stm32h7-core) or a file")
     parser.add_argument("--source", action="store_true", help="Python sources instead of bytecode: slower to start, for a firmware of another MicroPython version")
     parser.add_argument("--dry-run", action="store_true", help="say what would be written and removed, and do nothing")
     options = parser.parse_args(arguments)
     try:
-        if bool(options.card) == bool(options.port):
-            raise Problem("give the folder of the card, or --port for a card in the board: one of the two")
+        if sum(1 for given in (options.card, options.port, options.ftp) if given) != 1:
+            raise Problem("give the folder of the card, or --port or --ftp for a card in the board: one of the three")
         if not options.boards:
             raise Problem(f"--boards is needed: a copy of {BOARDS_REPOSITORY}")
         plan = load_plan(options.plan)
-        target = Board(options.port, profile_of(plan), card=card_of(plan)) if options.port else Folder(options.card)
+        if options.ftp:
+            password = options.password
+            if password is None:
+                import getpass
+
+                password = getpass.getpass("Password of the FTP Server app: ")
+            target = Ftp(options.ftp, password, card=card_of(plan))
+        elif options.port:
+            target = Board(options.port, profile_of(plan), card=card_of(plan))
+        else:
+            target = Folder(options.card)
         written = removed = kept = 0
         try:
             with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-card-") as staging:

@@ -1,8 +1,8 @@
 # Photo Frame
 
 A digital photo frame for the ESP32-4848S040 (480×480; the same app for the 1024×600 of the
-STM32H7_CORE is in [examples/1024x600/photo-frame](../../1024x600/photo-frame/README.md)): the photos of `/sd/photos` on the SD card,
-one every 10 seconds in a random order with no repeats; a swipe to the left or to the right goes
+STM32H7_CORE is in [examples/1024x600/photo-frame](../../1024x600/photo-frame/README.md)): the photos of `/sd/photos` on the SD card, or
+of `/photos` in the flash of a board without one (about twenty fit), one every 10 seconds in a random order with no repeats; a swipe to the left or to the right goes
 to the next or the previous one. A touch shows the time, the name of the photo and **Options**.
 At night, from 22:00 to 5:30, the display goes off; a touch turns it on for a minute. Photos
 copied to the folder while the frame runs come in at the next round.
@@ -26,7 +26,7 @@ In **Options**, **Add photos** starts a small web server on the board and shows 
 address and a PIN. A phone or a PC on the same WiFi opens the page, by the code or by the address
 and the PIN, and chooses photos from its gallery. The page prepares each photo in the browser,
 upright, cut to the screen (or whole, with black bands) and dithered, and sends it ready; the
-board only writes it to `/sd/photos`. The page also lists the photos of the frame and deletes
+board only writes it to the folder of the photos. The page also lists the photos of the frame and deletes
 them. **Done** stops the server, and the new photos come in at once. Nothing has to be installed.
 
 The page speaks the language chosen in Settings. Without the PIN, which changes each time, the
@@ -46,7 +46,7 @@ Run it with the Python of Copper and Code Studio, which has PySide6. The page of
 the same in the browser. Each photo is turned upright
 from its EXIF orientation, scaled to cover the screen and cut at the centre (`--fit` keeps the
 whole photo with black bands; `--size` for another display), and dithered, so that the skies have
-no bands in the 65 thousand colours of the display. Then copy the folder to `/sd/photos` with the
+no bands in the 65 thousand colours of the display. Then copy the folder to `/sd/photos` (or `/photos` without a card) with the
 [FTP Server](../ftp-server/README.md) example, about four seconds a photo:
 
 ```bash

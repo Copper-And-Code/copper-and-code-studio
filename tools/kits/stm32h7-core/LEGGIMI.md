@@ -52,3 +52,13 @@ mpremote connect PORTA reset
 
 Una scheda microSD fino a 32 GB, formattata FAT32. Copia **il contenuto** di `sd/` nella radice
 della scheda, non la cartella. Inseriscila nella board con la board spenta.
+
+Per aggiornare la scheda più avanti senza toglierla: apri **Server FTP** sulla board, imposta
+*The clients see* su *Flash and SD card* e, da un PC sulla stessa rete WiFi, con il repository di
+Copper and Code Studio e una copia del repository delle board:
+
+```bash
+python tools/board_sd.py --plan stm32h7-core --boards COPIA-DEL-REPOSITORY-DELLE-BOARD --ftp INDIRIZZO-SULLO-SCHERMO
+```
+
+Chiede la password mostrata sullo schermo e scrive solo ciò che è nuovo o cambiato.

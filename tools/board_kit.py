@@ -8,10 +8,13 @@ The zip holds:
 
     firmware/   MicroPython with LVGL for the board, from a release of copper-and-code-mcu-boards:
                 one file, or one for each version of the board
-    flash/      the files of the flash: main.py, which starts the home of the card, boot.py and
-                cac_settings.py for the WiFi and the settings, and the shell for a board with no card
-    sd/         the content of the SD card, as tools/board_sd.py writes it: the home, its
-                programs and the apps, the menu, the empty folders the plan names
+    flash/      the files of the flash. On a board whose home is in the flash (the ESP32-4848S040,
+                the plan's "card" is ""), all of it as tools/board_sd.py writes it: main.py,
+                boot.py and cac_settings.py, the home, its programs and the apps, the menu. On a
+                board whose home is on the card, main.py, boot.py, cac_settings.py and the shell
+    sd/         the content of the SD card: on a board whose home is on the card, the home, its
+                programs, the apps and the menu, as tools/board_sd.py writes it; and the empty
+                folders the plan names (photos)
     the texts of the plan: how to put it on a board, and how to use the board
 
 What goes in it is a plan of tools/kits/ (--plan, esp32-4848s040 when it is not given), with its
@@ -71,7 +74,8 @@ def kit_files(plan, boards, staging, firmware, bytecode, say=print):
     staging, boards = Path(staging), Path(boards)
     files = {}
     card, _folders = board_sd.build_card(plan, boards, staging / "card", bytecode, say)
-    files.update({f"sd/{path}": source for path, source in card.items()})
+    home = "sd" if board_sd.card_of(plan) else "flash"   # the home and its apps: on the card, or in the flash
+    files.update({f"{home}/{path}": source for path, source in card.items()})
     for target, relative in kit.get("flashBoardFiles", {}).items():
         source = boards / relative
         if not source.is_file():
