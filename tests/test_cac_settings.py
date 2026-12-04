@@ -152,7 +152,7 @@ def test_a_pc_and_the_browser_keep_the_file_next_to_the_program(settings, monkey
     import types
 
     monkeypatch.setattr(settings, "sys", types.SimpleNamespace(platform=platform))
-    monkeypatch.setattr(settings, "os", types.SimpleNamespace(listdir=lambda path: ["flash"]))   # never asked
+    monkeypatch.setattr(settings, "os", types.SimpleNamespace(listdir=lambda path: []))   # a board would answer "" and /cac_settings.json
     assert settings.path() == "cac_settings.json" and settings.home() == "/sd"
 
 
