@@ -1,5 +1,6 @@
 """Files outside the project: the Files panel and the editor tabs."""
 
+import time
 from pathlib import Path
 
 import pytest
@@ -208,11 +209,31 @@ from copper_and_code_studio.device.common import DeviceError  # noqa: E402
 from copper_and_code_studio.device.service import DeviceSession  # noqa: E402
 
 
+BOARDS = []
+
+
+@pytest.fixture(autouse=True)
+def stop_board_consoles(qtbot):
+    """Stop the console of every fake board before the window of the test goes away.
+
+    A console thread left running keeps the window alive from another thread, and Python's garbage
+    collector, running in that thread, then destroyed Qt objects outside the GUI thread: the suite
+    crashed now and then with 'pure virtual method called' or a segmentation fault."""
+    yield
+    threads = []
+    while BOARDS:
+        board = BOARDS.pop()
+        threads.append(board._console_thread)
+        DeviceSession.stop_console(board)  # the class's own: a test may have replaced disconnect
+    assert not [thread for thread in threads if thread is not None and thread.is_alive()]
+
+
 class BoardFiles(DeviceSession):
     """A board with a few files, answering the IDE's file operations at once."""
 
     def __init__(self):
         super().__init__(runner=lambda command, timeout: "", console_factory=lambda port: QuietPort())
+        BOARDS.append(self)
         self.port = "/dev/fake"
         self.files = {"/flash/main.py": b"print(1)\n", "/flash/lib/util.py": b"x = 1\n"}
         self.written = []
@@ -237,7 +258,6 @@ class BoardFiles(DeviceSession):
 
 class QuietPort:
     def read_some(self):
-        import time
         time.sleep(0.005)
         return b""
 
@@ -304,7 +324,6 @@ def test_the_board_appears_in_the_panel_and_its_files_are_edited_there(qtbot, tm
 
 
 def test_an_operation_of_the_user_waits_for_the_panel_reading_the_board(qtbot, tmp_path, monkeypatch):
-    import time
 
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     ide = window(qtbot)
