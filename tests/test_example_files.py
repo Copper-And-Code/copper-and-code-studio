@@ -109,7 +109,7 @@ def test_no_function_hides_the_translator(path):
             assert not (local and called), getattr(node, "name", "lambda")
 
 
-@pytest.mark.parametrize("name", ["clock", "forecast", "photo-frame", "ha-panel"])
+@pytest.mark.parametrize("name", ["clock", "forecast", "ftp-server", "photo-frame", "ha-panel", "block-drop", "crossword", "fifteen"])
 def test_an_app_at_1024x600_has_the_code_of_the_one_at_480x480(name):
     """The same code at both sizes: it adapts to the screen, so a fix goes to one place."""
     small, wide = (json.loads((ROOT / size / name / "project.json").read_text(encoding="utf-8"))

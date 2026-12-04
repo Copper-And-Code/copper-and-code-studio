@@ -1,7 +1,7 @@
 {
   "board": "stm32h7_core_v1_3_1024x600",
   "card": "/sd",
-  "draft": "the home for these boards, with the Bluetooth keyboard and gamepad (keynav.py), is on the branch home-stm32 of the board repository, not on its main yet; the firmware with the Copper and Code Link companion (V13LINK) is not in a release yet: give it with --firmware; only Settings, Forecast, Clock, EIM-01, Photo Frame and HA Panel of Studio's apps have a 1024x600 page yet",
+  "draft": "the home for these boards, with the Bluetooth keyboard and gamepad (keynav.py), is on the branch home-stm32 of the board repository, not on its main yet; the firmware with the Copper and Code Link companion (V13LINK) is not in a release yet: give it with --firmware; only Settings, Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel of Studio's apps, and of its games Block Drop, Crossword and Fifteen, have a 1024x600 page yet",
   "boardFiles": {
     "main.py": "examples/home/main.py",
     "lib/home.py": "examples/home/home.py",
@@ -41,6 +41,7 @@
     {"name": "Forecast", "example": "forecast", "name_it": "Meteo"},
     {"name": "Clock", "example": "clock", "name_it": "Orologio"},
     {"name": "EIM-01", "example": "eim-01"},
+    {"name": "FTP Server", "example": "ftp-server", "name_it": "Server FTP"},
     {"name": "Photo Frame", "example": "photo-frame", "name_it": "Cornice"},
     {"name": "HA Panel", "example": "ha-panel", "name_it": "Pannello HA"},
     {"name": "Games", "name_it": "Giochi", "apps": [
@@ -48,7 +49,10 @@
       {"name": "Breakout", "program": "examples/breakout.py"},
       {"name": "Pong", "program": "examples/pong.py"},
       {"name": "Simon", "program": "examples/simon.py"},
-      {"name": "Tic-tac-toe", "program": "examples/tictactoe.py", "name_it": "Tris"}
+      {"name": "Tic-tac-toe", "program": "examples/tictactoe.py", "name_it": "Tris"},
+      {"name": "Block Drop", "example": "block-drop"},
+      {"name": "Crossword", "example": "crossword", "name_it": "Cruciverba"},
+      {"name": "Fifteen", "example": "fifteen", "name_it": "Quindici"}
     ]}
   ]
 }

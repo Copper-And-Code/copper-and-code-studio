@@ -1,5 +1,8 @@
 # FTP Server
 
+(The same app for the 1024×600 of the STM32H7_CORE is in
+[examples/1024x600/ftp-server](../../1024x600/ftp-server/README.md).)
+
 The files of the board for a PC on the same WiFi network: the flash and the SD card, or only the
 card, or only the apps installed by Copper and Code Studio, with FileZilla, WinSCP, Windows
 Explorer, the file manager of Linux or macOS, `curl`, `lftp` or `ftp`. Copy, download, rename,
