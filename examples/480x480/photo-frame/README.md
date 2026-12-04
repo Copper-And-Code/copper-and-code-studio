@@ -24,9 +24,13 @@ second. So the photos are LVGL images in RGB565, drawn at once with no decoder, 
 
 In **Options**, **Add photos** starts a small web server on the board and shows a QR code, the
 address and a PIN. A phone or a PC on the same WiFi opens the page, by the code or by the address
-and the PIN, and chooses photos from its gallery. The page prepares each photo in the browser,
-upright, cut to the screen (or whole, with black bands) and dithered, and sends it ready; the
-board only writes it to the folder of the photos. The page also lists the photos of the frame and deletes
+and the PIN, and chooses photos from its gallery. The page turns each photo upright and shows
+it, one at a time, in a frame of the shape of the screen: drag it to choose what stays in, pinch
+or use the slider to zoom, turn it by a quarter turn either way (for a photo that comes in on its
+side, or a tall photo on the wide screen of a frame stood on end), or keep it whole with black
+bands. **Send** dithers what the frame shows, in the browser, and sends it ready; **Skip** passes
+to the next one, and **Send the others as they are** sends the rest cut to the middle of the
+screen. The board only writes each photo to the folder of the photos. The page also lists the photos of the frame and deletes
 them. **Done** stops the server, and the new photos come in at once. Nothing has to be installed.
 
 The page speaks the language chosen in Settings. Without the PIN, which changes each time, the

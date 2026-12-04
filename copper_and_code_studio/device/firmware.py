@@ -23,7 +23,7 @@ from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.platform import IS_WINDOWS
 
 BOARDS_REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-mcu-boards"
-RELEASE = "v0.1.9"          # the firmware of the board repository the IDE was tried with
+RELEASE = "v0.1.10"          # the firmware of the board repository the IDE was tried with
 DFU_DEVICE = "0483:df11"    # the ROM bootloader of the STM32, in DFU mode
 
 ESPTOOL, DFU, UF2 = "esptool", "dfu", "uf2"

@@ -17,7 +17,7 @@
     "cac_settings.py": "examples/480x480/settings/cac_settings.py"
   },
   "kit": {
-    "firmware": {"release": "v0.1.9", "file": "ESP32_4848S040-v0.1.9.bin"},
+    "firmware": {"release": "v0.1.10", "file": "ESP32_4848S040-v0.1.10.bin"},
     "cardFolders": ["photos"],
     "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"]
   },
