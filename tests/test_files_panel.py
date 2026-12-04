@@ -220,11 +220,12 @@ def stop_board_consoles(qtbot):
     collector, running in that thread, then destroyed Qt objects outside the GUI thread: the suite
     crashed now and then with 'pure virtual method called' or a segmentation fault."""
     yield
+    threads = []
     while BOARDS:
         board = BOARDS.pop()
-        thread = board._console_thread
+        threads.append(board._console_thread)
         DeviceSession.stop_console(board)  # the class's own: a test may have replaced disconnect
-        assert thread is None or not thread.is_alive()
+    assert not [thread for thread in threads if thread is not None and thread.is_alive()]
 
 
 class BoardFiles(DeviceSession):
