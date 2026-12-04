@@ -268,16 +268,16 @@ the example run without it, and keep the invented entities.
     The `.gitignore` of Studio leaves out every file named `ha_panel.json`, so the entities of a
     real home cannot be committed by mistake. Keep the same rule in a repository of your own.
 
-#### Putting the file on the card
+#### Putting the file on the board
 
-Either with the card in the PC's reader, at the top of the card, or through the board while it is
-connected to Studio: **Device → Upload Files…**, the file, folder **`/sd`**. Then restart the
-panel: it reads the file when it starts.
+Through the board while it is connected to Studio: **Device → Upload Files…**, the file, folder
+**`/`**, the top of the flash. Or over the WiFi, with the FTP Server app of the board. Then
+restart the panel: it reads the file when it starts.
 
 #### Changing the file of a board
 
-A board that already has its `ha_panel.json` keeps it on the card: start from that one. Connect
-the board to Studio and, in the **Files** panel, open `/sd` under the board: a double click on
+A board that already has its `ha_panel.json` keeps it in its flash: start from that one. Connect
+the board to Studio and, in the **Files** panel, open `/` under the board: a double click on
 `ha_panel.json` opens it in a tab marked `[board]`, and **Ctrl+S** writes it back to the board;
 the menu of the file downloads it to the computer instead, to try it in the simulator or to keep a
 copy. Restart the panel after a change.
@@ -340,7 +340,7 @@ With everything (`notify_full`; Home Assistant wants every field):
     icon: mdi:washing-machine      # an mdi: name; one the panel does not have shows a bell
     level: info                    # info, warning or alarm
     sound: ""                      # empty: the sound of the level; chime, doorbell, notify, alarm,
-                                   # error, none, or a WAV file of the card: sounds/<name>.wav
+                                   # error, none, or a WAV file of the board: sounds/<name>.wav
     popup: true                    # over the whole screen
     timeout: 0                     # seconds before the window closes by itself; 0: it stays
     buttons: "Seen|Later"          # up to two answers, separated by |; empty: OK only
@@ -378,7 +378,7 @@ washing machine's door opens), and `esphome.copper_panel_show_qr` shows a code:
 
 - **Sounds.** Info plays *notify*, warning a *chime*, alarm the *alarm*, again every 10 s until it
   is answered, for at most 2 minutes. In the `quiet_hours` of `ha_panel.json` only alarms sound.
-  A WAV file goes to `sounds/` on the card (PCM, 16 bit); a file that is not there plays a chime.
+  A WAV file goes to `sounds/` in the flash (PCM, 16 bit); a file that is not there plays a chime.
 - **Icons.** 73 icons for the house, from Material Design Icons: `bell`, `doorbell`, `door-open`,
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
   `fridge`, `fire`, `smoke-detector`, `water-alert`, `thermometer`, `package-variant-closed`,
@@ -447,7 +447,7 @@ Write ha_panel.json next to project.json, with the keys of the README of the exa
 
 Run the panel in the simulator and show me each tab. Then tell me which entities you left out
 and why, and which ones have no state or are unavailable in Home Assistant.
-Do not upload anything to the board: I will copy the file to the SD card myself.
+Do not upload anything to the board: I will copy the file to it myself.
 ```
 
 The agent ends with a file checked in the simulator before it reaches the wall. The agent can also
@@ -483,8 +483,8 @@ actions.
 
 Either way, nobody can make Home Assistant act through the board: Home Assistant performs actions
 only through its own connection, for the device whose options allow it. No token and no Home
-Assistant password is on the board. The key is in `ha_panel.json` on the SD card: whoever can take
-the card out can read it.
+Assistant password is on the board. The key is in `ha_panel.json` in the flash of the board:
+whoever can connect it to a computer can read it.
 
 ### Encryption
 
@@ -528,10 +528,10 @@ prototype that has run for half an hour, not as a device proven over weeks:
 - The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).
 - The Scenes tab with the scenes, scripts and automations of a real Home Assistant.
-- `ha_panel.json` written to `/sd` with **Upload Files…** on the ESP32 itself, and opened and
+- `ha_panel.json` written to the flash with **Upload Files…** on the ESP32 itself, and opened and
   saved there from the **Files** panel. A test does it on
   the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
-  the protocol of a board): the file replaces the old one, the rest of the card stays, the board
+  the protocol of a board): the file replaces the old one, the other files stay, the board
   is not restarted. Until now the author wrote the file with the card in the PC's reader and
   through the REPL.
 
@@ -568,4 +568,4 @@ subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
 | `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | The icons of the notices, the script that makes them, their licence. |
 | `examples/480x480/ha-panel/README.md` | The short version of this page. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | The tests. |
-| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | The SD card of the board, the panel in its menu. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | The files of the board, the panel in its menu. |

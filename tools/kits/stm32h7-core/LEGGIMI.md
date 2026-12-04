@@ -29,7 +29,8 @@ tieni premuto BOOT0, premi e rilascia RESET, rilascia BOOT0. Poi, con il file de
 versione:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu    # versione 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.10.dfu    # versione 1.3
 ```
 
 Premi RESET quando ha finito. Copper and Code Studio fa lo stesso con **Dispositivo →

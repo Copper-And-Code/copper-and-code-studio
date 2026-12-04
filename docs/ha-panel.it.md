@@ -272,16 +272,16 @@ senza, e tengono le entità inventate.
     una casa vera non possono finire in un commit per sbaglio. Tieni la stessa regola in un tuo
     repository.
 
-#### Mettere il file sulla scheda
+#### Mettere il file sulla board
 
-Con la scheda nel lettore del PC, nella cartella principale della scheda, oppure attraverso la
-board collegata a Studio: **Dispositivo → Carica file…**, il file, cartella **`/sd`**. Poi riavvia
-il pannello: legge il file quando parte.
+Attraverso la board collegata a Studio: **Dispositivo → Carica file…**, il file, cartella
+**`/`**, la cartella principale della flash. Oppure via WiFi, con l'app FTP Server della board.
+Poi riavvia il pannello: legge il file quando parte.
 
 #### Cambiare il file di una board
 
-Una board che ha già il suo `ha_panel.json` lo tiene sulla scheda: parti da quello. Collega la
-board a Studio e, nel pannello **File**, apri `/sd` sotto la board: un doppio clic su
+Una board che ha già il suo `ha_panel.json` lo tiene nella sua flash: parti da quello. Collega la
+board a Studio e, nel pannello **File**, apri `/` sotto la board: un doppio clic su
 `ha_panel.json` lo apre in una tab segnata `[board]`, e **Ctrl+S** lo riscrive sulla board; il
 menu del file invece lo scarica sul computer, per provarlo nel simulatore o per tenerne una copia.
 Dopo una modifica, riavvia il pannello.
@@ -344,7 +344,7 @@ Con tutto (`notify_full`; Home Assistant vuole ogni campo):
     icon: mdi:washing-machine      # un nome mdi:; uno che il pannello non ha mostra una campanella
     level: info                    # info, warning o alarm
     sound: ""                      # vuoto: il suono del livello; chime, doorbell, notify, alarm,
-                                   # error, none, o un WAV della scheda: sounds/<nome>.wav
+                                   # error, none, o un WAV della board: sounds/<nome>.wav
     popup: true                    # a tutto schermo
     timeout: 0                     # secondi prima che la finestra si chiuda da sola; 0: resta
     buttons: "Visto|Dopo"          # fino a due risposte, separate da |; vuoto: solo OK
@@ -382,7 +382,7 @@ lo sportello della lavatrice), e `esphome.copper_panel_show_qr` mostra un codice
 
 - **Suoni.** Info suona *notify*, warning un *chime*, alarm l'*allarme*, di nuovo ogni 10 s finché
   non gli si risponde, per al massimo 2 minuti. Nelle `quiet_hours` di `ha_panel.json` suonano solo
-  gli allarmi. Un file WAV va in `sounds/` sulla scheda (PCM, 16 bit); un file che non c'è suona un
+  gli allarmi. Un file WAV va in `sounds/` nella flash (PCM, 16 bit); un file che non c'è suona un
   chime.
 - **Icone.** 73 icone per la casa, da Material Design Icons: `bell`, `doorbell`, `door-open`,
   `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`, `dishwasher`,
@@ -456,7 +456,7 @@ Scrivi ha_panel.json accanto a project.json, con le chiavi del README dell'esemp
 
 Avvia il pannello nel simulatore e mostrami ogni scheda. Poi dimmi quali entità hai lasciato
 fuori e perché, e quali non hanno uno stato o non sono disponibili in Home Assistant.
-Non caricare niente sulla board: copio io il file sulla scheda SD.
+Non caricare niente sulla board: copio io il file.
 ```
 
 L'agente finisce con un file provato nel simulatore prima di arrivare sul muro. L'agente può anche
@@ -491,7 +491,7 @@ collegarsi alla porta 6053, leggere ciò che il pannello mostra, comandare le en
 In entrambi i casi nessuno può far agire Home Assistant attraverso la board: Home Assistant esegue
 azioni solo attraverso il proprio collegamento, per il dispositivo le cui opzioni lo permettono.
 Sulla board non c'è nessun token e nessuna password di Home Assistant. La chiave sta in
-`ha_panel.json` sulla scheda SD: chi può estrarre la scheda può leggerla.
+`ha_panel.json` nella flash della board: chi può collegarla a un computer può leggerla.
 
 ### Cifratura
 
@@ -535,10 +535,10 @@ ha funzionato per mezz'ora, non un dispositivo provato per settimane:
 - I fotogrammi al secondo di LVGL con Home Assistant collegato e senza (è stato misurato il timer
   dello schermo).
 - La scheda Scenari con le scene, gli script e le automazioni di un Home Assistant vero.
-- `ha_panel.json` scritto in `/sd` con **Carica file…** sulla ESP32 vera, e lì aperto e salvato
+- `ha_panel.json` scritto nella flash con **Carica file…** sulla ESP32 vera, e lì aperto e salvato
   dal pannello **File**. Un test lo fa sulla
   board virtuale dei test (il MicroPython del simulatore dietro una porta seriale, con il
-  protocollo di una board): il file sostituisce quello vecchio, il resto della scheda resta, la
+  protocollo di una board): il file sostituisce quello vecchio, gli altri file restano, la
   board non viene riavviata. Finora l'autore ha scritto il file con la scheda nel lettore del PC e
   attraverso il REPL.
 
@@ -576,4 +576,4 @@ sottoinsieme di Material Design Icons di Pictogrammers, con la licenza Apache 2.
 | `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Le icone degli avvisi, lo script che le crea, la loro licenza. |
 | `examples/480x480/ha-panel/README.md` | La versione breve di questa pagina. |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | I test. |
-| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | La scheda SD della board, il pannello nel suo menu. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | I file della board, il pannello nel suo menu. |

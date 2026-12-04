@@ -153,8 +153,8 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   file is sent, as before.
 - **The page of Add photos frames each photo by hand** since 4 December 2026: drag, zoom, quarter
   turns, the whole photo. A test runs it in headless Chromium and checks the pixels the board
-  gets; dragging and the mouse are tried there, pinching with two fingers only on a phone, which
-  has not been done yet.
+  gets; dragging and the mouse are tried there. On a phone with an ESP32-4848S040, by the owner
+  on 4 December 2026: pinching with two fingers works.
 - **The kit of the ESP32-4848S040** is checked by tests (its content, the firmware checked against
   the release, the same zip twice). Since 4 December 2026 it needs no SD card: the home, its menu
   and the apps are in the flash, and a card holds only the photos. Tried on a new board: firmware

@@ -22,7 +22,7 @@ each (the same panel for the 1024×600 of the STM32H7_CORE is in
 - **Alerts**: the notices Home Assistant sends, with an icon, a level (info, warning, alarm), a
   sound and up to two answers; the important ones over the whole screen. An answer fires the event
   `esphome.copper_panel_answer`; an alarm sounds again every 10 s until it is answered; in the
-  `quiet_hours` of `ha_panel.json` only alarms sound. The last 20 are kept on the card
+  `quiet_hours` of `ha_panel.json` only alarms sound. The last 20 are kept on the board
   (`ha_notices.json`). Home Assistant can also show a QR code over the screen.
 
 The lists of lights, plugs and rooms scroll, and the app makes their cards from `ha_entities`: one
@@ -117,7 +117,7 @@ Without the file, the section `ha_panel` of `cac_settings.json` can hold the sam
 | `ha_entities` | only data: which entity each widget shows, its kind, the demo values |
 | `ha_app` | the panel: tabs, states on the widgets, taps to actions, the forecast, the chart, the board's own entities |
 | `ha_sound` | the sounds, a note at a time from the timer: the speaker of the ESP32-4848S040 with its volume, the Buzzer component elsewhere |
-| `ha_notify` | the notices: the Alerts tab, the window over the screen, the QR code, their sounds, kept on the card |
+| `ha_notify` | the notices: the Alerts tab, the window over the screen, the QR code, their sounds, kept on the board |
 | `native_api` | the server: the protocol, the board's entities, `watch()` and `action()` |
 | `native_noise` | the encryption: X25519, ChaCha20-Poly1305 and the Noise handshake |
 | `cac_settings` | the shared settings of the examples, as in [Settings](../settings/README.md) |

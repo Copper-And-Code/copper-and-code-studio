@@ -291,16 +291,16 @@ Tests des Beispiels laufen ohne ihn und behalten die erfundenen Entitäten.
     Entitäten eines echten Zuhauses nicht aus Versehen in einen Commit geraten. Behalte dieselbe
     Regel in einem eigenen Repository.
 
-#### Die Datei auf die Karte bringen
+#### Die Datei auf das Board bringen
 
-Entweder mit der Karte im Kartenleser des PCs, ganz oben auf der Karte, oder über das Board,
-während es mit Studio verbunden ist: **Device → Upload Files…**, die Datei, Ordner **`/sd`**.
-Danach das Panel neu starten: Es liest die Datei beim Start.
+Über das Board, während es mit Studio verbunden ist: **Device → Upload Files…**, die Datei,
+Ordner **`/`**, ganz oben im Flash. Oder über das WLAN, mit der App FTP Server des Boards. Danach
+das Panel neu starten: Es liest die Datei beim Start.
 
 #### Die Datei eines Boards ändern
 
-Ein Board, das schon seine `ha_panel.json` hat, behält sie auf der Karte: Fang mit dieser an.
-Verbinde das Board mit Studio und öffne im Panel **Files** den Ordner `/sd` unter dem Board: Ein
+Ein Board, das schon seine `ha_panel.json` hat, behält sie in seinem Flash: Fang mit dieser an.
+Verbinde das Board mit Studio und öffne im Panel **Files** den Ordner `/` unter dem Board: Ein
 Doppelklick auf `ha_panel.json` öffnet sie in einem Tab mit `[board]`, und **Ctrl+S** schreibt sie
 zurück auf das Board; das Menü der Datei lädt sie stattdessen auf den Computer herunter, um sie im
 Simulator auszuprobieren oder eine Kopie zu behalten. Nach einer Änderung das Panel neu starten.
@@ -364,7 +364,7 @@ Mit allem (`notify_full`; Home Assistant verlangt jedes Feld):
     icon: mdi:washing-machine      # ein mdi:-Name; ein Name, den das Panel nicht hat, zeigt eine Glocke
     level: info                    # info, warning oder alarm
     sound: ""                      # leer: der Ton der Stufe; chime, doorbell, notify, alarm, error,
-                                   # none oder eine WAV-Datei der Karte: sounds/<name>.wav
+                                   # none oder eine WAV-Datei des Boards: sounds/<name>.wav
     popup: true                    # ueber den ganzen Bildschirm
     timeout: 0                     # Sekunden, bis sich das Fenster selbst schliesst; 0: es bleibt
     buttons: "Gesehen|Spaeter"     # bis zu zwei Antworten, getrennt durch |; leer: nur OK
@@ -403,7 +403,7 @@ Code:
 
 - **Töne.** Info spielt *notify*, warning einen *chime*, alarm den *alarm*, alle 10 s erneut, bis
   jemand antwortet, höchstens 2 Minuten lang. In den `quiet_hours` von `ha_panel.json` ertönen nur
-  Alarme. Eine WAV-Datei gehört nach `sounds/` auf der Karte (PCM, 16 Bit); eine fehlende Datei
+  Alarme. Eine WAV-Datei gehört nach `sounds/` im Flash (PCM, 16 Bit); eine fehlende Datei
   spielt einen Gong.
 - **Symbole.** 73 Symbole für das Zuhause aus den Material Design Icons: `bell`, `doorbell`,
   `door-open`, `window-open-variant`, `garage-open`, `lock`, `washing-machine`, `tumble-dryer`,
@@ -479,7 +479,7 @@ Schreib ha_panel.json neben project.json, mit den Schlüsseln aus dem README des
 
 Starte das Panel im Simulator und zeig mir jeden Tab. Sag mir dann, welche Entitäten du
 weggelassen hast und warum, und welche in Home Assistant keinen Zustand haben oder nicht
-verfügbar sind. Lade nichts auf das Board: Die Datei kopiere ich selbst auf die SD-Karte.
+verfügbar sind. Lade nichts auf das Board: Die Datei kopiere ich selbst darauf.
 ```
 
 Am Ende hat der Agent eine im Simulator geprüfte Datei, bevor sie an die Wand kommt. Der Agent kann
@@ -515,8 +515,8 @@ Ton) und mit seinen Aktionen Töne abspielen.
 
 So oder so kann niemand Home Assistant über das Board zu Aktionen bringen: Home Assistant führt
 Aktionen nur über seine eigene Verbindung aus, für das Gerät, dessen Optionen es erlauben. Auf dem
-Board liegt kein Token und kein Home-Assistant-Passwort. Der Schlüssel steht in `ha_panel.json` auf
-der SD-Karte: Wer die Karte herausnehmen kann, kann ihn lesen.
+Board liegt kein Token und kein Home-Assistant-Passwort. Der Schlüssel steht in `ha_panel.json` im
+Flash des Boards: Wer es an einen Computer anschließen kann, kann ihn lesen.
 
 <a id="verschluesselung"></a>
 
@@ -564,11 +564,11 @@ der eine halbe Stunde lang lief, kein über Wochen erprobtes Gerät:
 - Die Bildrate von LVGL selbst mit und ohne verbundenes Home Assistant (gemessen wurde
   stattdessen der Timer des Bildschirms).
 - Der Tab Szenen mit den Szenen, Skripten und Automationen eines echten Home Assistant.
-- `ha_panel.json` mit **Upload Files…** nach `/sd` auf dem echten ESP32 geschrieben und dort im
+- `ha_panel.json` mit **Upload Files…** in den Flash des echten ESP32 geschrieben und dort im
   Panel **Files** geöffnet und gespeichert. Ein Test
   macht es auf dem virtuellen Board der Tests (das MicroPython des Simulators hinter einer
-  seriellen Schnittstelle, mit dem Protokoll eines Boards): Die Datei ersetzt die alte, der Rest
-  der Karte bleibt, das Board wird nicht neu gestartet. Bisher hat der Autor die Datei mit der
+  seriellen Schnittstelle, mit dem Protokoll eines Boards): Die Datei ersetzt die alte, die anderen
+  Dateien bleiben, das Board wird nicht neu gestartet. Bisher hat der Autor die Datei mit der
   Karte im Kartenleser des PCs und über die REPL geschrieben.
 
 Dazu eine Verbesserung aus den Tests: Beim Verbinden von Home Assistant zeichnet das Panel alle
@@ -608,4 +608,4 @@ Apache-Lizenz 2.0 (`examples/480x480/ha-panel/ICONS-LICENSE.txt`).
 | `examples/480x480/ha-panel/ha_icons.ttf`, `make_icons.py`, `ICONS-LICENSE.txt` | Die Symbole der Hinweise, das Skript, das sie erzeugt, ihre Lizenz. |
 | `examples/480x480/ha-panel/README.md` | Die Kurzfassung dieser Seite (englisch). |
 | `tests/test_native_api.py`, `tests/test_ha_panel.py` | Die Tests. |
-| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | Die SD-Karte des Boards, das Panel in seinem Menü. |
+| `tools/board_sd.py`, `tools/kits/esp32-4848s040.json` | Die Dateien des Boards, das Panel in seinem Menü. |
