@@ -32,11 +32,14 @@ VERSION = 1
 MAX_NETWORKS = 5
 TIMEOUT_S = 10                             # for each network tried
 DEMO_SCAN = (("Home", -48), ("Office", -61), ("Guest", -75))
+# A PC: the desktop and its simulator, and the browser of the web IDE, whose simulator is
+# MicroPython's WebAssembly port ("webassembly") and whose tests run in Pyodide ("emscripten").
+PC_PLATFORMS = ("linux", "darwin", "win32", "webassembly", "emscripten")
 
 
 def path():
-    """Where the file is: in the flash of a board; next to the program on a PC or in the simulator."""
-    if sys.platform in ("linux", "darwin", "win32"):
+    """Where the file is: in the flash of a board; next to the program on a PC, in a simulator or in the browser."""
+    if sys.platform in PC_PLATFORMS:
         return "cac_settings.json"
     try:
         if "flash" in os.listdir("/"):
@@ -49,9 +52,9 @@ def path():
 def home():
     """The folder of the board's home, its menu and its apps, where the apps keep their files too:
     the flash, "", on a board whose flash has room for them (the ESP32-4848S040); the SD card,
-    "/sd", on a board whose flash is small and is /flash (an STM32). In the simulator and on a PC,
-    "/sd", which is not there: an app finds none of its files and writes none."""
-    if sys.platform in ("linux", "darwin", "win32"):
+    "/sd", on a board whose flash is small and is /flash (an STM32). In a simulator, on a PC and in
+    the browser, "/sd", which is not there: an app finds none of its files and writes none."""
+    if sys.platform in PC_PLATFORMS:
         return "/sd"
     try:
         if "flash" in os.listdir("/"):
