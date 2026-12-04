@@ -23,7 +23,7 @@ Una volta per ogni board. Cancella tutto quello che c'è nella flash, anche le r
 ```bash
 pip install esptool
 esptool.py --chip esp32s3 -p PORTA erase_flash
-esptool.py --chip esp32s3 -p PORTA -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.8.bin
+esptool.py --chip esp32s3 -p PORTA -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.9.bin
 ```
 
 (Con un esptool recente il comando è `esptool` e i sottocomandi `erase-flash` e `write-flash`.)

@@ -14,10 +14,10 @@ from copper_and_code_studio.device import firmware
 from copper_and_code_studio.ui import firmware_dialog
 from copper_and_code_studio.ui.firmware_dialog import InstallFirmwareDialog
 
-# The files of the release v0.1.8 of the board repository.
+# The files of the release v0.1.9 of the board repository.
 RELEASE_FILES = {
-    "DEV190806042-v0.1.8.dfu", "ESP32_4848S040-v0.1.8.bin", "FK743M5-XIH6-v0.1.8.dfu", "STM32H7_CORE-V10-v0.1.8.dfu",
-    "STM32H7_CORE-V13-v0.1.8.dfu", "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.8.uf2",
+    "DEV190806042-v0.1.9.dfu", "ESP32_4848S040-v0.1.9.bin", "FK743M5-XIH6-v0.1.9.dfu", "STM32H7_CORE-V10-v0.1.9.dfu",
+    "STM32H7_CORE-V13-v0.1.9.dfu", "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.9.uf2",
 }
 HEADS = {firmware.ESPTOOL: b"\xe9\x03\x02\x4f", firmware.DFU: b"DfuSe\x01", firmware.UF2: b"UF2\nWQ]\x9e"}
 
@@ -195,7 +195,7 @@ def test_dfu_downloads_the_release_and_says_to_press_reset(qtbot, boards, tmp_pa
     dialog = dialog_for(qtbot, boards, "stm32h7_core_v1_0_1024x600")
     assert dialog.erase.isHidden() and str(stand_in) in dialog.state.text()
     log = run(qtbot, dialog, dialog.install)
-    assert fetched == ["STM32H7_CORE-V10-v0.1.8.dfu"]
+    assert fetched == ["STM32H7_CORE-V10-v0.1.9.dfu"]
     assert "Download done." in log and "'-d', '0483:df11', '-D'" in log
     assert log.rstrip().endswith("Press RESET on the board to start the new firmware.")
 
@@ -219,7 +219,7 @@ def test_uf2_is_copied_to_the_drive_of_the_bootloader(qtbot, boards, tmp_path, m
     dialog.refresh()
     assert str(drive) in dialog.state.text()
     log = run(qtbot, dialog, dialog.install)
-    assert (drive / "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.8.uf2").exists()
+    assert (drive / "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.9.uf2").exists()
     assert log.rstrip().endswith("The board restarts with the new firmware.")
 
 
