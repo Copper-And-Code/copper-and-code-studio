@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.5 — 2026-12-04
+
+The ESP32-4848S040 without an SD card, photos framed by hand on the phone, the firmware v0.1.10 with no coloured specks; apps at 1024×600 and a draft kit for the STM32H7_CORE. The Windows package is that of 0.9.0.
 
 ### Changed
 
