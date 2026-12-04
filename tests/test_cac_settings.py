@@ -16,9 +16,6 @@ def settings(tmp_path, monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.time = FakeTime()
-    # The file next to the program, as on a PC, on any platform: under Pyodide sys.platform is
-    # "emscripten" and path() would answer the board's /cac_settings.json.
-    monkeypatch.setattr(module, "path", lambda: "cac_settings.json")
     return module
 
 
@@ -147,6 +144,16 @@ def test_the_language_is_english_unless_italian_is_chosen(settings):
     assert t("Save") == "Salva" and t("Other") == "Other"
     settings.set_section("general", {"language": "fr"})   # a language the apps do not speak
     assert settings.language() == "en"
+
+
+@pytest.mark.parametrize("platform", ["linux", "darwin", "win32", "webassembly", "emscripten"])
+def test_a_pc_and_the_browser_keep_the_file_next_to_the_program(settings, monkeypatch, platform):
+    """The web IDE's simulator is MicroPython's WebAssembly port, its tests run in Pyodide: a PC too."""
+    import types
+
+    monkeypatch.setattr(settings, "sys", types.SimpleNamespace(platform=platform))
+    monkeypatch.setattr(settings, "os", types.SimpleNamespace(listdir=lambda path: []))   # a board would answer "" and /cac_settings.json
+    assert settings.path() == "cac_settings.json" and settings.home() == "/sd"
 
 
 def test_the_home_and_the_photos_are_in_the_flash_of_an_esp32_and_on_the_card_of_an_stm32(settings, monkeypatch):

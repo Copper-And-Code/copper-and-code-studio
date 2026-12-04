@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **`cac_settings` in the browser.** `path()` and `home()` of the example apps take the web IDE for a PC, as the desktop: its simulator (`sys.platform` `webassembly`) and Pyodide (`emscripten`). There the apps kept their files at the root of the simulator's file system instead of next to the program, and `home()` answered the flash of a board.
+
 ## 0.9.5 — 2026-12-04
 
 The ESP32-4848S040 without an SD card, photos framed by hand on the phone, the firmware v0.1.10 with no coloured specks; apps at 1024×600 and a draft kit for the STM32H7_CORE. The Windows package is that of 0.9.0.
