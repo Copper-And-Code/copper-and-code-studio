@@ -44,11 +44,12 @@ def test_italian_time_follows_the_european_summer_time(moment, offset):
     assert italy_offset()(moment) == offset
 
 
-def test_a_photo_becomes_an_lvgl_image_of_the_display(tmp_path):
+# qapp: pytest-qt's QApplication. Without it convert_photos makes a QGuiApplication, which then stays
+# for the whole session, and the first widget of a later test aborted the run.
+def test_a_photo_becomes_an_lvgl_image_of_the_display(tmp_path, qapp):
     from PySide6.QtCore import Qt
-    from PySide6.QtGui import QGuiApplication, QImage
+    from PySide6.QtGui import QImage
 
-    QGuiApplication.instance() or QGuiApplication(["test", "-platform", "offscreen"])
     wide = QImage(600, 300, QImage.Format_RGB32)
     wide.fill(Qt.red)
     for x in range(250, 350):                  # a blue band in the middle, which the cut keeps
@@ -69,7 +70,7 @@ def test_a_photo_becomes_an_lvgl_image_of_the_display(tmp_path):
     assert pixel(5, 240) == (31, 0, 0)         # red at the sides
 
 
-def test_a_file_that_is_not_a_photo_is_reported(tmp_path, capsys):
+def test_a_file_that_is_not_a_photo_is_reported(tmp_path, capsys, qapp):
     (tmp_path / "notes.png").write_text("not a picture")
     assert convert_photos.main([str(tmp_path / "notes.png"), "--output", str(tmp_path / "out")]) == 1
     assert "not converted" in capsys.readouterr().err
