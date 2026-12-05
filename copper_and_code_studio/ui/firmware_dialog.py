@@ -373,8 +373,10 @@ class InstallFirmwareDialog(QDialog):
         process.readyReadStandardOutput.connect(lambda: self.say(bytes(process.readAllStandardOutput()).decode("utf-8", "replace")))
 
         def finished(code, status):
+            # No deleteLater here: the process goes with the dialog, its parent. Deleted from its own
+            # finished, with these closures still holding it, it was now and then destroyed twice and
+            # the IDE crashed (a bus error in QObject::~QObject) after the tool had ended.
             self._process = None
-            process.deleteLater()
             if status != QProcess.NormalExit or code != 0:
                 self._fail(tr("{program} ended with code {code}.", program=Path(command[0]).name, code=code))
                 return

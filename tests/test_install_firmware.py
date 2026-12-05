@@ -240,3 +240,16 @@ def test_the_device_menu_has_install_firmware(qtbot):
     qtbot.addWidget(window)
     device = next(action.menu() for action in window.menuBar().actions() if action.menu().title().replace("&", "") == "Device")
     assert window.install_firmware_action in device.actions() and window.install_firmware_action.isEnabled()
+
+
+def test_the_dialog_goes_when_it_is_closed(qtbot, monkeypatch):
+    """With the processes of its tools, which it keeps until then."""
+    from copper_and_code_studio.ui.main_window import MainWindow
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    opened = []
+    monkeypatch.setattr(InstallFirmwareDialog, "exec", lambda dialog: opened.append(dialog) or 0)
+    assert window.install_firmware()
+    qtbot.waitUntil(lambda: not window.findChildren(InstallFirmwareDialog), timeout=3000)
+    assert len(opened) == 1
