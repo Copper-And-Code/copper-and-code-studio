@@ -475,4 +475,5 @@ class DeviceMixin:
         ports = {profile_id: self._port_for(profile_id) for profile_id, _name in boards}
         dialog = InstallFirmwareDialog(boards, current, ports, self._release_port_for_firmware, self)
         dialog.exec()
+        dialog.deleteLater()  # with the processes of its tools; closing only hides it
         return True

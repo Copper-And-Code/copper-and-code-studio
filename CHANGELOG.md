@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- **Install Firmware could crash the IDE** after esptool or dfu-util had ended: the dialog deleted the tool's process from that process's own `finished`, and it was now and then destroyed twice. The process now goes with the dialog.
+- **Install Firmware could crash the IDE** after esptool or dfu-util had ended: the dialog deleted the tool's process from that process's own `finished`, and it was now and then destroyed twice. The process now goes with the dialog, and the dialog when it is closed: before, each one opened stayed until the IDE was closed.
 - **`cac_settings` in the browser.** `path()` and `home()` of the example apps take the web IDE for a PC, as the desktop: its simulator (`sys.platform` `webassembly`) and Pyodide (`emscripten`). There the apps kept their files at the root of the simulator's file system instead of next to the program, and `home()` answered the flash of a board.
 
 ## 0.9.5 — 2026-12-04
