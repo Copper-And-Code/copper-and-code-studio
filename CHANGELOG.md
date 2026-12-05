@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.6 — 2026-12-05
+
+A crash of Install Firmware fixed, and the example apps in the browser of the web IDE kept their files as on a PC. The kit of the ESP32-4848S040 has the new `cac_settings.py`; the firmware is still v0.1.10. The Windows package is that of 0.9.0.
 
 ### Fixed
 
