@@ -1,7 +1,7 @@
 # Status: what is verified, and how
 
-Version 0.9.4 is published as a GitHub release, with an AppImage for Linux and the kit of the
-ESP32-4848S040; the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
+Version 0.9.7 is published as a GitHub release, with an AppImage for Linux and the kits of the
+ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
 checked from what has only been written.
 
 ## Read this first
@@ -161,6 +161,14 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   written by Studio with the flash erased, the kit's `flash/` copied as its README says, the home
   started. The apps one by one, the WiFi and the photos in the flash are not tried yet on that
   board; the Photo Frame with a card holding only the photos neither.
+- **The licenses in the kits** (since 0.9.7): each kit has a `licenses/` folder with the texts of
+  what its firmware links and of its files. Which parts the firmware v0.1.10 holds was read from
+  the linker's maps of its builds, and each text was copied from those sources; a test checks
+  that the README of the folder names every text and the firmware it is about. Not reviewed by a
+  lawyer.
+- **The simulator and the boards on one binding** (since 0.9.7): the simulator is built on
+  omnipython-lvgl a13f5c7, the commit of the firmware v0.1.10. On 7 December 2026 Clock and
+  Forecast, uploaded by Studio to an ESP32-4848S040 with that firmware, ran as in the simulator.
 - **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.7 — 2026-12-07
+
+The simulator on the same binding of LVGL as the boards, since PyDevices' old binding left GitHub; the kits of the boards with the license texts of their firmware. The firmware in the kits is still v0.1.10 (LVGL 9.5), the one the simulator matches. The Windows package is that of 0.9.0.
 
 ### Changed
 
