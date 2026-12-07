@@ -18,6 +18,7 @@ In inglese: [README.md](README.md).
 | `firmware/` | MicroPython 1.29 con LVGL 9.5: `-V10-` per la versione 1.0, `-V13-` per la versione 1.3 | la flash della board, con `dfu-util` |
 | `flash/` | gli stessi `main.py` e `boot.py` della scheda, `cac_settings.py` e la shell: per una board senza scheda | `/flash` sulla board, con `mpremote` |
 | `sd/` | `main.py` e `boot.py`, la home e il suo menu, i giochi | una scheda microSD, FAT32 |
+| `licenses/` | le licenze del firmware e dei file, con un `README.md` che dice a quale parte va ciascuna | tienila con il kit quando lo passi ad altri |
 
 Con una scheda inserita, la board avvia `boot.py` e `main.py` dalla scheda, non da `/flash`:
 per questo li ha anche la scheda.
