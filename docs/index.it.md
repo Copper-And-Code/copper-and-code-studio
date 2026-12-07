@@ -2,7 +2,7 @@
 
 **Copper and Code Studio** — un costruttore visuale di interfacce grafiche per MicroPython e LVGL. Prima si chiamava LVGL MPY Studio.
 
-Copper and Code Studio è un IDE desktop per costruire interfacce grafiche con LVGL 9.5 e MicroPython. Disegni le pagine in modo visuale, scrivi in Python i gestori degli eventi e provi l'applicazione in un simulatore che usa la vera libreria LVGL.
+Copper and Code Studio è un IDE desktop per costruire interfacce grafiche con LVGL 9.6 e MicroPython. Disegni le pagine in modo visuale, scrivi in Python i gestori degli eventi e provi l'applicazione in un simulatore che usa la vera libreria LVGL.
 
 <div class="home-feature" markdown>
 <div class="home-feature-text" markdown>

@@ -8,7 +8,7 @@ In Italian: [LEGGIMI.md](LEGGIMI.md). How to use the board once it is set up: [G
 
 | Folder | What it is | Where it goes |
 |---|---|---|
-| `firmware/` | MicroPython 1.29 with LVGL 9.5 for this board | the flash of the board, with `esptool` |
+| `firmware/` | MicroPython 1.29 with LVGL 9.6 for this board | the flash of the board, with `esptool` |
 | `flash/` | everything else: `main.py`, `boot.py` and `cac_settings.py`, the home and its menu, the apps, the games, the shell | the flash of the board, with `mpremote` |
 | `sd/` | an empty `photos` folder | a microSD card, FAT32: only for the photos, and only if you want one |
 | `licenses/` | the licenses of the firmware and of the files, with a `README.md` that says which is which | keep it with the kit when you pass it on |
@@ -24,7 +24,7 @@ Once for each board. It erases everything in the flash, saved WiFi networks too.
 ```bash
 pip install esptool
 esptool.py --chip esp32s3 -p PORT erase_flash
-esptool.py --chip esp32s3 -p PORT -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.10.bin
+esptool.py --chip esp32s3 -p PORT -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.11.bin
 ```
 
 (With a recent esptool the command is `esptool` and the subcommands `erase-flash` and

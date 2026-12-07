@@ -85,7 +85,7 @@ cp "$ROOT"/runtime/program/*.py "$OUT/runtime/program/"
 cp -a "$ROOT/native" "$OUT/"
 # Only what is needed to build the C target.
 mkdir -p "$OUT/.reference/omnipython-lvgl/lvgl"
-cp -a "$ROOT/.reference/omnipython-lvgl/lvgl/src" "$OUT/.reference/omnipython-lvgl/lvgl/"
+cp -a "$ROOT/.reference/omnipython-lvgl/lvgl/src" "$ROOT/.reference/omnipython-lvgl/lvgl/include" "$OUT/.reference/omnipython-lvgl/lvgl/"
 for name in lvgl.h lvgl_private.h lv_version.h LICENCE.txt COPYRIGHTS.md; do
     cp "$ROOT/.reference/omnipython-lvgl/lvgl/$name" "$OUT/.reference/omnipython-lvgl/lvgl/"
 done

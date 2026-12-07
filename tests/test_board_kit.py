@@ -145,7 +145,7 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
     assert (profile["logicalWidth"], profile["logicalHeight"]) == (1024, 600) and plan.get("draft")
     kit = plan["kit"]
     names = [item["file"] for item in board_kit.firmwares(kit)]
-    assert names == ["STM32H7_CORE-V10-v0.1.10.dfu", "STM32H7_CORE-V13-v0.1.10.dfu"]
+    assert names == ["STM32H7_CORE-V10-v0.1.11.dfu", "STM32H7_CORE-V13-v0.1.11.dfu"]
     assert all(item["release"] in item["file"] for item in board_kit.firmwares(kit))
     # with a card in, an STM32 runs boot.py and main.py from the card: the card has them too
     assert plan["boardFiles"]["main.py"] == kit["flashBoardFiles"]["main.py"] and "boot.py" in plan["studioFiles"]

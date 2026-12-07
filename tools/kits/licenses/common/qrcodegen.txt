@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, src/libs/qrcode/qrcodegen.c (MIT)
+Source: LVGL v9.6.0, src/libs/qrcode/qrcodegen.c (MIT)
 
 /*
  * QR Code generator library (C)

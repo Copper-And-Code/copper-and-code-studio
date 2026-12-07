@@ -8,7 +8,7 @@ In inglese: [README.md](README.md). Come si usa la board una volta preparata: [G
 
 | Cartella | Cos'è | Dove va |
 |---|---|---|
-| `firmware/` | MicroPython 1.29 con LVGL 9.5 per questa board | nella flash della board, con `esptool` |
+| `firmware/` | MicroPython 1.29 con LVGL 9.6 per questa board | nella flash della board, con `esptool` |
 | `flash/` | tutto il resto: `main.py`, `boot.py` e `cac_settings.py`, la home e il suo menu, le app, i giochi, la shell | nella flash della board, con `mpremote` |
 | `sd/` | una cartella `photos` vuota | una scheda microSD, FAT32: solo per le foto, e solo se la vuoi |
 | `licenses/` | le licenze del firmware e dei file, con un `README.md` che dice a quale parte va ciascuna | tienila con il kit quando lo passi ad altri |
@@ -24,7 +24,7 @@ Una volta per ogni board. Cancella tutto quello che c'è nella flash, anche le r
 ```bash
 pip install esptool
 esptool.py --chip esp32s3 -p PORTA erase_flash
-esptool.py --chip esp32s3 -p PORTA -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.10.bin
+esptool.py --chip esp32s3 -p PORTA -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.11.bin
 ```
 
 (Con un esptool recente il comando è `esptool` e i sottocomandi `erase-flash` e `write-flash`.)

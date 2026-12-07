@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, scripts/built_in_font/font_license/FontAwesome5/LICENSE.txt: the symbols of its built-in fonts (FontAwesome5-Solid+Brands+Regular.woff)
+Source: LVGL v9.6.0, scripts/generators/built_in_font/font_license/FontAwesome5/LICENSE.txt: the symbols of its built-in fonts (FontAwesome5-Solid+Brands+Regular.woff)
 
 Fonticons, Inc. (https://fontawesome.com)
 
