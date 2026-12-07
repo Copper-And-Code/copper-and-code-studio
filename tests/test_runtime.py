@@ -210,3 +210,12 @@ def test_sourcemap_points_to_user_handler(tmp_path):
     sourcemap = json.loads((output / "sourcemap.json").read_text())
     entry = next(item for item in sourcemap["entries"] if item["handler"] == "button1_clicked" and item["sourceLine"] == 2)
     assert entry["line"] > 0
+
+
+def test_an_object_made_before_the_display_raises_instead_of_crashing():
+    # LVGL 9.6 gives NULL for a screen with no display, where 9.5 asserted; the binding read the
+    # None it made of it as an object and the runtime died (omnipython-lvgl v9.6.3-cac.1 fixes it).
+    code = "import lvgl as lv\nlv.init()\ntry:\n    lv.obj()\nexcept RuntimeError as e:\n    print('raised', e)\n"
+    result = subprocess.run([str(RUNTIME), "-c", code], capture_output=True, encoding="utf-8", errors="replace", timeout=15)
+    assert result.returncode == 0, result.stderr
+    assert "raised LVGL could not create the object" in result.stdout

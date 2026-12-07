@@ -21,8 +21,8 @@ fetch() {
 }
 
 fetch micropython https://github.com/micropython/micropython.git v1.29.0
-# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.6.3, LVGL 9.6), from our fork
-fetch omnipython-lvgl https://github.com/Copper-And-Code/omnipython-lvgl.git a3565a4cc5fd74dbf4e1adac2ea0b67c5848ca94
+# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.6.3-cac.1: 9.6.3, LVGL 9.6, with the fix of a NULL from a constructor), from our fork
+fetch omnipython-lvgl https://github.com/Copper-And-Code/omnipython-lvgl.git 2e14f26b860c3f8660f2924a470fd683816837a5
 make -C "$DEPS/micropython/ports/unix" submodules
 git -C "$DEPS/omnipython-lvgl" submodule update --init --depth=1 lvgl
 make -C "$DEPS/micropython/mpy-cross" -j"$JOBS"

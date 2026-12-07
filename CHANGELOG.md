@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **`lv.obj()` before the display crashed the simulator** in 0.9.8, and the board with the firmware v0.1.11: LVGL 9.6 gives no object there, and the binding read the `None` it made of it as one. A program that makes an object before the display now stops with `RuntimeError: LVGL could not create the object: is there a display?`, as it stopped with an error with LVGL 9.5. The RAM budget runs the general code of a project before there is a display, so a line such as `x = lv.obj()` typed there was enough. The fix is in omnipython-lvgl, on our fork (v9.6.3-cac.1); the kits and Install Firmware give the firmware v0.1.12, which has it; v0.1.12 is not tried on a board yet.
+
 ## 0.9.8 — 2026-12-07
 
 LVGL 9.6 in the simulator, in the browser and in the C export, as in the firmware v0.1.11 of the boards, which the kits now give. The Windows package is that of 0.9.0.
