@@ -25,6 +25,7 @@ fetch() {
         git init -q "$DEPS/$name"
         git -C "$DEPS/$name" remote add origin "$url"
     fi
+    git -C "$DEPS/$name" remote set-url origin "$url"  # a checkout made before a move of the repository follows it
     if ! git -C "$DEPS/$name" cat-file -e "$revision^{commit}" 2>/dev/null; then
         git -C "$DEPS/$name" fetch origin
     fi
