@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.9 — 2026-12-07
+
+`lv.obj()` before the display stops with an error again instead of crashing the simulator, with the firmware v0.1.12 of the boards in the kits.
 
 ### Fixed
 
