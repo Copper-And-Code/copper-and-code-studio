@@ -3,7 +3,7 @@
 - New IDE in Python 3.11+ (3.12+ since 2026-11-14) and PySide6 6.12.0 (LGPL), separate from `lvgl-mpy-builder`.
 - The core (`core`, `gen`, `build`, `sim`) does not import Qt and is available from the CLI.
 - The TypeScript generator was ported to Python, verified with byte-for-byte golden files at commit `5c217fa1536d4c78b01d07a2dbfcc9055fb59cdc`.
-- Native Linux x86-64 target; MicroPython 1.29.0, PyDevices `58d18ce`, bindings `7740c2fae0daa10992f5f8fe54acf670a70e2d3b` (LVGL 9.5.0).
+- Native Linux x86-64 target; MicroPython 1.29.0 with omnipython-lvgl `a13f5c7` (LVGL 9.5.0) since 2026-12-07, see "The simulator on omnipython-lvgl"; before, PyDevices lvgl-micropython `58d18ce` and lvgl-bindings `7740c2fae0daa10992f5f8fe54acf670a70e2d3b`.
 - The v2 JSON project keeps the user's Python code; the C target generates stubs and reference comments.
 - A single MicroPython unix runtime supports the IDE, SDL and headless backends through `lvsim_io`.
 - RGB565 rendering, 800×480 by default; one resolution per project.
