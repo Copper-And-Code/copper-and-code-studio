@@ -1,4 +1,4 @@
-Source: ESP-IDF v5.5.2, LICENSE (Apache-2.0); also the Wi-Fi, PHY and Bluetooth controller libraries of Espressif, under the same license (components/esp_wifi/lib, esp_phy/lib, bt/controller/lib_esp32)
+Source: ESP-IDF v5.5.2, LICENSE (Apache-2.0). The binary libraries of Espressif in the firmware (Wi-Fi, PHY, coexistence and Bluetooth controller of the ESP32-S3) are under the same license, each with its own LICENSE file: components/esp_wifi/lib, esp_phy/lib, esp_coex/lib and bt/controller/lib_esp32c3_family
 
 
                                  Apache License

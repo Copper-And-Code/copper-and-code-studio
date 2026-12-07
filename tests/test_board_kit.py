@@ -167,7 +167,7 @@ def test_the_texts_of_the_esp32_kit_copy_everything_its_flash_folder_has(tmp_pat
 
 
 def test_a_kit_with_a_missing_or_twice_named_license_is_not_made(tmp_path, boards):
-    for licenses, problem in (({"groups": ["nowhere"]}, "no such group of licenses"),
+    for licenses, problem in (({}, "the plan names no licenses"), ({"groups": ["nowhere"]}, "no such group of licenses"),
                               ({"boardFiles": {"x.txt": "NOT-THERE"}}, "not found"),
                               ({"groups": ["common"], "studioFiles": {"lodepng.txt": "LICENSE-MIT.txt"}}, "two texts with the same name")):
         plan = dict(PLAN, kit=dict(PLAN["kit"], licenses=licenses))
@@ -184,8 +184,9 @@ def test_the_licenses_of_each_kit_are_there_and_its_readme_names_them_all(name):
     texts = board_kit.license_files(dict(licenses, boardFiles={}), ROOT)        # the board repository is not here
     names = {path[len("licenses/"):] for path in texts} | set(licenses["boardFiles"])
     readme = (board_sd.KITS / licenses["readme"]).read_text(encoding="utf-8")
-    named = set(re.findall(r"`([A-Za-z0-9_.-]+\.(?:txt|rst))`", readme))
+    named = set(re.findall(r"`([A-Za-z0-9_.-]+\.txt)`", readme))
     assert named == names - {"README.md"}
+    assert all(source.is_file() for source in texts.values())          # the groups and the texts of Studio
     for item in board_kit.firmwares(kit):
         assert f"{item['release']} from" in readme, item["release"]
     assert "copper-and-code-mcu-boards.txt" in licenses["boardFiles"] and licenses["boardFiles"]["copper-and-code-mcu-boards.txt"] == "LICENSE"

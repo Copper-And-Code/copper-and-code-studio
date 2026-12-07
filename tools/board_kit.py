@@ -90,7 +90,9 @@ def kit_files(plan, boards, staging, firmware, bytecode, say=print):
         files[f"firmware/{Path(item).name}"] = Path(item)
     for text in kit.get("texts", []):        # paths in tools/kits, put at the top of the zip
         files[Path(text).name] = KITS / text
-    files.update(license_files(kit.get("licenses") or {}, boards))
+    if not kit.get("licenses"):
+        raise Problem("the plan names no licenses: a kit gives the firmware with the texts of its licenses")
+    files.update(license_files(kit["licenses"], boards))
     for source in files.values():
         if not Path(source).is_file():
             raise Problem(f"{source}: not found")

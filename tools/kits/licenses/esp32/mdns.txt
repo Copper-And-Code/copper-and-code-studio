@@ -1,4 +1,4 @@
-Source: espressif/mdns, the component of ESP-IDF's registry used by MicroPython's esp32 port, LICENSE (Apache-2.0)
+Source: espressif/mdns v1.3.2, a component of the ESP-IDF registry ("~1.3.0" in MicroPython v1.29.0's ports/esp32/main/idf_component.yml), LICENSE (Apache-2.0)
 
 
                                  Apache License

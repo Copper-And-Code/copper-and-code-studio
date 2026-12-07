@@ -11,7 +11,7 @@ In inglese: [README.md](README.md). Come si usa la board una volta preparata: [G
 | `firmware/` | MicroPython 1.29 con LVGL 9.5 per questa board | nella flash della board, con `esptool` |
 | `flash/` | tutto il resto: `main.py`, `boot.py` e `cac_settings.py`, la home e il suo menu, le app, i giochi, la shell | nella flash della board, con `mpremote` |
 | `sd/` | una cartella `photos` vuota | una scheda microSD, FAT32: solo per le foto, e solo se la vuoi |
-| `licenses/` | le licenze del firmware e dei file, con un `README.md` che dice quale è di cosa | tienila con il kit quando lo passi ad altri |
+| `licenses/` | le licenze del firmware e dei file, con un `README.md` che dice a quale parte va ciascuna | tienila con il kit quando lo passi ad altri |
 
 Serve un computer con Python 3 e un cavo USB-C che porti i dati. La board si vede come porta
 seriale: `/dev/ttyUSB0` su Linux, `COM3` o simile su Windows (Gestione dispositivi, "Porte"),

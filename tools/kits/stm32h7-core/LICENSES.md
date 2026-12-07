@@ -24,7 +24,7 @@ links, read from the linker's map of that build:
 | omnipython-lvgl, the binding of LVGL | MIT | `omnipython-lvgl.txt` |
 | LVGL | MIT | `LVGL.txt` |
 | In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf | Zlib, MIT, Apache-2.0, BSD-3-Clause, MIT | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt` |
-| In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome.txt`, `FontAwesome5.txt` |
+| In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome 5 | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome5.txt` |
 
 The GCC runtime library (libgcc) is under the GCC Runtime Library Exception, which asks for no
 notice.
@@ -38,4 +38,4 @@ notice.
 | The apps: the code of the examples of Copper and Code Studio, the code it generates and the runtime it adds | MIT | `copper-and-code-studio-MIT.txt` |
 | The icons of the HA Panel, a subset of Material Design Icons 6.9.96 | Apache-2.0 | `MaterialDesignIcons.txt` |
 
-A text taken from a source file names it on its first line.
+A text taken from a source of the firmware names it on its first line; the texts copied from the board repository and from Copper and Code Studio (`copper-and-code-mcu-boards.txt`, the OFL of the shell's font, those of Studio) are the files as they are, named in the table above.

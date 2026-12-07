@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, src/libs/barcode/LICENSE.txt (code128, LKC Technologies, BSD-3-Clause)
+Source: LVGL v9.5.0, src/libs/barcode/LICENSE.txt (code128, LKC Technologies, a BSD license with two conditions, as upstream)
 
 Copyright (c) 2013-2015, LKC Technologies, Inc.
 All rights reserved.

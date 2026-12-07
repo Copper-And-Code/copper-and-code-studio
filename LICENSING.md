@@ -11,7 +11,7 @@ Copper and Code Studio uses two licenses, so the IDE stays free and users can do
 
 ## The examples
 
-The examples are under MIT, so their code can be the start of your own products. These files keep their own license: the font of the shell, `examples/shell/ansifont.py`, from Terminus Font (SIL OFL 1.1, `examples/shell/OFL.txt`); the icons of the HA Panel, `ha_icons.ttf`, a subset of Material Design Icons (Apache-2.0, `ICONS-LICENSE.txt` next to them). The kits of the boards made by `tools/board_kit.py` carry these texts, and those of the firmware, in their `licenses` folder.
+The examples are under MIT, so their code can be the start of your own products. These files keep their own license: the font of the shell, `examples/shell/ansifont.py`, from Terminus Font (SIL OFL 1.1, `examples/shell/OFL.txt`); the icons of the HA Panel, `ha_icons.ttf` in `examples/480x480/ha-panel/` and `examples/1024x600/ha-panel/`, a subset of Material Design Icons (Apache-2.0, `ICONS-LICENSE.txt` next to them). The kits of the boards made by `tools/board_kit.py` carry these texts, and those of the firmware, in their `licenses` folder.
 
 ## Generated code
 
@@ -38,7 +38,7 @@ Copper and Code Studio usa due licenze, così l'IDE resta libero e chi lo usa pu
 
 ## Gli esempi
 
-Gli esempi sono sotto licenza MIT, così il loro codice può essere il punto di partenza dei tuoi prodotti. Questi file mantengono la loro licenza: il font della shell, `examples/shell/ansifont.py`, da Terminus Font (SIL OFL 1.1, `examples/shell/OFL.txt`); le icone dell'HA Panel, `ha_icons.ttf`, un sottoinsieme di Material Design Icons (Apache-2.0, `ICONS-LICENSE.txt` accanto a esse). I kit delle board creati da `tools/board_kit.py` portano questi testi, e quelli del firmware, nella loro cartella `licenses`.
+Gli esempi sono sotto licenza MIT, così il loro codice può essere il punto di partenza dei tuoi prodotti. Questi file mantengono la loro licenza: il font della shell, `examples/shell/ansifont.py`, da Terminus Font (SIL OFL 1.1, `examples/shell/OFL.txt`); le icone dell'HA Panel, `ha_icons.ttf` in `examples/480x480/ha-panel/` e `examples/1024x600/ha-panel/`, un sottoinsieme di Material Design Icons (Apache-2.0, `ICONS-LICENSE.txt` accanto a esse). I kit delle board creati da `tools/board_kit.py` portano questi testi, e quelli del firmware, nella loro cartella `licenses`.
 
 ## Il codice generato
 

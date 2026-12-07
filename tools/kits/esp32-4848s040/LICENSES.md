@@ -22,9 +22,9 @@ ESP-IDF v5.5.2. What it links, read from the linker's map of that build:
 | omnipython-lvgl, the binding of LVGL | MIT | `omnipython-lvgl.txt` |
 | LVGL | MIT | `LVGL.txt` |
 | In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf | Zlib, MIT, Apache-2.0, BSD-3-Clause, MIT | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt` |
-| In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome.txt`, `FontAwesome5.txt` |
+| In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome 5 | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome5.txt` |
 | ESP-IDF, and Espressif's Wi-Fi, PHY and Bluetooth controller libraries | Apache-2.0 | `ESP-IDF.txt` |
-| The third-party code of ESP-IDF and of the chip's ROM, summarised by Espressif | various | `ESP-IDF-COPYRIGHT.rst` |
+| The third-party code of ESP-IDF and of the chip's ROM, summarised by Espressif | various | `ESP-IDF-COPYRIGHT.txt` |
 | In ESP-IDF: FreeRTOS, lwIP, Mbed TLS, wpa_supplicant, newlib, NimBLE, mDNS, TLSF, the SD/MMC driver | MIT, BSD-3-Clause, Apache-2.0, BSD-3-Clause, BSD, Apache-2.0, Apache-2.0, BSD-3-Clause, ISC | `FreeRTOS.txt`, `lwIP.txt`, `MbedTLS.txt`, `wpa_supplicant.txt`, `newlib.txt`, `NimBLE.txt`, `mdns.txt`, `TLSF.txt`, `sdmmc.txt` |
 
 The GCC runtime libraries (libgcc, libstdc++) are under the GCC Runtime Library Exception,
@@ -39,4 +39,4 @@ which asks for no notice.
 | The apps: the code of the examples of Copper and Code Studio, the code it generates and the runtime it adds | MIT | `copper-and-code-studio-MIT.txt` |
 | The icons of the HA Panel, a subset of Material Design Icons 6.9.96 | Apache-2.0 | `MaterialDesignIcons.txt` |
 
-A text taken from a source file names it on its first line.
+A text taken from a source of the firmware names it on its first line; the texts copied from the board repository and from Copper and Code Studio (`copper-and-code-mcu-boards.txt`, the OFL of the shell's font, those of Studio) are the files as they are, named in the table above.
