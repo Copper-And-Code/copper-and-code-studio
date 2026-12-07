@@ -171,7 +171,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
 - **The simulator and the boards on one binding** (since 0.9.7): the simulator is built on
   omnipython-lvgl a13f5c7, the commit of the firmware v0.1.10. On 7 December 2026 Clock and
   Forecast, uploaded by Studio to an ESP32-4848S040 with that firmware, ran as in the simulator.
-  Since 0.9.8 both are on LVGL 9.6: omnipython-lvgl a3565a4, the commit of the firmware v0.1.11.
+  Since 0.9.8 both are on LVGL 9.6: omnipython-lvgl a3565a4, the commit of the firmware v0.1.11, and
+  since 0.9.9 2e14f26, the commit of the firmware v0.1.12, which adds the fix of `lv.obj()` before a
+  display: tried in the simulator, the firmware v0.1.12 not on a board.
   That firmware was tried on an ESP32-4848S040 (Clock and Forecast uploaded by Studio 0.9.7) and
   on an STM32H7_CORE V1.3 (Sysmon and Snake); apps uploaded by Studio 0.9.8 are not tried on a
   board yet.

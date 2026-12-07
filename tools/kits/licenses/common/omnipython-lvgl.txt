@@ -1,4 +1,4 @@
-Source: https://github.com/PyDevices/omnipython-lvgl at a3565a4 (v9.6.3), LICENSE
+Source: https://github.com/Copper-And-Code/omnipython-lvgl at 2e14f26 (v9.6.3-cac.1, 9.6.3 with one fix), LICENSE
 
 MIT License
 

@@ -3,10 +3,10 @@
 The texts of the licenses of what this kit holds. Keep this folder with the kit, or with the
 firmware, when you pass them on.
 
-## The firmware: `firmware/ESP32_4848S040-v0.1.11.bin`
+## The firmware: `firmware/ESP32_4848S040-v0.1.12.bin`
 
 Built by [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)
-v0.1.11 from MicroPython v1.29.0, omnipython-lvgl a3565a4 (v9.6.3) with LVGL v9.6.0, and
+v0.1.12 from MicroPython v1.29.0, omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0, and
 ESP-IDF v5.5.2. What it links, read from the linker's map of that build:
 
 | Part | License | Text |

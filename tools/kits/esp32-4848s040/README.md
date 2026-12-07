@@ -24,7 +24,7 @@ Once for each board. It erases everything in the flash, saved WiFi networks too.
 ```bash
 pip install esptool
 esptool.py --chip esp32s3 -p PORT erase_flash
-esptool.py --chip esp32s3 -p PORT -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.11.bin
+esptool.py --chip esp32s3 -p PORT -b 460800 write_flash 0x0 firmware/ESP32_4848S040-v0.1.12.bin
 ```
 
 (With a recent esptool the command is `esptool` and the subcommands `erase-flash` and

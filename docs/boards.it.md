@@ -42,7 +42,7 @@ Su questa board un'app installata si può avviare anche da un menu: la home del 
 
 ### Installare il firmware
 
-**Dispositivo → Installa firmware…** scrive MicroPython con LVGL su una board. Il firmware viene dalla release v0.1.11 del [repository delle board](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.11), scaricato una volta sola e controllato con il `SHA256SUMS` di quella release, oppure da un file che scegli tu, di cui si controlla l'intestazione prima di scrivere qualsiasi cosa. La finestra chiede conferma prima di scrivere e mostra cosa stampa lo strumento.
+**Dispositivo → Installa firmware…** scrive MicroPython con LVGL su una board. Il firmware viene dalla release v0.1.12 del [repository delle board](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.12), scaricato una volta sola e controllato con il `SHA256SUMS` di quella release, oppure da un file che scegli tu, di cui si controlla l'intestazione prima di scrivere qualsiasi cosa. La finestra chiede conferma prima di scrivere e mostra cosa stampa lo strumento.
 
 | Board | Strumento | Come ci arriva la board |
 |---|---|---|
