@@ -2288,10 +2288,15 @@
 <li>Proprietà <code>pin</code>, <code>pull</code> (la resistenza interna), <code>active_low</code> e <code>debounce</code> in millisecondi.</li>
 <li>Eventi <strong>PRESSED</strong>, <strong>RELEASED</strong> e <strong>CHANGED</strong>; nel gestore <code>e</code> è l'ingresso stesso: <code>e.value()</code>.</li>
 <li>Nel simulatore l'ingresso cambia solo quando il codice chiama <code>ui.digital_input1.simulate(True)</code>.</li>
+<li><strong>Gamepad</strong> (sotto <strong>Hardware</strong>): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link.</li>
+<li>Pulsanti <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, <code>"right"</code>, <code>"a"</code>, <code>"b"</code>, <code>"x"</code>, <code>"y"</code>, <code>"l"</code>, <code>"r"</code>, <code>"select"</code>, <code>"start"</code>.</li>
+<li>Eventi <strong>PRESSED</strong> e <strong>RELEASED</strong>; nel gestore <code>e.button()</code> dice quale pulsante. Nel codice: <code>ui.gamepad1.pressed("a")</code>, <code>.stick()</code> (la levetta sinistra, da -100 a 100), <code>.connected()</code>.</li>
+<li>Proprietà <code>keyboard</code>: anche le frecce della tastiera, Z o Spazio (A), X (B), A (X), S (Y), Q (L), W (R), Invio (Start), Tab o Backspace (Select) sono pulsanti. Proprietà <code>stick</code>: la levetta sinistra muove la croce.</li>
+<li>Nel simulatore il gamepad è la tastiera del computer, con gli stessi tasti. Su una board senza il modulo del companion il blocco non fa nulla e lo dice una volta nella console.</li>
 </ul>
 <p>Il pin è come MicroPython lo chiama su quella board: un numero, come <code>25</code>, oppure un nome, come <code>PA5</code> sulle board STM32. L'IDE non sa quali pin usa il display: scegline uno libero.</p>
 <h3 id="blocchi">Blocchi<a class="headerlink" href="#blocchi" title="Permanent link">&para;</a></h3>
-<p>Buzzer, Digital Output e Digital Input sono <em>blocchi</em>: cartelle con una descrizione (<code>block.json</code>) e moduli MicroPython. Altre persone possono scrivere blocchi, e tu puoi aggiungerli:</p>
+<p>Buzzer, Digital Output, Digital Input e Gamepad sono <em>blocchi</em>: cartelle con una descrizione (<code>block.json</code>) e moduli MicroPython. Altre persone possono scrivere blocchi, e tu puoi aggiungerli:</p>
 <ul>
 <li><strong>Impostazioni → Gestione blocchi…</strong> elenca i blocchi, da dove viene ciascuno, autore e licenza, e quali componenti del progetto aperto lo usano.</li>
 <li><strong>Aggiungi da cartella…</strong> installa il blocco di una cartella che hai scaricato; <strong>Rimuovi</strong> elimina uno che hai installato; <strong>Ricarica</strong> rilegge la cartella dei blocchi; <strong>Apri cartella dei blocchi</strong> la mostra.</li>

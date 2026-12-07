@@ -1263,8 +1263,8 @@
 
 <h1 id="case-study-eim-01-an-industrial-monitor">Case study: EIM-01, an industrial monitor<a class="headerlink" href="#case-study-eim-01-an-industrial-monitor" title="Permanent link">&para;</a></h1>
 <p>EIM-01 is the largest application built with Copper and Code Studio so far: an operator panel that
-watches a temperature and controls a fan. It is in <code>examples/eim-01</code>, for a 1024×600 display,
-and in <code>examples/eim-01-480</code> with a layout of its own for 480×480.</p>
+watches a temperature and controls a fan. It is in <code>examples/1024x600/eim-01</code>, for a 1024×600 display,
+and in <code>examples/480x480/eim-01</code> with a layout of its own for 480×480.</p>
 <p><strong>It was built by an AI agent, from a prompt, through the <a href="../mcp/">MCP server</a></strong>: the agent
 created the project, placed the widgets, wrote the code, rendered the pages, played the
 scenarios and recorded the visual tests with the same tools described in that guide. Nobody
@@ -1333,7 +1333,7 @@ samples, validation of each value received, the alarm states, the fan ramp.</p>
 <li><strong>By visual tests</strong> that anyone can repeat. Three scenarios are stored with the project and
   replayed on a simulated clock, so that every run is the same:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>copper-and-code-studio<span class="w"> </span><span class="nb">test</span><span class="w"> </span>examples/eim-01/project.json
+<div class="highlight"><pre><span></span><code>copper-and-code-studio<span class="w"> </span><span class="nb">test</span><span class="w"> </span>examples/1024x600/eim-01/project.json
 </code></pre></div>
 <p>It makes 17 comparisons between pages and scenarios, to the pixel.
 - <strong>By generating</strong> the application for the STM32H7_CORE board and, in the 480×480 version,

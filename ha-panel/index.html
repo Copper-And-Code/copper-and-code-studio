@@ -624,10 +624,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-the-sd-card" class="md-nav__link">
+  <a href="#2-the-apps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. The SD card
+        2. The apps
       
     </span>
   </a>
@@ -702,10 +702,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#putting-the-file-on-the-card" class="md-nav__link">
+  <a href="#putting-the-file-on-the-board" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Putting the file on the card
+        Putting the file on the board
       
     </span>
   </a>
@@ -1507,10 +1507,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-the-sd-card" class="md-nav__link">
+  <a href="#2-the-apps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. The SD card
+        2. The apps
       
     </span>
   </a>
@@ -1585,10 +1585,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#putting-the-file-on-the-card" class="md-nav__link">
+  <a href="#putting-the-file-on-the-board" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Putting the file on the card
+        Putting the file on the board
       
     </span>
   </a>
@@ -1785,7 +1785,7 @@
 
 <h1 id="ha-panel-a-home-assistant-wall-panel-in-micropython">HA Panel: a Home Assistant wall panel in MicroPython<a class="headerlink" href="#ha-panel-a-home-assistant-wall-panel-in-micropython" title="Permanent link">&para;</a></h1>
 <p><a href="https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/">Italiano</a> · <a href="https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/">Deutsch</a></p>
-<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel">The code</a></p>
+<p class="page-links"><a class="md-button md-button--primary" href="https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel">Watch the video</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/">Try it in your browser</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio-web/ha-panel-file.html?lang=en">Make your ha_panel.json</a> <a class="md-button" href="https://copper-and-code.github.io/copper-and-code-studio/demos/">All the examples</a> <a class="md-button" href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel">The code</a></p>
 
 <p>HA Panel turns a 4-inch, 480×480 touch screen with an ESP32-S3 (the ESP32-4848S040) into a wall
 panel for Home Assistant. Home Assistant adds it like any ESPHome device, by its address, and from
@@ -1807,7 +1807,7 @@ ESPHome firmware.</p>
 <p><img alt="The Lights tab of HA Panel" src="../images/ha-panel-lights.png" width="360" /></p>
 <p><a href="../demos/ha-panel/">Try it in your browser</a>, with invented values, or watch it built and run on
 the <a href="../videos/">Videos page</a>. The project is in
-<a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/ha-panel"><code>examples/ha-panel</code></a>.</p>
+<a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/ha-panel"><code>examples/480x480/ha-panel</code></a>.</p>
 <h2 id="what-it-shows">What it shows<a class="headerlink" href="#what-it-shows" title="Permanent link">&para;</a></h2>
 <p>Up to seven tabs at the top of the screen, an icon each. A tab with nothing to show is hidden;
 with five tabs or fewer every tab has its name under its icon, with more only the tab shown. A
@@ -1854,7 +1854,7 @@ status line says whether Home Assistant is connected.</p>
 </tr>
 <tr>
 <td><img alt="Alerts" src="../images/ha-panel-alerts.png" width="240" /></td>
-<td><strong>Alerts.</strong> The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; <strong>Clear all</strong> empties the list. The last 20 are kept on the SD card. See <a href="#8-notices">Notices</a>.</td>
+<td><strong>Alerts.</strong> The notices Home Assistant sends: icon, title, time and message, the unread ones marked in the colour of their level, their number on the tab. A tap opens one again; <strong>Clear all</strong> empties the list. The last 20 are kept on the board. See <a href="#8-notices">Notices</a>.</td>
 </tr>
 <tr>
 <td><img alt="A notice over the screen" src="../images/ha-panel-notice.png" width="240" /></td>
@@ -1979,7 +1979,7 @@ time, so the screen keeps its pace. With an encryption key the connection is <st
 ESPHome; without one it is plaintext: see <a href="#security">Security</a>.</p>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <ul>
-<li>An <strong>ESP32-4848S040</strong> (480×480, ESP32-S3), with an SD card. It is the only board with WiFi that
+<li>An <strong>ESP32-4848S040</strong> (480×480, ESP32-S3); an SD card is not needed. It is the only board with WiFi that
   Studio supports today; a 1024×600 version for an STM32H743 board is planned.</li>
 <li><strong>Home Assistant</strong> with the <strong>ESPHome</strong> integration (it is built in).</li>
 <li><strong>Copper and Code Studio</strong>, to install the firmware and to change the panel, or the ready-made
@@ -1989,12 +1989,12 @@ ESPHome; without one it is plaintext: see <a href="#security">Security</a>.</p>
 <h3 id="1-the-firmware">1. The firmware<a class="headerlink" href="#1-the-firmware" title="Permanent link">&para;</a></h3>
 <p>In Studio: <strong>Device → Install Firmware…</strong>, board ESP32-4848S040. It writes MicroPython with LVGL
 to the board with esptool, which comes with Studio. See <a href="../boards/#installing-the-firmware">Boards</a>.</p>
-<h3 id="2-the-sd-card">2. The SD card<a class="headerlink" href="#2-the-sd-card" title="Permanent link">&para;</a></h3>
-<p>The apps of the board, HA Panel among them, live on the SD card, with the home menu of the board.
-<code>tools/board_sd.py</code> writes them, with the card in the PC's reader or through the board:</p>
+<h3 id="2-the-apps">2. The apps<a class="headerlink" href="#2-the-apps" title="Permanent link">&para;</a></h3>
+<p>The apps of the board, HA Panel among them, live in its flash, with the home menu of the board.
+The kit has them in its <code>flash/</code> folder; <code>tools/board_sd.py</code> writes them through the board:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>tools/board_sd.py<span class="w"> </span>--port<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--boards<span class="w"> </span>&lt;a<span class="w"> </span>copy<span class="w"> </span>of<span class="w"> </span>copper-and-code-mcu-boards&gt;
 </code></pre></div>
-<p>It writes only what is missing or different, and never touches your files on the card.</p>
+<p>It writes only what is missing or different, and never touches your files.</p>
 <h3 id="3-the-wifi">3. The WiFi<a class="headerlink" href="#3-the-wifi" title="Permanent link">&para;</a></h3>
 <p>Start <strong>Settings</strong> from the board's menu and save your WiFi network. The panel connects to the
 strongest access point with that name.</p>
@@ -2020,8 +2020,8 @@ Home Assistant</em> and the address of the board. (Settings can also make it the
 <p>The status line turns green: <em>Home Assistant</em>.</p>
 <h3 id="6-your-entities-ha_paneljson">6. Your entities: <code>ha_panel.json</code><a class="headerlink" href="#6-your-entities-ha_paneljson" title="Permanent link">&para;</a></h3>
 <p>The panel shows invented entities until you tell it yours, in <strong><code>ha_panel.json</code> at the top of the
-SD card</strong>. Write it on the PC with the card in its reader; an update of the app does not touch
-it. A key left out hides its tab (Alerts always stays):</p>
+flash</strong> of the board, <code>/ha_panel.json</code>. Send it with <strong>Device → Upload Files…</strong> of Studio, or with
+the FTP Server app of the board; an update of the app does not touch it. A key left out hides its tab (Alerts always stays):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"living-room-panel"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"lights"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"light.kitchen"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nt">"entity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"light.hall"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hall"</span><span class="p">}],</span>
@@ -2136,7 +2136,7 @@ makes a new one. Then it downloads the file. Nothing is sent: it all happens in 
 on what you want, and ask it to write <code>ha_panel.json</code>: it needs no access to your Home Assistant
 for that.</p>
 <h4 id="trying-the-file-in-the-simulator">Trying the file in the simulator<a class="headerlink" href="#trying-the-file-in-the-simulator" title="Permanent link">&para;</a></h4>
-<p>Open the project of the panel in Studio, <code>examples/ha-panel</code> or your copy of it, put
+<p>Open the project of the panel in Studio, <code>examples/480x480/ha-panel</code> or your copy of it, put
 <code>ha_panel.json</code> <strong>next to <code>project.json</code></strong>, and run it in the simulator. The simulator has no
 Home Assistant, so the states are invented, but the cards, the rooms and their names are yours,
 and a file that is not right is named on the status line, as on the board. The simulator writes
@@ -2148,13 +2148,13 @@ the example run without it, and keep the invented entities.</p>
 <p>The <code>.gitignore</code> of Studio leaves out every file named <code>ha_panel.json</code>, so the entities of a
 real home cannot be committed by mistake. Keep the same rule in a repository of your own.</p>
 </div>
-<h4 id="putting-the-file-on-the-card">Putting the file on the card<a class="headerlink" href="#putting-the-file-on-the-card" title="Permanent link">&para;</a></h4>
-<p>Either with the card in the PC's reader, at the top of the card, or through the board while it is
-connected to Studio: <strong>Device → Upload Files…</strong>, the file, folder <strong><code>/sd</code></strong>. Then restart the
-panel: it reads the file when it starts.</p>
+<h4 id="putting-the-file-on-the-board">Putting the file on the board<a class="headerlink" href="#putting-the-file-on-the-board" title="Permanent link">&para;</a></h4>
+<p>Through the board while it is connected to Studio: <strong>Device → Upload Files…</strong>, the file, folder
+<strong><code>/</code></strong>, the top of the flash. Or over the WiFi, with the FTP Server app of the board. Then
+restart the panel: it reads the file when it starts.</p>
 <h4 id="changing-the-file-of-a-board">Changing the file of a board<a class="headerlink" href="#changing-the-file-of-a-board" title="Permanent link">&para;</a></h4>
-<p>A board that already has its <code>ha_panel.json</code> keeps it on the card: start from that one. Connect
-the board to Studio and, in the <strong>Files</strong> panel, open <code>/sd</code> under the board: a double click on
+<p>A board that already has its <code>ha_panel.json</code> keeps it in its flash: start from that one. Connect
+the board to Studio and, in the <strong>Files</strong> panel, open <code>/</code> under the board: a double click on
 <code>ha_panel.json</code> opens it in a tab marked <code>[board]</code>, and <strong>Ctrl+S</strong> writes it back to the board;
 the menu of the file downloads it to the computer instead, to try it in the simulator or to keep a
 copy. Restart the panel after a change.</p>
@@ -2205,7 +2205,7 @@ them on the device's page.</p>
 <span class="w">    </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mdi:washing-machine</span><span class="w">      </span><span class="c1"># an mdi: name; one the panel does not have shows a bell</span>
 <span class="w">    </span><span class="nt">level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">info</span><span class="w">                    </span><span class="c1"># info, warning or alarm</span>
 <span class="w">    </span><span class="nt">sound</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">                      </span><span class="c1"># empty: the sound of the level; chime, doorbell, notify, alarm,</span>
-<span class="w">                                   </span><span class="c1"># error, none, or a WAV file of the card: sounds/&lt;name&gt;.wav</span>
+<span class="w">                                   </span><span class="c1"># error, none, or a WAV file of the board: sounds/&lt;name&gt;.wav</span>
 <span class="w">    </span><span class="nt">popup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                    </span><span class="c1"># over the whole screen</span>
 <span class="w">    </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">                     </span><span class="c1"># seconds before the window closes by itself; 0: it stays</span>
 <span class="w">    </span><span class="nt">buttons</span><span class="p">:</span><span class="w"> </span><span class="s">"Seen|Later"</span><span class="w">          </span><span class="c1"># up to two answers, separated by |; empty: OK only</span>
@@ -2237,12 +2237,12 @@ washing machine's door opens), and <code>esphome.copper_panel_show_qr</code> sho
 <ul>
 <li><strong>Sounds.</strong> Info plays <em>notify</em>, warning a <em>chime</em>, alarm the <em>alarm</em>, again every 10 s until it
   is answered, for at most 2 minutes. In the <code>quiet_hours</code> of <code>ha_panel.json</code> only alarms sound.
-  A WAV file goes to <code>sounds/</code> on the card (PCM, 16 bit); a file that is not there plays a chime.</li>
+  A WAV file goes to <code>sounds/</code> in the flash (PCM, 16 bit); a file that is not there plays a chime.</li>
 <li><strong>Icons.</strong> 73 icons for the house, from Material Design Icons: <code>bell</code>, <code>doorbell</code>, <code>door-open</code>,
   <code>window-open-variant</code>, <code>garage-open</code>, <code>lock</code>, <code>washing-machine</code>, <code>tumble-dryer</code>, <code>dishwasher</code>,
   <code>fridge</code>, <code>fire</code>, <code>smoke-detector</code>, <code>water-alert</code>, <code>thermometer</code>, <code>package-variant-closed</code>,
   <code>mailbox</code>, <code>trash-can</code>, <code>recycle</code>, <code>car</code>, <code>battery-alert</code>, <code>wifi-off</code>, <code>weather-lightning</code>,
-  <code>motion-sensor</code>, <code>cctv</code>, <code>pill</code>, <code>calendar</code> and more: <code>examples/ha-panel/make_icons.py</code> lists
+  <code>motion-sensor</code>, <code>cctv</code>, <code>pill</code>, <code>calendar</code> and more: <code>examples/480x480/ha-panel/make_icons.py</code> lists
   them, and makes the font again with others.</li>
 <li><strong>The screen</strong> goes to full brightness while a notice is over it.</li>
 <li><strong>After an update of the panel</strong>, Home Assistant may keep the old fields of an action in its
@@ -2280,7 +2280,7 @@ Home Assistant, <strong>Security</strong>) works as well; keep its token to read
 <h3 id="a-request-to-start-from">A request to start from<a class="headerlink" href="#a-request-to-start-from" title="Permanent link">&para;</a></h3>
 <p>With the two MCP servers connected, a request like this one gives the agent all it needs. Change
 the list to your house:</p>
-<div class="highlight"><pre><span></span><code>Open the Studio project examples/ha-panel with the Studio MCP server.
+<div class="highlight"><pre><span></span><code>Open the Studio project examples/480x480/ha-panel with the Studio MCP server.
 
 From Home Assistant, only read: never call an action and never change anything.
 Find the entity ids of my lights, my plugs, the temperature and humidity sensors of each room,
@@ -2297,7 +2297,7 @@ Write ha_panel.json next to project.json, with the keys of the README of the exa
 
 Run the panel in the simulator and show me each tab. Then tell me which entities you left out
 and why, and which ones have no state or are unavailable in Home Assistant.
-Do not upload anything to the board: I will copy the file to the SD card myself.
+Do not upload anything to the board: I will copy the file to it myself.
 </code></pre></div>
 <p>The agent ends with a file checked in the simulator before it reaches the wall. The agent can also
 change the panel itself: a new tab, another layout, a 1024×600 screen. Every change goes through
@@ -2327,8 +2327,8 @@ panel shows, command the panel's own entities (backlight, page, sound) and play 
 actions.</p>
 <p>Either way, nobody can make Home Assistant act through the board: Home Assistant performs actions
 only through its own connection, for the device whose options allow it. No token and no Home
-Assistant password is on the board. The key is in <code>ha_panel.json</code> on the SD card: whoever can take
-the card out can read it.</p>
+Assistant password is on the board. The key is in <code>ha_panel.json</code> in the flash of the board:
+whoever can connect it to a computer can read it.</p>
 <h3 id="encryption">Encryption<a class="headerlink" href="#encryption" title="Permanent link">&para;</a></h3>
 <p>The panel speaks the Noise protocol that Home Assistant uses with encrypted ESPHome devices,
 <code>Noise_NNpsk0_25519_ChaChaPoly_SHA256</code>. The module <code>native_noise</code> does it in MicroPython, written
@@ -2386,10 +2386,10 @@ prototype that has run for half an hour, not as a device proven over weeks:</p>
 <li>The frame rate of LVGL itself with Home Assistant connected and without (the timer of the
   screen was measured instead).</li>
 <li>The Scenes tab with the scenes, scripts and automations of a real Home Assistant.</li>
-<li><code>ha_panel.json</code> written to <code>/sd</code> with <strong>Upload Files…</strong> on the ESP32 itself, and opened and
+<li><code>ha_panel.json</code> written to the flash with <strong>Upload Files…</strong> on the ESP32 itself, and opened and
   saved there from the <strong>Files</strong> panel. A test does it on
   the virtual board of the tests (the MicroPython of the simulator behind a serial port, with
-  the protocol of a board): the file replaces the old one, the rest of the card stays, the board
+  the protocol of a board): the file replaces the old one, the other files stay, the board
   is not restarted. Until now the author wrote the file with the card in the PC's reader and
   through the REPL.</li>
 </ul>
@@ -2413,7 +2413,7 @@ that was judged good enough.)</p>
 not "ESPHome compatible". The message definitions come from aioesphomeapi (MIT). Problems seen
 with this panel are its own, not ESPHome's or Home Assistant's. The icons of the notices are a
 subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
-(<code>examples/ha-panel/ICONS-LICENSE.txt</code>).</p>
+(<code>examples/480x480/ha-panel/ICONS-LICENSE.txt</code>).</p>
 <h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2424,23 +2424,23 @@ subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
 </thead>
 <tbody>
 <tr>
-<td><code>examples/ha-panel/project.json</code></td>
+<td><code>examples/480x480/ha-panel/project.json</code></td>
 <td>The project: the page, the code and the Python modules.</td>
 </tr>
 <tr>
-<td><code>examples/ha-panel/native_api.py</code></td>
+<td><code>examples/480x480/ha-panel/native_api.py</code></td>
 <td>The protocol, also as a file, to reuse in other MicroPython apps.</td>
 </tr>
 <tr>
-<td><code>examples/ha-panel/native_noise.py</code></td>
+<td><code>examples/480x480/ha-panel/native_noise.py</code></td>
 <td>The encryption: X25519, ChaCha20-Poly1305 and the Noise handshake, in MicroPython.</td>
 </tr>
 <tr>
-<td><code>examples/ha-panel/ha_icons.ttf</code>, <code>make_icons.py</code>, <code>ICONS-LICENSE.txt</code></td>
+<td><code>examples/480x480/ha-panel/ha_icons.ttf</code>, <code>make_icons.py</code>, <code>ICONS-LICENSE.txt</code></td>
 <td>The icons of the notices, the script that makes them, their licence.</td>
 </tr>
 <tr>
-<td><code>examples/ha-panel/README.md</code></td>
+<td><code>examples/480x480/ha-panel/README.md</code></td>
 <td>The short version of this page.</td>
 </tr>
 <tr>
@@ -2449,7 +2449,7 @@ subset of Material Design Icons by Pictogrammers, under the Apache License 2.0
 </tr>
 <tr>
 <td><code>tools/board_sd.py</code>, <code>tools/kits/esp32-4848s040.json</code></td>
-<td>The SD card of the board, the panel in its menu.</td>
+<td>The files of the board, the panel in its menu.</td>
 </tr>
 </tbody>
 </table>

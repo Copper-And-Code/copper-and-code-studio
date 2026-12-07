@@ -1275,10 +1275,10 @@
 
 <h1 id="adding-a-demo">Adding a demo<a class="headerlink" href="#adding-a-demo" title="Permanent link">&para;</a></h1>
 <h2 id="1-create-and-check-the-project">1. Create and check the project<a class="headerlink" href="#1-create-and-check-the-project" title="Permanent link">&para;</a></h2>
-<p>Create <code>examples/&lt;id&gt;/project.json</code> by hand, in the IDE, or through the MCP server. Use a lower-case folder name made of letters, numbers, and hyphens; it becomes the public URL.</p>
+<p>Create <code>examples/&lt;size&gt;/&lt;id&gt;/project.json</code> by hand, in the IDE, or through the MCP server. <code>&lt;size&gt;</code> is the screen the project is drawn for, as <code>480x480</code> or <code>1024x600</code>: the board kits take their apps from the folder of their screen. Use a lower-case folder name made of letters, numbers, and hyphens; it becomes the public URL, so it must not be the id of a demo at another size.</p>
 <p>The demo must be original: do not copy the name, characters, graphics, or levels of an existing game. All visible text, widget names, and comments must be in English. Open the project in the simulator and check that it starts without errors or unexpected warnings.</p>
 <h2 id="2-describe-the-demo">2. Describe the demo<a class="headerlink" href="#2-describe-the-demo" title="Permanent link">&para;</a></h2>
-<p>Create <code>examples/&lt;id&gt;/demo.json</code> next to the project:</p>
+<p>Create <code>examples/&lt;size&gt;/&lt;id&gt;/demo.json</code> next to the project:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Example"</span><span class="p">,</span>
@@ -1298,7 +1298,7 @@
 <li><code>page</code> is the page used for the thumbnail, or <code>null</code> for the initial page.</li>
 <li><code>order</code> is a unique integer that controls the gallery order.</li>
 <li>If no prompt exists, set <code>prompt</code> to <code>null</code> and explain that in <code>prompt_note</code>. Never present a reconstructed prompt as the original.</li>
-<li>A prompt written afterwards, one that asks for the same result as the work that made the demo, is allowed only when <code>prompt_note</code> says so in its first words: "Not the original prompt", how the demo was actually made, and that the prompt was written afterwards. <code>examples/sysmon</code> is such a case.</li>
+<li>A prompt written afterwards, one that asks for the same result as the work that made the demo, is allowed only when <code>prompt_note</code> says so in its first words: "Not the original prompt", how the demo was actually made, and that the prompt was written afterwards. <code>examples/1024x600/sysmon</code> is such a case.</li>
 <li>If the demo was changed after the prompt produced it, keep the prompt and say what changed, and who changed it, in <code>prompt_note</code>.</li>
 </ul>
 <h3 id="a-program-without-pages">A program without pages<a class="headerlink" href="#a-program-without-pages" title="Permanent link">&para;</a></h3>

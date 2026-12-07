@@ -2288,10 +2288,15 @@
 <li>Properties <code>pin</code>, <code>pull</code> (the internal resistor), <code>active_low</code> and <code>debounce</code> in milliseconds.</li>
 <li>Events <strong>PRESSED</strong>, <strong>RELEASED</strong> and <strong>CHANGED</strong>; in the handler, <code>e</code> is the input itself: <code>e.value()</code>.</li>
 <li>In the simulator the input changes only when the code calls <code>ui.digital_input1.simulate(True)</code>.</li>
+<li><strong>Gamepad</strong> (under <strong>Hardware</strong>): the buttons of a Bluetooth gamepad, or of a Bluetooth keyboard, on a board with a Copper and Code Link companion.</li>
+<li>Buttons <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, <code>"right"</code>, <code>"a"</code>, <code>"b"</code>, <code>"x"</code>, <code>"y"</code>, <code>"l"</code>, <code>"r"</code>, <code>"select"</code>, <code>"start"</code>.</li>
+<li>Events <strong>PRESSED</strong> and <strong>RELEASED</strong>; in the handler <code>e.button()</code> says which button. In code: <code>ui.gamepad1.pressed("a")</code>, <code>.stick()</code> (the left stick, -100 to 100), <code>.connected()</code>.</li>
+<li>Property <code>keyboard</code>: the keyboard's arrows, Z or Space (A), X (B), A (X), S (Y), Q (L), W (R), Enter (Start), Tab or Backspace (Select) are buttons too. Property <code>stick</code>: the left stick moves the D-pad.</li>
+<li>In the simulator the computer's keyboard is the gamepad, with the same keys. On a board without the companion's module the block does nothing and says so once in the console.</li>
 </ul>
 <p>The pin is what MicroPython calls it on that board: a number, such as <code>25</code>, or a name, such as <code>PA5</code> on the STM32 boards. The IDE does not know which pins the display uses: choose one that is free.</p>
 <h3 id="blocks">Blocks<a class="headerlink" href="#blocks" title="Permanent link">&para;</a></h3>
-<p>Buzzer, Digital Output and Digital Input are <em>blocks</em>: folders with a description (<code>block.json</code>) and MicroPython modules. Other people can write blocks, and you can add them:</p>
+<p>Buzzer, Digital Output, Digital Input and Gamepad are <em>blocks</em>: folders with a description (<code>block.json</code>) and MicroPython modules. Other people can write blocks, and you can add them:</p>
 <ul>
 <li><strong>Settings → Manage Blocks…</strong> lists the blocks, where each comes from, its author and licence, and which components of the open project use it.</li>
 <li><strong>Add from Folder…</strong> installs the block in a folder you downloaded; <strong>Remove</strong> deletes one you installed; <strong>Reload</strong> reads the blocks folder again; <strong>Open Blocks Folder</strong> shows it.</li>

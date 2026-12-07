@@ -1328,8 +1328,8 @@
 
 
 <h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
-<p>Version 0.9.4 is published as a GitHub release, with an AppImage for Linux and the kit of the
-ESP32-4848S040; the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
+<p>Version 0.9.8 is published as a GitHub release, with an AppImage for Linux and the kits of the
+ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
 checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
 <p>The project was built broad on purpose: features expected to be useful were included from the
@@ -1488,7 +1488,7 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Install Firmware (added on 29 November 2026)</td>
-<td>yes: the files of each board in the release v0.1.8, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td>yes: the files of each board in the release v0.1.11, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
 <td></td>
 <td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3</td>
 <td><strong>on any board</strong>: esptool on the ESP32-4848S040, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
@@ -1693,13 +1693,34 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
 <li><strong>An upload that sends only what changed is tried on one board</strong>, the ESP32-4848S040. Whether
   the firmware of the other boards has the <code>hashlib</code> it needs is not checked: without it every
   file is sent, as before.</li>
+<li><strong>The page of Add photos frames each photo by hand</strong> since 4 December 2026: drag, zoom, quarter
+  turns, the whole photo. A test runs it in headless Chromium and checks the pixels the board
+  gets; dragging and the mouse are tried there. On a phone with an ESP32-4848S040, by the owner
+  on 4 December 2026: pinching with two fingers works.</li>
 <li><strong>The kit of the ESP32-4848S040</strong> is checked by tests (its content, the firmware checked against
-  the release, the same zip twice) and its card is the one <code>tools/board_sd.py</code> writes, tried on
-  the board; a board set up from the kit alone, firmware erased and written again, is not tried
-  yet.</li>
+  the release, the same zip twice). Since 4 December 2026 it needs no SD card: the home, its menu
+  and the apps are in the flash, and a card holds only the photos. Tried on a new board: firmware
+  written by Studio with the flash erased, the kit's <code>flash/</code> copied as its README says, the home
+  started. The apps one by one, the WiFi and the photos in the flash are not tried yet on that
+  board; the Photo Frame with a card holding only the photos neither.</li>
+<li><strong>The licenses in the kits</strong> (since 0.9.7): each kit has a <code>licenses/</code> folder with the texts of
+  what its firmware links and of its files. Which parts the firmware holds was read from the
+  linker's maps of its builds, for v0.1.10 and again for v0.1.11 (the same parts), and each text was copied from those sources; a test checks
+  that the README of the folder names every text and the firmware it is about. Not reviewed by a
+  lawyer.</li>
+<li><strong>The simulator and the boards on one binding</strong> (since 0.9.7): the simulator is built on
+  omnipython-lvgl a13f5c7, the commit of the firmware v0.1.10. On 7 December 2026 Clock and
+  Forecast, uploaded by Studio to an ESP32-4848S040 with that firmware, ran as in the simulator.
+  Since 0.9.8 both are on LVGL 9.6: omnipython-lvgl a3565a4, the commit of the firmware v0.1.11.
+  That firmware was tried on an ESP32-4848S040 (Clock and Forecast uploaded by Studio 0.9.7) and
+  on an STM32H7_CORE V1.3 (Sysmon and Snake); apps uploaded by Studio 0.9.8 are not tried on a
+  board yet.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
-  the tests check that it builds, with the firmware of both versions; the home does not run on
-  these boards yet, no app of Studio has a 1024×600 page, and nothing of it was tried on a board.</li>
+  the tests check that it builds, with the firmware of both versions. The home for these boards,
+  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of
+  the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
+  of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion is not in a release. Tried in the simulator, with a
+  stand-in for the companion; nothing of it on a board.</li>
 </ul>
 <h2 id="what-is-not-there">What is not there<a class="headerlink" href="#what-is-not-there" title="Permanent link">&para;</a></h2>
 <ul>

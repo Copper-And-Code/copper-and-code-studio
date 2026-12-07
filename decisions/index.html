@@ -1493,6 +1493,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#the-simulator-on-omnipython-lvgl-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The simulator on omnipython-lvgl (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-96-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL 9.6 (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1992,6 +2014,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#the-simulator-on-omnipython-lvgl-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The simulator on omnipython-lvgl (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lvgl-96-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LVGL 9.6 (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2014,7 +2058,7 @@
 <li>New IDE in Python 3.11+ (3.12+ since 2026-11-14) and PySide6 6.12.0 (LGPL), separate from <code>lvgl-mpy-builder</code>.</li>
 <li>The core (<code>core</code>, <code>gen</code>, <code>build</code>, <code>sim</code>) does not import Qt and is available from the CLI.</li>
 <li>The TypeScript generator was ported to Python, verified with byte-for-byte golden files at commit <code>5c217fa1536d4c78b01d07a2dbfcc9055fb59cdc</code>.</li>
-<li>Native Linux x86-64 target; MicroPython 1.29.0, PyDevices <code>58d18ce</code>, bindings <code>7740c2fae0daa10992f5f8fe54acf670a70e2d3b</code> (LVGL 9.5.0).</li>
+<li>Native Linux x86-64 target; MicroPython 1.29.0 with omnipython-lvgl <code>a3565a4</code> (LVGL 9.6.0) since 0.9.8, see "LVGL 9.6"; <code>a13f5c7</code> (LVGL 9.5.0) in 0.9.7, see "The simulator on omnipython-lvgl"; before, PyDevices lvgl-micropython <code>58d18ce</code> and lvgl-bindings <code>7740c2fae0daa10992f5f8fe54acf670a70e2d3b</code>.</li>
 <li>The v2 JSON project keeps the user's Python code; the C target generates stubs and reference comments.</li>
 <li>A single MicroPython unix runtime supports the IDE, SDL and headless backends through <code>lvsim_io</code>.</li>
 <li>RGB565 rendering, 800×480 by default; one resolution per project.</li>
@@ -2324,6 +2368,19 @@
 <ul>
 <li>On the ESP32-4848S040 70 kB of fonts took 103 kB, 1.46 times their size, against 1.03 on the virtual board, and the warning about fonts counted one and a half times. Measured again with <code>gc.mem_alloc()</code> after each load: LVGL keeps a font in about its size, inside a pool of its own that it grows from the MicroPython heap by 64 kB at a time, 128 kB for a larger request, and does not give back when a font is destroyed. Ten loads of the same 9 kB font took 16 bytes each, except two that took 64 and 128 kB. The 1.46 was a step of that pool, not a cost of each font.</li>
 <li>So the warning counts the fonts once, the largest file once more because the heap of MicroPython can keep it after the load, and one step of 64 kB. In every load measured, three sizes of 9, 33 and 74 kB in any order and five fonts of 159 kB, the memory taken stayed below that.</li>
+</ul>
+<h2 id="the-simulator-on-omnipython-lvgl-2026-12-07">The simulator on omnipython-lvgl (2026-12-07)<a class="headerlink" href="#the-simulator-on-omnipython-lvgl-2026-12-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The simulator was still built on PyDevices' lvgl-micropython <code>58d18ce</code> and lvgl-bindings <code>7740c2f</code>, while the firmware of the boards had moved to their successor, omnipython-lvgl, in November. On 2026-12-07 the two old repositories were no longer on GitHub, and the CI could not build the runtime from a clean checkout.</li>
+<li>The runtime now takes omnipython-lvgl at the commit of the boards' firmware, <code>a13f5c7</code> (v9.5.54, LVGL 9.5.0): the simulator and the board run the same binding, and a fix in one is a fix in the other. Its MicroPython module and <code>native/lvsim</code> are given to the port's build as two folders of <code>USER_C_MODULES</code>, which MicroPython v1.29.0 accepts, so <code>runtime/modules/</code> with its links is gone. <code>runtime/lv_conf.h</code> is omnipython-lvgl's, unchanged; against the old one it adds <code>LV_USE_EXT_DATA</code> for the CPython port, lets a build turn a Montserrat size off, and makes a failed LVGL assert raise <code>RuntimeError</code> on MicroPython instead of spinning. The enabled fonts, colour depth and allocator are the same.</li>
+</ul>
+<h2 id="lvgl-96-2026-12-07">LVGL 9.6 (2026-12-07)<a class="headerlink" href="#lvgl-96-2026-12-07" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The runtime follows the firmware v0.1.11 of the boards: omnipython-lvgl <code>a3565a4</code> (v9.6.3, LVGL 9.6.0), cloned from the fork Copper-And-Code/omnipython-lvgl, at the same commit as PyDevices' repository, so a move of the upstream repository does not stop the build again. <code>runtime/lv_conf.h</code> is the one of v9.6.3, unchanged.</li>
+<li>LVGL 9.6 moves its headers to <code>lvgl/include/lvgl/</code> and its built-in fonts to <code>scripts/generators/built_in_font/</code>: the packages copy <code>include/</code>, and the paths to the fonts follow.</li>
+<li>In C, LVGL 9.6 deprecates <code>lv_obj_add_flag()</code> and <code>lv_obj_remove_flag()</code> for a flag at a time, and the exported Makefile builds with <code>-Werror</code>: the C spinner uses <code>lv_obj_set_clickable()</code>, as the other widgets already used <code>lv_obj_set_hidden()</code> and <code>lv_obj_set_clickable()</code>. MicroPython keeps <code>add_flag</code> and <code>remove_flag</code>.</li>
+<li>The reference images of the HA Panel and of Weather were made again with 9.6, after the owner looked at them: small icons scaled down are smoothed a little differently, and a wrapped word of a card moved by a pixel; nothing else changed.</li>
+<li>The kits take the firmware v0.1.11. The parts of third parties it links are the same as in v0.1.10, read from the linker's maps of its builds, and their license texts are unchanged in LVGL 9.6; only the sources named on their first lines changed.</li>
 </ul>
 
 
