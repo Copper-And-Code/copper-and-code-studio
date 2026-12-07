@@ -17,6 +17,7 @@ datas = [
     (str(root / "native/lvsim"), "native/lvsim"),
     # Only what is needed to build the C target: no tests, demos, documentation or scripts.
     (str(root / ".reference/omnipython-lvgl/lvgl/src"), ".reference/omnipython-lvgl/lvgl/src"),
+    (str(root / ".reference/omnipython-lvgl/lvgl/include"), ".reference/omnipython-lvgl/lvgl/include"),  # the headers, since LVGL 9.6
     *[(str(root / ".reference/omnipython-lvgl/lvgl" / name), ".reference/omnipython-lvgl/lvgl") for name in ("lvgl.h", "lvgl_private.h", "lv_version.h", "LICENCE.txt", "COPYRIGHTS.md")],
     (str(root / ".reference/omnipython-lvgl/lv_conf.h"), ".reference/omnipython-lvgl"),
     (str(root / "docs/target.md"), "docs"),

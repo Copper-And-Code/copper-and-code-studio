@@ -15,7 +15,7 @@ In inglese: [README.md](README.md).
 
 | Cartella | Cos'è | Dove va |
 |---|---|---|
-| `firmware/` | MicroPython 1.29 con LVGL 9.5: `-V10-` per la versione 1.0, `-V13-` per la versione 1.3 | la flash della board, con `dfu-util` |
+| `firmware/` | MicroPython 1.29 con LVGL 9.6: `-V10-` per la versione 1.0, `-V13-` per la versione 1.3 | la flash della board, con `dfu-util` |
 | `flash/` | gli stessi `main.py` e `boot.py` della scheda, `cac_settings.py` e la shell: per una board senza scheda | `/flash` sulla board, con `mpremote` |
 | `sd/` | `main.py` e `boot.py`, la home e il suo menu, i giochi | una scheda microSD, FAT32 |
 | `licenses/` | le licenze del firmware e dei file, con un `README.md` che dice a quale parte va ciascuna | tienila con il kit quando lo passi ad altri |
@@ -30,8 +30,8 @@ tieni premuto BOOT0, premi e rilascia RESET, rilascia BOOT0. Poi, con il file de
 versione:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu    # versione 1.0
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.10.dfu    # versione 1.3
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.11.dfu    # versione 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.11.dfu    # versione 1.3
 ```
 
 Premi RESET quando ha finito. Copper and Code Studio fa lo stesso con **Dispositivo →

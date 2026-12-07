@@ -32,8 +32,8 @@ fetch() {
 }
 
 fetch micropython https://github.com/micropython/micropython.git v1.29.0
-# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.5.54, LVGL 9.5.0)
-fetch omnipython-lvgl https://github.com/PyDevices/omnipython-lvgl.git a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
+# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.6.3, LVGL 9.6), from our fork
+fetch omnipython-lvgl https://github.com/Copper-And-Code/omnipython-lvgl.git a3565a4cc5fd74dbf4e1adac2ea0b67c5848ca94
 make -C "$DEPS/micropython/ports/unix" submodules
 git -C "$DEPS/omnipython-lvgl" submodule update --init --depth=1 lvgl
 

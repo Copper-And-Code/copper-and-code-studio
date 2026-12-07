@@ -188,5 +188,5 @@ checks them against the lock. Their history and the reasons are in that reposito
   and Arch Linux, in containers without a display.
 
 Licences and sources of what a package contains are in `packaging/NOTICE.txt` and
-`THIRD_PARTY.md`. Pinned versions: MicroPython 1.29.0, LVGL 9.5.0, PySide6 6.12.0; see
+`THIRD_PARTY.md`. Pinned versions: MicroPython 1.29.0, LVGL 9.6.0, PySide6 6.12.0; see
 `docs/target.md`.

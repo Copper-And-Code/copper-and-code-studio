@@ -23,7 +23,7 @@ from sweep import QT_NOISE, ROOT, Empty, Sweep, settle, wait
 
 pytestmark = pytest.mark.manual
 
-FONT = ROOT / ".reference" / "omnipython-lvgl" / "lvgl" / "scripts" / "built_in_font" / "Montserrat-Medium.ttf"
+FONT = ROOT / ".reference" / "omnipython-lvgl" / "lvgl" / "scripts" / "generators" / "built_in_font" / "Montserrat-Medium.ttf"
 # Texts for the properties whose text has a form; one line, since the field has one.
 TEXTS = {
     "data": "5,15,25", "data2": "1,2,3", "colWidths": "80,90,100", "headerRow": "A,B,C", "points": "0,0 100,50",

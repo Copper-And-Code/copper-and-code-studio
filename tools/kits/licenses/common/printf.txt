@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, src/stdlib/builtin/lv_sprintf_builtin.c (printf by Marco Paland, MIT)
+Source: LVGL v9.6.0, src/stdlib/builtin/lv_sprintf_builtin.c (printf by Marco Paland, MIT)
 
 ///////////////////////////////////////////////////////////////////////////////
 // \author (c) Marco Paland (info@paland.com)

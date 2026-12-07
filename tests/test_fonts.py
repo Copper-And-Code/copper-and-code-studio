@@ -24,7 +24,7 @@ from copper_and_code_studio.gen.project_gen import design_warnings, generate_pro
 from copper_and_code_studio.platform import runtime_environment, runtime_path
 
 LVGL = Path(__file__).parents[1] / ".reference" / "omnipython-lvgl" / "lvgl"
-MONTSERRAT = LVGL / "scripts" / "built_in_font" / "Montserrat-Medium.ttf"
+MONTSERRAT = LVGL / "scripts" / "generators" / "built_in_font" / "Montserrat-Medium.ttf"
 ASCII = "".join(chr(code) for code in range(32, 127))
 
 pytestmark = pytest.mark.skipif(not MONTSERRAT.exists(), reason="LVGL sources not available")

@@ -42,7 +42,7 @@ On this board an installed app can also be started from a menu: the home of the 
 
 ### Installing the firmware
 
-**Device → Install Firmware…** writes MicroPython with LVGL to a board. The firmware comes from the release v0.1.10 of the [board repository](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.10), downloaded once and checked against the `SHA256SUMS` of that release, or from a file you choose, whose header is checked before anything is written. The dialog asks before writing and shows what the tool prints.
+**Device → Install Firmware…** writes MicroPython with LVGL to a board. The firmware comes from the release v0.1.11 of the [board repository](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.11), downloaded once and checked against the `SHA256SUMS` of that release, or from a file you choose, whose header is checked before anything is written. The dialog asks before writing and shows what the tool prints.
 
 | Board | Tool | How the board gets there |
 |---|---|---|

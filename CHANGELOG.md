@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **LVGL 9.6.** The simulator, the browser's runtime and the C export are on omnipython-lvgl 9.6.3 with LVGL 9.6.0, the binding of the firmware v0.1.11 of the boards, taken from the fork of Copper and Code. The kits and **Device → Install Firmware…** give the firmware v0.1.11. The code completion knows the functions of LVGL 9.6.
+
 ## 0.9.7 — 2026-12-07
 
 The simulator on the same binding of LVGL as the boards, since PyDevices' old binding left GitHub; the kits of the boards with the license texts of their firmware. The firmware in the kits is still v0.1.10 (LVGL 9.5), the one the simulator matches. The Windows package is that of 0.9.0.

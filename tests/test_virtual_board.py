@@ -178,7 +178,7 @@ def test_fonts_and_images_are_files_that_travel_only_when_they_change(esp32, tmp
     from copper_and_code_studio.core import assets
     from virtual_board import ROOT
 
-    font = ROOT / ".reference" / "omnipython-lvgl" / "lvgl" / "scripts" / "built_in_font" / "Montserrat-Medium.ttf"
+    font = ROOT / ".reference" / "omnipython-lvgl" / "lvgl" / "scripts" / "generators" / "built_in_font" / "Montserrat-Medium.ttf"
     if not font.exists():
         pytest.skip("LVGL sources not available")
     project = _weather()   # three images

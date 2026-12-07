@@ -15,7 +15,7 @@ In Italian: [LEGGIMI.md](LEGGIMI.md).
 
 | Folder | What it is | Where it goes |
 |---|---|---|
-| `firmware/` | MicroPython 1.29 with LVGL 9.5: `-V10-` for the version 1.0, `-V13-` for the version 1.3 | the flash of the board, with `dfu-util` |
+| `firmware/` | MicroPython 1.29 with LVGL 9.6: `-V10-` for the version 1.0, `-V13-` for the version 1.3 | the flash of the board, with `dfu-util` |
 | `flash/` | the same `main.py` and `boot.py` as on the card, `cac_settings.py`, and the shell: for a board with no card | `/flash` on the board, with `mpremote` |
 | `sd/` | `main.py` and `boot.py`, the home and its menu, the games | a microSD card, FAT32 |
 | `licenses/` | the licenses of the firmware and of the files, with a `README.md` that says which is which | keep it with the kit when you pass it on |
@@ -29,8 +29,8 @@ With a USB data cable on the board's own USB port, the board in DFU mode: hold B
 and release RESET, release BOOT0. Then, with the file of your version:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.10.dfu    # version 1.0
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.10.dfu    # version 1.3
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.11.dfu    # version 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.11.dfu    # version 1.3
 ```
 
 Press RESET when it has finished. Copper and Code Studio does the same with **Device →

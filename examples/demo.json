@@ -24,7 +24,7 @@
             "y": 18,
             "width": 180,
             "height": 25,
-            "text": "LVGL 9.5 — interactive demo",
+            "text": "LVGL 9.6 — interactive demo",
             "textColor": "#000000",
             "fontSize": 14,
             "longMode": "LV_LABEL_LONG_MODE_WRAP",

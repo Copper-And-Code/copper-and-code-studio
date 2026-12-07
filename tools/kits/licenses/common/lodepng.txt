@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, src/libs/lodepng/lodepng.c (Zlib)
+Source: LVGL v9.6.0, src/libs/lodepng/lodepng.c (Zlib)
 
 /*
 LodePNG version 20230410

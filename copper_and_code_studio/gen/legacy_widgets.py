@@ -299,7 +299,7 @@ def spinner(b, p):
     b.set("lv_arc_set_bg_angles", v.int(0), v.int(360))
     b.set("lv_arc_set_angles", v.int(0), v.int(p.get("arcLength"), 60))
     b.set("lv_obj_remove_style", v.null(), v.sel("KNOB"))
-    b.set("lv_obj_remove_flag", v.enum("OBJ_FLAG", "CLICKABLE"))
+    b.set("lv_obj_set_clickable", v.bool(False)) if b.is_c else b.set("lv_obj_remove_flag", v.enum("OBJ_FLAG", "CLICKABLE"))
     animate(b, "rotation", 0, 360, to_int(p.get("speed"), 1000), repeat=v.constant("ANIM_REPEAT_INFINITE"))
     if to_int(p.get("lineWidth")) > 0:
         b.style("arc_width", v.int(p.get("lineWidth")))

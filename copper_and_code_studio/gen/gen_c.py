@@ -203,7 +203,7 @@ def generate_c(project, output_dir, root_dir=None, portable=False):
     from copper_and_code_studio.platform import IS_WINDOWS
     config_hash = hashlib.sha256((conf_dir / "lv_conf.h").read_bytes() + b"LV_CPYTHON_BUILD").hexdigest()[:12]
     from copper_and_code_studio.build.compiler import cache_root
-    cache_dir = root / "runtime" / "out-win64" if IS_WINDOWS else cache_root() / f"lvgl-9.5.0-{config_hash}"
+    cache_dir = root / "runtime" / "out-win64" if IS_WINDOWS else cache_root() / f"lvgl-9.6.0-{config_hash}"
     sdl_dir = root / "runtime" / "out-win64" / "SDL2"
     replacements = {"@LVGL_DIR@": lvgl_dir, "@CONF_DIR@": conf_dir, "@LVSIM_DIR@": lvsim_dir, "@CACHE_DIR@": cache_dir, "@SDL2_DIR@": sdl_dir}
     makefile = MAKEFILE_TEMPLATE

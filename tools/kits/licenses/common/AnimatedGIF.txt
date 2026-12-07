@@ -1,4 +1,4 @@
-Source: LVGL v9.5.0, src/libs/gif/LICENSE (AnimatedGIF, BitBank Software, Apache-2.0)
+Source: LVGL v9.6.0, src/libs/gif/LICENSE (AnimatedGIF, BitBank Software, Apache-2.0)
 
 Copyright 2020 BitBank Software, Inc.  All rights reserved.
 
