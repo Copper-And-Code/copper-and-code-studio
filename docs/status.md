@@ -1,6 +1,6 @@
 # Status: what is verified, and how
 
-Version 0.9.7 is published as a GitHub release, with an AppImage for Linux and the kits of the
+Version 0.9.8 is published as a GitHub release, with an AppImage for Linux and the kits of the
 ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
 checked from what has only been written.
 

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.8 — 2026-12-07
+
+LVGL 9.6 in the simulator, in the browser and in the C export, as in the firmware v0.1.11 of the boards, which the kits now give. The Windows package is that of 0.9.0.
 
 ### Changed
 
