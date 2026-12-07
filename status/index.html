@@ -1328,8 +1328,8 @@
 
 
 <h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
-<p>Version 0.9.8 is published as a GitHub release, with an AppImage for Linux and the kits of the
-ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.0, the first under the new name. This page separates what has been
+<p>Version 0.9.9 is published as a GitHub release, with an AppImage for Linux and the kits of the
+ESP32-4848S040 and of the STM32H7_CORE (a draft), and a portable package for Windows. This page separates what has been
 checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
 <p>The project was built broad on purpose: features expected to be useful were included from the
@@ -1610,14 +1610,16 @@ below as an open question, not as a formality.</p>
 <td></td>
 <td></td>
 <td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing</td>
-<td>the package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+<td>the package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
 </tr>
 </tbody>
 </table>
 <p>"Author's use" means the author uses it while developing; it is not a test plan.</p>
 <h2 id="project-website">Project website<a class="headerlink" href="#project-website" title="Permanent link">&para;</a></h2>
-<p>The English documentation, fourteen browser demos and six videos are published at
-<a href="https://copper-and-code.github.io/copper-and-code-studio/">https://copper-and-code.github.io/copper-and-code-studio/</a> from the <code>gh-pages</code> branch. On 12 November
+<p>The English documentation, fifteen browser demos and six videos are published at
+<a href="https://copper-and-code.github.io/copper-and-code-studio/">https://copper-and-code.github.io/copper-and-code-studio/</a> from the <code>gh-pages</code> branch, published again on 7 December 2026 for 0.9.8, with the demos on LVGL 9.6: the
+site's tests passed (the layout, every demo started in headless Chromium, one interaction, the links, no
+requests to other domains). On 12 November
 2026, the public home, manual, gallery, and the five demos of that day were checked in Chromium. Each demo
 reported a running WebAssembly application and a non-black canvas; a simulated touch changed the
 Fifteen screen, and no requests went to external domains. The IDE test for <strong>Help → Online
@@ -1712,9 +1714,11 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   omnipython-lvgl a13f5c7, the commit of the firmware v0.1.10. On 7 December 2026 Clock and
   Forecast, uploaded by Studio to an ESP32-4848S040 with that firmware, ran as in the simulator.
   Since 0.9.8 both are on LVGL 9.6: omnipython-lvgl a3565a4, the commit of the firmware v0.1.11.
-  That firmware was tried on an ESP32-4848S040 (Clock and Forecast uploaded by Studio 0.9.7) and
-  on an STM32H7_CORE V1.3 (Sysmon and Snake); apps uploaded by Studio 0.9.8 are not tried on a
-  board yet.</li>
+  The firmware v0.1.11 was tried on an ESP32-4848S040 (Clock and Forecast uploaded by Studio 0.9.7)
+  and on an STM32H7_CORE V1.3 (Sysmon and Snake); apps uploaded by Studio 0.9.8 are not tried on a
+  board yet. Since 0.9.9, 2e14f26, the commit of the firmware v0.1.12, adds the fix of <code>lv.obj()</code>
+  before a display: a test of <code>tests/test_runtime.py</code> checks it in the simulator's runtime; the
+  firmware v0.1.12 is not tried on a board.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of
