@@ -6,6 +6,10 @@
 
 - **The simulator on omnipython-lvgl**, the binding of LVGL of the firmware of the boards, at the same commit (a13f5c7, LVGL 9.5.0). It was still built on PyDevices' lvgl-micropython and lvgl-bindings, which are no longer on GitHub: from a clean checkout the runtime could not be built, on Linux or for Windows. The simulator and the board now run the same binding. The license text of omnipython-lvgl replaces the two of the old binding in the packages.
 
+### Fixed
+
+- **The license texts in the kits.** The kits of the ESP32-4848S040 and of the STM32H7_CORE gave the firmware and the files of the board without the licenses of MicroPython, LVGL, ESP-IDF and the rest. Each kit now has a `licenses/` folder: the texts of what its firmware links (read from the linker's map of the firmware v0.1.10) and of its files, with a `README.md` that says which text is of which part.
+
 ## 0.9.6 — 2026-12-05
 
 A crash of Install Firmware fixed, and the example apps in the browser of the web IDE kept their files as on a PC. The kit of the ESP32-4848S040 has the new `cac_settings.py`; the firmware is still v0.1.10. The Windows package is that of 0.9.0.

@@ -11,6 +11,7 @@ In Italian: [LEGGIMI.md](LEGGIMI.md). How to use the board once it is set up: [G
 | `firmware/` | MicroPython 1.29 with LVGL 9.5 for this board | the flash of the board, with `esptool` |
 | `flash/` | everything else: `main.py`, `boot.py` and `cac_settings.py`, the home and its menu, the apps, the games, the shell | the flash of the board, with `mpremote` |
 | `sd/` | an empty `photos` folder | a microSD card, FAT32: only for the photos, and only if you want one |
+| `licenses/` | the licenses of the firmware and of the files, with a `README.md` that says which is which | keep it with the kit when you pass it on |
 
 You need a computer with Python 3 and a USB-C cable that carries data. The board shows up as a
 serial port: `/dev/ttyUSB0` on Linux, `COM3` or similar on Windows (Device Manager, "Ports"),

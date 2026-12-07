@@ -19,7 +19,22 @@
   "kit": {
     "firmware": {"release": "v0.1.10", "file": "ESP32_4848S040-v0.1.10.bin"},
     "cardFolders": ["photos"],
-    "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"]
+    "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"],
+    "licenses": {
+      "groups": ["common", "esp32"],
+      "boardFiles": {
+        "copper-and-code-mcu-boards.txt": "LICENSE",
+        "HomeDing.txt": "modules/esp_rgb/LICENSE-HomeDing.txt",
+        "Terminus-OFL.txt": "examples/shell/OFL.txt"
+      },
+      "studioFiles": {
+        "copper-and-code-studio-MIT.txt": "LICENSE-MIT.txt",
+        "MicroPython.txt": "copper_and_code_studio/gen/output/licenses/MicroPython.txt",
+        "LVGL.txt": "copper_and_code_studio/gen/output/licenses/LVGL.txt",
+        "MaterialDesignIcons.txt": "examples/480x480/ha-panel/ICONS-LICENSE.txt"
+      },
+      "readme": "esp32-4848s040/LICENSES.md"
+    }
   },
   "menu": [
     {"name": "Settings", "example": "settings", "name_it": "Impostazioni"},

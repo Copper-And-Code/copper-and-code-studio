@@ -18,6 +18,7 @@ In Italian: [LEGGIMI.md](LEGGIMI.md).
 | `firmware/` | MicroPython 1.29 with LVGL 9.5: `-V10-` for the version 1.0, `-V13-` for the version 1.3 | the flash of the board, with `dfu-util` |
 | `flash/` | the same `main.py` and `boot.py` as on the card, `cac_settings.py`, and the shell: for a board with no card | `/flash` on the board, with `mpremote` |
 | `sd/` | `main.py` and `boot.py`, the home and its menu, the games | a microSD card, FAT32 |
+| `licenses/` | the licenses of the firmware and of the files, with a `README.md` that says which is which | keep it with the kit when you pass it on |
 
 With a card in, the board starts `boot.py` and `main.py` from the card, not from `/flash`:
 that is why the card has them too.

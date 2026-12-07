@@ -34,7 +34,21 @@
       "cac_settings.py": "examples/480x480/settings/cac_settings.py"
     },
     "cardFolders": ["photos"],
-    "texts": ["stm32h7-core/README.md", "stm32h7-core/LEGGIMI.md"]
+    "texts": ["stm32h7-core/README.md", "stm32h7-core/LEGGIMI.md"],
+    "licenses": {
+      "groups": ["common", "stm32"],
+      "boardFiles": {
+        "copper-and-code-mcu-boards.txt": "LICENSE",
+        "Terminus-OFL.txt": "examples/shell/OFL.txt"
+      },
+      "studioFiles": {
+        "copper-and-code-studio-MIT.txt": "LICENSE-MIT.txt",
+        "MicroPython.txt": "copper_and_code_studio/gen/output/licenses/MicroPython.txt",
+        "LVGL.txt": "copper_and_code_studio/gen/output/licenses/LVGL.txt",
+        "MaterialDesignIcons.txt": "examples/480x480/ha-panel/ICONS-LICENSE.txt"
+      },
+      "readme": "stm32h7-core/LICENSES.md"
+    }
   },
   "menu": [
     {"name": "Settings", "example": "settings", "name_it": "Impostazioni"},

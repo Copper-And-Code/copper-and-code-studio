@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import zipfile
 
 import pytest
@@ -20,6 +21,9 @@ PLAN = {
         "firmware": {"release": "v9.9.9", "file": "ESP32_4848S040-v9.9.9.bin"},
         "cardFolders": ["photos"],
         "texts": ["esp32-4848s040/README.md", "esp32-4848s040/LEGGIMI.md", "esp32-4848s040/GUIDE.md", "esp32-4848s040/GUIDA.md"],
+        "licenses": {"groups": ["common"], "boardFiles": {"copper-and-code-mcu-boards.txt": "LICENSE"},
+                     "studioFiles": {"MicroPython.txt": "copper_and_code_studio/gen/output/licenses/MicroPython.txt"},
+                     "readme": "esp32-4848s040/LICENSES.md"},
     },
     "menu": [{"name": "Settings", "example": "settings"}, {"name": "Snake", "program": "examples/snake.py"}],
 }
@@ -32,6 +36,7 @@ def boards(tmp_path):
     (folder / "examples" / "home" / "home.py").write_text("# the home\n")
     (folder / "examples" / "home" / "main.py").write_text("# main.py of the flash\n")
     (folder / "examples" / "snake.py").write_text("print('snake')\n")
+    (folder / "LICENSE").write_text("MIT License of the boards\n")
     return folder
 
 
@@ -76,6 +81,11 @@ def test_the_kit_has_firmware_flash_card_and_texts_under_one_folder(tmp_path, bo
         assert json.loads(archive.read(inside["flash/home.json"]))["start"] == "/apps/settings/app_main.py"
         for text in ("README.md", "LEGGIMI.md", "GUIDE.md", "GUIDA.md"):
             assert archive.read(inside[text]) == (ROOT / "tools/kits/esp32-4848s040" / text).read_bytes()
+        # the licenses: a group of tools/kits/licenses, a text of the board repository, one of Studio, the README
+        licenses = {name[len("licenses/"):] for name in inside if name.startswith("licenses/")}
+        assert licenses == {path.name for path in (ROOT / "tools/kits/licenses/common").iterdir()} | {"copper-and-code-mcu-boards.txt", "MicroPython.txt", "README.md"}
+        assert archive.read(inside["licenses/copper-and-code-mcu-boards.txt"]) == b"MIT License of the boards\n"
+        assert archive.read(inside["licenses/README.md"]) == (ROOT / "tools/kits/esp32-4848s040/LICENSES.md").read_bytes()
 
 
 def test_the_same_kit_twice_is_the_same_zip(tmp_path, boards):
@@ -154,3 +164,28 @@ def test_the_texts_of_the_esp32_kit_copy_everything_its_flash_folder_has(tmp_pat
     for text in ("README.md", "LEGGIMI.md"):
         line = next(line for line in (ROOT / "tools/kits/esp32-4848s040" / text).read_text().splitlines() if " cp -r " in line)
         assert set(line.split(" cp -r ")[1].rstrip(" :").split()) == tops, text
+
+
+def test_a_kit_with_a_missing_or_twice_named_license_is_not_made(tmp_path, boards):
+    for licenses, problem in (({"groups": ["nowhere"]}, "no such group of licenses"),
+                              ({"boardFiles": {"x.txt": "NOT-THERE"}}, "not found"),
+                              ({"groups": ["common"], "studioFiles": {"lodepng.txt": "LICENSE-MIT.txt"}}, "two texts with the same name")):
+        plan = dict(PLAN, kit=dict(PLAN["kit"], licenses=licenses))
+        code, said, kit = make(tmp_path / problem.replace(" ", "-"), boards, release([]), plan)
+        assert code == 1 and problem in said[-1] and not kit.exists(), said
+
+
+@pytest.mark.parametrize("name", ["esp32-4848s040", "stm32h7-core"])
+def test_the_licenses_of_each_kit_are_there_and_its_readme_names_them_all(name):
+    """The README of licenses/ names each text the kit has, and no other, and the firmware it is about:
+    a new firmware asks to look at the licenses again."""
+    kit = board_sd.load_plan(name)["kit"]
+    licenses = kit["licenses"]
+    texts = board_kit.license_files(dict(licenses, boardFiles={}), ROOT)        # the board repository is not here
+    names = {path[len("licenses/"):] for path in texts} | set(licenses["boardFiles"])
+    readme = (board_sd.KITS / licenses["readme"]).read_text(encoding="utf-8")
+    named = set(re.findall(r"`([A-Za-z0-9_.-]+\.(?:txt|rst))`", readme))
+    assert named == names - {"README.md"}
+    for item in board_kit.firmwares(kit):
+        assert f"{item['release']} from" in readme, item["release"]
+    assert "copper-and-code-mcu-boards.txt" in licenses["boardFiles"] and licenses["boardFiles"]["copper-and-code-mcu-boards.txt"] == "LICENSE"

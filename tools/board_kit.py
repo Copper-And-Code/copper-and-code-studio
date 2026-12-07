@@ -15,6 +15,9 @@ The zip holds:
     sd/         the content of the SD card: on a board whose home is on the card, the home, its
                 programs, the apps and the menu, as tools/board_sd.py writes it; and the empty
                 folders the plan names (photos)
+    licenses/   the license texts of the firmware and of the files: the plan's "licenses", from
+                tools/kits/licenses/ (the groups it names), the board repository and this one,
+                with a README.md that says which text is of which part
     the texts of the plan: how to put it on a board, and how to use the board
 
 What goes in it is a plan of tools/kits/ (--plan, esp32-4848s040 when it is not given), with its
@@ -87,10 +90,37 @@ def kit_files(plan, boards, staging, firmware, bytecode, say=print):
         files[f"firmware/{Path(item).name}"] = Path(item)
     for text in kit.get("texts", []):        # paths in tools/kits, put at the top of the zip
         files[Path(text).name] = KITS / text
+    files.update(license_files(kit.get("licenses") or {}, boards))
     for source in files.values():
         if not Path(source).is_file():
             raise Problem(f"{source}: not found")
     return files, [f"sd/{folder}/" for folder in kit.get("cardFolders", [])]
+
+
+def license_files(licenses, boards):
+    """{path in the zip: local file} of the licenses/ folder of a kit."""
+    found = {}
+
+    def add(name, source):
+        if f"licenses/{name}" in found:
+            raise Problem(f"licenses/{name}: two texts with the same name")
+        found[f"licenses/{name}"] = source
+    for group in licenses.get("groups", []):
+        folder = KITS / "licenses" / group
+        if not folder.is_dir():
+            raise Problem(f"{folder}: no such group of licenses")
+        for source in sorted(folder.iterdir()):
+            add(source.name, source)
+    for name, relative in licenses.get("boardFiles", {}).items():
+        source = Path(boards) / relative
+        if not source.is_file():
+            raise Problem(f"{source}: not found. --boards must be a copy of {BOARDS_REPOSITORY}")
+        add(name, source)
+    for name, relative in licenses.get("studioFiles", {}).items():
+        add(name, ROOT / relative)
+    if licenses.get("readme"):
+        add("README.md", KITS / licenses["readme"])
+    return found
 
 
 def write_zip(path, files, folders, top):
