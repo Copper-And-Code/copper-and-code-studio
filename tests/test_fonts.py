@@ -23,7 +23,7 @@ from copper_and_code_studio.gen.gen_c import generate_c
 from copper_and_code_studio.gen.project_gen import design_warnings, generate_project
 from copper_and_code_studio.platform import runtime_environment, runtime_path
 
-LVGL = Path(__file__).parents[1] / ".reference" / "lvgl-bindings" / "lvgl"
+LVGL = Path(__file__).parents[1] / ".reference" / "omnipython-lvgl" / "lvgl"
 MONTSERRAT = LVGL / "scripts" / "built_in_font" / "Montserrat-Medium.ttf"
 ASCII = "".join(chr(code) for code in range(32, 127))
 

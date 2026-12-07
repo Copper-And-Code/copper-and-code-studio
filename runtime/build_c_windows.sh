@@ -3,8 +3,8 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DEPS="$ROOT/.reference"
 OUT="$ROOT/runtime/out-win64"
-LVGL_DIR="$DEPS/lvgl-bindings/lvgl"
-CONF_DIR="$DEPS/lvgl-bindings"
+LVGL_DIR="$DEPS/omnipython-lvgl/lvgl"
+CONF_DIR="$DEPS/omnipython-lvgl"
 OBJECTS="$OUT/c-objects"
 CROSS_COMPILE=${CROSS_COMPILE:-x86_64-w64-mingw32-}
 if ! command -v "${CROSS_COMPILE}gcc" >/dev/null 2>&1; then

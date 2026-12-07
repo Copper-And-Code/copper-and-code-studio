@@ -45,6 +45,12 @@
  */
 #if defined(LV_CPYTHON_BUILD)
 #define LV_USE_STDLIB_MALLOC    LV_STDLIB_CLIB
+/* ext_data gives timers and animations a free_cb that LVGL calls on every
+ * path that frees them; the CPython port's runtime releases a Python callback
+ * dict there. CPython only: the GC-heap allocators on the other two targets
+ * reclaim the dict by reachability, and the generator never sees this
+ * (PYCPARSER leaves it off), so the API model is unchanged. */
+#define LV_USE_EXT_DATA 1
 #elif defined(LV_CIRCUITPYTHON_BUILD)
 #define LV_USE_STDLIB_MALLOC    LV_STDLIB_CIRCUITPYTHON_OVERRIDE
 #else
@@ -288,14 +294,35 @@
      * come back. On CircuitPython an assertion (most often an allocation that
      * failed: the heap is full) reboots into safe mode instead, which says
      * "Third-party firmware fatal error." and leaves CIRCUITPY reachable.
-     * lvgl-circuitpython provides the function; it is weak here, so a
+     * The CircuitPython port provides the function; it is weak here, so a
      * consumer without it still links and halts as before. */
     #define LV_ASSERT_HANDLER_INCLUDE <stdint.h>
     __attribute__((weak)) void lv_circuitpython_assert_failed(void);
     #define LV_ASSERT_HANDLER { if (lv_circuitpython_assert_failed) { lv_circuitpython_assert_failed(); } while(1); }
-#else
+#elif defined(LV_CPYTHON_BUILD)
 #define LV_ASSERT_HANDLER_INCLUDE <stdint.h>
 #define LV_ASSERT_HANDLER while(1);   /*Halt by default*/
+#else
+    /* On MicroPython a spinning assert locks the scheduler out: USB serial and
+     * WebREPL go silent until a power cycle. The MicroPython port's handler
+     * raises RuntimeError naming the file and line instead, which the nearest
+     * Python frame or LVGL callback reports, and the board stays reachable.
+     *
+     * LVGL has over a thousand assert sites, so each one is kept to a call
+     * with two arguments: the file's base name and the line, which are
+     * enough to find the assert. The handler doesn't return, so nothing
+     * follows the call. Passing the full path and the function name as well
+     * cost about 50 KB of flash on an ESP32-S3, and with code run from PSRAM
+     * (XIP) it took 128 KB of PSRAM from the heap. */
+    #define LV_ASSERT_HANDLER_INCLUDE <stdint.h>
+    #if !defined(PYCPARSER) && !defined(__ASSEMBLY__)
+    __attribute__((noreturn)) void lv_micropython_assert_failed(const char *file, int line);
+    #endif
+    #ifdef __FILE_NAME__
+    #define LV_ASSERT_HANDLER lv_micropython_assert_failed(__FILE_NAME__, __LINE__);
+    #else
+    #define LV_ASSERT_HANDLER lv_micropython_assert_failed(__FILE__, __LINE__);
+    #endif
 #endif
 
 /*-------------
@@ -453,28 +480,72 @@ extern void mp_lv_deinit_gc(void);
  *===================*/
 
 /*Montserrat fonts with ASCII range and some symbols using bpp = 4
- *https://fonts.google.com/specimen/Montserrat*/
+ *https://fonts.google.com/specimen/Montserrat
+ *A build can turn an enabled size off with -DLV_FONT_MONTSERRAT_<n>=0 to save
+ *flash; the binding leaves that font out without being regenerated.*/
+#ifndef LV_FONT_MONTSERRAT_8
 #define LV_FONT_MONTSERRAT_8  0
+#endif
+#ifndef LV_FONT_MONTSERRAT_10
 #define LV_FONT_MONTSERRAT_10 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_12
 #define LV_FONT_MONTSERRAT_12 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_14
 #define LV_FONT_MONTSERRAT_14 1
+#endif
+#ifndef LV_FONT_MONTSERRAT_16
 #define LV_FONT_MONTSERRAT_16 1
+#endif
+#ifndef LV_FONT_MONTSERRAT_18
 #define LV_FONT_MONTSERRAT_18 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_20
 #define LV_FONT_MONTSERRAT_20 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_22
 #define LV_FONT_MONTSERRAT_22 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_24
 #define LV_FONT_MONTSERRAT_24 1
+#endif
+#ifndef LV_FONT_MONTSERRAT_26
 #define LV_FONT_MONTSERRAT_26 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_28
 #define LV_FONT_MONTSERRAT_28 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_30
 #define LV_FONT_MONTSERRAT_30 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_32
 #define LV_FONT_MONTSERRAT_32 1
+#endif
+#ifndef LV_FONT_MONTSERRAT_34
 #define LV_FONT_MONTSERRAT_34 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_36
 #define LV_FONT_MONTSERRAT_36 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_38
 #define LV_FONT_MONTSERRAT_38 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_40
 #define LV_FONT_MONTSERRAT_40 1
+#endif
+#ifndef LV_FONT_MONTSERRAT_42
 #define LV_FONT_MONTSERRAT_42 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_44
 #define LV_FONT_MONTSERRAT_44 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_46
 #define LV_FONT_MONTSERRAT_46 0
+#endif
+#ifndef LV_FONT_MONTSERRAT_48
 #define LV_FONT_MONTSERRAT_48 0
+#endif
 
 /*Demonstrate special features*/
 #define LV_FONT_MONTSERRAT_28_COMPRESSED 0  /*bpp = 3*/
@@ -750,7 +821,7 @@ extern void mp_lv_deinit_gc(void);
 #else
 /* The JPEG decoder on every target is jpegio's, registered through
  * lv_image_decoder_create: by displayif on MicroPython, by
- * lvgl-circuitpython on CircuitPython, and by lvgl-python on CPython, which
+ * the CircuitPython port on CircuitPython, and by the CPython port, which
  * compiles displayif's decoder at a pinned commit. One TJpgDec per build, and
  * it decodes the whole image at open, so scaled and transformed JPEG images
  * draw (LVGL's TJPGD decodes tiles and can't) -- see displayif#23,

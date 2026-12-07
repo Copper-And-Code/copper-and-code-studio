@@ -1,16 +1,15 @@
 # Pinned targets
 
 - MicroPython: `v1.29.0`, `unix` port on Linux x86-64 and `windows` port on Windows x86-64.
-- PyDevices/lvgl-micropython: `58d18ce`.
+- omnipython-lvgl (PyDevices): `a13f5c7` (v9.5.54), LVGL 9.5.0; the same commit as the firmware of the boards.
 - SDL2 MinGW: `2.30.9`, official package `SDL2-devel-2.30.9-mingw.tar.gz`, SHA-256 `b188d165dc4a0372042bff3d0c18e9bb90772581e92a7b8b47b521b47714f75c`.
-- LVGL bindings: `7740c2fae0daa10992f5f8fe54acf670a70e2d3b`, LVGL 9.5.0.
 - PySide6: `6.12.0`, found with `python3 -m pip index versions PySide6`.
 - pyserial: `3.5`, for the STM32H7 UART transport.
 - Default display: 800×480, RGB565.
 
 ## `lv_conf.h` verified at the pin
 
-Source: `lvgl-bindings/lv_conf.h` at the bindings commit, copied unchanged to `runtime/lv_conf.h`.
+Source: `lv_conf.h` of omnipython-lvgl at its commit, copied unchanged to `runtime/lv_conf.h`.
 
 - `LV_COLOR_DEPTH = 16`; IDE framebuffer in RGB565.
 - Allocator: `LV_USE_STDLIB_MALLOC = LV_STDLIB_MICROPYTHON_OVERRIDE` in the MicroPython build (`LV_STDLIB_CLIB` outside MicroPython/CircuitPython); builtin strings.

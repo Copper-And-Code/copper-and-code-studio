@@ -7,7 +7,7 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 - **SDL2**: zlib, <https://www.libsdl.org>.
 - **LVGL**: MIT, <https://github.com/lvgl/lvgl>.
 - **MicroPython**: MIT, <https://github.com/micropython/micropython>.
-- **PyDevices lvgl-micropython / lvgl-bindings**: MIT, <https://github.com/PyDevices/lvgl-micropython> and <https://github.com/PyDevices/lvgl-bindings>.
+- **omnipython-lvgl** by PyDevices: MIT, <https://github.com/PyDevices/omnipython-lvgl>.
 - **mpremote**: MIT, <https://github.com/micropython/micropython>.
 - **pyserial**: BSD-3-Clause, <https://github.com/pyserial/pyserial>.
 - **esptool**: GPL-2.0-or-later, <https://github.com/espressif/esptool>; IDE only, for Device → Install Firmware on the ESP32. Text in `packaging/licenses/GPL-2.0.txt`.

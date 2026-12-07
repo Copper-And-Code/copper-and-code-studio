@@ -22,8 +22,7 @@ if [ -n "${MPY_CROSS:-}" ]; then  # an mpy-cross built for this system, not the 
     CROSS=(MICROPY_MPYCROSS="$MPY_CROSS" MICROPY_MPYCROSS_DEPENDENCY="$MPY_CROSS")
 fi
 make -C "$DEPS/micropython/ports/unix" -j"$JOBS" "${CROSS[@]}" \
-    USER_C_MODULES="$ROOT/runtime/modules" \
-    BINDINGS_DIR="$DEPS/lvgl-bindings" \
+    USER_C_MODULES="$DEPS/omnipython-lvgl/ports/micropython $ROOT/native/lvsim" \
     BUILD="$BUILD" \
     FROZEN_MANIFEST="$BUILD/frozen/manifest.py" \
     LVSIM_STANDALONE="$ROOT/runtime/variant-win64/lvsim_standalone.c" \

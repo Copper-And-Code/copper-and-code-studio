@@ -71,14 +71,15 @@ def _frozen_runtime(generated):
     build = cache_root() / "frozen" / digest.hexdigest()[:16]
     executable = build / exe_name("micropython")
     if not executable.exists():
-        missing = [name for name in ("lvsim", "lvgl-bindings", "lvgl-micropython") if not (root / "runtime/modules" / name).exists()]
+        modules = (root / ".reference/omnipython-lvgl/ports/micropython", root / "native/lvsim")
+        missing = [str(path) for path in modules if not (path / "micropython.mk").exists()]
         if missing:
             raise RuntimeError(f"Runtime modules not found: {', '.join(missing)}. Run runtime/build.sh")
         manifest = generated / "manifest.py"
         manifest.write_text("freeze(\".\", (" + ", ".join(repr(name) for name in sources) + "))\n", encoding="utf-8", newline="\n")
         command = [
             "make", "-C", str(root / ".reference/micropython/ports/unix"), f"-j{os.cpu_count() or 2}",
-            f"USER_C_MODULES={root / 'runtime/modules'}", f"BINDINGS_DIR={root / '.reference/lvgl-bindings'}",
+            "USER_C_MODULES=" + " ".join(str(path) for path in modules),
             f"BUILD={build}", f"FROZEN_MANIFEST={manifest}",
         ]
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=CREATE_NO_WINDOW)

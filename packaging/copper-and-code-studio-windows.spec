@@ -16,9 +16,9 @@ datas = [
     (str(root / "runtime/program"), "runtime/program"),  # programs without pages
     (str(root / "native/lvsim"), "native/lvsim"),
     # Only what is needed to build the C target: no tests, demos, documentation or scripts.
-    (str(root / ".reference/lvgl-bindings/lvgl/src"), ".reference/lvgl-bindings/lvgl/src"),
-    *[(str(root / ".reference/lvgl-bindings/lvgl" / name), ".reference/lvgl-bindings/lvgl") for name in ("lvgl.h", "lvgl_private.h", "lv_version.h", "LICENCE.txt", "COPYRIGHTS.md")],
-    (str(root / ".reference/lvgl-bindings/lv_conf.h"), ".reference/lvgl-bindings"),
+    (str(root / ".reference/omnipython-lvgl/lvgl/src"), ".reference/omnipython-lvgl/lvgl/src"),
+    *[(str(root / ".reference/omnipython-lvgl/lvgl" / name), ".reference/omnipython-lvgl/lvgl") for name in ("lvgl.h", "lvgl_private.h", "lv_version.h", "LICENCE.txt", "COPYRIGHTS.md")],
+    (str(root / ".reference/omnipython-lvgl/lv_conf.h"), ".reference/omnipython-lvgl"),
     (str(root / "docs/target.md"), "docs"),
     (str(root / "docs/boards.md"), "docs"),
     (str(root / "docs/boards.it.md"), "docs"),

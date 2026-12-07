@@ -259,7 +259,7 @@ def any_font():
 
     from copper_and_code_studio.platform import root_dir
 
-    candidates = [root_dir() / ".reference/lvgl-bindings/lvgl/scripts/built_in_font/Montserrat-Medium.ttf", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("C:/Windows/Fonts/arial.ttf")]
+    candidates = [root_dir() / ".reference/omnipython-lvgl/lvgl/scripts/built_in_font/Montserrat-Medium.ttf", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("C:/Windows/Fonts/arial.ttf")]
     candidates += sorted(Path("/usr/share/fonts").rglob("*.ttf"))[:1] if sys.platform.startswith("linux") else []
     candidates += sorted((Path(qtawesome.__file__).parent / "fonts").glob("*.ttf"))
     return next((path for path in candidates if path.exists()), None)

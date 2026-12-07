@@ -12,7 +12,7 @@ from copper_and_code_studio.gen.project_gen import generate_project
 
 ROOT = Path(__file__).parents[1]
 RUNTIME = ROOT / "runtime/out/lvsim-runtime"
-LVGL = ROOT / ".reference/lvgl-bindings/lvgl"
+LVGL = ROOT / ".reference/omnipython-lvgl/lvgl"
 pytestmark = pytest.mark.skipif(not RUNTIME.exists() or not LVGL.exists(), reason="runtime or native LVGL not available")
 
 
