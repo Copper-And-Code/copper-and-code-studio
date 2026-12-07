@@ -17,7 +17,7 @@ command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1 || {
     echo "Install MinGW-w64 x86-64 or set PATH" >&2
     exit 1
 }
-mkdir -p "$DEPS" "$OUT/build" "$SDL_CACHE" "$ROOT/runtime/modules"
+mkdir -p "$DEPS" "$OUT/build" "$SDL_CACHE"
 
 fetch() {
     local name=$1 url=$2 revision=$3
@@ -32,13 +32,10 @@ fetch() {
 }
 
 fetch micropython https://github.com/micropython/micropython.git v1.29.0
-fetch lvgl-micropython https://github.com/PyDevices/lvgl-micropython.git 58d18ce5b48cd7acce609317991627a046f998f8
-fetch lvgl-bindings https://github.com/PyDevices/lvgl-bindings.git 7740c2fae0daa10992f5f8fe54acf670a70e2d3b
+# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.5.54, LVGL 9.5.0)
+fetch omnipython-lvgl https://github.com/PyDevices/omnipython-lvgl.git a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
 make -C "$DEPS/micropython/ports/unix" submodules
-git -C "$DEPS/lvgl-bindings" submodule update --init --depth=1
-ln -srfn "$DEPS/lvgl-micropython" "$ROOT/runtime/modules/lvgl-micropython"
-ln -srfn "$DEPS/lvgl-bindings" "$ROOT/runtime/modules/lvgl-bindings"
-ln -srfn "$ROOT/native/lvsim" "$ROOT/runtime/modules/lvsim"
+git -C "$DEPS/omnipython-lvgl" submodule update --init --depth=1 lvgl
 
 if [ ! -f "$SDL_ARCHIVE" ]; then
     curl -fL --retry 3 "https://github.com/libsdl-org/SDL/releases/download/release-$SDL_VERSION/SDL2-devel-$SDL_VERSION-mingw.tar.gz" -o "$SDL_ARCHIVE.part"
@@ -63,8 +60,7 @@ make -C "$DEPS/micropython/mpy-cross" -j"$JOBS" \
     LDFLAGS_EXTRA=-static-libgcc
 make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     CROSS_COMPILE=x86_64-w64-mingw32- \
-    USER_C_MODULES="$ROOT/runtime/modules" \
-    BINDINGS_DIR="$DEPS/lvgl-bindings" \
+    USER_C_MODULES="$DEPS/omnipython-lvgl/ports/micropython $ROOT/native/lvsim" \
     VARIANT_DIR="$ROOT/runtime/variant-win64" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \
     SDL2_LIBS="-L$SDL_DIR/lib -lSDL2" \
@@ -72,8 +68,7 @@ make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     BUILD="$OUT/build"
 make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     CROSS_COMPILE=x86_64-w64-mingw32- \
-    USER_C_MODULES="$ROOT/runtime/modules" \
-    BINDINGS_DIR="$DEPS/lvgl-bindings" \
+    USER_C_MODULES="$DEPS/omnipython-lvgl/ports/micropython $ROOT/native/lvsim" \
     VARIANT_DIR="$ROOT/runtime/variant-win64" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \
     SDL2_LIBS="-L$SDL_DIR/lib -lSDL2" \

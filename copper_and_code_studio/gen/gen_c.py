@@ -191,13 +191,13 @@ def generate_c(project, output_dir, root_dir=None, portable=False):
     source.append("void ui_create(void)\n{\n    current_screen = 0;\n    " + base + "_load_page(0);\n}\n")
     (output / "ui.c").write_text("\n".join(source), encoding="utf-8", newline="\n")
     # Main and Makefile are for building and need the LVGL sources.
-    if portable or not (root / ".reference" / "lvgl-bindings" / "lv_conf.h").exists():
+    if portable or not (root / ".reference" / "omnipython-lvgl" / "lv_conf.h").exists():
         return {"files": list(PORTABLE_FILES), "warnings": warnings}
     width, height = data["display"]["width"], data["display"]["height"]
     main = MAIN_TEMPLATE.replace("@WIDTH@", str(width)).replace("@HEIGHT@", str(height)).replace("@TITLE@", c_string(data["projectName"]))
     (output / "main.c").write_text(main, encoding="utf-8", newline="\n")
-    lvgl_dir = root / ".reference" / "lvgl-bindings" / "lvgl"
-    conf_dir = root / ".reference" / "lvgl-bindings"
+    lvgl_dir = root / ".reference" / "omnipython-lvgl" / "lvgl"
+    conf_dir = root / ".reference" / "omnipython-lvgl"
     lvsim_dir = root / "native" / "lvsim"
     import hashlib
     from copper_and_code_studio.platform import IS_WINDOWS

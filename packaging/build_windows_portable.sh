@@ -52,7 +52,7 @@ if [ ! -f "$VC_RUNTIME/msvcp140.dll_amd64" ]; then
 fi
 
 rm -rf "$OUT"
-mkdir -p "$OUT/python/Lib/site-packages" "$OUT/runtime/out-win64" "$OUT/docs" "$OUT/.reference/lvgl-bindings"
+mkdir -p "$OUT/python/Lib/site-packages" "$OUT/runtime/out-win64" "$OUT/docs" "$OUT/.reference/omnipython-lvgl"
 unzip -q "$PYTHON_ARCHIVE" -d "$OUT/python"
 printf 'python312.zip\n.\n..\nLib\\site-packages\nimport site\n' > "$OUT/python/python312._pth"
 for wheel in "$WHEELS"/*.whl; do
@@ -84,12 +84,12 @@ mkdir -p "$OUT/runtime/program"  # programs without pages: Run in the Browser bu
 cp "$ROOT"/runtime/program/*.py "$OUT/runtime/program/"
 cp -a "$ROOT/native" "$OUT/"
 # Only what is needed to build the C target.
-mkdir -p "$OUT/.reference/lvgl-bindings/lvgl"
-cp -a "$ROOT/.reference/lvgl-bindings/lvgl/src" "$OUT/.reference/lvgl-bindings/lvgl/"
+mkdir -p "$OUT/.reference/omnipython-lvgl/lvgl"
+cp -a "$ROOT/.reference/omnipython-lvgl/lvgl/src" "$OUT/.reference/omnipython-lvgl/lvgl/"
 for name in lvgl.h lvgl_private.h lv_version.h LICENCE.txt COPYRIGHTS.md; do
-    cp "$ROOT/.reference/lvgl-bindings/lvgl/$name" "$OUT/.reference/lvgl-bindings/lvgl/"
+    cp "$ROOT/.reference/omnipython-lvgl/lvgl/$name" "$OUT/.reference/omnipython-lvgl/lvgl/"
 done
-cp "$ROOT/.reference/lvgl-bindings/lv_conf.h" "$OUT/.reference/lvgl-bindings/"
+cp "$ROOT/.reference/omnipython-lvgl/lv_conf.h" "$OUT/.reference/omnipython-lvgl/"
 cp "$ROOT/docs/target.md" "$ROOT/docs/boards.md" "$ROOT/docs/boards.it.md" "$ROOT/docs/windows-c.md" "$OUT/docs/"
 cp "$ROOT/packaging/NOTICE.txt" "$ROOT/THIRD_PARTY.md" "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/LICENSE-MIT.txt" "$ROOT/LICENSING.md" "$OUT/"
 mkdir -p "$OUT/licenses"

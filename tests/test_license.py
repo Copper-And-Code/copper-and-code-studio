@@ -50,7 +50,7 @@ def test_board_buzzer_keeps_the_notice(tmp_path):
 
 def test_third_party_license_texts_are_shipped():
     embedded = {path.name: path.read_text(encoding="utf-8") for path in (ROOT / "copper_and_code_studio/gen/output/licenses").iterdir()}
-    assert set(embedded) == {"LVGL.txt", "MicroPython.txt", "SDL2.txt", "lvgl-bindings.txt", "lvgl-micropython.txt"}
+    assert set(embedded) == {"LVGL.txt", "MicroPython.txt", "SDL2.txt", "omnipython-lvgl.txt"}
     assert all(len(text) > 500 for text in embedded.values())
     packaged = {path.name for path in (ROOT / "packaging/licenses").iterdir()}
     assert packaged == {"LGPL-2.1.txt", "LGPL-3.0.txt", "MaterialDesignIcons.txt", "Python-PSF.txt", "QtAwesome.txt", "QtPy.txt", "pyserial.txt", "GPL-2.0.txt", "intelhex.txt"}
@@ -75,4 +75,4 @@ def test_packages_keep_the_lvgl_license_but_not_its_tests():
     for name in ("copper-and-code-studio.spec", "copper-and-code-studio-windows.spec"):
         spec = (ROOT / "packaging" / name).read_text(encoding="utf-8")
         assert '"LICENCE.txt"' in spec and '"COPYRIGHTS.md"' in spec
-        assert 'lvgl-bindings/lvgl"), ".reference' not in spec
+        assert 'omnipython-lvgl/lvgl"), ".reference' not in spec

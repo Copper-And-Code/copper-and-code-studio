@@ -269,7 +269,7 @@ def test_debug_build_without_modules_has_the_same_files(tmp_path):
 
 
 def _release_toolchain():
-    return all((ROOT / "runtime/modules" / name).exists() for name in ("lvsim", "lvgl-bindings", "lvgl-micropython")) and (ROOT / ".reference/micropython/ports/unix").exists()
+    return (ROOT / ".reference/omnipython-lvgl/ports/micropython/micropython.mk").exists() and (ROOT / ".reference/micropython/ports/unix").exists()
 
 
 @needs_runtime

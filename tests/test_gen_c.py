@@ -52,7 +52,7 @@ def test_c_generation_covers_all_widget_types(tmp_path):
 
 def test_cache_depends_on_configuration(tmp_path, monkeypatch):
     root = tmp_path / "root"
-    conf = root / ".reference/lvgl-bindings"
+    conf = root / ".reference/omnipython-lvgl"
     conf.mkdir(parents=True)
     (conf / "lv_conf.h").write_text("first")
     generate_c(make_project(), tmp_path / "one", root)
@@ -186,8 +186,8 @@ def test_fuzz_generated_c_compiles(text):
         generate_c(project, directory)
         result = subprocess.run([
             "gcc", "-fsyntax-only", "-std=c11", "-Wall", "-Wextra", "-Werror", "-DLV_CPYTHON_BUILD",
-            "-DLV_CONF_INCLUDE_SIMPLE", f"-I{root / '.reference/lvgl-bindings'}",
-            f"-I{root / '.reference/lvgl-bindings/lvgl'}", "ui.c", "ui_events.c",
+            "-DLV_CONF_INCLUDE_SIMPLE", f"-I{root / '.reference/omnipython-lvgl'}",
+            f"-I{root / '.reference/omnipython-lvgl/lvgl'}", "ui.c", "ui_events.c",
         ], cwd=directory, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
 

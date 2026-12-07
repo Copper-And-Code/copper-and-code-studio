@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / ".reference" / "lvgl-bindings" / "generated" / "api.json"
+SOURCE = ROOT / ".reference" / "omnipython-lvgl" / "generated" / "api.json"
 TARGET = ROOT / "copper_and_code_studio" / "gen" / "completion.json"
 
 

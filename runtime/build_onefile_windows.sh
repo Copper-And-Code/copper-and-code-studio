@@ -24,8 +24,7 @@ make -C "$DEPS/micropython/mpy-cross" -j"$JOBS" BUILD="$BUILD/mpy-cross" > /dev/
 make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     CROSS_COMPILE=x86_64-w64-mingw32- \
     MICROPY_MPYCROSS="$BUILD/mpy-cross/mpy-cross" MICROPY_MPYCROSS_DEPENDENCY="$BUILD/mpy-cross/mpy-cross" \
-    USER_C_MODULES="$ROOT/runtime/modules" \
-    BINDINGS_DIR="$DEPS/lvgl-bindings" \
+    USER_C_MODULES="$DEPS/omnipython-lvgl/ports/micropython $ROOT/native/lvsim" \
     VARIANT_DIR="$ROOT/runtime/variant-win64" \
     FROZEN_MANIFEST="$BUILD/frozen/manifest.py" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \

@@ -5,7 +5,7 @@ DEPS="$ROOT/.reference"
 SRC="$ROOT/runtime/src"
 OUT="$ROOT/runtime/out"
 JOBS=${JOBS:-4}
-mkdir -p "$DEPS" "$SRC" "$OUT" "$ROOT/runtime/modules"
+mkdir -p "$DEPS" "$SRC" "$OUT"
 
 fetch() {
     local name=$1 url=$2 revision=$3
@@ -20,22 +20,18 @@ fetch() {
 }
 
 fetch micropython https://github.com/micropython/micropython.git v1.29.0
-fetch lvgl-micropython https://github.com/PyDevices/lvgl-micropython.git 58d18ce5b48cd7acce609317991627a046f998f8
-fetch lvgl-bindings https://github.com/PyDevices/lvgl-bindings.git 7740c2fae0daa10992f5f8fe54acf670a70e2d3b
+# omnipython-lvgl: the binding of LVGL, at the commit of the board repository's firmware (v9.5.54, LVGL 9.5.0)
+fetch omnipython-lvgl https://github.com/PyDevices/omnipython-lvgl.git a13f5c75e25b8ba5133d7bf6b7a5b09971e3f5dc
 make -C "$DEPS/micropython/ports/unix" submodules
-git -C "$DEPS/lvgl-bindings" submodule update --init --depth=1
-ln -srfn "$DEPS/lvgl-micropython" "$ROOT/runtime/modules/lvgl-micropython"
-ln -srfn "$DEPS/lvgl-bindings" "$ROOT/runtime/modules/lvgl-bindings"
-ln -srfn "$ROOT/native/lvsim" "$ROOT/runtime/modules/lvsim"
+git -C "$DEPS/omnipython-lvgl" submodule update --init --depth=1 lvgl
 make -C "$DEPS/micropython/mpy-cross" -j"$JOBS"
 # os.dupterm, which the unix port leaves out: a program without pages shows its output on the display
 # as on a board (ansiterm.py of mpy-lvgl-boards). It changes the VM state: rebuild from clean when it changes.
 make -C "$DEPS/micropython/ports/unix" -j"$JOBS" \
-    USER_C_MODULES="$ROOT/runtime/modules" \
-    BINDINGS_DIR="$DEPS/lvgl-bindings" \
+    USER_C_MODULES="$DEPS/omnipython-lvgl/ports/micropython $ROOT/native/lvsim" \
     CFLAGS_EXTRA="-DMICROPY_PY_OS_DUPTERM=1" \
     BUILD="$OUT/build"
 cp "$OUT/build/micropython" "$OUT/lvsim-runtime"
 cp "$DEPS/micropython/mpy-cross/build/mpy-cross" "$OUT/mpy-cross" 2>/dev/null || make -C "$DEPS/micropython/mpy-cross" -j"$JOBS" && cp "$DEPS/micropython/mpy-cross/build/mpy-cross" "$OUT/mpy-cross"
-"$OUT/lvsim-runtime" -c 'import lvgl, hello; print("lvgl", lvgl.version_info()); print("hello", hello.answer())'
+"$OUT/lvsim-runtime" -c 'import lvgl, lvsim; print("lvgl", lvgl.version_major(), lvgl.version_minor(), lvgl.version_patch())'
 JOBS="$JOBS" "$ROOT/runtime/build_onefile.sh"
