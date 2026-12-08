@@ -30,14 +30,21 @@ build the runtime, how to run the test suite and the self-test. Before a pull re
 QT_QPA_PLATFORM=offscreen .venv/bin/pytest -q
 ```
 
-The suite must pass, and a change in behaviour comes with a test. The CI runs the suite and the
-self-test on Linux and on Windows.
+The suite must pass, and a change in behaviour comes with a test. The CI runs the whole suite and
+the self-test on Linux. On Windows it runs the self-test and the parts of the suite listed in
+`.github/workflows/ci.yml`; to run one of them there, in PowerShell:
+
+```powershell
+$env:QT_QPA_PLATFORM = "offscreen"; .venv\Scripts\python -m pytest -q tests/test_model.py
+```
 
 ## Pull requests
 
 - One change per pull request, with a description of what it changes and why.
-- Code, comments, commit messages and documents in English. `README.it.md` and `docs/manual.it.md`
-  take the same change in Italian, if you can; if not, say so and it will be done.
+- Code, comments, commit messages and documents in English. A document with an Italian version
+  (`README.it.md`, the `docs/*.it.md` files) takes the same change in Italian, if you can: the
+  site's tests check that each `docs/*.it.md` keeps the headings and code blocks of its English page.
+  If you cannot, say so and it will be done.
 - What you write in a document is what you checked: a claim that was not verified stays out, or
   says that it was not verified.
 - The IDE is GPL-3.0-or-later, and the code it generates and the examples are MIT

@@ -1,6 +1,6 @@
 ---
 name: Board
-about: A problem with a board: upload, connection, display, a block on the hardware
+about: "A problem with a board: upload, connection, display, a block on the hardware"
 labels: board
 ---
 

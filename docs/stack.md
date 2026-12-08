@@ -9,8 +9,8 @@ says in which repository each layer lives.
 | 7. Agents | An AI agent designs, runs and tests an application through 51 tools | this repository, `mcp_server.py` |
 | 6. IDE | Designer, code editor, generators, board upload | this repository |
 | 5. Simulator | The same MicroPython and LVGL on the PC, and in the browser as WebAssembly | this repository, `native/lvsim`, `runtime/` |
-| 4. Contract | What an application may assume of a board: `display_driver`, the board profile | this repository and the boards' |
-| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) by PyDevices, built from the fork [Copper-And-Code/omnipython-lvgl](https://github.com/Copper-And-Code/omnipython-lvgl) at `2e14f26` (tag v9.6.3-cac.1): release 9.6.3 with one fix (`docs/target.md`) |
+| 4. Contract | What an application may assume of a board: `display_driver`, the board profile | this repository and the board repositories |
+| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) by PyDevices, built from the fork [Copper-And-Code/omnipython-lvgl](https://github.com/Copper-And-Code/omnipython-lvgl) at `2e14f26` (tag v9.6.3-cac.1): release 9.6.3 with one fix, a constructor that gets NULL from LVGL raises `RuntimeError` (`docs/target.md`) |
 | 2. Firmware | MicroPython boards built out of tree, with frozen drivers | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) |
 | 1. Display drivers | C modules that put pixels on an RGB panel | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), `modules/` |
 
