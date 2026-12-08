@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Device → Install Firmware…: MicroPython with LVGL on a board, with the tool its chip needs."""
 from pathlib import Path
 

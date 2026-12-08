@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Theme of the IDE: it follows the system, light or dark, without fixed colours in the panels."""
 
 from dataclasses import dataclass

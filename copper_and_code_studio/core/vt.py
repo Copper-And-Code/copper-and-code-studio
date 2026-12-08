@@ -1,6 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """A VT100/xterm screen in plain Python: what the Device Console shows.
 
-It understands the sequences that ansiterm.py of mpy-lvgl-boards draws on a board's display,
+It understands the sequences that ansiterm.py of copper-and-code-mcu-boards draws on a board's display,
 so a program written for that terminal looks the same here: cursor (A B C D E F G H d f s u,
 ESC 7/8), erase (J K X), insert and delete (L M @ P), scroll region (r, S, T, ESC D/E/M),
 colours (m: 16 colours, 256 with 38;5 and 48;5, bold, reverse), ?25 cursor, ?7 wrap,

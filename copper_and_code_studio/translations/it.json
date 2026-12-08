@@ -648,7 +648,7 @@
   "Gamepad": "Gamepad",
   "Keyboard Keys": "Tasti della tastiera",
   "Left Stick as D-pad": "Levetta sinistra come croce",
-  "The buttons of a Bluetooth gamepad or keyboard, through a Copper and Code Link companion; in the simulator, the computer's keyboard.": "I pulsanti di un gamepad o di una tastiera Bluetooth, attraverso un companion Copper and Code Link; nel simulatore, la tastiera del computer.",
+  "The buttons of a Bluetooth gamepad or keyboard, through a Copper and Code Link companion (its firmware is not published yet); in the simulator, the computer's keyboard.": "I pulsanti di un gamepad o di una tastiera Bluetooth, attraverso un companion Copper and Code Link (il suo firmware non è ancora pubblicato); nel simulatore, la tastiera del computer.",
   "True while the button is held: \"up\", \"down\", \"left\", \"right\", \"a\", \"b\", \"x\", \"y\", \"l\", \"r\", \"select\" or \"start\".": "True finché il pulsante è premuto: \"up\", \"down\", \"left\", \"right\", \"a\", \"b\", \"x\", \"y\", \"l\", \"r\", \"select\" o \"start\".",
   "The button of the last PRESSED or RELEASED event.": "Il pulsante dell'ultimo evento PRESSED o RELEASED.",
   "The left stick as (x, y), each from -100 to 100; right and down are positive. (0, 0) with no gamepad.": "La levetta sinistra come (x, y), ciascuno da -100 a 100; destra e giù sono positivi. (0, 0) senza gamepad.",

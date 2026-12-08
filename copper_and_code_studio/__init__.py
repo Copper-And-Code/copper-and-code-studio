@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Visual IDE for LVGL projects."""
 
 __version__ = "0.9.9"

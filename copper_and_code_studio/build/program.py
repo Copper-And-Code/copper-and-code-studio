@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Programs without pages in the simulator: a folder of .py files run as on a board.
 
 The folder of the chosen file is copied into a flash of its own, kept between runs as a board

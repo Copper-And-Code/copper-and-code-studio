@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Non-visual components: they are in the project but create no LVGL objects.
 
 The Timer is built in, because it is an lv.timer and not a module. The others are blocks, read

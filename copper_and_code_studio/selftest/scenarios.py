@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The scenarios of the self-test. Each one starts from a new window and an empty folder."""
 
 from PySide6.QtCore import Qt

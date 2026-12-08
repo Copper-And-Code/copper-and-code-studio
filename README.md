@@ -12,7 +12,7 @@ Formerly LVGL MPY Studio.
 
 The website has the documentation; the demos are games and a shell made with Copper and Code Studio, running in WebAssembly, with nothing to install. The IDE in the browser is experimental: see below.
 
-A desktop IDE for designing [LVGL](https://lvgl.io) 9.5 interfaces for MicroPython boards: you draw the pages, write the handlers in Python, run the application in a simulator that uses the real LVGL, and upload it to a board. An AI agent can do the same through an MCP server.
+A desktop IDE for designing [LVGL](https://lvgl.io) 9.6 interfaces for MicroPython boards: you draw the pages, write the handlers in Python, run the application in a simulator that uses the real LVGL, and upload it to a board. An AI agent can do the same through an MCP server.
 
 [![The IDE building an industrial monitor: widgets dragged onto the page, a property changed, a handler typed, then the app touched in the simulator](https://copper-and-code.github.io/copper-and-code-studio/media/showreel/eim-01-short.gif)](https://copper-and-code.github.io/copper-and-code-studio/videos/)
 
@@ -27,13 +27,13 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 >
 > [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Status: 0.9.4 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
+> **Status: 0.9.9 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
 
 ## If you are evaluating this project
 
 | | |
 |---|---|
-| [The stack](docs/stack.md) | From the registers of the display controller to the tool an agent calls: seven layers, two repositories, and where to read first. |
+| [The stack](docs/stack.md) | From the registers of the display controller to the tool an agent calls: seven layers, the repositories that hold them, and where to read first. |
 | [How it was built](docs/how-it-was-built.md) | One engineer directing AI agents: who did what, the method, and why the history starts at 0.5.0. |
 | [What is verified](docs/status.md) | Each area against tests, self-test and real boards; known defects; what is missing. |
 | [Case study](docs/case-study-eim-01.md) | An industrial monitor of 5 pages and 256 widgets, built by an AI agent from a prompt through the MCP server, with its limits stated. |
@@ -46,7 +46,7 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 - **Design.** A drag and drop designer that shows the page as LVGL draws it, at the resolution of the board, with undo, alignment, and a resolution change that adapts the layout.
 - **Code.** Handlers and modules in Python, with completion, plain-language actions that insert the exact LVGL call, and errors that lead to the handler and line, also when they happen on the board.
 - **Run.** A simulator with touch, keyboard and sound; upload to a board as bytecode; changes to the design shown on the running board shortly after an edit.
-- **Boards.** ESP32-S3, RP2350 and STM32H743 boards with RGB panels, through firmware built in [a repository of its own](https://github.com/Copper-And-Code/mpy-lvgl-boards).
+- **Boards.** ESP32-S3, RP2350 and STM32H743 boards with RGB panels, through firmware built in [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards); Linux boards have theirs in [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards).
 - **Hardware blocks.** Components such as Digital Output and Digital Input, described by a folder of data and MicroPython code that [anyone can write](docs/blocks.md).
 - **Assets.** Pictures and TrueType fonts stored in the project and converted for LVGL by the IDE, kerning included, with no external tool.
 - **Distribute.** Single-file executables for Linux and Windows, a version that runs in the browser as WebAssembly, and portable C sources.
@@ -86,9 +86,21 @@ Without a board, the board firmware itself, with these examples, also runs on em
 - [MCP server](docs/mcp.md), [writing a block](docs/blocks.md)
 - [Building and testing](docs/development.md), [building the packages](docs/packaging.md), [changelog](CHANGELOG.md)
 
+## Copper and Code
+
+This IDE is one of the projects of Copper and Code: [the landing page](https://copper-and-code.github.io/copper-and-code/) tells the whole of it.
+
+| Repository | What it is |
+|---|---|
+| [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) | MicroPython + LVGL firmware for ESP32-S3, RP2350 and STM32 boards |
+| [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards) | The same for Linux boards |
+| [copper-and-code-studio](https://github.com/Copper-And-Code/copper-and-code-studio) | This repository: the visual GUI builder, with simulator and MCP server |
+| [copper-and-code-studio-web](https://github.com/Copper-And-Code/copper-and-code-studio-web) | The GUI builder in the browser |
+| [velxio](https://github.com/Copper-And-Code/velxio) | A fork of [Velxio](https://github.com/davidmonterocrespo24/velxio) that runs the board firmware on emulated chips |
+
 ## Limits
 
-Linux and Windows x86-64 only. User code is Python: C is exported as sources, not uploaded. On Windows the package starts; little else has been tried there. The two hardware blocks have run on one board only. The full list is in [the status page](docs/status.md).
+Linux and Windows x86-64 only. User code is Python: C is exported as sources, not uploaded. On Windows the last package a person started on a real Windows is that of 0.6.1; the package of 0.9.9 is published but has not been started on a real Windows yet, and little else has been tried there. The two hardware blocks have run on one board only. The full list is in [the status page](docs/status.md).
 
 ## License
 

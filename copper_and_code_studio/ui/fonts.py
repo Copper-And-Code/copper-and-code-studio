@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The sizes of text chosen in Settings → Text Size: the code, and the rest of the interface.
 
 The code size is in points and applies at once to the code editors, the signature line under

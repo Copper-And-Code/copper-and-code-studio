@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """MCP server on stdio: an agent works on the project, the simulator and the board.
 
 It has no limits compared with the IDE: it runs the project code, uploads to boards and installs

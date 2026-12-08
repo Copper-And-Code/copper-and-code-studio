@@ -13,9 +13,6 @@ runtime/out/
 runtime/out-win64/
 runtime/out-web/
 runtime/src/
-runtime/modules/lvgl-bindings
-runtime/modules/lvgl-micropython
-runtime/modules/lvsim
 *.egg-info/
 .coverage
 

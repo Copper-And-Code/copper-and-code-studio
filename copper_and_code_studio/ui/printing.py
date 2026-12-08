@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Print the sources of the project: paged, with line numbers and syntax colours."""
 
 from datetime import date

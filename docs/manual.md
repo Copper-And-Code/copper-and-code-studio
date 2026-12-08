@@ -163,7 +163,7 @@ Components are not visible on the page: they appear in the **Components** panel 
   - Properties `pin`, `pull` (the internal resistor), `active_low` and `debounce` in milliseconds.
   - Events **PRESSED**, **RELEASED** and **CHANGED**; in the handler, `e` is the input itself: `e.value()`.
   - In the simulator the input changes only when the code calls `ui.digital_input1.simulate(True)`.
-- **Gamepad** (under **Hardware**): the buttons of a Bluetooth gamepad, or of a Bluetooth keyboard, on a board with a Copper and Code Link companion.
+- **Gamepad** (under **Hardware**): the buttons of a Bluetooth gamepad, or of a Bluetooth keyboard, on a board with a Copper and Code Link companion (a Pico W with a firmware of its own, which is not published yet).
   - Buttons `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"select"`, `"start"`.
   - Events **PRESSED** and **RELEASED**; in the handler `e.button()` says which button. In code: `ui.gamepad1.pressed("a")`, `.stick()` (the left stick, -100 to 100), `.connected()`.
   - Property `keyboard`: the keyboard's arrows, Z or Space (A), X (B), A (X), S (Y), Q (L), W (R), Enter (Start), Tab or Backspace (Select) are buttons too. Property `stick`: the left stick moves the D-pad.

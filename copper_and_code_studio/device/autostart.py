@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Autostart: the app starts when the board powers up, and the main.py that was there can be restored.
 
 Every installation is a transaction kept on the PC, under the hardware id of the board: the

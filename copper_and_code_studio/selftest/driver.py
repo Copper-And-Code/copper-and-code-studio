@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Uses the IDE as a person does: mouse on the toolbox, the page and the panels, keys in the editors.
 
 Menu entries are triggered through their action, which is what choosing the entry does. Dialogs

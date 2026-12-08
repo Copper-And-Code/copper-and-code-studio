@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Simulator driven by a program: the same protocol as the IDE, without Qt or a window."""
 
 import json

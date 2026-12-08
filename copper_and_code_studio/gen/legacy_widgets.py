@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 import math
 
 from .values import enum_member, has, to_int, v

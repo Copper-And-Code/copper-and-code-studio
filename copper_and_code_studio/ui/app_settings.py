@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Where the IDE keeps its settings (QSettings), and the copy of those saved under an old name."""
 from PySide6.QtCore import QSettings
 

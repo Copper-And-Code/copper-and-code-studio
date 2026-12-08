@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Support code of the components, included only in projects that use them."""
 
 from copper_and_code_studio.core.boards import builtin_profiles

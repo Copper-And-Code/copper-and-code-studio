@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Images and fonts of a project, kept inside the project file and used by widgets by name.
 
 Images are PNG files shown by image widgets; fonts are TrueType or OpenType files that any widget

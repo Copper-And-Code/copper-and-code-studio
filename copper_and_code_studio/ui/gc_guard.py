@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The garbage collector runs only in the main thread.
 
 Python runs it in the thread that is allocating: a Qt object in a reference cycle would be
