@@ -144,7 +144,7 @@ repository at `14c53f9` and MicroPython's `ports/stm32/main.c`:
 | Flash | `/`, 16 MB | `/flash`, a 16 MB QSPI; `/` is not a folder that can be written; `cac_settings.py` already keeps its file in `/flash` |
 | Connection | serial port of the board | V1.0: its own USB; V1.3: its own USB too, or a USB-serial adapter on UART1 that resets it on DTR and RTS (`mpremote` does not work there, Studio's `stm32h7_uart` adapter does) |
 | Backlight, sound | dimmed, a speaker | on or off (any level above 0 is on), no buzzer on the V1.3 |
-| Network | WiFi | V1.3 with the V13LINK firmware: WiFi, a Bluetooth keyboard and gamepad through a Copper and Code Link companion (a Pico W on USART2); the firmware freezes `network` and `socket` over the link, so the apps use them as on the ESP32 |
+| Network | WiFi | V1.3 with the V13LINK firmware: WiFi, a Bluetooth keyboard and gamepad through a Copper and Code Link companion (a Pico W on USART2, whose firmware is not published yet); the firmware freezes `network` and `socket` over the link, so the apps use them as on the ESP32 |
 | Input | touch | touch; on the V1.3 with the companion, a Bluetooth keyboard and gamepad too, in the home and in the apps (`keynav.py` of the home) |
 
 The card is the same for both versions: what Studio generates for the two profiles differs only in

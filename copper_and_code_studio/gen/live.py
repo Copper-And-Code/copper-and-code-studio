@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Live editing: recreate the pages on the board while the app runs, without restarting it."""
 
 import ast

@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Nunzio Raciti
 """The display of a program without pages in the simulator, with contract 1 of a board's driver.
 
-The names an application may rely on are those of docs/display-driver.md in mpy-lvgl-boards:
+The names an application may rely on are those of docs/display-driver.md in copper-and-code-mcu-boards:
 CONTRACT, WIDTH, HEIGHT, BUFFERS, PERIOD_MS, indev, start(), stop(), running() and backlight().
 As on a board, importing it starts the display and LVGL, and LVGL is served in the background. In
 the simulator a thread of lvsim schedules _service every PERIOD_MS, which runs in the main thread

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """A board that lives in memory, for the scenarios of the self-test: no real board is touched.
 
 It answers what the window asks of a DeviceSession (ports, connection, files, console) the way

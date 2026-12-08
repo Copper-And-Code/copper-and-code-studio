@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Common widget actions: the text for the user and the exact LVGL call.
 
 CURSOR marks where to leave the cursor after inserting. Each action is tried

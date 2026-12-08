@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Device → Install Firmware: which firmware goes on a board, where it comes from and how it is written.
 
 The firmware is MicroPython with LVGL from a release of the board repository, checked against the

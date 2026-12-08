@@ -163,7 +163,7 @@ I componenti non si vedono sulla pagina: compaiono nel pannello **Componenti** i
   - Proprietà `pin`, `pull` (la resistenza interna), `active_low` e `debounce` in millisecondi.
   - Eventi **PRESSED**, **RELEASED** e **CHANGED**; nel gestore `e` è l'ingresso stesso: `e.value()`.
   - Nel simulatore l'ingresso cambia solo quando il codice chiama `ui.digital_input1.simulate(True)`.
-- **Gamepad** (sotto **Hardware**): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link.
+- **Gamepad** (sotto **Hardware**): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link (un Pico W con un firmware suo, che non è ancora pubblicato).
   - Pulsanti `"up"`, `"down"`, `"left"`, `"right"`, `"a"`, `"b"`, `"x"`, `"y"`, `"l"`, `"r"`, `"select"`, `"start"`.
   - Eventi **PRESSED** e **RELEASED**; nel gestore `e.button()` dice quale pulsante. Nel codice: `ui.gamepad1.pressed("a")`, `.stick()` (la levetta sinistra, da -100 a 100), `.connected()`.
   - Proprietà `keyboard`: anche le frecce della tastiera, Z o Spazio (A), X (B), A (X), S (Y), Q (L), W (R), Invio (Start), Tab o Backspace (Select) sono pulsanti. Proprietà `stick`: la levetta sinistra muove la croce.

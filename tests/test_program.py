@@ -184,7 +184,7 @@ print("left", os.listdir("/"))
 
 @needs_runtime
 def test_the_driver_keeps_contract_1_and_every_ctrl_c_reaches_the_program(config):
-    """docs/display-driver.md of mpy-lvgl-boards: the names, and a Ctrl-C that leaves the screen on."""
+    """docs/display-driver.md of copper-and-code-mcu-boards: the names, and a Ctrl-C that leaves the screen on."""
     code, output, _flash = boot(config, """
 import sys, time, lvgl as lv, display_driver as d
 print("names", d.CONTRACT, d.WIDTH, d.HEIGHT, d.BUFFERS, d.PERIOD_MS, d.indev is not None, d.backlight())

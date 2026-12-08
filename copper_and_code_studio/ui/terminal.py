@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The terminal widget of the Device Console: draws a vt.Screen and turns keys into bytes."""
 
 from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer, Signal

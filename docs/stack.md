@@ -9,10 +9,10 @@ says in which repository each layer lives.
 | 7. Agents | An AI agent designs, runs and tests an application through 51 tools | this repository, `mcp_server.py` |
 | 6. IDE | Designer, code editor, generators, board upload | this repository |
 | 5. Simulator | The same MicroPython and LVGL on the PC, and in the browser as WebAssembly | this repository, `native/lvsim`, `runtime/` |
-| 4. Contract | What an application may assume of a board: `display_driver`, the board profile | both repositories |
-| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl), by PyDevices, pinned and unchanged |
-| 2. Firmware | MicroPython boards built out of tree, with frozen drivers | [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards) |
-| 1. Display drivers | C modules that put pixels on an RGB panel | [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards), `modules/` |
+| 4. Contract | What an application may assume of a board: `display_driver`, the board profile | this repository and the board repositories |
+| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) by PyDevices, built from the fork [Copper-And-Code/omnipython-lvgl](https://github.com/Copper-And-Code/omnipython-lvgl) at `2e14f26` (tag v9.6.3-cac.1): release 9.6.3 with one fix, a constructor that gets NULL from LVGL raises `RuntimeError` (`docs/target.md`) |
+| 2. Firmware | MicroPython boards built out of tree, with frozen drivers | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) |
+| 1. Display drivers | C modules that put pixels on an RGB panel | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), `modules/` |
 
 ## One engine, four places it runs
 
@@ -37,13 +37,13 @@ has less memory and a slower processor than a PC, so the IDE measures memory on 
 and the status page says which checks were made on hardware.
 
 What it takes is to move the pin: rebuild the runtimes with the new versions, rebuild the board
-firmware in [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards), and run the
+firmware in [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), and run the
 tests, which compare the renderings pixel by pixel. That step is deliberate, so that an upstream
 change is adopted when it has been checked, not when it happens to land.
 
 ## Layers 1 and 2: registers and firmware
 
-The firmware is a separate repository, [mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards),
+The firmware is a separate repository, [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards),
 by the same author. Its documents hold the measurements and the bench logs; what follows is a
 summary of what is there.
 
@@ -56,8 +56,10 @@ summary of what is there.
   The DMA block that ends a frame reads the list for the next one, in hardware, so no
   interrupt runs per frame.
 - **ESP32-S3, `modules/esp_rgb`.** The RGB panel of the ESP32-4848S040 through ESP-IDF.
-- **Boards out of tree.** No fork of MicroPython or of the binding: board definitions, user C
-  modules and a `patches/` folder applied by the build script, on pinned sources.
+- **Boards out of tree.** No fork of MicroPython: board definitions, user C modules and a
+  `patches/` folder applied by the build script, on pinned sources (one patch to omnipython-lvgl,
+  two to MicroPython for the RP2350). The binding is built from the Copper-And-Code fork of
+  omnipython-lvgl, with one fix (layer 3).
 - **Tests on the board.** `tests/hil/` runs on the hardware with `mpremote`: panel, touch,
   performance, a soak test, behaviour when LVGL runs out of memory.
 
@@ -75,7 +77,8 @@ driver and the board definitions himself and proposed them upstream in March 202
 - [lvgl/lv_micropython #104](https://github.com/lvgl/lv_micropython/pull/104) and
   [#105](https://github.com/lvgl/lv_micropython/pull/105), the STM32H743 board family.
 
-Those pull requests are still open; the first has had no review from a maintainer. In May
+None of those pull requests was merged: the author closed #104 and #105 on 26 November 2026
+and #407 on 6 December 2026, and the first had no review from a maintainer. In May
 2026 the author paused them, saying so in the pull request, and took the same work to the
 lvgl_micropython project, asking its maintainer which architecture a contribution should
 follow: [discussion #577](https://github.com/lvgl-micropython/lvgl_micropython/discussions/577),
@@ -95,7 +98,7 @@ The IDE does not know a board's pins. It relies on two things the firmware provi
 - a frozen module, `display_driver`, with `start()`, `stop()`, `running()`, `backlight()`,
   `WIDTH`, `HEIGHT`, `BUFFERS`, `PERIOD_MS` and `indev`; `import display_driver` is all a
   generated application needs. From firmware v0.1.7 this is contract 1, `CONTRACT = 1`,
-  written down in `docs/display-driver.md` of mpy-lvgl-boards. It also promises that a Ctrl-C
+  written down in `docs/display-driver.md` of copper-and-code-mcu-boards. It also promises that a Ctrl-C
   reaches the program and the screen goes on, on every board. The one case left out is a
   Ctrl-C that lands in a Python callback of the application, such as an `lv.timer`. That
   happened 2 times in 60 on the ESP32-S3 and never on the other boards. Each Ctrl-C costs

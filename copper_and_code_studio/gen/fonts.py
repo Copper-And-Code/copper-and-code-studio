@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Fonts of the project in the generated code: which ones are used, and their conversion.
 
 A widget names a font of the project in its font property. The generator asks for each font at

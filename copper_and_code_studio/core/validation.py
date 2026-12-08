@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 from .blocks import is_pin
 from .components import COMPONENTS, register_project_blocks
 from .i18n import tr

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject
 
 SAMPLE_RATE = 22050

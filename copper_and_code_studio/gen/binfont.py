@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Writer of LVGL's binary font format, the one lv.binfont_create_from_buffer loads.
 
 The layout follows lv_binfont_loader.c of the pinned LVGL: four-byte-aligned tables, each starting

@@ -2,7 +2,7 @@
 
 A program without pages: a shell with `ls`, `cd`, `cp`, `rm`, `grep`, pipes, redirections,
 history and Tab completion, an ANSI terminal drawn on the display, and two full-screen
-editors, `edit` and `vi`. It runs on the boards of `mpy-lvgl-boards` and in the simulator of
+editors, `edit` and `vi`. It runs on the boards of `copper-and-code-mcu-boards` and in the simulator of
 Copper and Code Studio.
 
 | File | What it is |
@@ -39,7 +39,7 @@ Tried on 13 November 2026 on the STM32H7_CORE V1.3 and the ESP32-4848S040: uploa
 ## Origin and licences
 
 Copied from `examples/shell` of
-[mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards), commit `375cdd6` of
+[copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), commit `375cdd6` of
 13 November 2026. With firmware v0.1.7, which has `display_driver.CONTRACT`, `ansiterm.py` only
 calls `display_driver.start()`. With older firmware it falls back to the driver's internal
 names, as before.

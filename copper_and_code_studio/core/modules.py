@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """User Python modules: .py files of the project, importable from the code and from each other.
 
 Pure functions on the model, without Qt: GUI, CLI and MCP use them the same way. The name of a

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Real rendering of a page with LVGL, for the designer."""
 
 import copy

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The tools of the MCP server as data: for each name its description, its arguments and the required ones.
 
 mcp_server pairs every entry with the function of the same name.

@@ -4,7 +4,7 @@
   "id": "gamepad",
   "version": "1.0.0",
   "name": "Gamepad",
-  "description": "The buttons of a Bluetooth gamepad or keyboard, through a Copper and Code Link companion; in the simulator, the computer's keyboard.",
+  "description": "The buttons of a Bluetooth gamepad or keyboard, through a Copper and Code Link companion (its firmware is not published yet); in the simulator, the computer's keyboard.",
   "author": "Nunzio Raciti",
   "license": "MIT",
   "icon": "mdi6.gamepad-variant",

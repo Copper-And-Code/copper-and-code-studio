@@ -6,7 +6,7 @@ Copper and Code Studio uses two licenses, so the IDE stays free and users can do
 |---|---|
 | The IDE: `copper_and_code_studio/` except as noted below, tests and packaging scripts | GPL-3.0-or-later, text in `LICENSE` |
 | Code the IDE generates for your projects | MIT, text in `LICENSE-MIT.txt` |
-| What the IDE embeds in projects and executables: `copper_and_code_studio/gen/output/`, `native/lvsim/`, `runtime/display_driver.py` | MIT |
+| What the IDE embeds in projects and executables: `copper_and_code_studio/gen/output/`, the hardware blocks in `copper_and_code_studio/blocks/`, `native/lvsim/`, `runtime/display_driver.py` | MIT |
 | The examples: `examples/`, except the files with a license of their own named below | MIT, text in `LICENSE-MIT.txt` |
 
 ## The examples
@@ -33,7 +33,7 @@ Copper and Code Studio usa due licenze, così l'IDE resta libero e chi lo usa pu
 |---|---|
 | L'IDE: `copper_and_code_studio/`, salvo quanto indicato sotto, test e script di pacchetto | GPL-3.0-or-later, testo in `LICENSE` |
 | Il codice generato dall'IDE per i tuoi progetti | MIT, testo in `LICENSE-MIT.txt` |
-| Ciò che l'IDE incorpora nei progetti e negli eseguibili: `copper_and_code_studio/gen/output/`, `native/lvsim/`, `runtime/display_driver.py` | MIT |
+| Ciò che l'IDE incorpora nei progetti e negli eseguibili: `copper_and_code_studio/gen/output/`, i blocchi hardware in `copper_and_code_studio/blocks/`, `native/lvsim/`, `runtime/display_driver.py` | MIT |
 | Gli esempi: `examples/`, salvo i file con una licenza propria indicati sotto | MIT, testo in `LICENSE-MIT.txt` |
 
 ## Gli esempi

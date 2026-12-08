@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Scripts of steps for the simulator: touches, waits, checks. Used by simulate and by the visual tests."""
 
 from copper_and_code_studio.sim.session import TAP_HOLD, Session, split_tones

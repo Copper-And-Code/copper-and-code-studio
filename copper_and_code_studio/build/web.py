@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Web version of a game: a folder to open in the browser or publish on static hosting."""
 
 from functools import partial

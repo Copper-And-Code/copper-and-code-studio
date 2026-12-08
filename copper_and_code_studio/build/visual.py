@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Visual tests: each page, drawn by the real runtime, against a reference PNG."""
 
 from dataclasses import dataclass

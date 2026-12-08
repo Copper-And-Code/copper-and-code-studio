@@ -61,8 +61,8 @@ the 162 commits of the first two weeks, 139 carry that line.
 ## The history of the repository
 
 The project has a predecessor by the same author:
-[lvgl-mpy-builder](https://github.com/Copper-And-Code/lvgl-mpy-builder), a web tool in
-TypeScript, public under the MIT licence since November 2025. The first MicroPython generator
+lvgl-mpy-builder, a web tool in TypeScript, published under the MIT licence in November 2025
+and no longer published. The first MicroPython generator
 of this IDE is a port of the one in that project, verified at the time against its output file
 by file; the projects in `reference/corpus` and the list of widgets come from there.
 

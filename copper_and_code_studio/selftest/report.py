@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The report of a self-test run: one line for each step, and pictures of what failed."""
 
 import json

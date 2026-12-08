@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Convert a TrueType or OpenType font to LVGL's binary format, with Qt as the rasteriser.
 
 It does the job of lv_font_conv without Node.js. Compared with LVGL's own Montserrat, which that

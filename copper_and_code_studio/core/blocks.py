@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Blocks: non-visual components described by a folder, with MicroPython code for the board.
 
 A block is a folder with `block.json` and the modules it names. The IDE only reads these files:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Files outside the project: a panel with a folder of the PC and editor tabs for its files, as in Thonny.
 
 The Code tab belongs to the project with pages; these tabs edit files on disk, with the same

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Choosing the resolution from the toolbar, and what to do with the widgets when it changes."""
 
 from PySide6.QtCore import Signal

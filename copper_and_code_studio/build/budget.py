@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """How much a project weighs: exact flash size and RAM measured in the simulator.
 
 Both count the app as an upload puts it on a board, with fonts and images in files of their own."""

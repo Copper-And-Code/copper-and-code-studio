@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Device → Upload Files…: files of the PC to a folder of the board, outside any project."""
 
 from pathlib import Path

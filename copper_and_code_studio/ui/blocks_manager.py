@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """The Block Manager: what is installed, where it comes from, and how to add or remove a block."""
 
 import html

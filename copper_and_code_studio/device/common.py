@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """What the parts of the device package share: the error type and the lines the board prints for the IDE."""
 
 import json
