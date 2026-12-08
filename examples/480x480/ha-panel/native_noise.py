@@ -8,6 +8,12 @@
 # X25519 (RFC 7748), ChaCha20-Poly1305 (RFC 8439), HMAC (RFC 2104) and HKDF as Noise defines it.
 # It needs only hashlib.sha256 and big integers; ChaCha20 runs as viper code where the port has it.
 #
+# Security: written for this project with the help of an AI assistant and reviewed by no one else.
+# Not constant-time (X25519 on big integers, ChaCha20 on its own code); only the tag is compared in
+# constant time. Checked against the test vectors of RFC 7748 and RFC 8439, by hand, and against
+# aioesphomeapi by the tests. It keeps the panel's traffic from whoever listens on the home network;
+# it is not meant to stand against timing measurements, nor to be used as a library elsewhere.
+#
 #   responder = Responder(key, b"NoiseAPIInit\x00\x00")
 #   responder.read_first(message)          # False: wrong key
 #   for _ in responder.answer():           # the slow part, a little at each step
