@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "stm32h7_core_v1_3_1024x600",
-  "revision": 3,
+  "revision": 4,
   "name": "STM32H7_CORE V1.3 (1024×600)",
   "adapter": "stm32h7_uart",
   "firmware": {
@@ -24,5 +24,8 @@
     "eventLoop": "driver",
     "appRoot": "/flash/lms_apps",
     "mainPath": "/flash/main.py"
+  },
+  "buzzer": {
+    "audio": true
   }
 }
