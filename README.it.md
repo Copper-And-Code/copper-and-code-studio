@@ -107,4 +107,7 @@ Solo Linux e Windows x86-64. Il codice utente è Python: il C viene esportato co
 
 L'IDE è distribuito con licenza GPL-3.0-or-later. Il codice generato per i tuoi progetti e i componenti che l'IDE vi include sono sotto MIT, quindi i tuoi prodotti non diventano GPL. Vedi [LICENSING.md](LICENSING.md).
 
-Copper and Code Studio è un progetto personale, non affiliato a LVGL o MicroPython né da essi approvato; i loro nomi appartengono ai rispettivi titolari.
+Copper and Code Studio è un progetto personale. L'autore lavora in STMicroelectronics;
+il progetto non fa parte di quel lavoro, e ST non lo sponsorizza né lo approva. Non è
+affiliato a LVGL o MicroPython né approvato da loro; i loro nomi appartengono ai
+rispettivi titolari.
