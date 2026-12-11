@@ -41,7 +41,13 @@ def test_the_buzzer_module_follows_the_board():
     pwm = buzzer.board_source({"buzzer": {"pin": 7}})
     assert pwm.startswith("# SPDX-License-Identifier: MIT\n# Copyright (c) 2026 Nunzio Raciti\nPIN = 7\n_pwm = None\n") and "PWM(Pin(PIN)" in pwm
     assert "PIN = 0\n" in buzzer.board_source({"buzzer": {"pin": 0}})  # pin 0 is a pin
-    assert buzzer.board_source({"buzzer": {"audio": True, "pin": 7}}).endswith("def beep(freq, ms=40):\n    audio.beep(int(freq), ms)\n")
+    audio = buzzer.board_source({"buzzer": {"audio": True, "pin": 7}})
+    assert audio.endswith("def beep(freq, ms=40):\n    if audio:\n        audio.beep(int(freq), ms)\n")
+    # A firmware without the audio module (the STM32H7_CORE V1.3 before v0.1.14): silent, no error.
+    names = {}
+    exec(compile(audio, "board_audio", "exec"), names)
+    assert names["audio"] is None
+    names["beep"](440, 10), names["tone"](440), names["tone"](0), names["off"]()
     for profile in ({}, {"buzzer": {}}, {"buzzer": {"pin": "A1"}}, {"buzzer": {"pin": True}}, {"buzzer": {"audio": False}}):
         assert buzzer.board_source(profile) is None, profile
     silent = buzzer.silent_source()

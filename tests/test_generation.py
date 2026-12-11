@@ -188,10 +188,16 @@ def test_board_gets_buzzer_from_profile(tmp_path):
     assert "ui.timer1 = lv.timer_create" in (tmp_path / "rp" / "app_main.py").read_text()
     assert not any("buzzer" in warning for warning in result["warnings"])
     project.set_display_size(1024, 600)
-    project.board = profiles["stm32h7_core_v1_3_1024x600"]
+    project.board = profiles["dev190806042_1024x600"]
     result = generate_board(project, project.board, tmp_path / "stm")
     assert "PIN" not in (tmp_path / "stm" / "lms_buzzer.py").read_text()
     assert any("buzzer" in warning for warning in result["warnings"])
+    # The STM32H7_CORE V1.0 and V1.3 play through their DAC (audio.py, board firmware v0.1.14 on).
+    for board in ("stm32h7_core_v1_0_1024x600", "stm32h7_core_v1_3_1024x600"):
+        project.board = profiles[board]
+        result = generate_board(project, project.board, tmp_path / board)
+        assert "import audio" in (tmp_path / board / "lms_buzzer.py").read_text()
+        assert not any("buzzer" in warning for warning in result["warnings"])
 
 
 def test_c_target_ignores_components_with_warning(tmp_path):
