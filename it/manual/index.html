@@ -2288,7 +2288,7 @@
 <li>Proprietà <code>pin</code>, <code>pull</code> (la resistenza interna), <code>active_low</code> e <code>debounce</code> in millisecondi.</li>
 <li>Eventi <strong>PRESSED</strong>, <strong>RELEASED</strong> e <strong>CHANGED</strong>; nel gestore <code>e</code> è l'ingresso stesso: <code>e.value()</code>.</li>
 <li>Nel simulatore l'ingresso cambia solo quando il codice chiama <code>ui.digital_input1.simulate(True)</code>.</li>
-<li><strong>Gamepad</strong> (sotto <strong>Hardware</strong>): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link.</li>
+<li><strong>Gamepad</strong> (sotto <strong>Hardware</strong>): i pulsanti di un gamepad Bluetooth, o di una tastiera Bluetooth, su una board con un companion Copper and Code Link (un Pico W con un firmware suo, che non è ancora pubblicato).</li>
 <li>Pulsanti <code>"up"</code>, <code>"down"</code>, <code>"left"</code>, <code>"right"</code>, <code>"a"</code>, <code>"b"</code>, <code>"x"</code>, <code>"y"</code>, <code>"l"</code>, <code>"r"</code>, <code>"select"</code>, <code>"start"</code>.</li>
 <li>Eventi <strong>PRESSED</strong> e <strong>RELEASED</strong>; nel gestore <code>e.button()</code> dice quale pulsante. Nel codice: <code>ui.gamepad1.pressed("a")</code>, <code>.stick()</code> (la levetta sinistra, da -100 a 100), <code>.connected()</code>.</li>
 <li>Proprietà <code>keyboard</code>: anche le frecce della tastiera, Z o Spazio (A), X (B), A (X), S (Y), Q (L), W (R), Invio (Start), Tab o Backspace (Select) sono pulsanti. Proprietà <code>stick</code>: la levetta sinistra muove la croce.</li>

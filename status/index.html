@@ -1328,8 +1328,8 @@
 
 
 <h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
-<p>Version 0.9.9 is published as a GitHub release, with an AppImage for Linux and the kits of the
-ESP32-4848S040 and of the STM32H7_CORE (a draft), and a portable package for Windows. This page separates what has been
+<p>Version 0.9.10 is published as a GitHub release, with an AppImage for Linux and the kits of the
+ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.9. This page separates what has been
 checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
 <p>The project was built broad on purpose: features expected to be useful were included from the
@@ -1462,14 +1462,14 @@ below as an open question, not as a formality.</p>
 <td>Programs without pages in the simulator (Run Program)</td>
 <td>yes: the service while waiting for a key, Ctrl-C, the flash that cannot be left, reset, the IDE</td>
 <td>yes: Run Program and typing in the terminal, on Linux</td>
-<td>the shell of <code>mpy-lvgl-boards</code> with <code>edit</code> and <code>vi</code>, driven by the tests of this work, not yet used by a person</td>
+<td>the shell of <code>copper-and-code-mcu-boards</code> with <code>edit</code> and <code>vi</code>, driven by the tests of this work, not yet used by a person</td>
 <td>used by a person; Windows, not available</td>
 </tr>
 <tr>
 <td>Display driver contract 1 for programs (Ctrl-C reaches the program, the screen goes on)</td>
 <td>yes: the names, and 30 Ctrl-C of 30 in a loop, in <code>stdin.read()</code> and with an <code>lv.timer</code> busy; the shell stopping <code>sleep 2</code> 10 times of 10</td>
 <td></td>
-<td>on the boards it is the firmware's own driver, measured in mpy-lvgl-boards. ESP32-4848S040 with firmware v0.1.7, through the IDE by the owner, 14 November 2026: Ctrl-C in <code>sleep 5</code> several times, during long output and on an empty line, prompt back each time, screen on, no traceback; Stop back to <code>&gt;&gt;&gt;</code>; a project with pages run and stopped</td>
+<td>on the boards it is the firmware's own driver, measured in copper-and-code-mcu-boards. ESP32-4848S040 with firmware v0.1.7, through the IDE by the owner, 14 November 2026: Ctrl-C in <code>sleep 5</code> several times, during long output and on an empty line, prompt back each time, screen on, no traceback; Stop back to <code>&gt;&gt;&gt;</code>; a project with pages run and stopped</td>
 <td>the browser, by a person; STM32H7_CORE V1.3 and RP2350 with v0.1.7 through the IDE</td>
 </tr>
 <tr>
@@ -1488,7 +1488,7 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Install Firmware (added on 29 November 2026)</td>
-<td>yes: the files of each board in the release v0.1.11, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td>yes: the files of each board in the release v0.1.14, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
 <td></td>
 <td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3</td>
 <td><strong>on any board</strong>: esptool on the ESP32-4848S040, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
@@ -1707,7 +1707,10 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   board; the Photo Frame with a card holding only the photos neither.</li>
 <li><strong>The licenses in the kits</strong> (since 0.9.7): each kit has a <code>licenses/</code> folder with the texts of
   what its firmware links and of its files. Which parts the firmware holds was read from the
-  linker's maps of its builds, for v0.1.10 and again for v0.1.11 (the same parts), and each text was copied from those sources; a test checks
+  linker's maps of its builds, for v0.1.10 and again for v0.1.11 (the same parts), and each text was copied from those sources;
+  for v0.1.14 the parts and the texts are checked against the license files of that release,
+  which added the TLSF allocator of LVGL's pools (in the firmware from the start, missing from the
+  kits until then) and more notices of the maths library; a test checks
   that the README of the folder names every text and the firmware it is about. Not reviewed by a
   lawyer.</li>
 <li><strong>The simulator and the boards on one binding</strong> (since 0.9.7): the simulator is built on
@@ -1718,7 +1721,10 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   and on an STM32H7_CORE V1.3 (Sysmon and Snake); apps uploaded by Studio 0.9.8 are not tried on a
   board yet. Since 0.9.9, 2e14f26, the commit of the firmware v0.1.12, adds the fix of <code>lv.obj()</code>
   before a display: a test of <code>tests/test_runtime.py</code> checks it in the simulator's runtime; the
-  firmware v0.1.12 is not tried on a board.</li>
+  firmware v0.1.12 is not tried on a board. The firmware v0.1.14, on the same commit, with the
+  sound of the STM32H7_CORE V1.0 and V1.3, passed the hardware tests of the board repository on
+  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026; Install Firmware and
+  the kits give it since then. Install Firmware itself is not tried with it on a board.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of

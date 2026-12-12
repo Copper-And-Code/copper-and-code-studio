@@ -2013,6 +2013,16 @@ Das Panel startet keinen Server, und die Statuszeile sagt, warum.</p>
 <p>Der Handshake dauert auf dem ESP32-4848S040 etwa <strong>2 s</strong>, einmal pro Verbindung; der Bildschirm
 bleibt dabei nicht stehen, weil die Arbeit in Schritten von 5 ms weiterläuft. Die Nachrichten danach
 kosten wenig.</p>
+<p><strong>Sicherheit.</strong> <code>native_noise</code> ist Kryptographie, die für dieses Projekt nach den Spezifikationen
+geschrieben wurde, mit Hilfe eines KI-Assistenten, und niemand sonst hat sie geprüft. Sie läuft
+nicht in konstanter Zeit: X25519 rechnet mit den großen Ganzzahlen von MicroPython und ChaCha20 mit
+eigenem Code, ihre Laufzeit kann also vom Schlüssel abhängen; nur der Vergleich des Tags erfolgt in
+konstanter Zeit. Was sie prüft: die Testvektoren von RFC 7748 und RFC 8439, von Hand im MicroPython
+des Simulators ausgeführt (kein Test im Repository enthält sie), und die Tests, die aioesphomeapi,
+den Client von Home Assistant, mit einem Schlüssel verbinden. Sie schützt den Verkehr zwischen Panel
+und Home Assistant vor jemandem, der im Heimnetz mithört; sie ist nicht dafür gedacht, jemandem
+standzuhalten, der die Zeiten des Boards messen kann, und nicht dafür, als Kryptographie-Bibliothek
+in ein anderes Projekt übernommen zu werden.</p>
 <h2 id="was-gepruft-ist">Was geprüft ist<a class="headerlink" href="#was-gepruft-ist" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2024,7 +2034,7 @@ kosten wenig.</p>
 <tbody>
 <tr>
 <td>Das Protokoll</td>
-<td>23 Tests lassen <code>native_api</code> im MicroPython des Simulators gegen <strong>aioesphomeapi</strong> laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, auch optionalen, die Ereignisse des Boards, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust; mit Schlüssel derselbe Client verschlüsselt, ein Client ohne Schlüssel und einer mit einem anderen Schlüssel, die jeweils einen Hinweis bekommen, fehlerhafte verschlüsselte Nachrichten, 20 verschlüsselte Neuverbindungen ohne Speicherverlust. <code>native_noise</code> besteht die Testvektoren von RFC 7748 und RFC 8439, und sein Handshake funktioniert mit dem von aioesphomeapi.</td>
+<td>23 Tests lassen <code>native_api</code> im MicroPython des Simulators gegen <strong>aioesphomeapi</strong> laufen, die Bibliothek, die Home Assistant verwendet: Geräteinfo, jede Art von Entität, Zustände und Befehle, Zustände und Attribute aus Home Assistant, Aktionen mit und ohne Antwort, die Aktionen des Boards mit ihren Argumenten, auch optionalen, die Ereignisse des Boards, die Uhrzeit; an beliebiger Stelle geteilte Nachrichten, unbekannte und fehlerhafte Nachrichten, ein abgewiesener dritter Client, ein stummer Client, 50 Nachrichten auf einmal, verteilt auf mehrere Durchläufe, 100 Neuverbindungen ohne Speicherverlust; mit Schlüssel derselbe Client verschlüsselt, ein Client ohne Schlüssel und einer mit einem anderen Schlüssel, die jeweils einen Hinweis bekommen, fehlerhafte verschlüsselte Nachrichten, 20 verschlüsselte Neuverbindungen ohne Speicherverlust. <code>native_noise</code> besteht die Testvektoren von RFC 7748 und RFC 8439, von Hand geprüft (siehe <strong>Sicherheit</strong> oben), und sein Handshake funktioniert mit dem von aioesphomeapi.</td>
 </tr>
 <tr>
 <td>Das Panel</td>

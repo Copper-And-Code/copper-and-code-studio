@@ -2356,6 +2356,15 @@ firmware.</p>
 avvia il server, e la riga di stato dice perché.</p>
 <p>L'handshake dura circa <strong>2 s</strong> sulla ESP32-4848S040, una volta per ogni collegamento; intanto lo
 schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi successivi costano poco.</p>
+<p><strong>Sicurezza.</strong> <code>native_noise</code> è crittografia scritta per questo progetto a partire dalle specifiche,
+con l'aiuto di un assistente AI, e nessun altro l'ha revisionata. Non è a tempo costante: X25519
+lavora sugli interi grandi di MicroPython e ChaCha20 sul proprio codice, quindi il tempo che
+impiegano può dipendere dalla chiave; solo il confronto del tag è fatto a tempo costante. Cosa la
+verifica: i vettori di prova di RFC 7748 e RFC 8439, fatti girare a mano nel MicroPython del
+simulatore (nessun test del repository li contiene), e i test che collegano aioesphomeapi, il client
+di Home Assistant, con una chiave. Protegge il traffico tra il pannello e Home Assistant da chi
+ascolta sulla rete di casa; non è pensata per resistere a chi può misurare i tempi della board, né
+per essere presa in un altro progetto come libreria di crittografia.</p>
 <h2 id="cosa-e-verificato">Cosa è verificato<a class="headerlink" href="#cosa-e-verificato" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2367,7 +2376,7 @@ schermo non si ferma, perché il lavoro avanza a passi di 5 ms. I messaggi succe
 <tbody>
 <tr>
 <td>Il protocollo</td>
-<td>23 test fanno girare <code>native_api</code> nel MicroPython del simulatore contro <strong>aioesphomeapi</strong>, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, anche facoltativi, gli eventi che la board manda, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala; con una chiave, lo stesso client cifrato, un client senza chiave avvisato, un client con un'altra chiave avvisato, messaggi cifrati sbagliati, 20 ricollegamenti cifrati con la memoria che non cala. <code>native_noise</code> passa i vettori di prova di RFC 7748 e RFC 8439, e il suo handshake funziona con quello di aioesphomeapi.</td>
+<td>23 test fanno girare <code>native_api</code> nel MicroPython del simulatore contro <strong>aioesphomeapi</strong>, la libreria che usa Home Assistant: informazioni del dispositivo, ogni tipo di entità, stati e comandi, stati e attributi di Home Assistant, azioni con e senza risposta, le azioni della board con i loro argomenti, anche facoltativi, gli eventi che la board manda, l'ora; messaggi tagliati in ogni punto, messaggi sconosciuti o malformati, un terzo client rifiutato, un client muto, 50 messaggi in un colpo solo elaborati in più passaggi, 100 ricollegamenti con la memoria che non cala; con una chiave, lo stesso client cifrato, un client senza chiave avvisato, un client con un'altra chiave avvisato, messaggi cifrati sbagliati, 20 ricollegamenti cifrati con la memoria che non cala. <code>native_noise</code> passa i vettori di prova di RFC 7748 e RFC 8439, controllati a mano (vedi <strong>Sicurezza</strong> sopra), e il suo handshake funziona con quello di aioesphomeapi.</td>
 </tr>
 <tr>
 <td>Il pannello</td>

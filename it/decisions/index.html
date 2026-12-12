@@ -1515,6 +1515,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#texts-after-the-audit-of-2026-12-08-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texts after the audit of 2026-12-08 (2026-12-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2036,6 +2047,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#texts-after-the-audit-of-2026-12-08-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Texts after the audit of 2026-12-08 (2026-12-08)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2386,6 +2408,14 @@
 <li>The reference images of the HA Panel and of Weather were made again with 9.6, after the owner looked at them: small icons scaled down are smoothed a little differently, and a wrapped word of a card moved by a pixel; nothing else changed.</li>
 <li>The kits take the firmware v0.1.11. The parts of third parties it links are the same as in v0.1.10, read from the linker's maps of its builds, and their license texts are unchanged in LVGL 9.6; only the sources named on their first lines changed.</li>
 <li>In 0.9.8, <code>lv.obj()</code> before a display crashed the simulator. LVGL 9.6 returns NULL for a screen with no display, where 9.5 asserted, and the <code>make_new()</code> that omnipython-lvgl generates checked <code>!lv_obj</code> after <code>lv_to_mp()</code> had turned NULL into <code>None</code>, so it read <code>None</code> as an object. The RAM budget runs the general code before a display exists, so a line typed there was enough, and in the browser it would have stopped the page. The fix is in the generator, on the branch <code>cac/9.6.3</code> of the fork (tag v9.6.3-cac.1, <code>2e14f26</code>): it raises <code>RuntimeError</code>. The boards' firmware v0.1.12 and Studio 0.9.9 take that commit; a test of <code>tests/test_runtime.py</code> holds it. The fork's <code>main</code> stays PyDevices' own.</li>
+</ul>
+<h2 id="texts-after-the-audit-of-2026-12-08-2026-12-08">Texts after the audit of 2026-12-08 (2026-12-08)<a class="headerlink" href="#texts-after-the-audit-of-2026-12-08-2026-12-08" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The status line of both READMEs names the version of the package, and a test keeps it so: it had stayed at 0.9.4 for five releases.</li>
+<li>On Windows the texts say what a person tried: the last package started on a real Windows is that of 0.6.1, and the package of 0.9.9 is published without having been started there.</li>
+<li>Copper and Code Link: its firmware has no public repository yet, and the owner has not decided when it will (decision D4 of the audit plan). Until then the manual, <code>docs/development.md</code> and the Gamepad block say that it is not published, and link nothing.</li>
+<li>lvgl-mpy-builder, the predecessor of this IDE, is no longer public, and whether it comes back as an archive is the owner's decision (D10). Until then <code>docs/how-it-was-built.md</code> names it without a link and says that it is no longer published.</li>
+<li>The hardware blocks, <code>copper_and_code_studio/blocks/</code>, already said MIT in each file, as they are copied into projects, while <code>LICENSING.md</code> gave the whole package to the GPL: <code>LICENSING.md</code> now lists them among the parts under MIT.</li>
 </ul>
 
 

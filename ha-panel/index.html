@@ -2350,6 +2350,15 @@ firmware.</p>
 starts no server, and its status line says why.</p>
 <p>The handshake takes about <strong>2 s</strong> on the ESP32-4848S040, once for each connection; the screen does
 not stop meanwhile, because the work goes on in steps of 5 ms. The messages after it cost little.</p>
+<p><strong>Security.</strong> <code>native_noise</code> is cryptography written for this project from the specifications, with
+the help of an AI assistant, and no one else has reviewed it. It is not constant-time: X25519 works
+on MicroPython's big integers and ChaCha20 on its own code, so how long they take can depend on the
+key; only the comparison of the tag is made in constant time. What checks it: the test vectors of
+RFC 7748 and RFC 8439, run by hand in the MicroPython of the simulator (no test in the repository
+holds them), and the tests that connect aioesphomeapi, Home Assistant's own client, to it with a key.
+It keeps the traffic between the panel and Home Assistant from whoever listens on the home network;
+it is not meant to stand against someone who can measure the board's timing, nor to be taken into
+another project as a library of cryptography.</p>
 <h2 id="what-is-verified">What is verified<a class="headerlink" href="#what-is-verified" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2361,7 +2370,7 @@ not stop meanwhile, because the work goes on in steps of 5 ms. The messages afte
 <tbody>
 <tr>
 <td>The protocol</td>
-<td>23 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. <code>native_noise</code> passes the test vectors of RFC 7748 and RFC 8439, and its handshake works with the one of aioesphomeapi.</td>
+<td>23 tests run <code>native_api</code> in the MicroPython of the simulator against <strong>aioesphomeapi</strong>, the library Home Assistant uses: device info, every kind of entity, states and commands, Home Assistant's states and attributes, actions with and without a response, the board's actions with their arguments, optional ones included, the events the board fires, the time; frames cut anywhere, unknown messages, malformed frames, a third client refused, a silent client, a burst of 50 messages handled over several polls, 100 reconnections with flat memory; with a key, the same client encrypted, a client without the key told so, a client with another key told so, encrypted frames that are wrong, 20 encrypted reconnections with flat memory. <code>native_noise</code> passes the test vectors of RFC 7748 and RFC 8439, checked by hand (see <strong>Security</strong> above), and its handshake works with the one of aioesphomeapi.</td>
 </tr>
 <tr>
 <td>The panel</td>
