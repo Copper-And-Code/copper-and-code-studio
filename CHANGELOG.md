@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.10 — 2026-12-12
+
+Sound on the STM32H7_CORE V1.0 and V1.3, with the firmware v0.1.14 of the boards in Install Firmware and in the kits. The Windows package is that of 0.9.9.
+
+### Added
+
+- **The Buzzer block on the STM32H7_CORE V1.0 and V1.3**, through their DAC on PA5 and `audio.py` of the firmware v0.1.14, to an amplifier wired to PA5. Their profiles have the `buzzer` key (V1.0 revision 2, V1.3 revision 4). With an older firmware the beeps are silent and the app goes on.
+
+### Changed
+
+- **The firmware v0.1.14.** **Device → Install Firmware…** and the kits of the ESP32-4848S040 and of the STM32H7_CORE give the firmware v0.1.14 of the boards, the one with the sound of the STM32H7_CORE; the binding of LVGL is the same as in v0.1.12.
+- **Texts after an audit:** the version in the READMEs, kept equal to the package's by a test; the names of the board repositories; the binding of LVGL in `docs/stack.md`; `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and issue templates; SPDX headers on the files of the IDE that had none. The READMEs state the author's employer.
+
+### Fixed
+
+- **The license texts in the kits**, checked against the license files of the release v0.1.14 of the boards: the TLSF allocator of LVGL's pools (`lv_tlsf.txt`), in the firmware from the start, was missing; the notices of the maths library of the STM32H7_CORE are complete; code128 is named BSD-2-Clause, as its text is.
+
 ## 0.9.9 — 2026-12-07
 
 `lv.obj()` before the display stops with an error again instead of crashing the simulator, with the firmware v0.1.12 of the boards in the kits.

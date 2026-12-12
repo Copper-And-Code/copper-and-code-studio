@@ -28,7 +28,7 @@ Una riproduzione automatica dell'IDE vero, accelerata: [altri video](https://cop
 >
 > [Guida](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Guarda il video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Stato: 0.9.9 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove fatte da persone sono poche: molto è stato scritto e verificato dalle macchine, e poco è stato usato davvero. [Cosa è verificato, e come](docs/status.md) lo dice area per area.
+> **Stato: 0.9.10 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove fatte da persone sono poche: molto è stato scritto e verificato dalle macchine, e poco è stato usato davvero. [Cosa è verificato, e come](docs/status.md) lo dice area per area.
 
 ## Se stai valutando questo progetto
 
