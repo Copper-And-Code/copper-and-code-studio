@@ -152,12 +152,12 @@ the adapter's name in `board_adapter.py` and the profile in `manifest.json`, whi
 read. The plan builds it with the V1.3 profile, and the kit carries the firmware of both.
 
 What keeps the kit a draft: the home for these boards (`/flash/home.next`, tiles for 1024 px,
-`keynav.py` for the keyboard and gamepad) is on the branch `home-stm32` of the board repository,
-not on its `main` yet; the V13LINK firmware is not in a release, so it is given with `--firmware`;
+`keynav.py` for the keyboard and gamepad) is on the `main` of the board repository, but the kit
+was tried on a board only in part (`docs/status.md`); the V13LINK firmware is not in a release, so it is given with `--firmware`;
 of Studio's examples only Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel, and the games Block
 Drop, Crossword and Fifteen, have a 1024×600 page so far.
-The programs, the shell and the firmware are what was tried on these boards; the home, the apps and
-the kit as a whole were tried in the simulator only.
+The programs, the shell and the firmware are what was tried on these boards; the card of the kit,
+with the home and some apps, on a V1.3; the kit as a whole was tried in the simulator only.
 
 ## The website in two languages
 

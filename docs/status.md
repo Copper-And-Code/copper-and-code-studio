@@ -68,7 +68,7 @@ below as an open question, not as a formality.
 ## Project website
 
 The English documentation, fifteen browser demos and six videos are published at
-<https://copper-and-code.github.io/copper-and-code-studio/> from the `gh-pages` branch, published again on 7 December 2026 for 0.9.8, with the demos on LVGL 9.6: the
+<https://copper-and-code.github.io/copper-and-code-studio/> from the `gh-pages` branch, published again on 12 December 2026 for 0.9.10, with the demos on LVGL 9.6: the
 site's tests passed (the layout, every demo started in headless Chromium, one interaction, the links, no
 requests to other domains). On 12 November
 2026, the public home, manual, gallery, and the five demos of that day were checked in Chromium. Each demo
@@ -185,10 +185,13 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the kits give it since then. Install Firmware itself is not tried with it on a board.
 - **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
-  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of
-  the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
+  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
+  branch of the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
   of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion is not in a release. Tried in the simulator, with a
-  stand-in for the companion; nothing of it on a board.
+  stand-in for the companion. On a V1.3 with the V13LINK firmware v0.1.14, 11 and 12 December 2026:
+  the card of the kit, written through the board and used by the owner: the home, the menu, and
+  Photo Frame, Forecast and Clock started from it; a scan of the Wi-Fi through the companion found
+  the networks. Not on a V1.0, and not put on a board from scratch as its README says.
 
 ## What is not there
 

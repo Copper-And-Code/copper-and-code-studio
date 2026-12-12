@@ -1,6 +1,6 @@
 # Il kit della STM32H7_CORE V1.0 e V1.3
 
-**Una bozza, solo per provare, non ancora provata su una board.** Il menu ha Impostazioni, con
+**Una bozza, solo per provare, provata su una board solo in parte:** la sua scheda SD su una versione 1.3, non su una versione 1.0. Il menu ha Impostazioni, con
 una pagina per il Bluetooth, Meteo, Orologio, EIM-01, Server FTP, Cornice, Pannello HA e alcuni giochi: le altre app di Copper and Code Studio non
 hanno ancora una pagina per questo schermo. Sulla versione 1.3 con un companion Copper and Code
 Link, una tastiera e un gamepad Bluetooth funzionano accanto al touch: le frecce o la croce
