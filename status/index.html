@@ -1617,7 +1617,7 @@ below as an open question, not as a formality.</p>
 <p>"Author's use" means the author uses it while developing; it is not a test plan.</p>
 <h2 id="project-website">Project website<a class="headerlink" href="#project-website" title="Permanent link">&para;</a></h2>
 <p>The English documentation, fifteen browser demos and six videos are published at
-<a href="https://copper-and-code.github.io/copper-and-code-studio/">https://copper-and-code.github.io/copper-and-code-studio/</a> from the <code>gh-pages</code> branch, published again on 7 December 2026 for 0.9.8, with the demos on LVGL 9.6: the
+<a href="https://copper-and-code.github.io/copper-and-code-studio/">https://copper-and-code.github.io/copper-and-code-studio/</a> from the <code>gh-pages</code> branch, published again on 12 December 2026 for 0.9.10, with the demos on LVGL 9.6: the
 site's tests passed (the layout, every demo started in headless Chromium, one interaction, the links, no
 requests to other domains). On 12 November
 2026, the public home, manual, gallery, and the five demos of that day were checked in Chromium. Each demo
@@ -1727,10 +1727,14 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   the kits give it since then. Install Firmware itself is not tried with it on a board.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
-  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on a branch of
-  the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
+  with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
+  branch of the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
   of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion is not in a release. Tried in the simulator, with a
-  stand-in for the companion; nothing of it on a board.</li>
+  stand-in for the companion. On a V1.3 with a local build of the V13LINK firmware (the board repository at its release v0.1.14
+  with the companion's code, which is not in a release), 11 and 12 December 2026:
+  the card of the kit, written through the board and used by the owner: the home, the menu, and
+  Photo Frame, Forecast and Clock started from it; a scan of the Wi-Fi through the companion found
+  the networks. Not on a V1.0, and not put on a board from scratch as its README says.</li>
 </ul>
 <h2 id="what-is-not-there">What is not there<a class="headerlink" href="#what-is-not-there" title="Permanent link">&para;</a></h2>
 <ul>
