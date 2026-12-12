@@ -123,9 +123,10 @@ def test_the_script_run_as_a_command_fills_a_folder(tmp_path, boards):
 def test_a_plan_is_found_by_its_name_and_says_where_the_board_has_its_card(tmp_path, boards):
     assert board_sd.load_plan()["board"] == "esp32_4848s040_480"
     assert board_sd.load_plan("stm32h7-core")["board"] == "stm32h7_core_v1_3_1024x600"
+    assert board_sd.load_plan("rp2350-touch-lcd-4")["board"] == "waveshare_rp2350_touch_lcd_4_480"
     said = []
     assert board_sd.main([str(tmp_path), "--boards", str(boards), "--plan", "nothing-like-it"], said.append) == 1
-    assert "no such plan; the plans are esp32-4848s040, stm32h7-core" in said[-1]
+    assert "no such plan; the plans are esp32-4848s040, rp2350-touch-lcd-4, stm32h7-core" in said[-1]
     plan = dict(PLAN, card="/media")
     files, _folders, _said = fill(tmp_path, boards, plan)
     menu = json.loads(files["home.json"].read_text())

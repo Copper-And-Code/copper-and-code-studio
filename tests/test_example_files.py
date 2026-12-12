@@ -60,7 +60,7 @@ def test_example_code_defines_each_function_once(path):
 
 def _card_examples():
     """The apps of Studio in the menu of each kit, as examples/<size>/<name>."""
-    kits = {"esp32-4848s040": "480x480", "stm32h7-core": "1024x600"}
+    kits = {"esp32-4848s040": "480x480", "rp2350-touch-lcd-4": "480x480", "stm32h7-core": "1024x600"}
 
     def walk(menu):
         for entry in menu:

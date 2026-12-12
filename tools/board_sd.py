@@ -67,7 +67,7 @@ def digest(data):
 
 
 def plan_path(name):
-    """A plan file: a path, or the name of a plan of kits/ (esp32-4848s040, stm32h7-core)."""
+    """A plan file: a path, or the name of a plan of kits/ (esp32-4848s040, rp2350-touch-lcd-4, stm32h7-core)."""
     path = Path(name)
     if path.is_file():
         return path
@@ -564,7 +564,7 @@ def main(arguments=None, say=print):
     parser.add_argument("--ftp", metavar="ADDRESS", help="the address of the board's FTP Server app (ftp://192.168.1.60 on its screen), with the card in the board, instead of a folder")
     parser.add_argument("--password", default=os.environ.get("CAC_FTP_PASSWORD"), help="the password on the screen of the FTP Server app (or the variable CAC_FTP_PASSWORD; asked when missing)")
     parser.add_argument("--boards", default=os.environ.get("CAC_MCU_BOARDS"), help=f"a copy of {BOARDS_REPOSITORY} (or the variable CAC_MCU_BOARDS)")
-    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of kits/ (esp32-4848s040, stm32h7-core) or a file")
+    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of kits/ (esp32-4848s040, rp2350-touch-lcd-4, stm32h7-core) or a file")
     parser.add_argument("--source", action="store_true", help="Python sources instead of bytecode: slower to start, for a firmware of another MicroPython version")
     parser.add_argument("--dry-run", action="store_true", help="say what would be written and removed, and do nothing")
     options = parser.parse_args(arguments)

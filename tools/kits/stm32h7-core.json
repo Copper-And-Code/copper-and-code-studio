@@ -1,7 +1,7 @@
 {
   "board": "stm32h7_core_v1_3_1024x600",
   "card": "/sd",
-  "draft": "the kit was tried on a board only in part: its card on a V1.3, not on a V1.0, and not put on a board from scratch; the firmware with the Copper and Code Link companion (V13LINK) is not in a release yet: give it with --firmware; only Settings, Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel of Studio's apps, and of its games Block Drop, Crossword and Fifteen, have a 1024x600 page yet",
+  "draft": "the kit was tried on a board only in part: its card on a V1.3 and on a V1.0, not put on a board from scratch; the firmware with the Copper and Code Link companion (V13LINK) is not in a release yet: give it with --firmware; only Settings, Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel of Studio's apps, and of its games Block Drop, Crossword and Fifteen, have a 1024x600 page yet",
   "boardFiles": {
     "main.py": "examples/home/main.py",
     "lib/home.py": "examples/home/home.py",

@@ -143,7 +143,7 @@ def main(arguments=None, say=print, download=_download):
     parser = argparse.ArgumentParser(description="Make the kit of a board: firmware, flash and SD card in one zip.")
     parser.add_argument("zip", help="the zip to write, such as dist/esp32-4848s040-kit.zip")
     parser.add_argument("--boards", default=os.environ.get("CAC_MCU_BOARDS"), help=f"a copy of {BOARDS_REPOSITORY} (or the variable CAC_MCU_BOARDS)")
-    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of tools/kits (esp32-4848s040, stm32h7-core) or a file")
+    parser.add_argument("--plan", default=str(PLAN), help="the plan of the board: a name of tools/kits (esp32-4848s040, rp2350-touch-lcd-4, stm32h7-core) or a file")
     parser.add_argument("--firmware", action="append", help="a firmware file, already downloaded, instead of those of the release the plan names (once for each)")
     parser.add_argument("--source", action="store_true", help="Python sources on the card instead of bytecode")
     options = parser.parse_args(arguments)
