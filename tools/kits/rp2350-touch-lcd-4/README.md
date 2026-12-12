@@ -58,4 +58,5 @@ photos are in `photos/`, which the kit does not fill, and the settings are in fi
 does not have. The firmware needs writing again only when the notes of the release say so.
 
 Whoever has the repositories can do the same with `tools/board_sd.py` of Copper and Code
-Studio, which writes only what changed through the serial port (`--port`).
+Studio, which writes only what changed through the serial port:
+`tools/board_sd.py --plan rp2350-touch-lcd-4 --boards <the board repository> --port PORT`.

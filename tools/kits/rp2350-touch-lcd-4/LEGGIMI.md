@@ -59,4 +59,5 @@ impostazioni restano: le foto sono in `photos/`, che il kit non riempie, e le im
 file che il kit non ha. Il firmware va riscritto solo quando lo dicono le note della release.
 
 Chi ha i repository può fare lo stesso con `tools/board_sd.py` di Copper and Code Studio, che
-scrive solo quello che è cambiato attraverso la porta seriale (`--port`).
+scrive solo quello che è cambiato attraverso la porta seriale:
+`tools/board_sd.py --plan rp2350-touch-lcd-4 --boards <il repository delle board> --port PORTA`.
