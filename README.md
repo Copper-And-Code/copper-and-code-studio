@@ -27,7 +27,7 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 >
 > [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Status: 0.9.9 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
+> **Status: 0.9.10 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
 
 ## If you are evaluating this project
 
