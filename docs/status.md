@@ -188,7 +188,8 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
   branch of the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
   of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion is not in a release. Tried in the simulator, with a
-  stand-in for the companion. On a V1.3 with the V13LINK firmware v0.1.14, 11 and 12 December 2026:
+  stand-in for the companion. On a V1.3 with a local build of the V13LINK firmware (the board repository at its release v0.1.14
+  with the companion's code, which is not in a release), 11 and 12 December 2026:
   the card of the kit, written through the board and used by the owner: the home, the menu, and
   Photo Frame, Forecast and Clock started from it; a scan of the Wi-Fi through the companion found
   the networks. Not on a V1.0, and not put on a board from scratch as its README says.

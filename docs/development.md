@@ -156,8 +156,8 @@ What keeps the kit a draft: the home for these boards (`/flash/home.next`, tiles
 was tried on a board only in part (`docs/status.md`); the V13LINK firmware is not in a release, so it is given with `--firmware`;
 of Studio's examples only Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel, and the games Block
 Drop, Crossword and Fifteen, have a 1024×600 page so far.
-The programs, the shell and the firmware are what was tried on these boards; the card of the kit,
-with the home and some apps, on a V1.3; the kit as a whole was tried in the simulator only.
+The programs, the shell and the firmware are what was tried on these boards. The card of the kit,
+with the home and some apps, was tried on a V1.3; the kit as a whole was tried in the simulator only.
 
 ## The website in two languages
 

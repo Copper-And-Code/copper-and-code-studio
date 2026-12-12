@@ -1,6 +1,6 @@
 # The kit of the STM32H7_CORE V1.0 and V1.3
 
-**A draft, for trying only, tried on a board only in part:** its card on a version 1.3, not on a version 1.0. The menu has Settings, with a page for
+**A draft, for trying only, tried on a board only in part:** its card on a version 1.3; not on a version 1.0, and not put on a board from scratch as below. The menu has Settings, with a page for
 Bluetooth, Forecast, Clock, EIM-01, FTP Server, Photo Frame, HA Panel and some games: the other apps of Copper and Code Studio have no page for this
 screen yet. On the version 1.3 with a Copper and Code Link companion, a Bluetooth keyboard and
 gamepad work next to the touch screen: the arrows or the D-pad move the focus, Enter or A
