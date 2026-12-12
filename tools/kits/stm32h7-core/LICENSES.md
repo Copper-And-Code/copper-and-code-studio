@@ -3,10 +3,10 @@
 The texts of the licenses of what this kit holds. Keep this folder with the kit, or with the
 firmware, when you pass them on.
 
-## The firmware: `firmware/STM32H7_CORE-V10-v0.1.12.dfu` and `-V13-`
+## The firmware: `firmware/STM32H7_CORE-V10-v0.1.14.dfu` and `-V13-`
 
 Built by [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)
-v0.1.12 from MicroPython v1.29.0 and omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0. What it
+v0.1.14 from MicroPython v1.29.0 and omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0. What it
 links, read from the linker's map of that build:
 
 | Part | License | Text |
@@ -16,14 +16,14 @@ links, read from the linker's map of that build:
 | The HAL and CMSIS-Device of the STM32H7, from STMicroelectronics | BSD-3-Clause | `STM32Cube-HAL.txt`, `CMSIS-Device-STM32H7.txt` |
 | CMSIS-Core, from Arm | Apache-2.0 | `CMSIS-Core.txt`, `Apache-2.0.txt` |
 | The USB device library of STMicroelectronics, in MicroPython's `ports/stm32/usbdev` | MCD-ST Liberty SW License Agreement V2 (SLA0044) | `STM32-USB-Device.txt`, `STM32-Liberty-V2.txt` |
-| The maths library, from fdlibm | Sun's permissive notice | `libm.txt` |
+| The maths library, from fdlibm and musl | Sun's permissive notice, MIT | `libm.txt` |
 | littlefs, the file system of the flash | BSD-3-Clause | `littlefs.txt` |
 | FatFs (oofatfs), the file system of the card | BSD-1-Clause | `oofatfs.txt` |
 | uzlib, for `deflate` | Zlib | `uzlib.txt` |
 | re1.5, for `re` | BSD-3-Clause | `re1.5.txt` |
 | omnipython-lvgl, the binding of LVGL | MIT | `omnipython-lvgl.txt` |
 | LVGL | MIT | `LVGL.txt` |
-| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf | Zlib, MIT, Apache-2.0, BSD-3-Clause, MIT | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt` |
+| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf, TLSF (the allocator of the pools) | Zlib, MIT, Apache-2.0, BSD-2-Clause, MIT, BSD-3-Clause | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt`, `lv_tlsf.txt` |
 | In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome 5 | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome5.txt` |
 
 The GCC runtime library (libgcc) is under the GCC Runtime Library Exception, which asks for no
