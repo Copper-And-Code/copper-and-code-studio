@@ -1,0 +1,140 @@
+{
+  "board": "waveshare_rp2350_touch_lcd_4_480",
+  "card": "",
+  "draft": "for a board with the 8 MB PSRAM fitted on U9, at 480x480: without it the firmware draws at 240x240 and the apps do not fit; the board has no Wi-Fi nor Bluetooth: the apps that need a network start without one; its SD card is not used by the firmware",
+  "boardFiles": {
+    "main.py": "examples/home/main.py",
+    "lib/home.py": "examples/home/home.py",
+    "lib/shell.py": "examples/shell/shell.py",
+    "lib/ansiterm.py": "examples/shell/ansiterm.py",
+    "lib/ansifont.py": "examples/shell/ansifont.py",
+    "lib/OFL.txt": "examples/shell/OFL.txt",
+    "bin/vi.py": "examples/shell/vi.py",
+    "bin/edit.py": "examples/shell/edit.py"
+  },
+  "studioFiles": {
+    "boot.py": "examples/480x480/settings/boot.py",
+    "cac_settings.py": "examples/480x480/settings/cac_settings.py"
+  },
+  "kit": {
+    "firmware": {
+      "release": "v0.1.14",
+      "file": "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2"
+    },
+    "cardFolders": [],
+    "texts": [
+      "rp2350-touch-lcd-4/README.md",
+      "rp2350-touch-lcd-4/LEGGIMI.md"
+    ],
+    "licenses": {
+      "groups": [
+        "common",
+        "rp2"
+      ],
+      "boardFiles": {
+        "copper-and-code-mcu-boards.txt": "LICENSE",
+        "Terminus-OFL.txt": "examples/shell/OFL.txt"
+      },
+      "studioFiles": {
+        "copper-and-code-studio-MIT.txt": "LICENSE-MIT.txt",
+        "MicroPython.txt": "copper_and_code_studio/gen/output/licenses/MicroPython.txt",
+        "LVGL.txt": "copper_and_code_studio/gen/output/licenses/LVGL.txt",
+        "MaterialDesignIcons.txt": "examples/480x480/ha-panel/ICONS-LICENSE.txt"
+      },
+      "readme": "rp2350-touch-lcd-4/LICENSES.md"
+    }
+  },
+  "menu": [
+    {
+      "name": "Settings",
+      "example": "settings",
+      "name_it": "Impostazioni"
+    },
+    {
+      "name": "Forecast",
+      "example": "forecast",
+      "name_it": "Meteo"
+    },
+    {
+      "name": "Clock",
+      "example": "clock",
+      "name_it": "Orologio"
+    },
+    {
+      "name": "EIM-01",
+      "example": "eim-01"
+    },
+    {
+      "name": "FTP Server",
+      "example": "ftp-server",
+      "name_it": "Server FTP"
+    },
+    {
+      "name": "Photo Frame",
+      "example": "photo-frame",
+      "name_it": "Cornice"
+    },
+    {
+      "name": "HA Panel",
+      "example": "ha-panel",
+      "name_it": "Pannello HA"
+    },
+    {
+      "name": "Games",
+      "name_it": "Giochi",
+      "apps": [
+        {
+          "name": "Snake",
+          "program": "examples/snake.py"
+        },
+        {
+          "name": "Breakout",
+          "program": "examples/breakout.py"
+        },
+        {
+          "name": "Pong",
+          "program": "examples/pong.py"
+        },
+        {
+          "name": "Simon",
+          "program": "examples/simon.py"
+        },
+        {
+          "name": "Tic-tac-toe",
+          "program": "examples/tictactoe.py",
+          "name_it": "Tris"
+        },
+        {
+          "name": "Block Drop",
+          "example": "block-drop"
+        },
+        {
+          "name": "Star Guard",
+          "example": "star-guard"
+        },
+        {
+          "name": "Crossword",
+          "example": "crossword",
+          "name_it": "Cruciverba"
+        },
+        {
+          "name": "Frog",
+          "example": "frog"
+        },
+        {
+          "name": "Orbit",
+          "example": "orbit"
+        },
+        {
+          "name": "Sandwich Tower",
+          "example": "sandwich-tower"
+        },
+        {
+          "name": "Fifteen",
+          "example": "fifteen",
+          "name_it": "Quindici"
+        }
+      ]
+    }
+  ]
+}

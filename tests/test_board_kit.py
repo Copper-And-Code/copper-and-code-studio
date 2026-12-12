@@ -157,12 +157,31 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
     assert [entry["example"] for entry in board_sd.entries(plan["menu"]) if "example" in entry] == ["settings", "forecast", "clock", "eim-01", "ftp-server", "photo-frame", "ha-panel", "block-drop", "crossword", "fifteen"]
 
 
-def test_the_texts_of_the_esp32_kit_copy_everything_its_flash_folder_has(tmp_path):
+def test_the_kit_of_the_rp2350_touch_lcd_4_names_files_that_exist():
+    """A draft for a board with a PSRAM on U9, at 480x480: everything in the flash, as on the ESP32-4848S040
+    (the firmware does not use the SD card), the menu of the ESP32's kit, and no app at power-on (no network)."""
+    plan = board_sd.load_plan("rp2350-touch-lcd-4")
+    board_sd.check_plan(plan)
+    profile = board_sd.profile_of(plan)
+    assert (profile["logicalWidth"], profile["logicalHeight"]) == (480, 480) and plan.get("draft")
+    kit = plan["kit"]
+    assert [item["file"] for item in board_kit.firmwares(kit)] == ["WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2"]
+    assert plan["card"] == "" and "start" not in plan and "flashBoardFiles" not in kit and kit["cardFolders"] == []
+    assert plan["boardFiles"]["main.py"] == "examples/home/main.py" and {"boot.py", "cac_settings.py"} <= set(plan["studioFiles"])
+    for relative in plan["studioFiles"].values():
+        assert (ROOT / relative).is_file()
+    for text in kit["texts"]:
+        assert kit["firmware"]["file"] in (board_sd.KITS / text).read_text()
+    assert plan["menu"] == board_sd.load_plan("esp32-4848s040")["menu"]
+
+
+@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4"])
+def test_the_texts_of_a_kit_in_the_flash_copy_everything_its_flash_folder_has(name):
     """The mpremote line of README and LEGGIMI names each file and folder at the top of flash/."""
-    plan = board_sd.load_plan("esp32-4848s040")
+    plan = board_sd.load_plan(name)
     tops = {path.split("/")[0] for path in plan["boardFiles"]} | {path.split("/")[0] for path in plan["studioFiles"]} | {"home.json", "apps"}
     for text in ("README.md", "LEGGIMI.md"):
-        line = next(line for line in (ROOT / "tools/kits/esp32-4848s040" / text).read_text().splitlines() if " cp -r " in line)
+        line = next(line for line in (ROOT / "tools/kits" / name / text).read_text().splitlines() if " cp -r " in line)
         assert set(line.split(" cp -r ")[1].rstrip(" :").split()) == tops, text
 
 
@@ -175,7 +194,7 @@ def test_a_kit_with_a_missing_or_twice_named_license_is_not_made(tmp_path, board
         assert code == 1 and problem in said[-1] and not kit.exists(), said
 
 
-@pytest.mark.parametrize("name", ["esp32-4848s040", "stm32h7-core"])
+@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4", "stm32h7-core"])
 def test_the_licenses_of_each_kit_are_there_and_its_readme_names_them_all(name):
     """The README of licenses/ names each text the kit has, and no other, and the firmware it is about:
     a new firmware asks to look at the licenses again."""

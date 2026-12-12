@@ -192,7 +192,19 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   with the companion's code, which is not in a release), 11 and 12 December 2026:
   the card of the kit, written through the board and used by the owner: the home, the menu, and
   Photo Frame, Forecast and Clock started from it; a scan of the Wi-Fi through the companion found
-  the networks. Not on a V1.0, and not put on a board from scratch as its README says.
+  the networks. On a V1.0 with the firmware v0.1.14 of the release, 12 December 2026: its card
+  formatted by the board (FAT, one partition) and the card of the kit, 114 files from the main
+  of the board repository, written through its USB with `tools/board_sd.py --port`; the home
+  started, and the owner used the menu and the apps. That board has no network nor Bluetooth.
+  Not put on a board from scratch as its README says.
+- **A kit for the Waveshare RP2350-Touch-LCD-4 with a PSRAM** is a draft
+  (`tools/kits/rp2350-touch-lcd-4.json`): for a board with an 8 MB PSRAM soldered on U9, with which
+  the firmware draws at 480×480; the menu of the ESP32-4848S040's kit, everything in the flash, as
+  the firmware does not use the board's SD card; no Wi-Fi nor Bluetooth, so no app starts at
+  power-on. The tests check that it builds. On such a board with the firmware v0.1.14 of the
+  release, 12 December 2026: the home and its 147 files, from the main of the board repository,
+  written through its USB with `tools/board_sd.py --port`; the home started, and the owner used the
+  menu and the apps. Not put on a board from scratch as its README says.
 
 ## What is not there
 
