@@ -19,8 +19,8 @@
   },
   "kit": {
     "firmware": [
-      {"release": "v0.1.12", "file": "STM32H7_CORE-V10-v0.1.12.dfu"},
-      {"release": "v0.1.12", "file": "STM32H7_CORE-V13-v0.1.12.dfu"}
+      {"release": "v0.1.14", "file": "STM32H7_CORE-V10-v0.1.14.dfu"},
+      {"release": "v0.1.14", "file": "STM32H7_CORE-V13-v0.1.14.dfu"}
     ],
     "flashBoardFiles": {
       "main.py": "examples/home/main.py",
