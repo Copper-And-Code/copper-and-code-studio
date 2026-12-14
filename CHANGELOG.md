@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.11 — 2026-12-14
+
+File → Open Example, with five examples in the packages; the games get generic names, in the examples and in the kits, which give the firmware v0.1.15 of the boards.
 
 ### Added
 
@@ -10,9 +12,11 @@
 
 ### Changed
 
-- **The games Breakout and Simon are renamed Bricks and Repeat**: their folders, `examples/1024x600/bricks` and `examples/1024x600/repeat`, their names and the texts they show, the demos of the site, whose old addresses lead to the new ones, and the guide to publishing on the web. The kits of the boards keep the old names until the next firmware release of the boards, whose files they point at.
+- **The games Breakout and Simon are renamed Bricks and Repeat**: their folders, `examples/1024x600/bricks` and `examples/1024x600/repeat`, their names and the texts they show, the demos of the site, whose old addresses lead to the new ones, and the guide to publishing on the web. The kits of the boards name the games of the board repository Bricks, Paddles and Repeat (its `bricks.py`, `paddles.py` and `repeat.py`, formerly Breakout, Pong and Simon).
 - **The READMEs of Forecast name its weather service**: it connects to `api.open-meteo.com` and `geocoding-api.open-meteo.com` on a board; the data is by Open-Meteo under CC BY 4.0, and their free API is for non-commercial use. With real data the status line of Forecast ends with `- Open-Meteo.com`.
 - **Getting started** starts from a package and opens EIM-01 with File → Open Example.
+- **The firmware v0.1.15.** **Device → Install Firmware…** and the kits give the firmware v0.1.15 of the boards, the first release with the games' new names. It is built from the same sources as v0.1.14; no v0.1.15 image was tried on a board. Its license files are those of v0.1.14 but for the version, so the kits' license texts do not change.
+- **`tools/board_sd.py` removes the games under their old names** when it brings a card or a flash up to date (`tools/kits/retired.json`): only a file that is the same as one of a release of the boards (its sha256), from v0.1.0 to v0.1.14. A file that differs stays where it is and is reported. If the app of power-on is one of them, it is moved to the new name first, and the output says so. Tried on folders in the tests, not on a board's card or flash.
 
 ## 0.9.10 — 2026-12-12
 
