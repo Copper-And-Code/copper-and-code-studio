@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import shutil
+import subprocess
 
 import pytest
 from PySide6.QtWidgets import QMessageBox
@@ -24,7 +26,7 @@ def test_test_files_are_left_out_and_the_rest_travels():
     assert left_out("visual/1024x600/main.png") and left_out("build/board/x/ui.py") and left_out("dist/Bricks-web/index.html")
     assert left_out("demo.json") and left_out("showreel.toml") and left_out("showreel-short.toml")
     assert not left_out("project.json") and not left_out("README.md") and not left_out("OFL.txt") and not left_out("shell.py")
-    assert [str(path) for path in example_files(ROOT / "examples/1024x600/eim-01")] == ["project.json"]
+    assert [str(path) for path in example_files(ROOT / "examples/1024x600/eim-01")] == ["README.md", "project.json"]
     shell = {str(path) for path in example_files(ROOT / "examples/shell")}
     assert {"shell.py", "OFL.txt", "README.md", "ansifont.py"} <= shell and "demo.json" not in shell
 
@@ -48,7 +50,7 @@ def test_a_copy_never_goes_over_a_folder(tmp_path):
     with pytest.raises(FileExistsError):
         copy_example(bricks, tmp_path / "Bricks", ROOT)
     entry = copy_example(bricks, tmp_path / "Bricks-1024x600", ROOT)
-    assert sorted(path.name for path in entry.parent.iterdir()) == [LICENSE_FILE, "project.json"]
+    assert sorted(path.name for path in entry.parent.iterdir()) == [LICENSE_FILE, "README.md", "project.json"]
 
 
 def test_destination_and_github_link():
@@ -144,3 +146,139 @@ def test_the_dialog_refuses_an_empty_folder(qtbot, monkeypatch):
     dialog.folder.setText("  ")
     dialog._accept()
     assert warnings and dialog.result() == 0
+
+
+def test_every_example_of_the_set_has_a_readme():
+    for example in BUNDLED:
+        assert (ROOT / "examples" / example.folder / "README.md").is_file(), example.folder
+
+
+def test_each_copy_is_a_project_of_its_own(tmp_path):
+    """With the id of the example two copies would be one app on a board: Save As gives a new id for the same reason."""
+    forecast = BUNDLED[0]
+    source = ROOT / "examples" / forecast.folder / forecast.entry
+    original = json.loads(source.read_text(encoding="utf-8"))["projectId"]
+    first = copy_example(forecast, tmp_path / "one", ROOT)
+    second = copy_example(forecast, tmp_path / "two", ROOT)
+    ids = [json.loads(entry.read_text(encoding="utf-8"))["projectId"] for entry in (first, second)]
+    assert len({original, *ids}) == 3 and all(len(value) == 32 for value in ids)
+    # Only the id changed: with the old one back, the copy is the example byte for byte.
+    assert first.read_bytes().replace(ids[0].encode(), original.encode()) == source.read_bytes()
+    assert Project.load(first).projectId == ids[0]
+
+
+def test_the_other_resolution_is_not_a_copy_of_the_example(tmp_path):
+    """Forecast and Clock have one name at both resolutions: the display tells them apart."""
+    for name in ("forecast", "clock"):
+        small = next(example for example in BUNDLED if example.folder == f"480x480/{name}")
+        large = next(example for example in BUNDLED if example.folder == f"1024x600/{name}")
+        entry = copy_example(small, tmp_path / name, ROOT)
+        assert bundled.is_copy_of(small, entry, ROOT) and not bundled.is_copy_of(large, entry, ROOT)
+
+
+def test_readmes_of_a_copy_link_the_other_examples_on_github(tmp_path):
+    base = f"https://github.com/Copper-And-Code/copper-and-code-studio/blob/v{__version__}/"
+    forecast = BUNDLED[0]
+    copy_example(forecast, tmp_path / "copy", ROOT)
+    text = (tmp_path / "copy/README.md").read_text(encoding="utf-8")
+    assert "](../" not in text
+    assert f"]({base}examples/480x480/settings/README.md#the-home-menu-of-the-board)" in text
+    assert f"]({base}examples/1024x600/forecast/README.md)" in text and "](https://open-meteo.com/)" in text
+    # In the repository the links stay relative, and a package gets the same text as a copy.
+    assert "](../settings/README.md)" in (ROOT / "examples/480x480/forecast/README.md").read_text(encoding="utf-8")
+    stage(tmp_path / "package", ROOT)
+    for readme in (tmp_path / "package").rglob("README.md"):
+        assert "](../" not in readme.read_text(encoding="utf-8"), readme
+    eim = (tmp_path / "package/480x480/eim-01/README.md").read_text(encoding="utf-8")
+    assert f"]({base}docs/case-study-eim-01.md)" in eim
+    assert bundled.portable_links("[up](../../../../outside.md) [in](notes.md)", "shell") == "[up](../../../../outside.md) [in](notes.md)"
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
+def test_a_package_takes_only_the_files_git_tracks(tmp_path):
+    """A note left in an example folder must not reach a package."""
+    repository = tmp_path / "repository"
+    stage(repository / "examples", ROOT)  # the set, as files of a new repository
+    shutil.move(repository / "examples" / LICENSE_FILE, repository / LICENSE_FILE)
+    subprocess.run(["git", "init", "-q", str(repository)], check=True)
+    subprocess.run(["git", "-C", str(repository), "add", "-A"], check=True)
+    (repository / "examples/shell/notes.txt").write_text("mine", encoding="utf-8")
+    skipped = []
+    copied = stage(tmp_path / "package", repository, skipped=skipped)
+    assert skipped == [Path("shell/notes.txt")] and Path("shell/notes.txt") not in copied
+    assert not (tmp_path / "package/shell/notes.txt").exists() and (tmp_path / "package/shell/shell.py").is_file()
+    # An example whose file git does not track is an error, not a package without it.
+    subprocess.run(["git", "-C", str(repository), "rm", "-q", "--cached", "examples/1024x600/bricks/project.json"], check=True)
+    with pytest.raises(FileNotFoundError, match="not tracked by git"):
+        stage(tmp_path / "untracked", repository)
+    # Without a repository around it (a source archive) the folder is taken as it is.
+    shutil.rmtree(repository / ".git")
+    assert Path("shell/notes.txt") in stage(tmp_path / "archive", repository)
+    # The same inside another repository, whose index knows nothing of these files.
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    assert Path("shell/notes.txt") in stage(tmp_path / "archive-in-a-repository", repository)
+
+
+def test_unsaved_changes_are_asked_about_once(qtbot, tmp_path, monkeypatch):
+    from copper_and_code_studio.ui.main_window import MainWindow
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    window.add_page()
+    assert window.document.modified
+    questions = []
+
+    def discard(*arguments, **options):
+        questions.append(arguments[2])
+        return QMessageBox.Discard
+
+    monkeypatch.setattr(QMessageBox, "question", discard)
+    eim = next(example for example in BUNDLED if example.folder == "1024x600/eim-01")
+    entry = window.open_example(eim, tmp_path / "EIM-01")
+    assert entry is not None and Path(window.document.path) == entry
+    assert questions == ["Save changes?"]
+    # Cancel there: nothing is copied and the project stays.
+    window.add_page()
+    monkeypatch.setattr(QMessageBox, "question", lambda *arguments, **options: QMessageBox.Cancel)
+    assert window.open_example(eim, tmp_path / "again") is None
+    assert not (tmp_path / "again").exists() and Path(window.document.path) == entry
+
+
+def test_no_readme_of_the_examples_has_a_relative_link_to_nothing():
+    """In the repository a relative link must reach a file; in a copy portable_links() turns them into addresses."""
+    import re
+
+    broken = []
+    for readme in sorted((ROOT / "examples").rglob("README.md")):
+        for match in re.finditer(r"\]\(([^)\s#]+)(#[^)\s]*)?\)", readme.read_text(encoding="utf-8")):
+            target = match.group(1)
+            if not re.match(r"[a-z]+:", target) and not (readme.parent / target).exists():
+                broken.append(f"{readme.relative_to(ROOT)}: {target}")
+    assert not broken
+
+
+def test_the_dialog_refuses_a_relative_folder(qtbot, monkeypatch):
+    from copper_and_code_studio.ui.main_examples import CopyExampleDialog
+
+    warnings = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *arguments, **options: warnings.append(arguments[2]))
+    dialog = CopyExampleDialog(None, BUNDLED[0], Path("/tmp/Forecast-480x480"))
+    qtbot.addWidget(dialog)
+    dialog.folder.setText("examples/Forecast")
+    dialog._accept()
+    assert len(warnings) == 1 and "examples/Forecast is not a full path" in warnings[0] and dialog.result() == 0
+    dialog.folder.setText("~nobody-of-this-name-xyz/Forecast")  # pathlib raises for it: the warning comes instead
+    dialog._accept()
+    assert len(warnings) == 2 and dialog.result() == 0
+    warnings.clear()
+    dialog.folder.setText(str(Path.home() / "Forecast"))
+    dialog._accept()
+    assert not warnings and dialog.result() == 1
+
+
+def test_eim_01_has_its_brand_in_english_at_both_resolutions():
+    """The app translates its texts from English: an Italian text in the project stayed Italian in English too."""
+    for size in ("480x480", "1024x600"):
+        text = (ROOT / "examples" / size / "eim-01/project.json").read_text(encoding="utf-8")
+        assert '"text": "ECOSYSTEM"' in text and '"text": "ECOSISTEMA"' not in text
+        assert json.loads(text)["projectName"] == "EIM-01 — Ecosystem Industrial Monitor"

@@ -727,7 +727,7 @@ def settings(ide):
 def examples(ide):
     from PySide6.QtWidgets import QDialog, QLineEdit, QMessageBox
 
-    from copper_and_code_studio.core.examples import BUNDLED, bundled_examples
+    from copper_and_code_studio.core.examples import BUNDLED, bundled_examples, examples_root
     from copper_and_code_studio.platform import IS_WINDOWS
 
     with ide.step("The menu lists every example of the package"):
@@ -736,6 +736,7 @@ def examples(ide):
         ide.equal([example.folder for example in bundled_examples()], [example.folder for example in BUNDLED], "examples found in the installation")
         ide.equal(sorted(listed), sorted(example.folder for example in BUNDLED), "examples in the menu")
     panel = ide.window.sim_panel
+    originals = {Project.load(examples_root() / example.folder / example.entry).projectId for example in BUNDLED if not example.is_program}
     for example in BUNDLED:
         copy = ide.directory / "examples" / example.folder_name
 
@@ -758,6 +759,7 @@ def examples(ide):
                 ide.equal(ide.window.files_panel.folder, copy.resolve(), "folder of the Files panel")
             else:
                 ide.equal(str(ide.window.document.path), str(copy / example.entry), "the project open")
+                ide.check(ide.project.projectId not in originals, "the copy has the projectId of the example: on a board it would be the same app")
         if example.is_program and IS_WINDOWS:
             continue  # programs without pages run in the simulator only on Linux for now
         with ide.step(f"{example.group}, {example.name}: it starts in the simulator"):

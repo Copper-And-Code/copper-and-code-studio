@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **File → Open Example asked "Save changes?" twice** when the open project had unsaved changes and the answer was Discard; Cancel at the second question left the copied folder behind, with nothing opened. It asks once, before the copy.
+- **Every copy of an example had the `projectId` of the example**, from which the IDE names the folder of an app on a board: two copies changed in different ways were one app there, and the second replaced the first. A copy gets an id of its own, as Save As gives one.
+- **A copy of the other resolution was taken for the example.** Forecast and Clock have the same name at 480×480 and at 1024×600: with the folder of one given for the other, the IDE offered to open the copy that was there. The size of the display is compared too.
+- **The links in the README of a copied example led nowhere**: those to the other examples and to the documentation were relative paths. In a copy and in the packages they are addresses on GitHub, at the tag of the version; in the repository they stay relative.
+- **EIM-01 at 480×480 showed "ECOSISTEMA" with English too**: the text was Italian in the project, while the app translates its texts from English. Its project is named "EIM-01 — Ecosystem Industrial Monitor", as at 1024×600.
+- **The copy dialog of Open Example took a relative folder**, which started from the folder the IDE was started in: it asks for a full path.
+
+### Added
+
+- **READMEs for EIM-01, at both resolutions, and for Bricks**: every example of the packages has one.
+
+### Changed
+
+- **A package built from a git checkout takes only the example files that git tracks**: a note or a trial left in an example folder stays out, and `python -m copper_and_code_studio.core.examples` names what it left out.
+- **The names in the code of Bricks and Repeat follow the names of the games**: `bricks_init`, `repeat_start` and the others.
+
 ## 0.9.11 — 2026-12-14
 
 File → Open Example, with five examples in the packages; the games get generic names, in the examples and in the kits, which give the firmware v0.1.15 of the boards.

@@ -156,6 +156,7 @@ What to look at before giving a package out:
 | The Linux launcher is the portable one | the `objdump` line above, on `runtime/out/lvsim-onefile` |
 | No ICU in the Windows archive | `unzip -l dist/*.zip \| grep -ci 'icu.*dll'` gives 0 |
 | The bundled examples are there and run | `selftest examples`, part of `selftest`: every example of File → Open Example is found, copied to a temporary folder, opened and started in the simulator, without the network (Forecast shows its demo data in the simulator); the shell runs only on Linux, where programs without pages run |
+| Only tracked files among the examples | the build prints `left out, not tracked by git: …` for a file of an example folder that git does not track; build from a clean clone, where there is none |
 | No file of the tests among the examples | in the extracted package, `find examples \( -name visual -o -name build -o -name dist -o -name demo.json -o -name 'showreel*.toml' -o -name 'mcp-*.json' \)` prints nothing |
 | A game built by the package starts | `build project.json --profile release --single-file`, then the game with `--selftest` |
 | The checksum is recorded | `sha256sum dist/Copper_and_Code_Studio-*` |

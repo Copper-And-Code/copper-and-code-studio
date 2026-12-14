@@ -3,9 +3,9 @@
 An LVGL dashboard of the computer it runs on: CPU, memory and disk as gauges, the CPU of the
 last 60 seconds as a chart, and the busiest processes on request. It shows that on a PC the
 MicroPython of Copper and Code Studio is a program of the operating system
-([Files, commands and the network on the PC](../../docs/pc-programs.md)).
+([Files, commands and the network on the PC](../../../docs/pc-programs.md)).
 
-![System Monitor in the simulator](../../docs/images/sysmon.png)
+![System Monitor in the simulator](../../../docs/images/sysmon.png)
 
 - `sysinfo.py` reads `/proc/stat`, `/proc/meminfo`, `/proc/uptime` and `/etc/os-release`, and
   `os.statvfs("/")` for the disk.
@@ -23,7 +23,7 @@ scenario, and in the browser in Chromium; it has not been run on a board or on W
 ## A prompt for an agent
 
 The example was made by an agent in a conversation with the author, not from a single prompt.
-This is a prompt that asks for the same result through the [MCP server](../../docs/mcp.md):
+This is a prompt that asks for the same result through the [MCP server](../../../docs/mcp.md):
 
 > Build a system monitor for the STM32H7_CORE V1.3 (1024×600) as an LVGL MPY Studio project in
 > `examples/1024x600/sysmon`. On a Linux PC it shows three gauges, CPU, memory and disk, read from
