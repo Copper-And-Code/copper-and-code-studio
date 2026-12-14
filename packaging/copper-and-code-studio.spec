@@ -12,7 +12,10 @@ from copper_and_code_studio.core.examples import stage  # noqa: E402
 
 examples = root / "build/examples-bundle"
 shutil.rmtree(examples, ignore_errors=True)
-stage(examples, root)
+skipped = []
+stage(examples, root, skipped=skipped)
+for path in skipped:
+    print(f"left out, not tracked by git: examples/{path.as_posix()}")
 
 datas = [
     (str(root / "copper_and_code_studio/gen/widgets.json"), "copper_and_code_studio/gen"),

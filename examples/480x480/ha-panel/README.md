@@ -47,7 +47,7 @@ back. Home Assistant also sees and drives the board:
 - the notices: `esphome.copper_panel_notify` (`title`, `message`), `notify_full` (also `icon`,
   `level`, `sound`, `popup`, `timeout`, `buttons`, `id`: Home Assistant wants every field),
   `dismiss`, `show_page` and `show_qr`, and the sensors **Unread notices** and **Last notice**.
-  See [the guide](../../docs/ha-panel.md#8-notices) for examples.
+  See [the guide](../../../docs/ha-panel.md#8-notices) for examples.
 
 *A personal project, not affiliated with ESPHome or Home Assistant.* The module `native_api` speaks
 the ESPHome native API, the protocol Home Assistant uses with ESPHome devices, but it is not
@@ -146,7 +146,7 @@ Assistant password is on the board; the key is in its `ha_panel.json`.
 
 ## Not yet
 
-Tried on the board with a real Home Assistant, encrypted too: see [the guide](../../docs/ha-panel.md).
+Tried on the board with a real Home Assistant, encrypted too: see [the guide](../../../docs/ha-panel.md).
 No discovery: Home Assistant adds the board by its address. The chart starts empty at each start:
 the board keeps the last hour only in memory. The backlight turned off from Home Assistant stays
 off until Home Assistant turns it on again.

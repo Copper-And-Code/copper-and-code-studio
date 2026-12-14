@@ -16,7 +16,7 @@ at the top right opens the settings:
 - **Settings**: thresholds, refresh rate, data source, and the scenario to simulate.
 
 On the Settings page choose a scenario and run it: `NORMAL`, `TEMP_HIGH` (the temperature climbs
-past the threshold), `FAN_STALL` (the fan stops while its command stays), `LINK_LOST` (the link is
+past the threshold), `FAN_STALL` (the confirmed speed stays at 300 RPM while the command does not change), `LINK_LOST` (the link is
 lost for twelve seconds and comes back) and `RECOVERY`. Of the data sources only the simulation is
 implemented; TCP, serial and BLE are choices of the interface with nothing behind them yet.
 

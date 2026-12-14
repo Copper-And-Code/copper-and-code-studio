@@ -201,23 +201,36 @@ def is_copy_of(example, entry, root=None):
         return False
 
 
-def tracked_files(folder):
-    """The files of folder that git tracks, relative to it; None without git or outside a repository."""
+def _git(folder, *arguments):
+    """The output of git in folder, or None when git is missing or fails there."""
     try:
-        done = subprocess.run(["git", "-C", str(folder), "ls-files", "-z"], capture_output=True, timeout=30, creationflags=CREATE_NO_WINDOW)
+        done = subprocess.run(["git", "-C", str(folder), *arguments], capture_output=True, timeout=30, creationflags=CREATE_NO_WINDOW)
     except (OSError, subprocess.SubprocessError):
         return None
-    if done.returncode != 0:
+    return done.stdout if done.returncode == 0 else None
+
+
+def tracked_files(folder, repository):
+    """The files of folder that git tracks, relative to it, when repository is the root of a git checkout.
+
+    None without git, or when the git around folder is another one: a source archive extracted
+    inside a folder that is itself a repository, whose index knows nothing of these files.
+    """
+    top = _git(repository, "rev-parse", "--show-toplevel")
+    if top is None or Path(os.fsdecode(top.strip())).resolve() != Path(repository).resolve():
         return None
-    return {Path(os.fsdecode(name)) for name in done.stdout.split(b"\0") if name}
+    listed = _git(folder, "ls-files", "-z")
+    if listed is None:
+        return None
+    return {Path(os.fsdecode(name)) for name in listed.split(b"\0") if name}
 
 
 def stage(destination, root=None, skipped=None):
     """Copy the set of BUNDLED, with the MIT text, to destination: examples/ of a package. Return the files copied.
 
-    From a git checkout only the files git tracks go in: a note or a trial left in an example folder
-    must not reach a package. They are added to skipped, a list, when one is given. Where git does
-    not know the example (a source archive) every file that is not left out goes in.
+    From a git checkout of the repository only the files git tracks go in: a note or a trial left in
+    an example folder must not reach a package. They are added to skipped, a list, when one is given.
+    Without a checkout of its own (a source archive) every file that is not left out goes in.
     """
     destination = Path(destination)
     base = examples_root(root)
@@ -226,9 +239,9 @@ def stage(destination, root=None, skipped=None):
         source = base / example.folder
         if not (source / example.entry).is_file():
             raise FileNotFoundError(source / example.entry)
-        tracked = tracked_files(source)
+        tracked = tracked_files(source, base.parent)
         if tracked is not None and Path(example.entry) not in tracked:
-            tracked = None  # git is there, but this folder is not its own
+            raise FileNotFoundError(f"examples/{example.folder}/{example.entry} is not tracked by git: add it, or build from a clean clone")
         for relative in example_files(source):
             if tracked is not None and relative not in tracked:
                 if skipped is not None:

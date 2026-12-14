@@ -64,10 +64,10 @@ from the Studio instead, an app has no home button: there is no menu to go back 
 
 The home and its menu, `home.json`, are in the folder of the home: the flash on the
 ESP32-4848S040 (`/home.json`, the apps in `/apps`), the SD card on an STM32 board, whose flash is
-small (`/sd/home.json`, `/sd/apps`). [`tools/board_sd.py`](../../tools/board_sd.py) of this
+small (`/sd/home.json`, `/sd/apps`). [`tools/board_sd.py`](../../../tools/board_sd.py) of this
 repository writes there the home, its programs and the examples made for the screen, each in a
 folder of `apps`, and the menu for them: see
-[Development](../../docs/development.md#the-home-of-a-board-and-its-kit).
+[Development](../../../docs/development.md#the-home-of-a-board-and-its-kit).
 
 At power-on the home starts the app chosen on **Start**, or, before a choice, the one the menu
 names in `"start"`: Forecast, on a card filled by `tools/board_sd.py`. For two seconds the screen

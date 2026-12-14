@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """File → Open Example: the examples of the package, copied to a folder of the user and opened there. A part of MainWindow."""
 
+import os
 from pathlib import Path
 
 from PySide6.QtCore import QStandardPaths, QUrl
@@ -49,7 +50,7 @@ class CopyExampleDialog(QDialog):
         if not text:
             QMessageBox.warning(self, tr("Open Example"), tr("Choose the folder for the copy of the example."))
             return  # an empty field would be the current folder
-        if not Path(text).expanduser().is_absolute():
+        if not Path(os.path.expanduser(text)).is_absolute():  # ~name of no user stays as it is: not a full path
             # A relative path would start from the folder the IDE was started in, which the user does not see.
             QMessageBox.warning(self, tr("Open Example"), tr("{path} is not a full path: write the folder from its root, or choose it with Browse…", path=text))
             return
@@ -64,7 +65,7 @@ class CopyExampleDialog(QDialog):
             self.folder.setText(str(Path(chosen) / self._name))
 
     def destination(self):
-        return Path(self.folder.text().strip()).expanduser()
+        return Path(os.path.expanduser(self.folder.text().strip()))
 
 
 class ExamplesMixin:

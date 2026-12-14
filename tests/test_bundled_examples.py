@@ -207,9 +207,16 @@ def test_a_package_takes_only_the_files_git_tracks(tmp_path):
     copied = stage(tmp_path / "package", repository, skipped=skipped)
     assert skipped == [Path("shell/notes.txt")] and Path("shell/notes.txt") not in copied
     assert not (tmp_path / "package/shell/notes.txt").exists() and (tmp_path / "package/shell/shell.py").is_file()
+    # An example whose file git does not track is an error, not a package without it.
+    subprocess.run(["git", "-C", str(repository), "rm", "-q", "--cached", "examples/1024x600/bricks/project.json"], check=True)
+    with pytest.raises(FileNotFoundError, match="not tracked by git"):
+        stage(tmp_path / "untracked", repository)
     # Without a repository around it (a source archive) the folder is taken as it is.
     shutil.rmtree(repository / ".git")
     assert Path("shell/notes.txt") in stage(tmp_path / "archive", repository)
+    # The same inside another repository, whose index knows nothing of these files.
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    assert Path("shell/notes.txt") in stage(tmp_path / "archive-in-a-repository", repository)
 
 
 def test_unsaved_changes_are_asked_about_once(qtbot, tmp_path, monkeypatch):
@@ -237,6 +244,19 @@ def test_unsaved_changes_are_asked_about_once(qtbot, tmp_path, monkeypatch):
     assert not (tmp_path / "again").exists() and Path(window.document.path) == entry
 
 
+def test_no_readme_of_the_examples_has_a_relative_link_to_nothing():
+    """In the repository a relative link must reach a file; in a copy portable_links() turns them into addresses."""
+    import re
+
+    broken = []
+    for readme in sorted((ROOT / "examples").rglob("README.md")):
+        for match in re.finditer(r"\]\(([^)\s#]+)(#[^)\s]*)?\)", readme.read_text(encoding="utf-8")):
+            target = match.group(1)
+            if not re.match(r"[a-z]+:", target) and not (readme.parent / target).exists():
+                broken.append(f"{readme.relative_to(ROOT)}: {target}")
+    assert not broken
+
+
 def test_the_dialog_refuses_a_relative_folder(qtbot, monkeypatch):
     from copper_and_code_studio.ui.main_examples import CopyExampleDialog
 
@@ -247,9 +267,13 @@ def test_the_dialog_refuses_a_relative_folder(qtbot, monkeypatch):
     dialog.folder.setText("examples/Forecast")
     dialog._accept()
     assert len(warnings) == 1 and "examples/Forecast is not a full path" in warnings[0] and dialog.result() == 0
+    dialog.folder.setText("~nobody-of-this-name-xyz/Forecast")  # pathlib raises for it: the warning comes instead
+    dialog._accept()
+    assert len(warnings) == 2 and dialog.result() == 0
+    warnings.clear()
     dialog.folder.setText(str(Path.home() / "Forecast"))
     dialog._accept()
-    assert len(warnings) == 1 and dialog.result() == 1
+    assert not warnings and dialog.result() == 1
 
 
 def test_eim_01_has_its_brand_in_english_at_both_resolutions():
