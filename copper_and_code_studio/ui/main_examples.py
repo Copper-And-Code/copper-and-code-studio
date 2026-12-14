@@ -7,7 +7,7 @@ from PySide6.QtCore import QStandardPaths, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout
 
-from copper_and_code_studio.core.examples import GROUPS, bundled_examples, copy_example, default_destination, more_examples_url
+from copper_and_code_studio.core.examples import GROUPS, bundled_examples, copy_example, default_destination, is_copy_of, more_examples_url
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.platform import IS_WINDOWS
 
@@ -39,10 +39,16 @@ class CopyExampleDialog(QDialog):
         layout.addLayout(row)
         buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.button(QDialogButtonBox.Ok).setText(tr("Copy and Open"))
-        buttons.accepted.connect(self.accept)
+        buttons.accepted.connect(self._accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
         self._name = Path(destination).name
+
+    def _accept(self):
+        if not self.folder.text().strip():
+            QMessageBox.warning(self, tr("Open Example"), tr("Choose the folder for the copy of the example."))
+            return  # an empty field would be the current folder
+        self.accept()
 
     def _browse(self):
         start = Path(self.folder.text()).parent
@@ -87,9 +93,10 @@ class ExamplesMixin:
             destination = dialog.destination()
         destination = Path(destination)
         entry = destination / example.entry
+        copied = None  # the line for the Output panel, when a copy was made
         if destination.exists():
             # Never written over: the copy there may hold the user's changes.
-            if not entry.is_file():
+            if not is_copy_of(example, entry):
                 QMessageBox.warning(self, tr("Open Example"), tr("The folder {path} exists and is not a copy of {name}: choose another folder.", path=destination, name=example.name))
                 return None
             answer = QMessageBox.question(self, tr("Open Example"), tr("The folder {path} exists: it may hold your changes, and it is not written over. Open the copy that is there?", path=destination), QMessageBox.Open | QMessageBox.Cancel)
@@ -103,10 +110,16 @@ class ExamplesMixin:
             except OSError as exc:
                 QMessageBox.critical(self, tr("Open Example"), str(exc))
                 return None
-            self.output.appendPlainText(tr("Example {name} copied to {path}", name=example.name, path=destination))
+            copied = tr("Example {name} copied to {path}", name=example.name, path=destination)
         if example.is_program:
+            if copied:
+                self.output.appendPlainText(copied)
             return self._open_example_program(example, entry)
-        return entry if self.open_project(entry) else None
+        if not self.open_project(entry):
+            return None
+        if copied:
+            self.output.appendPlainText(copied)  # after open_project, which clears the Output panel
+        return entry
 
     def _open_example_program(self, example, entry):
         """A program has no pages: its folder goes in the Files panel, and it runs with Run → Run Program."""

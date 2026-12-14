@@ -12,6 +12,7 @@ Run as a module, it copies the set for a package:
 """
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -50,10 +51,10 @@ class Example:
 
 
 BUNDLED = (
-    Example("480x480/forecast", "Forecast", "Weather of now and of five days, for up to five places", "480×480"),
+    Example("480x480/forecast", "Forecast", "The weather now and for the next five days, for up to five places", "480×480"),
     Example("480x480/clock", "Clock", "An analog clock with the date, dimmed at night", "480×480"),
     Example("480x480/eim-01", "EIM-01", "An industrial monitor with five pages", "480×480"),
-    Example("1024x600/forecast", "Forecast", "Weather of now and of five days, for up to five places", "1024×600"),
+    Example("1024x600/forecast", "Forecast", "The weather now and for the next five days, for up to five places", "1024×600"),
     Example("1024x600/clock", "Clock", "An analog clock with the date, dimmed at night", "1024×600"),
     Example("1024x600/eim-01", "EIM-01", "An industrial monitor with five pages", "1024×600"),
     Example("1024x600/bricks", "Bricks", "A game: move the paddle and break the bricks", "1024×600"),
@@ -111,13 +112,33 @@ def copy_example(example, destination, root=None):
     source = examples_root(root) / example.folder
     files = example_files(source)
     destination.mkdir(parents=True)
-    for relative in files:
-        (destination / relative).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source / relative, destination / relative)
-    licence = license_path(root)
-    if licence.is_file() and not (destination / LICENSE_FILE).exists():
-        shutil.copy2(licence, destination / LICENSE_FILE)
+    try:
+        for relative in files:
+            (destination / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source / relative, destination / relative)
+        licence = license_path(root)
+        if licence.is_file() and not (destination / LICENSE_FILE).exists():
+            shutil.copy2(licence, destination / LICENSE_FILE)
+    except OSError:
+        # Half a copy would pass for the example at the next try: the folder made here goes.
+        shutil.rmtree(destination, ignore_errors=True)
+        raise
     return destination / example.entry
+
+
+def is_copy_of(example, entry, root=None):
+    """True if entry, a file of a folder that exists, is the project or program of example."""
+    entry = Path(entry)
+    if not entry.is_file():
+        return False
+    if example.is_program:
+        return True  # a program has no name inside: its file name is the check
+    try:
+        found = json.loads(entry.read_text(encoding="utf-8")).get("projectName")
+        expected = json.loads((examples_root(root) / example.folder / example.entry).read_text(encoding="utf-8")).get("projectName")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return found == expected
 
 
 def stage(destination, root=None):

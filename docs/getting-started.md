@@ -9,7 +9,9 @@ The [release page](https://github.com/Copper-And-Code/copper-and-code-studio/rel
 package for Linux, `Copper_and_Code_Studio-x86_64.AppImage`, and a portable one for Windows,
 `Copper_and_Code_Studio-<version>-portable-win64.zip`. On Linux make the AppImage executable
 (`chmod +x`) and start it; on Windows extract the zip and start `Copper_and_Code_Studio.exe`.
-Neither needs Python or a compiler. What was checked on each system is in [the status page](status.md).
+Neither needs Python or a compiler. The AppImage needs glibc 2.38 or later (Ubuntu 24.04,
+Debian 13 or newer): on an older system, such as Ubuntu 22.04 or Debian 12, it does not start,
+and you install from the sources. What was checked on each system is in [the status page](status.md).
 
 ## Install from the sources
 

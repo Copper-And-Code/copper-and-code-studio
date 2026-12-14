@@ -4,8 +4,8 @@
 
 ### Added
 
-- **File → Open Example.** The Linux and Windows packages carry five examples: the shell, Forecast and Clock (480×480 and 1024×600), Bricks (1024×600) and EIM-01 (480×480 and 1024×600), with their READMEs and licence texts, without the files of the tests. The menu lists them by resolution; the chosen one is copied to a folder of the user, proposed in the documents folder under `Copper and Code Studio/examples`, and the copy opens, since the AppImage is read-only. A folder that exists is never written over: the IDE offers to open the copy that is there. The shell, a program without pages, is copied and then run with Run Program on Linux; on Windows the IDE says how to run it on a board. The last entry opens the examples of this version's tag on GitHub. From a clone, the menu reads the examples of the repository.
-- **The self-test copies, opens and starts every bundled example** (`selftest examples`), without the network.
+- **File → Open Example.** The Linux and Windows packages carry five examples: the shell, Forecast and Clock (480×480 and 1024×600), Bricks (1024×600) and EIM-01 (480×480 and 1024×600), with their READMEs where they have one (Bricks and EIM-01 have none) and the licence texts, without the files of the tests. The menu lists them by resolution; the chosen one is copied to a folder of the user, proposed in the documents folder under `Copper and Code Studio/examples`, and the copy opens, since the AppImage is read-only. A folder that exists is never written over: the IDE offers to open the copy that is there. The shell, a program without pages, is copied and then run with Run Program on Linux; on Windows the IDE says how to run it on a board. The last entry opens the examples of this version's tag on GitHub. From a clone, the menu reads the examples of the repository.
+- **The self-test copies, opens and starts every bundled example** (`selftest examples`), without the network. On Windows the shell is copied and not run, since programs without pages run in the simulator only on Linux.
 - **A README for the Weather example**, the result of the recorded MCP session, with fixed data.
 
 ### Changed

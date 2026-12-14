@@ -85,6 +85,7 @@ def test_the_menu_lists_the_set_and_opens_a_copy(qtbot, tmp_path, monkeypatch):
     eim = next(example for example in BUNDLED if example.folder == "1024x600/eim-01")
     entry = window.open_example(eim, tmp_path / "EIM-01")
     assert entry == tmp_path / "EIM-01/project.json" and Path(window.document.path) == entry
+    assert "Example EIM-01 copied to" in window.output.toPlainText()  # written after the project opened
     assert window.document.project.projectName == json.loads((ROOT / "examples/1024x600/eim-01/project.json").read_text(encoding="utf-8"))["projectName"]
     # Asked again: the folder is there, it is never written over; the answer Cancel leaves it as it is.
     before = entry.read_bytes()
@@ -107,3 +108,39 @@ def test_the_shell_is_copied_and_offered_to_run(qtbot, tmp_path, monkeypatch):
     assert entry == tmp_path / "Shell/shell.py" and (tmp_path / "Shell/OFL.txt").is_file()
     assert window.files_panel.folder == (tmp_path / "Shell").resolve()
     assert runs == ([] if bundled.sys.platform == "win32" else [entry])
+
+
+def test_a_failed_copy_leaves_no_folder(tmp_path, monkeypatch):
+    calls = []
+
+    def copy_then_fail(source, target):
+        calls.append(target)
+        if len(calls) == 2:
+            raise OSError("disk full")
+        return bundled.shutil.copyfile(source, target)
+
+    monkeypatch.setattr(bundled.shutil, "copy2", copy_then_fail)
+    with pytest.raises(OSError):
+        copy_example(BUNDLED[0], tmp_path / "Forecast", ROOT)
+    assert not (tmp_path / "Forecast").exists()
+
+
+def test_only_a_copy_of_the_example_is_opened_again(tmp_path):
+    clock = next(example for example in BUNDLED if example.folder == "480x480/clock")
+    forecast = BUNDLED[0]
+    entry = copy_example(clock, tmp_path / "Clock", ROOT)
+    assert bundled.is_copy_of(clock, entry, ROOT)
+    assert not bundled.is_copy_of(forecast, entry, ROOT)  # another project in the folder chosen
+    assert not bundled.is_copy_of(clock, tmp_path / "missing/project.json", ROOT)
+
+
+def test_the_dialog_refuses_an_empty_folder(qtbot, monkeypatch):
+    from copper_and_code_studio.ui.main_examples import CopyExampleDialog
+
+    warnings = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *arguments, **options: warnings.append(arguments))
+    dialog = CopyExampleDialog(None, BUNDLED[0], Path("/tmp/Forecast-480x480"))
+    qtbot.addWidget(dialog)
+    dialog.folder.setText("  ")
+    dialog._accept()
+    assert warnings and dialog.result() == 0

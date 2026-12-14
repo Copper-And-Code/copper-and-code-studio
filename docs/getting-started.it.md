@@ -9,7 +9,9 @@ La [pagina delle release](https://github.com/Copper-And-Code/copper-and-code-stu
 ha un pacchetto per Linux, `Copper_and_Code_Studio-x86_64.AppImage`, e uno portatile per Windows,
 `Copper_and_Code_Studio-<versione>-portable-win64.zip`. Su Linux rendi eseguibile l'AppImage
 (`chmod +x`) e avviala; su Windows estrai lo zip e avvia `Copper_and_Code_Studio.exe`. Nessuno dei
-due ha bisogno di Python o di un compilatore. Cosa è stato provato su ciascun sistema è nella
+due ha bisogno di Python o di un compilatore. L'AppImage richiede glibc 2.38 o successiva
+(Ubuntu 24.04, Debian 13 o più recenti): su un sistema più vecchio, come Ubuntu 22.04 o Debian 12,
+non parte, e si installa dai sorgenti. Cosa è stato provato su ciascun sistema è nella
 [pagina dello stato](status.md) (in inglese).
 
 ## Installare dai sorgenti
