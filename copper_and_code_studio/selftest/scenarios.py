@@ -721,3 +721,48 @@ def settings(ide):
         for _ in range(3):
             ide.choose(ide.window.undo_action)
         ide.equal((size(), (ide.project.board or {}).get("id")), (start, board), "size and profile after undoing")
+
+
+@scenario("examples", "File → Open Example: every example of the package copied, opened and started (no network)")
+def examples(ide):
+    from PySide6.QtWidgets import QDialog, QLineEdit, QMessageBox
+
+    from copper_and_code_studio.core.examples import BUNDLED, bundled_examples
+    from copper_and_code_studio.platform import IS_WINDOWS
+
+    with ide.step("The menu lists every example of the package"):
+        ide.window.examples_menu.aboutToShow.emit()
+        listed = {action.data(): action for action in ide.window.examples_menu.actions() if action.data()}
+        ide.equal([example.folder for example in bundled_examples()], [example.folder for example in BUNDLED], "examples found in the installation")
+        ide.equal(sorted(listed), sorted(example.folder for example in BUNDLED), "examples in the menu")
+    panel = ide.window.sim_panel
+    for example in BUNDLED:
+        copy = ide.directory / "examples" / example.folder_name
+
+        def answer(dialog, copy=copy):
+            if not isinstance(dialog, QDialog) or dialog.objectName() != "copyExampleDialog":
+                dialog.reject()
+                return
+            dialog.findChild(QLineEdit, "exampleFolder").setText(str(copy))
+            dialog.accept()
+
+        with ide.step(f"{example.group}, {example.name}: copied to a folder and opened"):
+            ide.answer_next_dialog(answer)
+            if example.is_program:
+                ide.answer_message(QMessageBox.Ok if IS_WINDOWS else QMessageBox.Yes)
+            ide.choose(listed[example.folder])
+            ide.wait(lambda: (copy / example.entry).is_file(), f"the copy of {example.name} in {copy}")
+            ide.check((copy / "LICENSE-MIT.txt").is_file(), "the copy has no LICENSE-MIT.txt")
+            ide.check(not (copy / "visual").exists() and not (copy / "demo.json").exists(), "the copy holds files of the tests")
+            if example.is_program:
+                ide.equal(ide.window.files_panel.folder, copy.resolve(), "folder of the Files panel")
+            else:
+                ide.equal(str(ide.window.document.path), str(copy / example.entry), "the project open")
+        if example.is_program and IS_WINDOWS:
+            continue  # programs without pages run in the simulator only on Linux for now
+        with ide.step(f"{example.group}, {example.name}: it starts in the simulator"):
+            if not example.is_program:
+                ide.choose(ide.window.run_action)
+            ide.wait(lambda: panel.running and panel.first_frame_ms is not None, "the first frame of the simulator", 30000)
+            ide.check(not ide.errors(), f"the Errors panel says: {ide.errors()}")
+            ide.stop()

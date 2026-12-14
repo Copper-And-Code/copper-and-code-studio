@@ -1,11 +1,11 @@
 {
-  "id": "breakout",
-  "name": "Breakout",
+  "id": "bricks",
+  "name": "Bricks",
   "description": "Move the paddle, launch the ball, and clear the coloured bricks without running out of lives.",
   "description_it": "Muovi la racchetta, lancia la pallina e abbatti i mattoncini colorati prima di finire le vite.",
   "kind": "game",
   "page": null,
   "prompt": "Implement the Breakout game using the LVGL MCP server.",
-  "prompt_note": null,
+  "prompt_note": "The game was called Breakout when the prompt produced it; it was renamed Bricks afterwards, at the author's request, with its folder and the texts it shows, and changed nothing else.",
   "order": 40
 }

@@ -32,7 +32,8 @@ OPTIONAL_FIELDS = {"description_it"}  # the description in Italian, for the Ital
 # The languages of the site besides English, as mkdocs-static-i18n builds them: each in a folder of its own.
 LANGUAGES = ("it",)
 # Pages of the site that moved: old path -> new path, both relative to the site; each gets a page that redirects.
-MOVED = {"ha-panel.it/": "it/ha-panel/", "ha-panel.de/": "ha-panel-de/"}
+MOVED = {"ha-panel.it/": "it/ha-panel/", "ha-panel.de/": "ha-panel-de/",
+         "demos/breakout/": "demos/bricks/", "demos/simon/": "demos/repeat/"}  # the games got generic names
 
 
 # The videos of the Videos page, (id, title, text, text in Italian), made by tools/showreel into build/showreel/<id>/; the README shows README_GIF.

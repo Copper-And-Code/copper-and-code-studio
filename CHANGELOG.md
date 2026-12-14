@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **File → Open Example.** The Linux and Windows packages carry five examples: the shell, Forecast and Clock (480×480 and 1024×600), Bricks (1024×600) and EIM-01 (480×480 and 1024×600), with their READMEs and licence texts, without the files of the tests. The menu lists them by resolution; the chosen one is copied to a folder of the user, proposed in the documents folder under `Copper and Code Studio/examples`, and the copy opens, since the AppImage is read-only. A folder that exists is never written over: the IDE offers to open the copy that is there. The shell, a program without pages, is copied and then run with Run Program on Linux; on Windows the IDE says how to run it on a board. The last entry opens the examples of this version's tag on GitHub. From a clone, the menu reads the examples of the repository.
+- **The self-test copies, opens and starts every bundled example** (`selftest examples`), without the network.
+- **A README for the Weather example**, the result of the recorded MCP session, with fixed data.
+
+### Changed
+
+- **The games Breakout and Simon are renamed Bricks and Repeat**: their folders, `examples/1024x600/bricks` and `examples/1024x600/repeat`, their names and the texts they show, the demos of the site, whose old addresses lead to the new ones, and the guide to publishing on the web. The kits of the boards keep the old names until the next firmware release of the boards, whose files they point at.
+- **The READMEs of Forecast name its weather service**: it connects to `api.open-meteo.com` and `geocoding-api.open-meteo.com` on a board; the data is by Open-Meteo under CC BY 4.0, and their free API is for non-commercial use. With real data the status line of Forecast ends with `- Open-Meteo.com`.
+- **Getting started** starts from a package and opens EIM-01 with File → Open Example.
+
 ## 0.9.10 — 2026-12-12
 
 Sound on the STM32H7_CORE V1.0 and V1.3, with the firmware v0.1.14 of the boards in Install Firmware and in the kits. The Windows package is that of 0.9.9.

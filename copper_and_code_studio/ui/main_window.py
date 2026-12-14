@@ -29,6 +29,7 @@ from copper_and_code_studio.ui.main_device import LIVE_DELAY_MS, DeviceMixin
 from copper_and_code_studio.ui.main_editors import EditorTabsMixin
 from copper_and_code_studio.ui.main_tree import ProjectTreeMixin
 from copper_and_code_studio.ui.main_files import DEFAULTS_KEY, FilesMixin
+from copper_and_code_studio.ui.main_examples import ExamplesMixin
 from copper_and_code_studio.ui.main_resolution import ResolutionMixin
 from copper_and_code_studio.ui.main_run import RunMixin
 from copper_and_code_studio.ui import fonts, theme
@@ -41,7 +42,7 @@ from copper_and_code_studio.ui import fonts, theme
 
 
 
-class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, ResolutionMixin, RunMixin, QMainWindow):
+class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, EditorTabsMixin, ResolutionMixin, RunMixin, QMainWindow):
     deviceOutput = Signal(str)
     consoleClosed = Signal()  # the port of the console went away
     LAYOUT_VERSION = 3    # 2: bottom panels as tabs; 3: the Files panel next to Project. Older layouts are dropped
@@ -200,6 +201,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, EditorTabsMixin, Res
         file_menu.addActions((self.new_action, self.open_action, self.save_action, self.save_as_action))
         self.recent_menu = file_menu.addMenu(tr("Recent Files"))
         self.recent_menu.aboutToShow.connect(self._populate_recent)
+        self.examples_menu = file_menu.addMenu(tr("Open Example"))
+        self.examples_menu.aboutToShow.connect(self._populate_examples)
         file_menu.addSeparator()
         file_menu.addAction(self.print_action)
         file_menu.addSeparator()

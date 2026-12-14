@@ -42,7 +42,7 @@ Ogni gioco va in una sua cartella. Per avere indirizzi semplici, rinominala in m
 public_html/
 └── giochi/
     ├── index.html         ← elenco dei giochi, facoltativo (sezione 4)
-    ├── breakout/          ← il contenuto di dist/Breakout-web/
+    ├── bricks/            ← il contenuto di dist/Bricks-web/
     │   ├── index.html
     │   ├── .htaccess
     │   └── …
@@ -51,7 +51,7 @@ public_html/
         └── …
 ```
 
-Gli indirizzi diventano `https://tuodominio.it/giochi/breakout/` e `https://tuodominio.it/giochi/orbita/`.
+Gli indirizzi diventano `https://tuodominio.it/giochi/bricks/` e `https://tuodominio.it/giochi/orbita/`.
 
 Ogni cartella contiene una copia del runtime da 6 MB. Con pochi giochi non è un problema, e il browser scarica il runtime una sola volta per gioco.
 
@@ -63,13 +63,13 @@ Ogni cartella contiene una copia del runtime da 6 MB. Con pochi giochi non è un
 
    ```bash
    cd dist
-   cp -r Breakout-web breakout && zip -r breakout.zip breakout && rm -r breakout
+   cp -r Bricks-web bricks && zip -r bricks.zip bricks && rm -r bricks
    ```
 
-   Su Windows: tasto destro sulla cartella → **Comprimi in file ZIP**, dopo averla rinominata in `breakout`. Lo ZIP conserva anche il file `.htaccess`.
+   Su Windows: tasto destro sulla cartella → **Comprimi in file ZIP**, dopo averla rinominata in `bricks`. Lo ZIP conserva anche il file `.htaccess`.
 2. Entra in **hPanel**, apri il sito e vai su **File → File Manager**.
 3. Entra in `public_html` e crea la cartella `giochi`: è la cartella del tuo sito, e ciò che sta qui dentro si vede su `https://tuodominio.it/`.
-4. Entra in `giochi`, carica `breakout.zip` con il pulsante di upload, poi fai tasto destro sul file → **Estrai**. Deve comparire la cartella `breakout` con dentro `index.html`.
+4. Entra in `giochi`, carica `bricks.zip` con il pulsante di upload, poi fai tasto destro sul file → **Estrai**. Deve comparire la cartella `bricks` con dentro `index.html`.
 5. Cancella lo ZIP.
 6. Ripeti per gli altri giochi.
 
@@ -82,7 +82,7 @@ Ogni cartella contiene una copia del runtime da 6 MB. Con pochi giochi non è un
 
 ### Prova
 
-Apri `https://tuodominio.it/giochi/breakout/` nel browser. Compare "Loading…", poi il gioco. La prima volta il caricamento richiede qualche secondo, per scaricare il runtime; le volte successive il browser lo tiene in memoria. Il suono parte dopo il primo tocco o clic sulla pagina, perché i browser non lasciano suonare una pagina prima di un gesto.
+Apri `https://tuodominio.it/giochi/bricks/` nel browser. Compare "Loading…", poi il gioco. La prima volta il caricamento richiede qualche secondo, per scaricare il runtime; le volte successive il browser lo tiene in memoria. Il suono parte dopo il primo tocco o clic sulla pagina, perché i browser non lasciano suonare una pagina prima di un gesto.
 
 ## 4. Una pagina con l'elenco dei giochi
 
@@ -107,7 +107,7 @@ Facoltativa, ma comoda da condividere: un solo link per tutti i giochi. Salva qu
 <body>
 <h1>I miei giochi</h1>
 <ul>
-  <li><a href="breakout/">Breakout<small>Trascina la racchetta, rompi i mattoni</small></a></li>
+  <li><a href="bricks/">Bricks<small>Trascina la racchetta, rompi i mattoni</small></a></li>
   <li><a href="orbita/">Orbita<small>Difendi l'anello dallo sciame</small></a></li>
 </ul>
 </body>

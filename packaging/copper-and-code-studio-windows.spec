@@ -1,8 +1,18 @@
 from pathlib import Path
+import shutil
+import sys
 
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 root = Path(SPECPATH).parent
+
+# The examples of File → Open Example, without the files of the tests: see copper_and_code_studio/core/examples.py.
+sys.path.insert(0, str(root))
+from copper_and_code_studio.core.examples import stage  # noqa: E402
+
+examples = root / "build/examples-bundle"
+shutil.rmtree(examples, ignore_errors=True)
+stage(examples, root)
 runtime = root / "runtime/out-win64"
 
 datas = [
@@ -31,6 +41,7 @@ datas = [
     (str(root / "packaging/licenses"), "share/doc/copper-and-code-studio/licenses"),
     (str(root / "copper_and_code_studio/gen/output/licenses"), "copper_and_code_studio/gen/output/licenses"),
     (str(root / "THIRD_PARTY.md"), "share/doc/copper-and-code-studio"),
+    (str(examples), "examples"),
 ]
 for name in ("lvsim-runtime.exe", "lvsim-standalone.exe", "lvsim-onefile.exe", "mpy-cross.exe", "SDL2.dll", "liblvgl.a"):
     datas.append((str(runtime / name), "runtime/out-win64"))

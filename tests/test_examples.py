@@ -11,7 +11,7 @@ from copper_and_code_studio.gen.project_gen import generate_project
 from copper_and_code_studio.platform import RUNTIME_ENTRY, runtime_path
 
 ROOT = Path(__file__).parents[1] / "examples"
-GAMES = ("tictactoe", "simon", "snake", "breakout")
+GAMES = ("tictactoe", "repeat", "snake", "bricks")
 SIZES = ((240, 240), (480, 480), (800, 480), (1024, 600))
 
 pytestmark = pytest.mark.skipif(not runtime_path().exists(), reason="runtime not built")

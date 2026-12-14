@@ -20,3 +20,19 @@ an example the author made in Italian.
 
 On the ESP32-4848S040 it can be started from the board's home menu, and it is the app of power-on
 until another is chosen on the Start page of Settings: see [the home menu of the board](../settings/README.md#the-home-menu-of-the-board).
+
+Tried by the author on the ESP32-4848S040: it worked (reported on 14 December 2026).
+
+## Weather data
+
+When it runs on a board, Forecast connects to `api.open-meteo.com` for the weather and to
+`geocoding-api.open-meteo.com` to search the places; in the simulator it shows demo data and
+connects to nothing. The weather data is by [Open-Meteo](https://open-meteo.com/), under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks for attribution. Their free
+API is for non-commercial use only ([terms](https://open-meteo.com/en/terms)): the example is MIT,
+but a commercial product made from it needs their paid plan or another source of weather data.
+With real data the status line names the source, as in `Upd. 12:00 - Open-Meteo.com`; with the
+demo data it does not.
+
+[Weather](../weather/README.md) is a smaller example: the app an AI agent built through the MCP server, with fixed
+data and no network.

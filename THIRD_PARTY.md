@@ -15,6 +15,7 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 - **QtAwesome and QtPy**: MIT, <https://github.com/spyder-ide/qtawesome> and <https://github.com/spyder-ide/qtpy>.
 - **Material Design Icons 6.9.96**: Apache-2.0, <https://pictogrammers.com/library/mdi/>; IDE only. Only this font is packaged, not the others shipped with QtAwesome.
 - **Material Design Icons 6.9.96, 73 icons** (`examples/480x480/ha-panel/ha_icons.ttf`, also inside its `project.json`): Apache-2.0, a subset made by `examples/480x480/ha-panel/make_icons.py`; the notice and the licence are in `examples/480x480/ha-panel/ICONS-LICENSE.txt`. The icons of the HA Panel: its tabs, scenes and notices.
+- **Terminus Font** (`examples/shell/ansifont.py`, the 8×16 font of the shell's terminal): SIL Open Font License 1.1, text in `examples/shell/OFL.txt`. The shell is one of the examples the packages carry, in their `examples` folder with that text.
 - **MinGW-w64 / GCC runtime**: <https://mingw-w64.org> and GCC Runtime Library Exception, <https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html>.
 - **Python**: PSF License, <https://docs.python.org/3/license.html>.
 - **Microsoft Visual C++ 2015-2022 Redistributable**: app-local runtime in the portable package, <https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist>.
