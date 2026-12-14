@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "projectName": "Simon",
+  "projectName": "Repeat",
   "display": {
     "width": 1024,
     "height": 600,
@@ -61,7 +61,7 @@
             "y": 17,
             "width": 500,
             "height": 42,
-            "text": "SIMON",
+            "text": "REPEAT",
             "textColor": "#FFFFFF",
             "fontSize": 24,
             "longMode": "LV_LABEL_LONG_MODE_WRAP",

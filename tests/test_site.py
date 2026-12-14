@@ -17,7 +17,7 @@ needs_browser = pytest.mark.skipif(not CHROME or not (ROOT / "runtime/out-web/mi
 
 def test_demo_metadata_is_valid_and_projects_generate(tmp_path):
     demos = load_demos(ROOT)
-    assert {"fifteen", "breakout", "simon", "eim-01"} <= {metadata["id"] for metadata, _project in demos}
+    assert {"fifteen", "bricks", "repeat", "eim-01"} <= {metadata["id"] for metadata, _project in demos}
     for metadata, project in demos:
         if metadata["kind"] == "program":  # no pages to generate: the program runs as it is
             assert project.entry.is_file() and (project.display.width, project.display.height) == (1024, 600)

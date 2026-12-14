@@ -42,7 +42,7 @@ Each game goes in its own folder. For simple addresses, rename it in lower case 
 public_html/
 └── games/
     ├── index.html         ← list of games, optional (section 4)
-    ├── breakout/          ← the content of dist/Breakout-web/
+    ├── bricks/            ← the content of dist/Bricks-web/
     │   ├── index.html
     │   ├── .htaccess
     │   └── …
@@ -51,7 +51,7 @@ public_html/
         └── …
 ```
 
-The addresses become `https://yourdomain.com/games/breakout/` and `https://yourdomain.com/games/orbit/`.
+The addresses become `https://yourdomain.com/games/bricks/` and `https://yourdomain.com/games/orbit/`.
 
 Each folder holds a copy of the 6 MB runtime. With a few games this is not a problem, and the browser downloads the runtime only once per game.
 
@@ -63,13 +63,13 @@ Each folder holds a copy of the 6 MB runtime. With a few games this is not a pro
 
    ```bash
    cd dist
-   cp -r Breakout-web breakout && zip -r breakout.zip breakout && rm -r breakout
+   cp -r Bricks-web bricks && zip -r bricks.zip bricks && rm -r bricks
    ```
 
-   On Windows: right-click the folder → **Compress to ZIP file**, after renaming it to `breakout`. The ZIP keeps the `.htaccess` file too.
+   On Windows: right-click the folder → **Compress to ZIP file**, after renaming it to `bricks`. The ZIP keeps the `.htaccess` file too.
 2. Go to **hPanel**, open the site and go to **Files → File Manager**.
 3. Enter `public_html` and create the folder `games`: `public_html` is the folder of your site, and what is in it shows at `https://yourdomain.com/`.
-4. Enter `games`, upload `breakout.zip` with the upload button, then right-click the file → **Extract**. The folder `breakout` must appear with `index.html` inside.
+4. Enter `games`, upload `bricks.zip` with the upload button, then right-click the file → **Extract**. The folder `bricks` must appear with `index.html` inside.
 5. Delete the ZIP.
 6. Repeat for the other games.
 
@@ -82,7 +82,7 @@ Each folder holds a copy of the 6 MB runtime. With a few games this is not a pro
 
 ### Trying it
 
-Open `https://yourdomain.com/games/breakout/` in the browser. "Loading…" appears, then the game. The first time loading takes a few seconds, to download the runtime; afterwards the browser keeps it in its cache. Sound starts after the first touch or click on the page, because browsers do not let a page play sound before a gesture.
+Open `https://yourdomain.com/games/bricks/` in the browser. "Loading…" appears, then the game. The first time loading takes a few seconds, to download the runtime; afterwards the browser keeps it in its cache. Sound starts after the first touch or click on the page, because browsers do not let a page play sound before a gesture.
 
 ## 4. A page listing the games
 
@@ -107,7 +107,7 @@ Optional, but convenient to share: one link for all the games. Save this file as
 <body>
 <h1>My games</h1>
 <ul>
-  <li><a href="breakout/">Breakout<small>Drag the paddle, break the bricks</small></a></li>
+  <li><a href="bricks/">Bricks<small>Drag the paddle, break the bricks</small></a></li>
   <li><a href="orbit/">Orbit<small>Defend the ring from the swarm</small></a></li>
 </ul>
 </body>

@@ -5,6 +5,11 @@ The IDE is licensed under GPL-3.0-or-later; see LICENSE. Generated code and the
 components embedded in projects are under MIT; see LICENSING.md.
 This software comes with absolutely no warranty.
 
+The examples folder holds examples of File > Open Example, under MIT (examples/LICENSE-MIT.txt).
+The font of the shell, examples/shell/ansifont.py, is from Terminus Font, under the SIL Open Font
+License 1.1: text in examples/shell/OFL.txt. Forecast reads the weather from Open-Meteo, whose
+free API is for non-commercial use: see its README.
+
 Copper and Code Studio - third-party notices
 
 PySide6 and Qt are distributed as separate shared libraries in the package.

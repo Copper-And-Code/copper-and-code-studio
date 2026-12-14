@@ -92,6 +92,8 @@ done
 cp "$ROOT/.reference/omnipython-lvgl/lv_conf.h" "$OUT/.reference/omnipython-lvgl/"
 cp "$ROOT/docs/target.md" "$ROOT/docs/boards.md" "$ROOT/docs/boards.it.md" "$ROOT/docs/windows-c.md" "$OUT/docs/"
 cp "$ROOT/packaging/NOTICE.txt" "$ROOT/THIRD_PARTY.md" "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/LICENSE-MIT.txt" "$ROOT/LICENSING.md" "$OUT/"
+# The examples of File → Open Example, without the files of the tests.
+(cd "$ROOT" && "$HOST_PYTHON" -m copper_and_code_studio.core.examples "$OUT/examples")
 mkdir -p "$OUT/licenses"
 cp "$ROOT"/packaging/licenses/* "$ROOT"/copper_and_code_studio/gen/output/licenses/* "$OUT/licenses/"
 
