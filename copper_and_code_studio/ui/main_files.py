@@ -37,8 +37,9 @@ class FilesMixin:
         if path:
             self.open_project(path)
 
-    def open_project(self, path):
-        if not self._confirm_discard():
+    def open_project(self, path, confirmed=False):
+        """Open the project file path. confirmed says that the question about unsaved changes was already asked."""
+        if not confirmed and not self._confirm_discard():
             return False
         try:
             self.document.open(path)

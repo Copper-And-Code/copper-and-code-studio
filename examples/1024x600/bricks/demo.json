@@ -6,6 +6,6 @@
   "kind": "game",
   "page": null,
   "prompt": "Implement the Breakout game using the LVGL MCP server.",
-  "prompt_note": "The game was called Breakout when the prompt produced it; it was renamed Bricks afterwards, at the author's request, with its folder and the texts it shows, and changed nothing else.",
+  "prompt_note": "The game was called Breakout when the prompt produced it; it was renamed Bricks afterwards, at the author's request: its folder, the texts it shows and the names in its code. Nothing else was changed.",
   "order": 40
 }

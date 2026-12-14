@@ -859,5 +859,6 @@
   "Example {name} copied to {path}": "Esempio {name} copiato in {path}",
   "{name} is a program without pages: its files are in the Files panel. Programs without pages run in the simulator only on Linux for now; on Windows, run it on a board with Upload Files and Run File on Board.": "{name} è un programma senza pagine: i suoi file sono nel pannello File. Per ora i programmi senza pagine girano nel simulatore solo su Linux; su Windows, eseguilo su una board con Carica file ed Esegui file sulla board.",
   "{name} is a program without pages: it runs with Run → Run Program. Run it now?": "{name} è un programma senza pagine: si esegue con Esegui → Esegui programma. Eseguirlo adesso?",
-  "Choose the folder for the copy of the example.": "Scegli la cartella per la copia dell'esempio."
+  "Choose the folder for the copy of the example.": "Scegli la cartella per la copia dell'esempio.",
+  "{path} is not a full path: write the folder from its root, or choose it with Browse…": "{path} non è un percorso completo: scrivi la cartella dalla sua radice, oppure sceglila con Sfoglia…"
 }
