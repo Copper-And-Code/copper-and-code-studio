@@ -181,8 +181,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   before a display: a test of `tests/test_runtime.py` checks it in the simulator's runtime; the
   firmware v0.1.12 is not tried on a board. The firmware v0.1.14, on the same commit, with the
   sound of the STM32H7_CORE V1.0 and V1.3, passed the hardware tests of the board repository on
-  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026; Install Firmware and
-  the kits give it since then. Install Firmware itself is not tried with it on a board.
+  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. Install Firmware and
+  the kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board; Install
+  Firmware itself is not tried on a board with either.
 - **A kit for the STM32H7_CORE V1.0 and V1.3** is a draft (`tools/kits/stm32h7-core.json`):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
