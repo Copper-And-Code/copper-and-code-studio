@@ -145,7 +145,7 @@ def test_the_kit_of_the_stm32h7_core_names_files_that_exist():
     assert (profile["logicalWidth"], profile["logicalHeight"]) == (1024, 600) and plan.get("draft")
     kit = plan["kit"]
     names = [item["file"] for item in board_kit.firmwares(kit)]
-    assert names == ["STM32H7_CORE-V10-v0.1.14.dfu", "STM32H7_CORE-V13-v0.1.14.dfu"]
+    assert names == ["STM32H7_CORE-V10-v0.1.15.dfu", "STM32H7_CORE-V13-v0.1.15.dfu"]
     assert all(item["release"] in item["file"] for item in board_kit.firmwares(kit))
     # with a card in, an STM32 runs boot.py and main.py from the card: the card has them too
     assert plan["boardFiles"]["main.py"] == kit["flashBoardFiles"]["main.py"] and "boot.py" in plan["studioFiles"]
@@ -165,7 +165,7 @@ def test_the_kit_of_the_rp2350_touch_lcd_4_names_files_that_exist():
     profile = board_sd.profile_of(plan)
     assert (profile["logicalWidth"], profile["logicalHeight"]) == (480, 480) and plan.get("draft")
     kit = plan["kit"]
-    assert [item["file"] for item in board_kit.firmwares(kit)] == ["WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2"]
+    assert [item["file"] for item in board_kit.firmwares(kit)] == ["WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2"]
     assert plan["card"] == "" and "start" not in plan and "flashBoardFiles" not in kit and kit["cardFolders"] == []
     assert plan["boardFiles"]["main.py"] == "examples/home/main.py" and {"boot.py", "cac_settings.py"} <= set(plan["studioFiles"])
     for relative in plan["studioFiles"].values():

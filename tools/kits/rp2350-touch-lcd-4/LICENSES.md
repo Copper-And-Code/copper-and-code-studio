@@ -3,10 +3,10 @@
 The texts of the licenses of what this kit holds. Keep this folder with the kit, or with the
 firmware, when you pass them on.
 
-## The firmware: `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2`
+## The firmware: `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2`
 
 Built by [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)
-v0.1.14 from MicroPython v1.29.0 and omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0.
+v0.1.15 from MicroPython v1.29.0 and omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0.
 What it links, read from the linker's map of a build of the same sources:
 
 | Part | License | Text |

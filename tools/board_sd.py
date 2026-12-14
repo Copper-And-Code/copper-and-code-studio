@@ -19,6 +19,10 @@ it no longer has are removed; nothing else on the card is removed or touched: ph
 programs and apps that are not in the list stay. The menu, /sd/home.json, is written from the
 list, and the one it replaces is kept as home.json.previous.
 
+A program that the kits shipped under another name (kits/retired.json) is removed when it is the
+same file as one of the released ones; one that was changed stays, and the script says so. When
+it was the app of power-on chosen in the Settings app, the choice moves to the new name.
+
 On the ESP32-4848S040, in the flash, the home needs its main.py (examples/home of the board
 repository) and, for the Wi-Fi and the brightness, the boot.py and cac_settings.py of
 examples/480x480/settings. An STM32 board runs boot.py and main.py from the card when it has one: there
@@ -55,6 +59,8 @@ BOARDS_REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-mcu-boar
 CARD = "/sd"            # where the home and its apps are, unless the plan says otherwise: "" is the flash
 APPS = "apps"           # programs and app folders, on the card
 MENU = "home.json"
+RETIRED = KITS / "retired.json"   # programs the kits shipped under another name
+SETTINGS = "cac_settings.json"    # the shared settings of the apps, in the flash: the app of power-on
 HASH_BATCH = 40         # files the board is asked about in one command
 
 
@@ -73,7 +79,7 @@ def plan_path(name):
         return path
     path = KITS / f"{name}.json"
     if not path.is_file():
-        known = ", ".join(sorted(item.stem for item in KITS.glob("*.json")))
+        known = ", ".join(sorted(item.stem for item in KITS.glob("*.json") if item != RETIRED))
         raise Problem(f"{name}: no such plan; the plans are {known}")
     return path
 
@@ -234,8 +240,8 @@ def build_card(plan, boards, staging, bytecode=None, say=print):
 class Folder:
     """The card in this computer: a folder."""
 
-    def __init__(self, root):
-        self.root = Path(root)
+    def __init__(self, root, card=CARD):
+        self.root, self.card = Path(root), card
         if not self.root.is_dir():
             raise Problem(f"{self.root}: not a folder. Give the folder where the card is mounted, or --port for a card in the board")
 
@@ -274,6 +280,16 @@ class Folder:
 
     def remove(self, path):
         (self.root / path).unlink(missing_ok=True)
+
+    def read_settings(self):
+        """The shared settings of the apps, b"" when there are none, None when this target does not reach
+        them: a card in this computer is not the flash, where they are."""
+        if self.card:
+            return None
+        return self.read(SETTINGS) or b""
+
+    def write_settings(self, data):
+        self.write_bytes(SETTINGS, data)
 
     def close(self, changed):
         if changed and hasattr(os, "sync"):
@@ -384,6 +400,19 @@ print('LMS_CARD_FILES='+json.dumps(_r))"""
 
     def remove(self, path):
         self.session.remove_path(f"{self.card}/{path}")
+
+    def _settings(self):
+        return f"/flash/{SETTINGS}" if self.card else f"/{SETTINGS}"  # in the flash: /flash on an STM32
+
+    def read_settings(self):
+        with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-card-") as temporary:
+            try:
+                return self.session.read_file(self._settings(), Path(temporary) / "file").read_bytes()
+            except self.error:
+                return b""
+
+    def write_settings(self, data):
+        self.session.write_file(self._settings(), data)
 
     def close(self, changed):
         if self.card:
@@ -526,6 +555,23 @@ class Ftp:
         except self.error:
             pass
 
+    def _settings(self):
+        """Where the clients see the shared settings, or None: the card alone does not show the flash."""
+        if not self.card:
+            return f"/{SETTINGS}"
+        if self._list("/").get("flash") == "dir":
+            return f"/flash/{SETTINGS}"
+        return None
+
+    def read_settings(self):
+        path = self._settings()
+        if path is None:
+            return None
+        return self._get(path) or b""
+
+    def write_settings(self, data):
+        self._put(self._settings(), data)
+
     def close(self, changed):
         try:
             self.ftp.quit()
@@ -557,6 +603,52 @@ def update_card(files, folders, target, dry_run=False, say=print):
     return len(changed), len(stale), kept
 
 
+def load_retired(path=RETIRED):
+    """{old path on the card: {"now": new path, "sha256": [the released versions]}}."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))["programs"]
+
+
+def retire(plan, files, target, retired, dry_run=False, say=print):
+    """Remove the programs that the plan now has under another name, when they are as a kit shipped
+    them; a program changed on the board stays. Returns the number removed (or to remove)."""
+    card = card_of(plan)
+    moves = {old: item for old, item in sorted(retired.items()) if item["now"] in files}
+    gone = []
+    for old, item in moves.items():
+        there = target.read(old)
+        if there is None:
+            continue
+        if digest(there) in item["sha256"]:
+            say(f"  remove  {old} (now {item['now']})")
+            gone.append(old)
+        else:
+            say(f"  keep    {old}: changed since a kit shipped it; the program of the menu is now {item['now']}")
+    if not gone:
+        return 0
+    raw = target.read_settings()
+    if raw is None:
+        say(f"  the app of power-on is in {SETTINGS} in the flash, which is not reached from here: "
+            "if it was one of the programs removed, choose it again in the Settings app")
+    else:
+        try:
+            settings = json.loads(raw) if raw else {}
+        except ValueError:
+            settings = None
+            say(f"  {SETTINGS}: not JSON, left as it is")
+        home = settings.get("home") if isinstance(settings, dict) else None
+        start = home.get("start") if isinstance(home, dict) else None
+        moved = next((f"{card}/{moves[old]['now']}" for old in gone if start == f"{card}/{old}"), None)
+        if moved:
+            say(f"  app of power-on: {start} -> {moved}")
+            if not dry_run:
+                home["start"] = moved
+                target.write_settings(json.dumps(settings).encode("utf-8"))  # before the old file goes
+    if not dry_run:
+        for old in gone:
+            target.remove(old)
+    return len(gone)
+
+
 def main(arguments=None, say=print):
     parser = argparse.ArgumentParser(description="Fill a new SD card of a board, or bring one up to date.", epilog=f"The plans of what goes on the card are in {KITS}.")
     parser.add_argument("card", nargs="?", help="the folder where the card is mounted on this computer")
@@ -584,7 +676,7 @@ def main(arguments=None, say=print):
         elif options.port:
             target = Board(options.port, profile_of(plan), card=card_of(plan))
         else:
-            target = Folder(options.card)
+            target = Folder(options.card, card=card_of(plan))
         written = removed = kept = 0
         try:
             with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-card-") as staging:
@@ -597,6 +689,7 @@ def main(arguments=None, say=print):
                 files, folders = build_card(plan, options.boards, Path(staging) / "card", bytecode, say)
                 say(f"{len(files)} files, {sum(source.stat().st_size for source in files.values()) // 1024} kB, to {target.describe()}:")
                 written, removed, kept = update_card(files, folders, target, options.dry_run, say)
+                removed += retire(plan, files, target, load_retired(), options.dry_run, say)
         finally:
             target.close(bool(written or removed) and not options.dry_run)  # a board is started again whatever happened
         verb = "to write" if options.dry_run else "written"

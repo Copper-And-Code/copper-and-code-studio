@@ -28,7 +28,7 @@ porta seriale: `/dev/ttyACM0` su Linux, `COM3` o simile su Windows (Gestione dis
 ## 1. Il firmware
 
 Una volta per ogni board. Tieni premuto il tasto BOOT della board mentre la colleghi: compare
-come un disco di nome `RP2350`. Copiaci `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2`: la
+come un disco di nome `RP2350`. Copiaci `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2`: la
 board si riavvia da sola con il firmware nuovo. I file già nella flash restano.
 
 ## 2. I file della flash
