@@ -1091,15 +1091,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#0911-2026-12-14" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        0.9.11 — 2026-12-14
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Unreleased">
+    <nav class="md-nav" aria-label="0.9.11 — 2026-12-14">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1985,15 +1985,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#0911-2026-12-14" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        0.9.11 — 2026-12-14
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Unreleased">
+    <nav class="md-nav" aria-label="0.9.11 — 2026-12-14">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2858,7 +2858,8 @@
 <p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
 </div>
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="0911-2026-12-14">0.9.11 — 2026-12-14<a class="headerlink" href="#0911-2026-12-14" title="Permanent link">&para;</a></h2>
+<p>File → Open Example, with five examples in the packages; the games get generic names, in the examples and in the kits, which give the firmware v0.1.15 of the boards.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>File → Open Example.</strong> The Linux and Windows packages carry five examples: the shell, Forecast and Clock (480×480 and 1024×600), Bricks (1024×600) and EIM-01 (480×480 and 1024×600), with their READMEs where they have one (Bricks and EIM-01 have none) and the licence texts, without the files of the tests. The menu lists them by resolution; the chosen one is copied to a folder of the user, proposed in the documents folder under <code>Copper and Code Studio/examples</code>, and the copy opens, since the AppImage is read-only. A folder that exists is never written over: the IDE offers to open the copy that is there. The shell, a program without pages, is copied and then run with Run Program on Linux; on Windows the IDE says how to run it on a board. The last entry opens the examples of this version's tag on GitHub. From a clone, the menu reads the examples of the repository.</li>
@@ -2867,9 +2868,11 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>The games Breakout and Simon are renamed Bricks and Repeat</strong>: their folders, <code>examples/1024x600/bricks</code> and <code>examples/1024x600/repeat</code>, their names and the texts they show, the demos of the site, whose old addresses lead to the new ones, and the guide to publishing on the web. The kits of the boards keep the old names until the next firmware release of the boards, whose files they point at.</li>
+<li><strong>The games Breakout and Simon are renamed Bricks and Repeat</strong>: their folders, <code>examples/1024x600/bricks</code> and <code>examples/1024x600/repeat</code>, their names and the texts they show, the demos of the site, whose old addresses lead to the new ones, and the guide to publishing on the web. The kits of the boards name the games of the board repository Bricks, Paddles and Repeat (its <code>bricks.py</code>, <code>paddles.py</code> and <code>repeat.py</code>, formerly Breakout, Pong and Simon).</li>
 <li><strong>The READMEs of Forecast name its weather service</strong>: it connects to <code>api.open-meteo.com</code> and <code>geocoding-api.open-meteo.com</code> on a board; the data is by Open-Meteo under CC BY 4.0, and their free API is for non-commercial use. With real data the status line of Forecast ends with <code>- Open-Meteo.com</code>.</li>
 <li><strong>Getting started</strong> starts from a package and opens EIM-01 with File → Open Example.</li>
+<li><strong>The firmware v0.1.15.</strong> <strong>Device → Install Firmware…</strong> and the kits give the firmware v0.1.15 of the boards, the first release with the games' new names. It is built from the same sources as v0.1.14; no v0.1.15 image was tried on a board. Its license files are those of v0.1.14 but for the version, so the kits' license texts do not change.</li>
+<li><strong><code>tools/board_sd.py</code> removes the games under their old names</strong> when it brings a card or a flash up to date (<code>tools/kits/retired.json</code>): only a file that is the same as one of a release of the boards (its sha256), from v0.1.0 to v0.1.14. A file that differs stays where it is and is reported. If the app of power-on is one of them, it is moved to the new name first, and the output says so, where the settings in the flash are reached (a folder of the flash, the serial port, or FTP on a board that shows its flash); where they are not, as with a card in this computer, the output says to choose the app again in the Settings app. Tried on folders in the tests, not on a board's card or flash.</li>
 </ul>
 <h2 id="0910-2026-12-12">0.9.10 — 2026-12-12<a class="headerlink" href="#0910-2026-12-12" title="Permanent link">&para;</a></h2>
 <p>Sound on the STM32H7_CORE V1.0 and V1.3, with the firmware v0.1.14 of the boards in Install Firmware and in the kits. The Windows package is that of 0.9.9.</p>

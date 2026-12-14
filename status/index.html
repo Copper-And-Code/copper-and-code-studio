@@ -1328,8 +1328,9 @@
 
 
 <h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
-<p>Version 0.9.10 is published as a GitHub release, with an AppImage for Linux and the kits of the
-ESP32-4848S040 and of the STM32H7_CORE (a draft); the portable package for Windows is that of 0.9.9. This page separates what has been
+<p>Version 0.9.11 is published as a GitHub release, with an AppImage for Linux, the portable package
+for Windows and the kits of the ESP32-4848S040, of the STM32H7_CORE and of the RP2350-Touch-LCD-4
+(the last two drafts). This page separates what has been
 checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
 <p>The project was built broad on purpose: features expected to be useful were included from the
@@ -1488,7 +1489,7 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Install Firmware (added on 29 November 2026)</td>
-<td>yes: the files of each board in the release v0.1.14, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td>yes: the files of each board in the release v0.1.15, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
 <td></td>
 <td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3</td>
 <td><strong>on any board</strong>: esptool on the ESP32-4848S040, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
@@ -1603,7 +1604,7 @@ below as an open question, not as a formality.</p>
 <td>yes: the set and its groups, the files left out, the copy with the MIT text, a folder never written over, the link to the tag, the Italian texts, the menu opening a copy of EIM-01 and the shell offered to Run Program</td>
 <td>yes, <code>selftest examples</code>: each of the eight examples found, copied, opened and started in the simulator. Run in an AppImage built from a clean clone of the work branch, from an empty folder (17 steps passed; the whole self-test, 122 steps passed), and again with no network but the loopback (17 steps passed)</td>
 <td></td>
-<td>used by a person; the menu and the copy dialog seen on a screen; the Browse button; the Windows package, not built; the shell on Windows, where programs without pages do not run in the simulator</td>
+<td>used by a person; the menu and the copy dialog seen on a screen; the Browse button; the Windows package, built for 0.9.11 but not started on Windows; the shell on Windows, where programs without pages do not run in the simulator</td>
 </tr>
 <tr>
 <td>AppImage for Linux</td>
@@ -1730,8 +1731,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   before a display: a test of <code>tests/test_runtime.py</code> checks it in the simulator's runtime; the
   firmware v0.1.12 is not tried on a board. The firmware v0.1.14, on the same commit, with the
   sound of the STM32H7_CORE V1.0 and V1.3, passed the hardware tests of the board repository on
-  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026; Install Firmware and
-  the kits give it since then. Install Firmware itself is not tried with it on a board.</li>
+  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. Install Firmware and
+  the kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board; Install
+  Firmware itself is not tried on a board with either.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
