@@ -352,6 +352,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#start-from-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from a package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-from-the-sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1166,6 +1177,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#start-from-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from a package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-from-the-sources" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1220,6 +1242,14 @@
 <p class="admonition-title">Try it without installing</p>
 <p><a href="https://copper-and-code.github.io/copper-and-code-studio-web/">The IDE in the browser</a> opens with nothing to install. It is a work in progress, experimental but already usable: projects are kept in the browser, and a board is reached over Web Serial, which Chrome and Edge have and Firefox and Safari do not. The rest of this page is about the IDE on the PC.</p>
 </div>
+<h2 id="start-from-a-package">Start from a package<a class="headerlink" href="#start-from-a-package" title="Permanent link">&para;</a></h2>
+<p>The <a href="https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest">release page</a> has a
+package for Linux, <code>Copper_and_Code_Studio-x86_64.AppImage</code>, and a portable one for Windows,
+<code>Copper_and_Code_Studio-&lt;version&gt;-portable-win64.zip</code>. On Linux make the AppImage executable
+(<code>chmod +x</code>) and start it; on Windows extract the zip and start <code>Copper_and_Code_Studio.exe</code>.
+Neither needs Python or a compiler. The AppImage needs glibc 2.38 or later (Ubuntu 24.04,
+Debian 13 or newer): on an older system, such as Ubuntu 22.04 or Debian 12, it does not start,
+and you install from the sources. What was checked on each system is in <a href="../status/">the status page</a>.</p>
 <h2 id="install-from-the-sources">Install from the sources<a class="headerlink" href="#install-from-the-sources" title="Permanent link">&para;</a></h2>
 <p>On Linux you need Python 3.12 or later (with Python 3.11 PySide6 6.12.0 crashes), a C compiler, CMake, <code>pkg-config</code>, SDL2 development headers, and <code>xvfb</code> for headless simulator windows. The first runtime build also downloads the pinned SDL2 sources.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Copper-And-Code/copper-and-code-studio.git
@@ -1231,7 +1261,13 @@ python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </
 </code></pre></div>
 <p>The full requirements and the Windows and packaging instructions are in <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md">Building and testing</a> on GitHub.</p>
 <h2 id="open-a-complete-project">Open a complete project<a class="headerlink" href="#open-a-complete-project" title="Permanent link">&para;</a></h2>
-<p>Choose <strong>File → Open</strong>, select <code>examples/1024x600/eim-01/project.json</code>, and press <strong>F5</strong>. The simulator runs the industrial monitor with the real LVGL runtime, including touch input and sound.</p>
+<p>Choose <strong>File → Open Example → EIM-01</strong> under 1024×600. The IDE copies the example to a folder of
+yours, by default <code>Copper and Code Studio/examples/EIM-01-1024x600</code> in your documents folder, and opens the copy;
+press <strong>F5</strong>. The simulator runs the industrial monitor with the real LVGL runtime, including touch
+input and sound. The menu has Forecast, Clock, EIM-01, Bricks and the shell, and its last entry
+opens the other examples on GitHub.</p>
+<p>From a clone of the repository you can also choose <strong>File → Open</strong> and select
+<code>examples/1024x600/eim-01/project.json</code>: that opens the file of the repository itself.</p>
 <h2 id="create-your-first-project">Create your first project<a class="headerlink" href="#create-your-first-project" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Choose <strong>File → New</strong>.</li>
@@ -1274,6 +1310,10 @@ python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copper and Code Studio is a personal project. Its author works at STMicroelectronics; the project is not part of that work, and ST does not sponsor or endorse it. It is not affiliated with or endorsed by LVGL or MicroPython, whose names belong to their owners.
+    </div>
   
   
     Made with
