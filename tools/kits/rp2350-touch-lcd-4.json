@@ -18,8 +18,8 @@
   },
   "kit": {
     "firmware": {
-      "release": "v0.1.14",
-      "file": "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2"
+      "release": "v0.1.15",
+      "file": "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2"
     },
     "cardFolders": [],
     "texts": [
@@ -88,16 +88,16 @@
           "program": "examples/snake.py"
         },
         {
-          "name": "Breakout",
-          "program": "examples/breakout.py"
+          "name": "Bricks",
+          "program": "examples/bricks.py"
         },
         {
-          "name": "Pong",
-          "program": "examples/pong.py"
+          "name": "Paddles",
+          "program": "examples/paddles.py"
         },
         {
-          "name": "Simon",
-          "program": "examples/simon.py"
+          "name": "Repeat",
+          "program": "examples/repeat.py"
         },
         {
           "name": "Tic-tac-toe",

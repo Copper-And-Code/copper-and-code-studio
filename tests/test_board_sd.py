@@ -300,3 +300,89 @@ def test_on_a_board_whose_home_is_in_the_flash_the_menu_and_the_apps_go_there(tm
     assert (flash / "sd" / "photos" / "one.bin").read_bytes() == b"a photo" and (flash / "main.py").is_file()
     with pytest.raises(board_sd.Problem, match="does not show the flash"):
         board_sd.Ftp(serve(flash / "sd"), "123456", card="")   # the clients see the card alone
+
+
+# ---- programs shipped under another name (kits/retired.json) ----
+
+RETIRED = {"apps/breakout.py": {"now": "apps/bricks.py", "sha256": [board_sd.digest(b"print('breakout')\n")]}}
+
+
+def renamed_plan(card="/sd"):
+    return dict(PLAN, card=card, start=None, menu=[{"name": "Bricks", "program": "examples/bricks.py"}])
+
+
+def test_a_retired_program_as_shipped_is_removed_and_a_changed_one_stays(tmp_path, boards):
+    (boards / "examples" / "bricks.py").write_text("print('bricks')\n")
+    plan = renamed_plan(card="")
+    files, _folders = board_sd.build_card(plan, boards, tmp_path / "staging", None, lambda line: None)
+    shipped, changed = tmp_path / "shipped", tmp_path / "changed"
+    for card, text in ((shipped, "print('breakout')\n"), (changed, "print('my breakout')\n")):
+        (card / "apps").mkdir(parents=True)
+        (card / "apps" / "breakout.py").write_text(text)
+    said = []
+    assert board_sd.retire(plan, files, board_sd.Folder(shipped, card=""), RETIRED, say=said.append) == 1
+    assert not (shipped / "apps" / "breakout.py").exists() and any("remove  apps/breakout.py" in line for line in said)
+    said = []
+    assert board_sd.retire(plan, files, board_sd.Folder(changed, card=""), RETIRED, say=said.append) == 0
+    assert (changed / "apps" / "breakout.py").read_text() == "print('my breakout')\n"
+    assert any(line.startswith("  keep    apps/breakout.py") for line in said)
+
+
+def test_a_retired_program_that_was_the_app_of_power_on_moves_to_its_new_name(tmp_path, boards):
+    (boards / "examples" / "bricks.py").write_text("print('bricks')\n")
+    plan = renamed_plan(card="")
+    files, _folders = board_sd.build_card(plan, boards, tmp_path / "staging", None, lambda line: None)
+    flash = tmp_path / "flash"
+    (flash / "apps").mkdir(parents=True)
+    (flash / "apps" / "breakout.py").write_text("print('breakout')\n")
+    (flash / "cac_settings.json").write_text(json.dumps({"home": {"start": "/apps/breakout.py"}, "general": {"language": "it"}}))
+    said = []
+    target = board_sd.Folder(flash, card="")
+    assert board_sd.retire(plan, files, target, RETIRED, dry_run=True, say=said.append) == 1   # a dry run says it, does nothing
+    assert (flash / "apps" / "breakout.py").exists() and "/apps/breakout.py" in (flash / "cac_settings.json").read_text()
+    said = []
+    assert board_sd.retire(plan, files, target, RETIRED, say=said.append) == 1
+    settings = json.loads((flash / "cac_settings.json").read_text())
+    assert settings == {"home": {"start": "/apps/bricks.py"}, "general": {"language": "it"}}
+    assert "  app of power-on: /apps/breakout.py -> /apps/bricks.py" in said
+
+
+def test_a_card_in_this_computer_says_that_the_app_of_power_on_is_not_reached(tmp_path, boards):
+    """An STM32 board: the card in a reader, the settings in the flash of the board."""
+    (boards / "examples" / "bricks.py").write_text("print('bricks')\n")
+    plan = renamed_plan()
+    files, _folders = board_sd.build_card(plan, boards, tmp_path / "staging", None, lambda line: None)
+    card = tmp_path / "card"
+    (card / "apps").mkdir(parents=True)
+    (card / "apps" / "breakout.py").write_text("print('breakout')\n")
+    said = []
+    assert board_sd.retire(plan, files, board_sd.Folder(card), RETIRED, say=said.append) == 1
+    assert any("not reached from here" in line for line in said)
+
+
+def test_through_ftp_the_app_of_power_on_in_the_flash_of_an_stm32_moves_too(tmp_path, boards, ftp_board):
+    board, serve = ftp_board
+    (boards / "examples" / "bricks.py").write_text("print('bricks')\n")
+    plan = renamed_plan()
+    files, _folders = board_sd.build_card(plan, boards, tmp_path / "staging", None, lambda line: None)
+    (board / "sd" / "apps").mkdir(parents=True)
+    (board / "sd" / "apps" / "breakout.py").write_text("print('breakout')\n")
+    (board / "flash" / "cac_settings.json").write_text(json.dumps({"home": {"start": "/sd/apps/breakout.py"}}))
+    target = board_sd.Ftp(serve(board), "123456")
+    try:
+        assert board_sd.retire(plan, files, target, RETIRED, say=lambda line: None) == 1
+    finally:
+        target.close(True)
+    assert not (board / "sd" / "apps" / "breakout.py").exists()
+    assert json.loads((board / "flash" / "cac_settings.json").read_text()) == {"home": {"start": "/sd/apps/bricks.py"}}
+
+
+def test_the_retired_programs_name_the_new_ones_of_the_plans_and_the_released_hashes():
+    retired = board_sd.load_retired()
+    assert set(retired) == {"apps/breakout.py", "apps/pong.py", "apps/simon.py"}
+    programs = set()
+    for name in ("esp32-4848s040", "rp2350-touch-lcd-4", "stm32h7-core"):
+        programs |= {f"apps/{Path(entry['program']).name}" for entry in board_sd.entries(board_sd.load_plan(name)["menu"]) if "program" in entry}
+    for old, item in retired.items():
+        assert item["now"] in programs and old not in programs
+        assert item["sha256"] and all(len(value) == 64 for value in item["sha256"])

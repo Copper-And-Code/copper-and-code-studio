@@ -75,7 +75,7 @@ at night (a touch turns it on for a minute).
 
 ## 7. Games
 
-In the **Games** folder of the menu: Snake, Breakout, Pong, Simon, Tic-tac-toe, Block Drop, Star
+In the **Games** folder of the menu: Snake, Bricks, Paddles, Repeat, Tic-tac-toe, Block Drop, Star
 Guard, Crossword, Frog, Orbit, Sandwich Tower and Fifteen. To leave a game: a finger down from
 the top edge and the home button.
 

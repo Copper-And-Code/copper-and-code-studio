@@ -1,0 +1,14 @@
+{
+  "about": "Programs that the kits shipped under another name. board_sd.py removes one when it is the same file as a released one (sha256 of examples/<name> in the release tags of copper-and-code-mcu-boards, v0.1.0 to v0.1.14); a program changed on the board stays.",
+  "programs": {
+    "apps/breakout.py": {"now": "apps/bricks.py", "sha256": [
+      "8447ebe88aa8e8f419c6cedf7b9d5329d1b4f1e7ac24a52db9196e4eca43a23b",
+      "ae14b43e3daed712f142a33daf724698792649683c997f2c06de2ad2ebd30c92"]},
+    "apps/pong.py": {"now": "apps/paddles.py", "sha256": [
+      "3f68292998f05bb62632cfea4db0b50a301d720af25d302d7d2a6a21a307c0b2",
+      "cfee923bd56ac4fc89f5b0bb885bbcb8f5fa712a6e7d2f837ff0dd3628be7dce"]},
+    "apps/simon.py": {"now": "apps/repeat.py", "sha256": [
+      "03cb300dff6136e1daabf8a8c39515c9c979373bbfb7cf4f8f21c216166e2b86",
+      "d35721730863aa112ae82ba0b7347342d7141419e0849ae7cc2dde6e661515b4"]}
+  }
+}

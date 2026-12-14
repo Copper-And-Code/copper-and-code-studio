@@ -77,7 +77,7 @@ notte (un tocco lo riaccende per un minuto).
 
 ## 7. Giochi
 
-Nella cartella **Giochi** del menu: Snake, Breakout, Pong, Simon, Tris, Block Drop, Star Guard,
+Nella cartella **Giochi** del menu: Snake, Bricks, Paddles, Repeat, Tris, Block Drop, Star Guard,
 Cruciverba, Frog, Orbit, Sandwich Tower e Quindici. Per uscire da un gioco: dito giù dal bordo in
 alto e casetta.
 

@@ -27,7 +27,7 @@ serial port: `/dev/ttyACM0` on Linux, `COM3` or similar on Windows (Device Manag
 ## 1. The firmware
 
 Once for each board. Hold the BOOT button of the board while you plug it in: it shows up as a
-drive named `RP2350`. Copy `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2` onto it: the
+drive named `RP2350`. Copy `firmware/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2` onto it: the
 board restarts by itself with the new firmware. The files already in the flash stay.
 
 ## 2. The files of the flash
