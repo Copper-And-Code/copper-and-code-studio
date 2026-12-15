@@ -101,7 +101,7 @@ Questo IDE è uno dei progetti di Copper and Code: [la pagina di presentazione](
 
 ## Limiti
 
-Solo Linux e Windows x86-64. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'ultimo pacchetto avviato da una persona su un Windows vero è quello della 0.6.1; il pacchetto della 0.9.9 è pubblicato ma non è ancora stato avviato su un Windows vero, e poco altro è stato provato lì. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
+Solo Linux e Windows x86-64. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'ultimo pacchetto avviato da una persona su un Windows vero è quello della 0.6.1; il pacchetto della 0.9.11 è pubblicato ma non è ancora stato avviato su un Windows vero, e poco altro è stato provato lì. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
 
 ## Licenza
 
