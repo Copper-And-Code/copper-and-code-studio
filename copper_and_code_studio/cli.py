@@ -288,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
         except KeyboardInterrupt:
             return 130
         except DeviceError as exc:
-            parser.exit(1, f"copper-and-code-studio: {device_error_text(exc.code, exc.output)}\n" + "".join(f"warning: {warning}\n" for warning in exc.warnings))
+            parser.exit(1, f"copper-and-code-studio: {device_error_text(exc.code, exc.output, exc.note)}\n" + "".join(f"warning: {warning}\n" for warning in exc.warnings))
         except (OSError, ValueError, RuntimeError, CompileError) as exc:  # RuntimeError: manifest, simulator, Release build
             parser.exit(1, f"copper-and-code-studio: {exc}\n")
 

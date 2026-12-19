@@ -174,7 +174,7 @@ Errori comuni:
 - `device.busy`: chiudi REPL, monitor seriali o altre IDE che usano la porta.
 - `device.permissions`: verifica i permessi della porta seriale e le regole della distribuzione; non copiare file come root.
 - `device.absent`: ricollega la board e seleziona di nuovo la porta dopo un reset o una disconnessione USB.
-- `device.timeout`: controlla che la board risponda; interrompi eventuali programmi bloccati prima di riprovare.
+- `device.timeout`: controlla che la board risponda; interrompi eventuali programmi bloccati prima di riprovare. Dopo un caricamento il messaggio dice quale file non è passato: l'app non è stata attivata.
 - `device.prerequisites`: installa un firmware con i moduli richiesti oppure correggi risoluzione/touch del profilo.
 - `device.resolution`: imposta il progetto sulle dimensioni logiche del profilo; per questa Waveshare 240×240, non 480×480.
 - `device.transfer.incomplete`: ripeti l'upload e controlla spazio libero e collegamento USB.

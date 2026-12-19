@@ -12,6 +12,8 @@
 
 ### Fixed
 
+- **The upload of a project with a large font stopped at a time limit** on a board behind a USB serial adapter, such as the ESP32-4848S040, and the app did not start. The limit followed the size of the file, while `mpremote` sends a zero byte as four characters: it follows what travels.
+- **An upload that fails names the file that was not copied and says that the app was not activated**, in the IDE, in the CLI and through the MCP server. The IDE no longer shows "app active" for the app that ran before, which the upload had stopped.
 - **Photo Frame and FTP Server tried to mount again an SD card the home had mounted**, when the card was empty. They and Forecast now mount it only when `/sd` is not a mounted card, and with the right pins on the JC1060P470C-I-W-Y.
 
 ## 0.9.12 — 2026-12-19

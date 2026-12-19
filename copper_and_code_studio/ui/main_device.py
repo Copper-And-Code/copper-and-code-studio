@@ -268,7 +268,10 @@ class DeviceMixin:
 
     def _device_failed(self, error):
         self._device_next = None
-        text = device_error_text(error.code, error.output) if isinstance(error, DeviceError) else str(error)
+        note = getattr(error, "note", "")
+        text = device_error_text(error.code, error.output, note) if isinstance(error, DeviceError) else str(error)
+        if getattr(error, "app_stopped", False):  # the upload had reset the board: what ran there no longer does
+            self.device_app_active = False
         self.device_console.message(text)
         self._show_warnings(getattr(error, "warnings", []))
         if isinstance(error, DeviceError) and error.errors:
@@ -276,7 +279,7 @@ class DeviceMixin:
                 self._add_error_row(mapped)
         else:
             self.append_error(tr("Device Error") + ": " + text)
-        self.statusBar().showMessage(tr("Device Error"), 5000)
+        self.statusBar().showMessage(tr("Device Error") + (f": {note}" if note else ""), 0 if note else 5000)
 
     def _device_finished(self):
         worker = self.sender()

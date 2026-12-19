@@ -915,7 +915,7 @@ def _call_tool(params):
         return {"content": [{"type": "text", "text": _text(exc.data)}], "structuredContent": exc.data, "isError": True}
     except DeviceError as exc:
         warnings = "".join(f"\nWarning: {warning}" for warning in exc.warnings)
-        return {"content": [{"type": "text", "text": f"{exc.code}: {device_error_text(exc.code, exc.output)}\n{exc.output}{warnings}"}], "isError": True}
+        return {"content": [{"type": "text", "text": f"{exc.code}: {device_error_text(exc.code, exc.output, exc.note)}\n{exc.output}{warnings}"}], "isError": True}
     except CompileError as exc:
         return {"content": [{"type": "text", "text": str(exc)}], "isError": True}
     except (ValueError, OSError, RuntimeError) as exc:  # expected errors: the message is enough

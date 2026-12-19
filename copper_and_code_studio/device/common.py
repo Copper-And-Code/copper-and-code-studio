@@ -13,6 +13,8 @@ class DeviceError(RuntimeError):
         self.code = code
         self.output = output
         self.errors = errors or []
+        self.note = ""  # what the failure left undone, for the user: the file that did not pass
+        self.app_stopped = False  # the board was reset before the failure: the app that ran there no longer does
         self.warnings = []  # found before the failure, e.g. fonts larger than the free memory
 
 
