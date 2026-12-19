@@ -8,7 +8,7 @@ import pytest
 
 from copper_and_code_studio.build.web import serve
 from copper_and_code_studio.gen.project_gen import generate_project
-from tools.build_site import check_internal_links, load_demos
+from tools.build_site import check_internal_links, load_demos, translate_anchors
 
 ROOT = Path(__file__).parents[1]
 CHROME = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")))
@@ -33,6 +33,35 @@ def test_link_checker_rejects_missing_and_absolute_targets(tmp_path):
     with pytest.raises(RuntimeError) as error:
         check_internal_links(tmp_path)
     assert "missing/" in str(error.value) and "absolute path" in str(error.value)
+
+
+def test_link_checker_rejects_missing_sections(tmp_path):
+    (tmp_path / "other").mkdir()
+    (tmp_path / "other/index.html").write_text('<h2 id="here">Here</h2>', encoding="utf-8")
+    page = tmp_path / "index.html"
+    page.write_text('<a id="top"></a><a href="#top">Top</a><a href="other/#here">Here</a>', encoding="utf-8")
+    check_internal_links(tmp_path)
+    page.write_text('<a href="#gone">Gone</a><a href="other/#away">Away</a>', encoding="utf-8")
+    with pytest.raises(RuntimeError) as error:
+        check_internal_links(tmp_path)
+    assert "missing section #gone" in str(error.value) and "missing section other/#away" in str(error.value)
+
+
+def test_links_of_a_translated_page_reach_the_translated_section(tmp_path):
+    pages = {
+        "boards/index.html": '<h1 id="boards">Boards</h1><h2 id="first">First</h2><h2 id="second">Second</h2>',
+        "it/boards/index.html": '<h1 id="board">Board</h1><h2 id="prima">Prima</h2><h2 id="seconda">Seconda</h2><a href="#first">Prima</a>',
+        "it/manual/index.html": '<a href="../boards/#second">A</a><a href="../boards/#prima">B</a><a href="../../boards/#second">C</a><a href="https://example.com/#second">D</a>',
+    }
+    for name, text in pages.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    translate_anchors(tmp_path, "it")
+    assert (tmp_path / "it/manual/index.html").read_text(encoding="utf-8") == (
+        '<a href="../boards/#seconda">A</a><a href="../boards/#prima">B</a><a href="../../boards/#second">C</a><a href="https://example.com/#second">D</a>')
+    assert '<a href="#prima">Prima</a>' in (tmp_path / "it/boards/index.html").read_text(encoding="utf-8")
+    assert (tmp_path / "boards/index.html").read_text(encoding="utf-8") == pages["boards/index.html"]
+    check_internal_links(tmp_path)
 
 
 @pytest.fixture(scope="session")

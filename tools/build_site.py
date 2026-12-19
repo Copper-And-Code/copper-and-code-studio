@@ -456,6 +456,8 @@ def build_documentation(root, output, galleries, videos=None):
         environment = os.environ.copy()
         environment["NO_MKDOCS_2_WARNING"] = "1"
         subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict", "--config-file", str(config_path)], cwd=root, env=environment, check=True)
+    for language in LANGUAGES:
+        translate_anchors(output, language)
     # The language switcher of the home pages links by absolute path; the site can live under any path.
     site_path = urlsplit(config["site_url"]).path
     for page in output.rglob("index.html"):
@@ -473,24 +475,66 @@ def build_documentation(root, output, galleries, videos=None):
 
 
 class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.references = []
+    """What a page links to, the places in it a link can name, and its headings in order."""
 
-    def handle_starttag(self, _tag, attrs):
+    def __init__(self, text=""):
+        super().__init__()
+        self.references, self.anchors, self.headings = [], set(), []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
         for name, value in attrs:
             if name in ("href", "src", "poster") and value:
                 self.references.append(value)
+            elif name == "id" or (name == "name" and tag == "a"):
+                self.anchors.add(value)
+                if name == "id" and re.fullmatch("h[1-6]", tag):
+                    self.headings.append(value)
+
+
+def translate_anchors(output, language):
+    """In the pages of the language, a link to a section by its English name goes to the same section of
+    the translated page: the two have the same headings in the same order (tests/test_site.py)."""
+    parsed = {}
+
+    def links(page):
+        if page not in parsed:
+            parsed[page] = Links(page.read_text(encoding="utf-8"))
+        return parsed[page]
+
+    folder = (output / language).resolve()
+    for page in sorted(folder.rglob("index.html")):
+        text = page.read_text(encoding="utf-8")
+
+        def translated(match):
+            path, anchor = match[1], unquote(match[2])
+            target = (page.parent / unquote(path) / "index.html").resolve() if path else page
+            if urlsplit(path).scheme or not target.is_relative_to(folder) or not target.is_file() or anchor in links(target).anchors:
+                return match[0]
+            english = output.resolve() / target.relative_to(folder)
+            if not english.is_file():
+                return match[0]
+            names, own = links(english).headings, links(target).headings
+            if anchor not in names or len(names) != len(own):
+                return match[0]  # check_internal_links names it
+            return f'href="{path}#{own[names.index(anchor)]}"'
+
+        changed = re.sub(r'href="([^"#]*)#([^"]+)"', translated, text)
+        if changed != text:
+            page.write_text(changed, encoding="utf-8", newline="\n")
 
 
 def check_internal_links(output):
     problems = []
+    pages = {page.resolve(): Links(page.read_text(encoding="utf-8")) for page in output.rglob("*.html")}
     for page in output.rglob("*.html"):
-        parser = Links()
-        parser.feed(page.read_text(encoding="utf-8"))
-        for reference in parser.references:
+        for reference in pages[page.resolve()].references:
             target = urlsplit(reference)
-            if target.scheme or target.netloc or not target.path:
+            if target.scheme or target.netloc:
+                continue
+            if not target.path:
+                if target.fragment and unquote(target.fragment) not in pages[page.resolve()].anchors:
+                    problems.append(f"{page.relative_to(output)}: missing section {reference}")
                 continue
             if target.path.startswith("/"):
                 problems.append(f"{page.relative_to(output)}: absolute path {reference}")
@@ -505,6 +549,8 @@ def check_internal_links(output):
                 resolved = resolved / "index.html"
             if not resolved.is_file():
                 problems.append(f"{page.relative_to(output)}: missing target {reference}")
+            elif target.fragment and resolved in pages and unquote(target.fragment) not in pages[resolved].anchors:
+                problems.append(f"{page.relative_to(output)}: missing section {reference}")
     if problems:
         raise RuntimeError("Broken internal links:\n" + "\n".join(problems))
 
