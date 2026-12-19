@@ -3,7 +3,7 @@ import copy
 
 from PySide6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QSpinBox, QVBoxLayout
 
-from copper_and_code_studio.core.boards import portable_profile
+from copper_and_code_studio.core.boards import is_plain, portable_profile
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.ui.resolution import COMMON_SIZES, board_name
 
@@ -20,6 +20,7 @@ class ProjectSettingsDialog(QDialog):
     def __init__(self, project, profiles, parent=None):
         super().__init__(parent)
         self.project = project
+        profiles = [profile for profile in profiles if not is_plain(profile)]  # a board without LVGL has no display to offer
         self.setWindowTitle(tr("Project Settings"))
         layout = QVBoxLayout(self)
         form = QFormLayout()

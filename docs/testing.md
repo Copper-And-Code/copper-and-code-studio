@@ -9,7 +9,7 @@ says what is checked, by what, how to run it, and what no automated check can se
 | Check | What it is | When it runs | Time |
 |---|---|---|---|
 | Test suite | more than 1,380 pytest tests: generation, fuzzing, the runtime, the GUI, the protocol with the board, all the widgets, MicroPython/C pixel parity | at each push, in the CI | about 11 minutes |
-| Self-test | the real IDE window driven as a person would, through 14 scenarios and 122 steps on Linux | at each push, in the CI, on Linux and Windows | about 30 seconds |
+| Self-test | the real IDE window driven as a person would, through 15 scenarios and 127 steps on Linux | at each push, in the CI, on Linux and Windows | about 30 seconds |
 | Visual tests | the pages of a project compared pixel by pixel with stored pictures, also after touches | by hand, per project | seconds per page |
 | Suites run by hand | every action and context menu, every dialog, the looks, faults, random use, in `tests/manual` | when someone decides to | minutes each |
 | Board tests | tests on a real board | only with its owner present | |

@@ -14,7 +14,7 @@ import tempfile
 import threading
 import time
 
-from copper_and_code_studio.core.boards import compatible, portable_profile, profile_fonts, validate_profile
+from copper_and_code_studio.core.boards import compatible, is_plain, portable_profile, profile_fonts, validate_profile
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.gen.board_gen import BoardSyntaxError, _bytecode_file, generate_board, precompile_board
 from copper_and_code_studio.platform import CREATE_NO_WINDOW, IS_WINDOWS
@@ -55,6 +55,7 @@ class SerialConsole:
 
 
 APP_ROOT = "/lms_apps"
+LOADED_CODE = "_lms_code"  # the global of the board that holds a program sent by load_code
 
 
 
@@ -218,14 +219,49 @@ def write_script(folder, files):
     return "\n".join(lines) + "\n"
 
 
-def stop_script(app_root):
-    """Stop the app and forget its modules, user modules included: they all live under app_root."""
+def stop_script(app_root, plain=False):
+    """Stop the app and forget its modules, user modules included: they all live under app_root.
+
+    A board without LVGL has no display to stop: the interrupt of the raw REPL has already
+    stopped the program, and the modules loaded from its files are forgotten. With the root
+    as app root, a file imported from the current folder has a relative name, so every module
+    with a file is forgotten except the frozen ones."""
+    if plain:
+        root = app_root.rstrip("/") + "/"
+        test = "not (f.startswith('.frozen') or f.startswith('frozen'))" if root == "/" else "f.startswith(%r)" % root
+        return (
+            "import sys\n"
+            "for name,module in list(sys.modules.items()):\n"
+            " try:f=str(module.__file__)\n"
+            " except Exception:f=''\n"
+            f" if f and {test}:\n  sys.modules.pop(name,None)\n"
+            "print('LMS_STOPPED')"
+        )
     return (
         "import sys\n"
         "for name in ('app_main','app_events','ui'):\n sys.modules.pop(name,None)\n"
         f"for name,module in list(sys.modules.items()):\n if str(getattr(module,'__file__','')).startswith({app_root + '/'!r}):\n  sys.modules.pop(name,None)\n"
         "import display_driver\ndisplay_driver.stop()\nprint('LMS_STOPPED')"
     )
+
+
+LVGL_PROBE = r'''  if name=='lvgl':
+   r['apis']['lvgl']={n:hasattr(module,n) for n in ('obj','screen_load','EVENT','timer_handler')}
+   r['binfont']=hasattr(module,'binfont_create_from_buffer')
+   r['fonts']=[s for s in (8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48) if hasattr(module,'font_montserrat_%d'%s)]
+   try:
+    values=module.version_info()
+    if not values:values=(module.version_major(),module.version_minor(),module.version_patch())
+    r['lvglVersion']='.'.join(str(v) for v in values)
+   except Exception as e:r.setdefault('errors',{})['lvglVersion']=str(e)
+'''
+DISPLAY_PROBE = r'''try:
+ import display_driver
+ r['modules']['display_driver']=True;r['width']=display_driver.WIDTH;r['height']=display_driver.HEIGHT;r['buffers']=display_driver.BUFFERS;r['touch']=display_driver.indev is not None
+ r['apis']['display_driver']={n:hasattr(display_driver,n) for n in ('start','stop','WIDTH','HEIGHT','BUFFERS','indev')}
+except Exception as e:
+ r['modules']['display_driver']=False;r.setdefault('errors',{})['display_driver']=str(e)
+'''
 
 
 class DeviceSession(AutostartMixin):
@@ -494,6 +530,12 @@ class DeviceSession(AutostartMixin):
         if not self.port:
             raise DeviceError("device.not.connected")
 
+    def _require_lvgl(self):
+        """A project with pages needs LVGL: a session opened with a board without it refuses."""
+        self._require()
+        if is_plain(self.profile):
+            raise DeviceError("device.profile.plain", self.profile.get("name") or self.profile.get("id"))
+
     def info(self):
         with self._operation:
             return self._info()
@@ -503,6 +545,9 @@ class DeviceSession(AutostartMixin):
         active_profile = profile or self.profile
         required_modules = active_profile.get("firmware", {}).get("modules", []) if active_profile else ["lvgl", "rgbpanel", "gt911"]
         modules = list(dict.fromkeys(name for name in required_modules if name != "display_driver"))
+        plain = is_plain(active_profile)
+        root = self._app_root(self.profile or {})
+        root = (root.rstrip("/") or "/") if plain else (root.rsplit("/", 1)[0] or "/")  # the filesystem apps are written to
         probe = r'''import sys,json,gc,os
 r={'implementation':sys.implementation.name,'implementationVersion':list(sys.implementation.version),'version':sys.version,'modules':{},'apis':{},'memoryFreeBefore':gc.mem_free()}
 r['mpy']=getattr(sys.implementation,'_mpy',None)
@@ -513,28 +558,17 @@ except Exception:pass
 for name in @MODULES@:
  try:
   module=__import__(name);r['modules'][name]=True
-  if name=='lvgl':
-   r['apis']['lvgl']={n:hasattr(module,n) for n in ('obj','screen_load','EVENT','timer_handler')}
-   r['binfont']=hasattr(module,'binfont_create_from_buffer')
-   r['fonts']=[s for s in (8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48) if hasattr(module,'font_montserrat_%d'%s)]
-   try:
-    values=module.version_info()
-    if not values:values=(module.version_major(),module.version_minor(),module.version_patch())
-    r['lvglVersion']='.'.join(str(v) for v in values)
-   except Exception as e:r.setdefault('errors',{})['lvglVersion']=str(e)
- except Exception as e:
+@LVGL_APIS@ except Exception as e:
   r['modules'][name]=False;r.setdefault('errors',{})[name]=str(e)
+r['hashlib']=False
 try:
- import display_driver
- r['modules']['display_driver']=True;r['width']=display_driver.WIDTH;r['height']=display_driver.HEIGHT;r['buffers']=display_driver.BUFFERS;r['touch']=display_driver.indev is not None
- r['apis']['display_driver']={n:hasattr(display_driver,n) for n in ('start','stop','WIDTH','HEIGHT','BUFFERS','indev')}
-except Exception as e:
- r['modules']['display_driver']=False;r.setdefault('errors',{})['display_driver']=str(e)
-gc.collect();r['memoryFree']=gc.mem_free()
+ import hashlib;r['hashlib']=hasattr(hashlib,'sha256')
+except Exception:pass
+@DISPLAY@gc.collect();r['memoryFree']=gc.mem_free()
 try:
  s=os.statvfs(@ROOT@);r['filesystemFree']=s[0]*s[3]
 except Exception as e:r['filesystemError']=str(e)
-print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace("@ROOT@", repr(self._app_root(self.profile or {}).rsplit("/", 1)[0] or "/"))  # the filesystem apps are written to
+print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace("@ROOT@", repr(root)).replace("@DISPLAY@", "" if plain else DISPLAY_PROBE).replace("@LVGL_APIS@", "" if plain else LVGL_PROBE)  # nothing of LVGL is asked of a board without it
         output = self._exec(probe, 25)
         info = marked_json(output, "LMS_INFO")
         profile = copy.deepcopy(profile or self.profile)
@@ -543,7 +577,15 @@ print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace(
         info["missingModules"] = missing
         if info.get("deviceId"):
             self.device_id = str(info["deviceId"]).lower()
-        if profile:
+        if profile and is_plain(profile):
+            micro_actual, micro_required = _version(info.get("implementationVersion")), _version(profile["firmware"].get("microPython"))
+            reasons = list(missing)
+            if info.get("implementation") != "micropython":
+                reasons.append("implementation")
+            if micro_required and (micro_actual is None or micro_actual < micro_required):
+                reasons.append("microPython")
+            info.update(missingApis=[], missingRequirements=reasons, compatibilityStatus="incompatible" if reasons else "compatible", compatible=not reasons, microPythonCompatible="microPython" not in reasons)
+        elif profile:
             missing_apis = [f"{module}.{name}" for module, names in info.get("apis", {}).items() for name, present in names.items() if not present]
             for module, names in (("lvgl", ("obj", "screen_load", "EVENT")), ("display_driver", ("start", "stop", "WIDTH", "HEIGHT", "BUFFERS", "indev"))):
                 if info.get("modules", {}).get(module) and module not in info.get("apis", {}):
@@ -616,7 +658,7 @@ print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace(
         return reused
 
     def upload(self, project, output_dir=None, run=False, progress=None, cancel=None):
-        self._require()
+        self._require_lvgl()
         with self._operation:
             if self.state == "transferring":
                 raise DeviceError("device.session.busy")
@@ -834,7 +876,7 @@ except OSError:
                 raise DeviceError("device.protocol", path)
 
     def run(self, project=None, output_dir=None, _uploaded=False, progress=None, cancel=None, _generated=None):
-        self._require()
+        self._require_lvgl()
         if not _uploaded:
             return self.upload(project, output_dir, run=True, progress=progress, cancel=cancel)
         if project is None or project.board is None:
@@ -854,11 +896,24 @@ except OSError:
         self._require()
         with self._operation:
             self.state = "stopping"
-            output = self._exec(stop_script(self._app_root(self.profile or {})), 20)
+            output = self._exec(stop_script(self._app_root(self.profile or {}), plain=is_plain(self.profile)), 20)
             if "LMS_STOPPED" not in output:
                 raise DeviceError("device.protocol", output)
             self.state = "ready"
             return output
+
+    def load_code(self, source):
+        """Put a program in the memory of a board without LVGL, with no file; return the line that runs it.
+
+        The line is typed at the prompt, so that the program reads its keys from the console."""
+        self._require()
+        script = stop_script(self._app_root(self.profile or {}), plain=True)
+        script += f"\nimport gc, os\nos.chdir('/')\n{LOADED_CODE}=None\ngc.collect()\n{LOADED_CODE}={source!r}\nprint('LMS_LOADED')\n"
+        with self._operation:
+            output = self._run_script(script, 30)
+            if "LMS_LOADED" not in output:
+                raise DeviceError("device.protocol", output)
+        return f"exec({LOADED_CODE}, {{'__name__': '__main__'}})"
 
     def restart(self):
         with self._operation:
@@ -875,7 +930,7 @@ except OSError:
 
     def live_update(self, script, cancel=None):
         """Update the UI of the running app. The app and its Python state stay alive."""
-        self._require()
+        self._require_lvgl()
         with self._operation:
             output = self._run_script(script, 30, cancel)  # a large UI does not fit a command line
         if LIVE_OK not in output:

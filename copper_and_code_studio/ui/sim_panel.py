@@ -166,6 +166,8 @@ class SimPanel(QWidget):
         self.terminal.typed.connect(self.write_keys)
         self.terminal.setVisible(False)
         self.program = False
+        self.display = True  # False for a program of a board without LVGL: the terminal alone
+        self._terminating = False
         splitter = QSplitter(Qt.Vertical)
         splitter.addWidget(self.screen)
         splitter.addWidget(self.terminal)
@@ -216,6 +218,10 @@ class SimPanel(QWidget):
         self.process.setProgram(str(executable.resolve()))
         self.process.setArguments(arguments or RUNTIME_ENTRY)
         self.program = arguments is not None
+        self.display = (environment or {}).get("LMS_DISPLAY") != "0"
+        self._terminating = False
+        self.screen.setVisible(self.display)
+        self.physical_pixels.setVisible(self.display)
         self.terminal.setVisible(self.program)
         self.terminal.input_enabled = self.program
         self.started_at = time.monotonic()
@@ -224,6 +230,8 @@ class SimPanel(QWidget):
             self.document.read_only = True
         self.process.start()
         if self.running:  # if the start already failed, _process_error released everything
+            if not self.display:  # no HELLO and no frame will come
+                self.status.setText(tr("Program running, without a display"))
             self.started.emit()
 
     def _accept_connection(self):
@@ -326,12 +334,13 @@ class SimPanel(QWidget):
         if not self.program:
             text = text.replace("\r\n", "\n")
         self._stdout_tail = ""
-        for match in TONE_LINE.finditer(text):
-            self.tone.emit(int(match.group(1)), int(match.group(2)))
-        text = TONE_LINE.sub("", text)
-        partial = text.rfind(TONE_PREFIX)
-        if partial >= 0:
-            text, self._stdout_tail = text[:partial], text[partial:]
+        if self.display:  # a board without LVGL has no sound of the IDE's either: its output is only text
+            for match in TONE_LINE.finditer(text):
+                self.tone.emit(int(match.group(1)), int(match.group(2)))
+            text = TONE_LINE.sub("", text)
+            partial = text.rfind(TONE_PREFIX)
+            if partial >= 0:
+                text, self._stdout_tail = text[:partial], text[partial:]
         if text and self.program:
             self.terminal.feed_serial(text)
         elif text:
@@ -364,6 +373,8 @@ class SimPanel(QWidget):
                 self.output.emit(text, error)
 
     def _process_error(self, error):
+        if self._terminating and error == QProcess.ProcessError.Crashed:
+            return  # ended by stop(), see there
         self.error.emit(self.process.errorString())
         if error == QProcess.ProcessError.FailedToStart:  # finished does not arrive: it is unlocked here
             if self.document:
@@ -395,8 +406,13 @@ class SimPanel(QWidget):
             return
         if not self.program:                   # a program's terminal shows it, as a board's does
             self._held = {False: "", True: ""}
-        self._send(encode_stop())
         self.status.setText(tr("Stopping simulator…"))
+        if not self.display:  # without a window the runtime has no connection that could ask it to end
+            self._terminating = True
+            self.process.terminate()
+            self._kill_timer.start(2000)
+            return
+        self._send(encode_stop())
         self._quit_timer.start(500)
         self._kill_timer.start(2000)
 

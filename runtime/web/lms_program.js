@@ -3,6 +3,7 @@
 // Start of a program without pages in the browser: MicroPython in WebAssembly, LVGL on the canvas,
 // the keys of the page as the board's serial port. The page says where things are:
 // <main data-flash="flash/" data-width="1024" data-height="600" data-board="…" data-entry="shell.py">
+// data-display="0" is a board without LVGL: nothing is drawn, and the page shows window.lms.output itself.
 // A page that hosts the game itself, for example in a sandboxed frame with no files next to it, can
 // hand them over: window.lmsFiles(name) returns the bytes of a file, named as this script would
 // fetch it, and window.lmsRuntime = { module, wasm } holds the module of micropython.mjs and the
@@ -124,8 +125,8 @@ async function start() {
     for (const name of SYSTEM) {
         mp.FS.writeFile("/" + name, await fileBytes("system/" + name, true));
     }
-    const { width, height, board, entry, flash } = main.dataset;
-    mp.FS.writeFile("/lms_board.py", `WIDTH = ${Number(width)}\nHEIGHT = ${Number(height)}\nBOARD = ${JSON.stringify(board)}\nENTRY = ${JSON.stringify(entry)}\n`);
+    const { width, height, board, entry, flash, display } = main.dataset;
+    mp.FS.writeFile("/lms_board.py", `WIDTH = ${Number(width)}\nHEIGHT = ${Number(height)}\nBOARD = ${JSON.stringify(board)}\nENTRY = ${JSON.stringify(entry)}\nDISPLAY = ${display === "0" ? "False" : "True"}\n`);
     mp.FS.mkdir("/flash");
     const files = JSON.parse(new TextDecoder().decode(await fileBytes(flash + "files.json")));
     for (const name of files) {

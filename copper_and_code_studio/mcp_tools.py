@@ -331,12 +331,12 @@ SPECS = {
         [],
     ),
     "list_boards": (
-        "List the board profiles, with the resolution and the Montserrat font sizes of each. A project without a board has sizes 14, 16, 24, 32 and 40; text in another size is drawn in the nearest one.",
+        "List the board profiles, with the kind of each: lvgl, with the resolution and the Montserrat font sizes, or plain, a board whose firmware has no LVGL, which runs programs and never a project. A project without a board has sizes 14, 16, 24, 32 and 40; text in another size is drawn in the nearest one.",
         {},
         [],
     ),
     "import_board": (
-        "Add a board to list_boards from a board definition: a .json file with the fields of a board profile (schemaVersion 1). A board of the same id that came from a file is replaced only with replace; a built-in board never.",
+        "Add a board to list_boards from a board definition: a .json file with the fields of a board profile (schemaVersion 1, or 2 with 'kind': 'plain' for a board without LVGL). A board of the same id that came from a file is replaced only with replace; a built-in board never.",
         {
             "file": {"type": "string", "description": "Path of the .json file"},
             "replace": {"type": "boolean", "description": "Replace a board of the same id that is not built in"},

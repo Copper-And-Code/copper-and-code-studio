@@ -25,7 +25,7 @@ RUNTIME_ENTRY = ["-X", f"heapsize={RUNTIME_HEAP}", "-c", "import main; main.main
 
 
 LVSIM_VARIABLES = ("LVSIM_SOCKET", "LVSIM_CONNECT", "LVSIM_TOKEN", "LVSIM_HEADLESS", "LVSIM_DUMP", "LVSIM_FRAMES", "LVSIM_TICK_MS",
-                   "LVSIM_WIDTH", "LVSIM_HEIGHT", "LVSIM_PROJECT_DIR", "LMS_FLASH", "LMS_ENTRY", "LMS_CODE", "LMS_BOARD")
+                   "LVSIM_WIDTH", "LVSIM_HEIGHT", "LVSIM_PROJECT_DIR", "LMS_FLASH", "LMS_ENTRY", "LMS_CODE", "LMS_BOARD", "LMS_DISPLAY")
 
 
 def runtime_environment(**settings):

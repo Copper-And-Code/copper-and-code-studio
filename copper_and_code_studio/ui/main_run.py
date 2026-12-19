@@ -12,6 +12,7 @@ from copper_and_code_studio.build.program import flash_dir, prepare_program, pro
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.gen.project_gen import generate_project
 from copper_and_code_studio.platform import IS_WINDOWS, project_environment
+from copper_and_code_studio.ui.files import FileTab
 
 
 # A complete traceback: the frame lines, indented, then the exception line.
@@ -29,6 +30,8 @@ class RunMixin:
         return self._project_dir() / "build" / "py"
 
     def run_project(self):
+        if self._plain_session():
+            return self.start_on_plain_board()
         if self.run_target.is_board:
             return self.upload_board(True)
         if self.sim_panel.running or not self.save_project():
@@ -56,12 +59,43 @@ class RunMixin:
             return False
         return True
 
+    def start_on_plain_board(self):
+        """Start with a board without LVGL: what the current tab shows runs there, not the project with its pages."""
+        tab = self.tabs.currentWidget()
+        if isinstance(tab, FileTab) and tab.path.suffix == ".py":
+            return self._start_board_file(tab) if tab.remote else self.run_program_on_board(tab.path)
+        if tab is not self.code_panel:
+            self.append_error(tr("{board} has no LVGL and cannot show pages. Open the Code tab or a .py file and press Start, or choose another target next to Start.", board=self._session_choice["name"]))
+            return False
+        code = self.document.project.code
+        if not code.module.strip():
+            self.append_error(tr("(General) is empty: on a board without LVGL, Start runs the code of (General) only."))
+            return False
+        left_out = [tr("event code")] if any(handler.body.strip() for handler in code.handlers.values()) else []
+        left_out += [f"{module.name}.py" for module in self.document.project.modules]
+        if left_out:
+            self.output.appendPlainText(tr("Not sent to the board, where only (General) runs: {names}", names=", ".join(left_out)))
+        self.statusBar().showMessage(tr("Running (General) on the board, from its memory: no file is written"), 5000)
+        def loaded(line):
+            self._device_next = lambda: self._run_on_board(line)  # when the board is free again
+        return self._with_connection(lambda: self._device_task(lambda: self.device.load_code(code.module), loaded))
+
+    def _start_board_file(self, tab):
+        """A file opened from the board: written there first if it was changed."""
+        if tab.modified and not self._save_file(tab):
+            return False
+        def written(_result):
+            if not tab.modified:  # the write went well
+                self._device_next = lambda: self.run_file_on_board(tab.remote)
+        self._board_task(lambda: None, written)
+        return True
+
     def stop_simulation(self):
         """Stop what runs: the simulator first, which a program without pages uses whatever the target; then the board."""
         if self.sim_panel.running:
             self.sim_panel.stop()
             return True
-        if self.run_target.is_board:
+        if self.run_target.is_board or self._plain_session():
             return self.stop_board()
         return True
 
@@ -105,15 +139,21 @@ class RunMixin:
         if upload and not self.save_files_in(entry.parent):
             return False
         self.files_panel.set_folder(entry.parent)
+        if upload:  # machine.reset() starts again as the same board, also if the session ended meanwhile
+            self._program_plain = self._session_choice if self._plain_session() else None
         board, width, height = program_board()
+        plain = self._program_plain
         try:
-            prepared = prepare_program(entry, width, height, board, upload=upload)
+            prepared = prepare_program(entry, width, height, plain["id"] if plain else board, upload=upload, display=not plain)
         except (OSError, ValueError) as exc:
             self.append_error(str(exc))
             return False
         self.settings.setValue("simulator/program", str(entry))
         self._program_entry = entry
-        self.output.appendPlainText(tr("Program {name}, {width}×{height}; its flash is {flash}", name=entry.name, width=width, height=height, flash=prepared["flash"]))
+        if plain:
+            self.output.appendPlainText(tr("Program {name} as {board}, without a display; its flash is {flash}", name=entry.name, board=plain["name"], flash=prepared["flash"]))
+        else:
+            self.output.appendPlainText(tr("Program {name}, {width}×{height}; its flash is {flash}", name=entry.name, width=width, height=height, flash=prepared["flash"]))
         self.tabs.setCurrentWidget(self.sim_panel)
         try:
             self.sim_panel.start(prepared["boot"], prepared["arguments"], prepared["environment"])

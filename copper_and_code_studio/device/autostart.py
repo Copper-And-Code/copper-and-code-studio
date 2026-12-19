@@ -89,7 +89,7 @@ except Exception:
             raise DeviceError("device.autostart.verify")
 
     def install_autostart(self, project):
-        self._require()
+        self._require_lvgl()  # on a board without LVGL, main.py and boot.py are the user's
         with self._operation:
             if project.board is None:
                 raise DeviceError("device.profile.required")
@@ -143,7 +143,7 @@ except Exception:
         return any(line.strip() == "YES" for line in output.splitlines())
 
     def remove_autostart(self, project):
-        self._require()
+        self._require_lvgl()  # on a board without LVGL, main.py and boot.py are the user's
         with self._operation:
             if project.board is None:
                 raise DeviceError("device.profile.required")

@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 from copper_and_code_studio.build.compiler import default_mpy_cross, mpy_cross_command
-from copper_and_code_studio.core.boards import adapter_requirements, compatible, portable_profile, profile_fonts, validate_profile
+from copper_and_code_studio.core.boards import adapter_requirements, compatible, is_plain, plain_refusal, portable_profile, profile_fonts, validate_profile
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.modules import module_files
 from copper_and_code_studio.core.validation import validate_project
@@ -169,6 +169,8 @@ def generate_board(project, profile, output_dir, fonts=None, asset_files=False):
     warnings = validate_project(project) + design_warnings(project) + code_warnings(project)
     profile = portable_profile(profile)
     validate_profile(profile)
+    if is_plain(profile):
+        raise ValueError(plain_refusal(profile))
     if adapter_requirements(profile) is None:
         raise ValueError("device.adapter.unavailable")
     if not compatible(project, profile):

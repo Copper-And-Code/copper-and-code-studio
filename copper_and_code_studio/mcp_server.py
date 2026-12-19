@@ -19,7 +19,7 @@ from .build.compiler import CompileError
 from .build.preview import render_with_log
 from .build.visual import PASSED, UPDATED, baseline_dir, encode_png, rgb565_to_rgb, run_visual_tests, save_scenario as save_scenario_file
 from .core.actions import SCREEN_ACTIONS, actions_for
-from .core.boards import ProfileError, ProfileStore, portable_profile, profile_error_text, profile_fonts
+from .core.boards import ProfileError, ProfileStore, is_plain, plain_refusal, portable_profile, profile_error_text, profile_fonts
 from .core.components import BLOCKS, COMPONENTS, block_for, is_component
 from .core.events import events_for
 from .core.i18n import device_error_text, set_language
@@ -191,7 +191,7 @@ def create_project(arguments):
         raise ToolError(f"{path} already exists")
     project = Project(arguments.get("name") or path.stem)
     if arguments.get("board"):
-        profile = portable_profile(_board(arguments["board"]))
+        profile = portable_profile(_display_board(arguments["board"]))
         project.board = profile
         project.runTarget = {"kind": "board", "language": "micropython"}
         project.set_display_size(profile["logicalWidth"], profile["logicalHeight"])
@@ -635,8 +635,23 @@ def build(arguments):
     return {"result": str(build_release(project, arguments.get("target", "micropython"), Path(output).expanduser() if output else None, arguments.get("profile", "debug")))}
 
 
+def _board_summary(profile):
+    """What list_boards and import_board say of a board: a board without LVGL has no size and no fonts."""
+    if is_plain(profile):
+        return {"id": profile["id"], "name": profile.get("name"), "kind": "plain"}
+    return {"id": profile["id"], "name": profile.get("name"), "kind": "lvgl", "width": profile["logicalWidth"], "height": profile["logicalHeight"], "fonts": profile_fonts(profile)}
+
+
+def _display_board(board_id):
+    """A board a project can use: one with LVGL."""
+    profile = _board(board_id)
+    if is_plain(profile):
+        raise ToolError(plain_refusal(profile))
+    return profile
+
+
 def list_boards(_arguments):
-    return [{"id": item["id"], "name": item.get("name"), "width": item["logicalWidth"], "height": item["logicalHeight"], "fonts": profile_fonts(item), "origin": item["origin"]} for item in ProfileStore().profiles()]
+    return [{**_board_summary(item), "origin": item["origin"]} for item in ProfileStore().profiles()]
 
 
 def import_board(arguments):
@@ -645,7 +660,9 @@ def import_board(arguments):
         profile = store.import_profile(Path(arguments["file"]).expanduser(), replace=bool(arguments.get("replace")))
     except ProfileError as exc:
         raise ToolError(f"{exc.code}: {profile_error_text(exc)}") from None
-    return {"id": profile["id"], "name": profile["name"], "width": profile["logicalWidth"], "height": profile["logicalHeight"]}
+    summary = _board_summary(profile)
+    summary.pop("fonts", None)
+    return summary
 
 
 def delete_board(arguments):
@@ -665,7 +682,7 @@ def _board(board_id):
 
 def set_board(arguments):
     path, project = _load(arguments)
-    profile = portable_profile(_board(arguments["board"]))
+    profile = portable_profile(_display_board(arguments["board"]))
     project.board = profile
     project.runTarget = {"kind": "board", "language": "micropython"}
     project.scale_to(profile["logicalWidth"], profile["logicalHeight"])

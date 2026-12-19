@@ -127,6 +127,38 @@ Una board che l'IDE non porta con sé si aggiunge da un file, senza cambiare l'I
 
 Le board importate stanno in `board-profiles.json`, nella cartella delle impostazioni (`~/.config/copper-and-code-studio/` o `XDG_CONFIG_HOME`). Un progetto tiene una sua copia della board: si apre e funziona anche dopo che la board è stata eliminata, o su un computer dove non è mai stata importata, e il pannello Output lo dice.
 
+### Board senza LVGL
+
+Una board con MicroPython semplice, senza LVGL e senza display, si può usare per programmi e file. Non può eseguire un progetto con pagine. Il firmware è quello del produttore della board o di [micropython.org](https://micropython.org/download/): **Installa firmware…** non lo propone.
+
+**Dispositivo → Connetti a** elenca le board in due gruppi, **Con LVGL** e **Senza LVGL**. Scegli **Generic MicroPython board (no LVGL)**: la board vale solo per la connessione, e il progetto aperto tiene la sua. Se lì scegli una board con LVGL, diventa quella del progetto, come con il selettore accanto ad **Avvia**.
+
+| Con una board senza LVGL | |
+|---|---|
+| Funzionano | Console dispositivo e REPL, Interrompi, Informazioni dispositivo, Carica file…, Esegui file sulla board…, Esegui sulla board…, la board nel pannello **File**: elenco, apertura, modifica, salvataggio |
+| Non disponibili | Carica progetto, Carica ed esegui, Modifica dal vivo, Installa avvio automatico… e Rimuovi avvio automatico…; un `main.py` copiato con Carica file… parte all'accensione, e l'IDE chiede prima di sostituirne uno |
+| **Avvia** (F5) | esegue ciò che mostra la scheda attiva: in **Codice**, il codice di **(Generale)**, dalla memoria della board e senza scrivere file; un file `.py`, come fa Esegui sulla board…. Il codice degli eventi e i moduli Python del progetto non vengono inviati, e il pannello Output lo dice. **Interrompi** (Shift+F5) ferma il programma |
+| Esegui programma… | il programma gira nel simulatore senza schermo, vedi [Programmi senza pagine](manual.it.md#programmi-senza-pagine) |
+
+Provata su: Raspberry Pi Pico (RP2040) con MicroPython 1.19.1, il 19 dicembre 2026. Le altre board che `mpremote` raggiunge dovrebbero funzionare e non sono state provate; la [pagina dello stato](status.md) tiene l'elenco.
+
+Un profilo tuo si crea in **Dispositivo → Gestisci profili board…** con **Nuovo senza LVGL**, oppure si importa da un file:
+
+```json
+{
+  "schemaVersion": 2,
+  "kind": "plain",
+  "id": "my_plain_board",
+  "revision": 1,
+  "name": "My board (no LVGL)",
+  "adapter": "mpremote",
+  "firmware": {"modules": []},
+  "config": {"appRoot": "/"}
+}
+```
+
+`firmware.modules` elenca i moduli che la board deve avere, e può essere vuoto. Un profilo senza LVGL non ha campi del display: uno con una dimensione o dei font è rifiutato. La versione 0.9.11 e le precedenti rifiutano questi file.
+
 ### Font
 
 Un profilo può elencare in `fonts` le misure di Montserrat del suo firmware, per esempio `"fonts": [14, 16, 24, 32, 40]`. Un testo chiesto in una misura che la board non ha viene disegnato nella più vicina, allo stesso modo nell'anteprima del designer, nel simulatore e sulla board. Un profilo senza elenco vale 14, 16 e 24; un progetto senza board usa le cinque misure del simulatore: 14, 16, 24, 32 e 40.

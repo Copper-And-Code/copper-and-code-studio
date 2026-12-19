@@ -340,3 +340,32 @@ As of 2026-10-28, the public commit above still declares LVGL 9.3 for MicroPytho
 - Copper and Code Link: its firmware has no public repository yet, and the owner has not decided when it will (decision D4 of the audit plan). Until then the manual, `docs/development.md` and the Gamepad block say that it is not published, and link nothing.
 - lvgl-mpy-builder, the predecessor of this IDE, is no longer public, and whether it comes back as an archive is the owner's decision (D10). Until then `docs/how-it-was-built.md` names it without a link and says that it is no longer published.
 - The hardware blocks, `copper_and_code_studio/blocks/`, already said MIT in each file, as they are copied into projects, while `LICENSING.md` gave the whole package to the GPL: `LICENSING.md` now lists them among the parts under MIT.
+
+## A Ctrl-C is held while the simulator serves the display (2026-12-19)
+
+- The entry of 14 November says that a Ctrl-C never lands in the display service of the simulator.
+  It does, when it arrives while the service runs. `modlvsim.c` let MicroPython raise it there: the
+  program lost it, and one raised in the flush callback left LVGL in `wait_for_flushing` for ever, so
+  that nothing but Stop ended the program. With a service busy most of the time, 38 of 900 were lost.
+- Catching it in Python, as `display_driver.py` does, cannot be enough: it may be raised between any
+  two bytecodes, also as the `except` is left, and it jumps out of LVGL's C code. So the module holds
+  a Ctrl-C that arrives during the service and raises it in the program when the service is over, as
+  the STM32H743 does. After it, 0 of 900.
+- The other side: a callback of the program's own that never returns, run by LVGL, is not stopped by
+  Ctrl-C any more. Stop ends it, as a reset does on a board.
+- The IDE keeps a session whose port went away, since a board that restarts comes back with its port.
+  Only the status says that the port does not answer.
+
+## Boards without LVGL are a kind of profile, and belong to the session (2026-12-19)
+
+- `"kind": "plain"` with `schemaVersion` 2, and not an optional key of version 1: an older IDE then
+  refuses the file instead of taking it for a board with a display. Version 1 is unchanged.
+- A plain board is never a project's board, since a project has pages. It is chosen in
+  Device > Connect to and lasts as long as the connection.
+- The simulator hides `lvgl` from the program by replacing `builtins.__import__`, which MicroPython
+  calls for every import, so one runtime serves both kinds.
+- One generic profile, and no list of supported boards: the documents name those tried.
+- Start follows the current tab during such a session: a person who tried it wrote the code in the
+  Code tab and expected Start to run it. The code of (General) goes to the memory of the board through
+  the raw REPL and is run by a line at the prompt, so that the program reads its keys from the console
+  and leaves no file. Event code is not sent: without LVGL there are no events.

@@ -70,7 +70,8 @@ def shadowed_modules(items, entries):
 
 
 class UploadFilesDialog(QDialog):
-    def __init__(self, settings, parent=None):
+    def __init__(self, settings, parent=None, root=None):
+        """root: the folder for programs of a board without LVGL, which has no /flash or /sd of the IDE's boards."""
         super().__init__(parent)
         self.settings = settings
         self.setWindowTitle(tr("Upload Files"))
@@ -90,8 +91,9 @@ class UploadFilesDialog(QDialog):
         buttons_row.addStretch(1)
         self.destination = QComboBox()
         self.destination.setEditable(True)
-        self.destination.addItems(DESTINATIONS)
-        self.destination.setCurrentText(settings.value("device/uploadFiles/destination", "/flash"))
+        self._key = "device/uploadFiles/destination" if root is None else "device/uploadFiles/plainDestination"
+        self.destination.addItems(DESTINATIONS if root is None else list(dict.fromkeys((root, root.rstrip("/") + "/lib", "/"))))
+        self.destination.setCurrentText(settings.value(self._key, "/flash" if root is None else root))
         self.compile = QCheckBox(tr("Compile Python files to bytecode (.mpy)"))
         self.compile.setToolTip(tr("Faster to start and smaller. main.py and boot.py stay as source, and so must the programs that a shell runs from /bin or that an editor opens."))
         self.compile.setChecked(settings.value("device/uploadFiles/compile", False, type=bool))
@@ -150,7 +152,7 @@ class UploadFilesDialog(QDialog):
         self.buttons.button(QDialogButtonBox.Ok).setEnabled(bool(self.items))
 
     def accept(self):
-        self.settings.setValue("device/uploadFiles/destination", self.destination.currentText().strip() or "/")
+        self.settings.setValue(self._key, self.destination.currentText().strip() or "/")
         self.settings.setValue("device/uploadFiles/compile", self.compile.isChecked())
         super().accept()
 

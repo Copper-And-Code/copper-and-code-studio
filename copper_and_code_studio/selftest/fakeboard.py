@@ -9,6 +9,7 @@ import posixpath
 import time
 from pathlib import Path
 
+from copper_and_code_studio.core.boards import is_plain
 from copper_and_code_studio.device.common import DeviceError
 from copper_and_code_studio.device.service import DeviceSession
 
@@ -59,6 +60,8 @@ class FakeBoard(DeviceSession):
         if port != PORT:
             raise DeviceError("device.absent", port)
         self.port, self.profile, self.state = port, profile, "ready"
+        if is_plain(profile):
+            return {"compatible": True, "version": "3.4.0; MicroPython v1.25.0", "deviceId": "selftest", "memoryFree": 180_000}
         return {"compatible": True, "width": profile["logicalWidth"], "height": profile["logicalHeight"], "version": [1, 25, 0], "deviceId": "selftest", "memoryFree": 4_000_000}
 
     def info(self):

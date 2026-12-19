@@ -3,7 +3,7 @@ import copy
 
 from PySide6.QtWidgets import QDialog
 
-from copper_and_code_studio.core.boards import portable_profile, validate_profile
+from copper_and_code_studio.core.boards import is_plain, plain_refusal, portable_profile, validate_profile
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.ui.profile_manager import ProfileManagerDialog
 from copper_and_code_studio.ui.project_settings import ProjectSettingsDialog
@@ -80,7 +80,7 @@ class ResolutionMixin:
     def open_project_settings(self):
         if self._session_blocks_resize():
             return False
-        dialog = ProjectSettingsDialog(self.document.project, self.profile_store.profiles(), self)
+        dialog = ProjectSettingsDialog(self.document.project, self.profile_store.display_profiles(), self)
         if dialog.exec() != QDialog.Accepted:
             return False
         width, height, profile = dialog.values()
@@ -102,6 +102,8 @@ class ResolutionMixin:
             return False
         try:
             validate_profile(profile)
+            if is_plain(profile):
+                raise ValueError(plain_refusal(profile))
         except ValueError as exc:
             self.append_error(str(exc))
             return False

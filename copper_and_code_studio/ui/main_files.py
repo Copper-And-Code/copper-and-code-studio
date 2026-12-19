@@ -7,7 +7,7 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 
-from copper_and_code_studio.core.boards import compatible, portable_profile
+from copper_and_code_studio.core.boards import compatible, is_plain, portable_profile
 from copper_and_code_studio.core.i18n import device_error_text, tr
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.device.service import DeviceError
@@ -33,9 +33,15 @@ class FilesMixin:
         self.errors.clear()
 
     def open_project_dialog(self):
-        path, _filter = QFileDialog.getOpenFileName(self, tr("Open Project"), str(Path.home()), tr("LVGL Projects (*.json)"))
-        if path:
+        """File > Open: a project, or a Python file, which opens in a tab and leaves the project as it is."""
+        filters = ";;".join((tr("Projects and Python files (*.json *.py)"), tr("LVGL Projects (*.json)"), tr("Python files (*.py)")))
+        path, _filter = QFileDialog.getOpenFileName(self, tr("Open"), str(Path.home()), filters)
+        if not path:
+            return
+        if Path(path).suffix.lower() != ".py":
             self.open_project(path)
+        elif self.open_file(path) is not None:
+            self.files_panel.set_folder(Path(path).parent)
 
     def open_project(self, path, confirmed=False):
         """Open the project file path. confirmed says that the question about unsaved changes was already asked."""
@@ -211,6 +217,9 @@ class FilesMixin:
         """A program without pages as a web page, kept with its simulator data, opened in the browser."""
         if self._building:
             return False
+        if self._plain_session():  # the page is the display: it has no terminal for a board without one
+            self.append_error(tr("Run in the Browser shows the display of a program: disconnect from the board without LVGL first."))
+            return False
         if entry is None:
             last = self.current_python_file() or self._last_program()
             path, _filter = QFileDialog.getOpenFileName(self, tr("Run in the Browser"), str(last or ""), tr("MicroPython program (*.py)"))
@@ -276,7 +285,7 @@ class FilesMixin:
         try:
             defaults = json.loads(self.settings.value(DEFAULTS_KEY, "") or "{}") or {"board": NEW_PROJECT_BOARD}
             profile = self.profile_store.get(defaults.get("board"))
-            if profile:
+            if profile and not is_plain(profile):
                 project.board = portable_profile(profile)
                 project.set_display_size(profile["logicalWidth"], profile["logicalHeight"])
             elif defaults.get("width"):

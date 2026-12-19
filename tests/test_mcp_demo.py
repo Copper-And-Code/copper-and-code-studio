@@ -77,6 +77,6 @@ def test_text_that_cannot_be_drawn_as_asked_is_reported(tmp_path, monkeypatch):
     assert any("font size 60" in warning and "drawn at 40" in warning for warning in warnings)
     assert any("U+2026" in warning for warning in warnings)
     boards = json.loads(mcp_server._call_tool({"name": "list_boards", "arguments": {}})["content"][0]["text"])
-    assert {board["id"]: board["fonts"] for board in boards}["esp32_4848s040_480"] == [14, 16, 24, 32, 40]
+    assert {board["id"]: board.get("fonts") for board in boards}["esp32_4848s040_480"] == [14, 16, 24, 32, 40]
     types = json.loads(mcp_server._call_tool({"name": "list_widget_types", "arguments": {"types": ["label"]}})["content"][0]["text"])
     assert list(types) == ["label"] and "text" in types["label"]["defaults"]

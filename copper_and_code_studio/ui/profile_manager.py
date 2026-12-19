@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton, QSpinBox, QTreeWidget, QTreeWidgetItem, QVBoxLayout
 
 from copper_and_code_studio.core.boards import (
-    ADAPTERS, ProfileError, builtin_profiles, portable_profile, profile_diagnostics, profile_error_text, read_profile_file, write_profile_file,
+    ADAPTERS, ProfileError, builtin_profiles, is_plain, portable_profile, profile_diagnostics, profile_error_text, read_profile_file, write_profile_file,
 )
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.ui.theme import fit_to_screen
@@ -22,11 +22,11 @@ class ProfileManagerDialog(QDialog):
         fit_to_screen(self, 1050, 600)
         layout = QVBoxLayout(self)
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels([tr("Name"), tr("Origin"), tr("Adapter"), tr("Logical"), tr("Physical"), tr("Revision"), tr("Status")])
+        self.tree.setHeaderLabels([tr("Name"), tr("Origin"), tr("Kind"), tr("Adapter"), tr("Logical"), tr("Physical"), tr("Revision"), tr("Status")])
         self.tree.setRootIsDecorated(False)
         self.tree.itemSelectionChanged.connect(self._load_selected)
         layout.addWidget(self.tree, 1)
-        form = QFormLayout()
+        form = self.form = QFormLayout()
         self.name = QLineEdit()
         self.identifier = QLineEdit()
         self.identifier.setReadOnly(True)
@@ -51,11 +51,17 @@ class ProfileManagerDialog(QDialog):
         form.addRow(tr("Physical Resolution"), self.physical_width)
         form.addRow("", self.physical_height)
         form.addRow(tr("Scale"), self.scale)
-        form.addRow("", QLabel(tr("Driver and buffers are fixed by the adapter firmware.")))
+        self.driver_note = QLabel(tr("Driver and buffers are fixed by the adapter firmware."))
+        form.addRow("", self.driver_note)
+        # A board without LVGL has no display: its profile is a name, an adapter and a revision.
+        self.plain_note = QLabel(tr("No LVGL: this board runs programs, not projects with pages. It has no display fields."))
+        self.plain_note.setWordWrap(True)
+        form.addRow("", self.plain_note)
+        self.display_editors = (self.logical_width, self.logical_height, self.physical_width, self.physical_height, self.scale, self.driver_note)
         layout.addLayout(form)
         # Two rows: in one, the eight buttons need more than a small screen in Italian.
         rows = (
-            ((tr("New"), self.new), (tr("Edit"), self.apply_edit), (tr("Duplicate"), self.duplicate), (tr("Delete"), self.delete)),
+            ((tr("New"), self.new), (tr("New without LVGL"), self.new_plain), (tr("Edit"), self.apply_edit), (tr("Duplicate"), self.duplicate), (tr("Delete"), self.delete)),
             ((tr("Restore Default"), self.restore_default), (tr("Restore Hidden Profiles"), self.restore_hidden), (tr("Import…"), self.import_file), (tr("Export…"), self.export_file)),
         )
         for row in rows:
@@ -81,7 +87,11 @@ class ProfileManagerDialog(QDialog):
             origin = {"builtin": tr("Built-in"), "imported": tr("Imported")}.get(profile.get("origin"), tr("Custom profile"))
             valid = not profile_diagnostics(profile)
             display_name = f"{profile['name']} [{profile['id']}]" if names.count(profile["name"]) > 1 else profile["name"]
-            item = QTreeWidgetItem([display_name, origin, profile["adapter"], f"{profile['logicalWidth']}×{profile['logicalHeight']}", f"{profile['physicalWidth']}×{profile['physicalHeight']}", str(profile["revision"]), tr("Valid") if valid else tr("Invalid")])
+            if is_plain(profile):
+                kind, logical, physical = tr("No LVGL"), "—", "—"
+            else:
+                kind, logical, physical = "LVGL", f"{profile['logicalWidth']}×{profile['logicalHeight']}", f"{profile['physicalWidth']}×{profile['physicalHeight']}"
+            item = QTreeWidgetItem([display_name, origin, kind, profile["adapter"], logical, physical, str(profile["revision"]), tr("Valid") if valid else tr("Invalid")])
             item.setData(0, Qt.UserRole, profile["id"])
             self.tree.addTopLevelItem(item)
             if profile["id"] == selected:
@@ -105,11 +115,16 @@ class ProfileManagerDialog(QDialog):
             self.adapter.addItem(profile["adapter"])
         self.adapter.setCurrentText(profile["adapter"])
         self.revision.setValue(profile["revision"])
-        self.logical_width.setValue(profile["logicalWidth"])
-        self.logical_height.setValue(profile["logicalHeight"])
-        self.physical_width.setValue(profile["physicalWidth"])
-        self.physical_height.setValue(profile["physicalHeight"])
-        self.scale.setValue(profile["scale"])
+        plain = is_plain(profile)
+        for editor in self.display_editors:
+            self.form.setRowVisible(editor, not plain)
+        self.form.setRowVisible(self.plain_note, plain)
+        if not plain:
+            self.logical_width.setValue(profile["logicalWidth"])
+            self.logical_height.setValue(profile["logicalHeight"])
+            self.physical_width.setValue(profile["physicalWidth"])
+            self.physical_height.setValue(profile["physicalHeight"])
+            self.scale.setValue(profile["scale"])
         self._loading = False
 
     def _draft_changed(self, *_args):
@@ -131,14 +146,21 @@ class ProfileManagerDialog(QDialog):
         if not original:
             raise ValueError("profile.selection")
         profile = copy.deepcopy(original)
-        profile.update(name=self.name.text(), adapter=self.adapter.currentText(), revision=self.revision.value(), logicalWidth=self.logical_width.value(), logicalHeight=self.logical_height.value(), physicalWidth=self.physical_width.value(), physicalHeight=self.physical_height.value(), scale=self.scale.value(), origin="imported" if original.get("origin") == "imported" else "custom")
+        origin = "imported" if original.get("origin") == "imported" else "custom"
+        if is_plain(original):  # no display fields: they would make it invalid
+            profile.update(name=self.name.text(), adapter=self.adapter.currentText(), revision=self.revision.value(), origin=origin)
+            return profile
+        profile.update(name=self.name.text(), adapter=self.adapter.currentText(), revision=self.revision.value(), logicalWidth=self.logical_width.value(), logicalHeight=self.logical_height.value(), physicalWidth=self.physical_width.value(), physicalHeight=self.physical_height.value(), scale=self.scale.value(), origin=origin)
         return profile
 
-    def new(self):
-        profile = self.store.new_profile()
+    def new(self, plain=False):
+        profile = self.store.new_profile(plain=plain)
         profile["origin"] = "custom"
         self.profiles_data[profile["id"]] = profile
         self.refresh(profile["id"])
+
+    def new_plain(self):
+        self.new(plain=True)
 
     def apply_edit(self):
         self._draft_changed()

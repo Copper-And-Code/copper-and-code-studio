@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 
 from copper_and_code_studio import __version__
 from copper_and_code_studio.cli import main
-from copper_and_code_studio.core.boards import builtin_profiles
+from copper_and_code_studio.core.boards import builtin_profiles, is_plain
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.device.service import DeviceError
 from copper_and_code_studio.gen.components import BUZZER_MODULE
@@ -44,7 +44,7 @@ def test_run_selector_lists_simulators_and_catalog_boards(qtbot):
     window.run_selector.rebuild()
     targets = [action.data() for action in window.run_selector.target_actions()]
     assert targets[0] == SIMULATOR_MICROPYTHON
-    assert {target.profile_id for target in targets[1:]} == {profile["id"] for profile in window.profile_store.profiles()}
+    assert {target.profile_id for target in targets[1:]} == {profile["id"] for profile in window.profile_store.display_profiles()}
     assert window.menuBar().cornerWidget() is None
 
 
@@ -646,8 +646,8 @@ def test_export_python_without_a_board_asks_only_for_compatible_ones(qtbot, tmp_
     monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getItem", choose)
     assert window.export_python() is True
     offered = " ".join(asked)
-    assert asked and all(item["id"] in offered for item in builtin_profiles() if (item["logicalWidth"], item["logicalHeight"]) == (480, 480))
-    assert not any(item["id"] in offered for item in builtin_profiles() if (item["logicalWidth"], item["logicalHeight"]) != (480, 480))
+    assert asked and all(item["id"] in offered for item in builtin_profiles() if not is_plain(item) and (item["logicalWidth"], item["logicalHeight"]) == (480, 480))
+    assert not any(item["id"] in offered for item in builtin_profiles() if not is_plain(item) and (item["logicalWidth"], item["logicalHeight"]) != (480, 480))
     assert window.document.project.board is None
     window.document.undo_stack.setClean()
 
@@ -735,7 +735,7 @@ def test_cli_board_export_needs_a_board(tmp_path, capsys):
 def test_export_python_tells_boards_with_the_same_name_apart(qtbot, tmp_path, monkeypatch):
     window, _shown = export_window(qtbot, monkeypatch, tmp_path)
     window.document.project.scale_to(480, 480)
-    twins = [dict(item, name="Stessa board") for item in builtin_profiles() if (item["logicalWidth"], item["logicalHeight"]) == (480, 480)][:1]
+    twins = [dict(item, name="Stessa board") for item in builtin_profiles() if not is_plain(item) and (item["logicalWidth"], item["logicalHeight"]) == (480, 480)][:1]
     twins = [twins[0], dict(twins[0], id="gemella")]
     monkeypatch.setattr(window.profile_store, "profiles", lambda: twins)
     monkeypatch.setattr("PySide6.QtWidgets.QInputDialog.getItem", lambda _parent, _title, _label, names, _current, _editable: (names[1], True))

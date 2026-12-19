@@ -661,6 +661,53 @@ def board_files(ide):
         ide.check(not view.connected and view.tree.topLevelItemCount() == 0, "the panel still shows the board")
 
 
+@scenario("plain-board", "A board without LVGL: files and programs, in the simulator with the terminal alone")
+def plain_board(ide):
+    from PySide6.QtTest import QTest
+
+    from copper_and_code_studio.platform import IS_WINDOWS
+
+    from .fakeboard import PORT, FakeBoard
+
+    board = FakeBoard({"/main.py": b"print('main of the board')\n"})
+    with ide.step("Device → Connect to: the generic MicroPython board"):
+        ide.choose(ide.window.new_action)
+        ide.window.device = board  # what is plugged in: the board of the self-test, never a real one
+        kept = ide.project.board
+        menu = ide.window.connect_to_menu
+        menu.aboutToShow.emit()
+        action = next((entry for entry in menu.actions() if entry.text() == "Generic MicroPython board (no LVGL)"), None)
+        ide.check(action is not None, "the menu has no generic board")
+        ide.choose(action)
+        ide.wait(lambda: board.port == PORT and ide.window._worker is None, "the connection to the board")
+        ide.equal(ide.project.board, kept, "board of the project")
+    with ide.step("Files and programs are enabled, the project is not"):
+        ide.check(ide.window.upload_files_action.isEnabled() and ide.window.run_file_action.isEnabled(), "Upload Files or Run File is disabled")
+        ide.check(not ide.window.upload_action.isEnabled(), "Upload Project is enabled")
+    panel = ide.window.sim_panel
+    if not IS_WINDOWS:  # programs without pages run only on Linux for now
+        folder = ide.directory / "plain"
+        folder.mkdir()
+        entry = folder / "main.py"
+        entry.write_text('try:\n    import lvgl\nexcept ImportError as error:\n    print("SELFTEST", error)\nname = input("Name? ")\nprint("SELFTEST hello", name)\n', encoding="utf-8")
+        with ide.step("Run → Run Program…: the terminal alone, and no lvgl"):
+            ide.answer_file_dialog(entry)
+            ide.choose(ide.window.run_program_action)
+            ide.wait(lambda: "SELFTEST no module named 'lvgl'" in panel.terminal.text(), "the program to start without lvgl", 20000)
+            ide.check(panel.terminal.isVisible() and not panel.screen.isVisible(), "the screen is shown, or the terminal is not")
+        with ide.step("Type in the terminal, then stop"):
+            panel.terminal.setFocus()
+            QTest.keyClicks(panel.terminal, "you")
+            QTest.keyClick(panel.terminal, Qt.Key_Return)
+            ide.wait(lambda: "SELFTEST hello you" in panel.terminal.text(), "the answer of the program")
+            ide.stop()
+            ide.check(not panel.running, "the simulator is still running")
+            ide.check(not ide.errors(), f"the Errors panel says: {ide.errors()}")
+    with ide.step("Device → Disconnect"):
+        ide.choose(ide.window.connect_action)
+        ide.check(board.port is None, "the board is still connected")
+
+
 @scenario("settings", "Project Settings and board profiles")
 def settings(ide):
     from PySide6.QtTest import QTest

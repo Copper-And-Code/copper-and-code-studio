@@ -127,6 +127,38 @@ A board the IDE does not ship can be added from a file, with no change to the ID
 
 Imported boards are kept in `board-profiles.json`, in the settings folder (`~/.config/copper-and-code-studio/` or `XDG_CONFIG_HOME`). A project keeps its own copy of its board: it still opens and works after the board is deleted, or on a computer where the board was never imported, and the Output panel says so.
 
+### Boards without LVGL
+
+A board with plain MicroPython, without LVGL and without a display, can be used for programs and files. It cannot run a project with pages. The firmware is the one of the board's maker or of [micropython.org](https://micropython.org/download/): **Install Firmware…** does not offer it.
+
+**Device → Connect to** lists the boards in two groups, **With LVGL** and **Without LVGL**. Choose **Generic MicroPython board (no LVGL)**: the board is the one of the connection only, and the open project keeps its own. Choosing a board with LVGL there makes it the project's board, as the selector next to **Start** does.
+
+| With a board without LVGL | |
+|---|---|
+| Works | Device Console and REPL, Stop, Device Information, Upload Files…, Run File on Board…, Run on the Board…, the board in the **Files** panel: list, open, edit, save |
+| Not available | Upload Project, Upload and Run, Live Editing, Install Autostart… and Remove Autostart…; a `main.py` copied with Upload Files… starts at power-on, and the IDE asks before it replaces one |
+| **Start** (F5) | runs what the current tab shows: in **Code**, the code of **(General)**, from the memory of the board with no file written; a `.py` file, as Run on the Board… does. Event code and Python modules of the project are not sent, and the Output panel says so. **Stop** (Shift+F5) ends the program |
+| Run Program… | the program runs in the simulator without a screen, see [Programs without pages](manual.md#programs-without-pages) |
+
+Tried on: Raspberry Pi Pico (RP2040) with MicroPython 1.19.1, on 19 December 2026. Other boards that `mpremote` can reach should work and have not been tried; the [status page](status.md) keeps the list.
+
+A profile of your own is made in **Device → Manage Board Profiles…** with **New without LVGL**, or imported from a file:
+
+```json
+{
+  "schemaVersion": 2,
+  "kind": "plain",
+  "id": "my_plain_board",
+  "revision": 1,
+  "name": "My board (no LVGL)",
+  "adapter": "mpremote",
+  "firmware": {"modules": []},
+  "config": {"appRoot": "/"}
+}
+```
+
+`firmware.modules` names the modules the board must have, and may be empty. A plain profile has no display fields: one with a size or fonts is refused. Version 0.9.11 and earlier refuse these files.
+
 ### Fonts
 
 A profile can list the Montserrat sizes of its firmware in `fonts`, for example `"fonts": [14, 16, 24, 32, 40]`. Text asked in a size the board lacks is drawn in the nearest one, in the designer preview, in the simulator and on the board alike. A profile without the list is taken to have 14, 16 and 24; a project without a board uses the five sizes of the simulator, 14, 16, 24, 32 and 40.

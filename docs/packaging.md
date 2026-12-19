@@ -133,7 +133,7 @@ A package is not done until it has run.
 
 ```bash
 dist/Copper_and_Code_Studio-x86_64.AppImage --version
-dist/Copper_and_Code_Studio-x86_64.AppImage selftest          # RESULT: PASSED, 122 steps
+dist/Copper_and_Code_Studio-x86_64.AppImage selftest          # RESULT: PASSED, 127 steps
 ```
 
 **Windows.** Wine is not a check: it starts a program whose libraries lack functions, and

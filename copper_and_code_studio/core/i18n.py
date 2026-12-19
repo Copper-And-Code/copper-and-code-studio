@@ -48,6 +48,7 @@ def device_error_text(code, output=""):
         "device.syntax": "The code contains syntax errors; the active version and launcher were not changed.",
         "device.prerequisites": "The firmware does not meet the profile requirements; check versions, modules, APIs, resolution, and touch.",
         "device.profile.required": "Select a board profile in the project before deploying.",
+        "device.profile.plain": "This board has no LVGL: it runs programs, not projects with pages. Use Upload Files and Run File on Board.",
         "device.resolution": "The project resolution does not match the board profile resolution.",
         "device.timeout": "The device did not respond within the time limit.",
         "device.cancelled": "Device operation cancelled.",
