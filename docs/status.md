@@ -1,6 +1,6 @@
 # Status: what is verified, and how
 
-Version 0.9.11 is published as a GitHub release, with an AppImage for Linux, the portable package
+Version 0.9.12 is published as a GitHub release, with an AppImage for Linux, the portable package
 for Windows and the kits of the ESP32-4848S040, of the STM32H7_CORE and of the RP2350-Touch-LCD-4
 (the last two drafts). This page separates what has been
 checked from what has only been written.

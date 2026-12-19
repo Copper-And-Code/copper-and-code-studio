@@ -27,7 +27,7 @@ A scripted replay of the real IDE, sped up: [more videos](https://copper-and-cod
 >
 > [Guide](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Watch the video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Try it in your browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [Italiano](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Status: 0.9.11 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
+> **Status: 0.9.12 ([download](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** The automated tests are many and human testing is scarce: much has been written and checked by machine, and little has been used by people. [What is verified, and how](docs/status.md) says it area by area.
 
 ## If you are evaluating this project
 
@@ -100,7 +100,7 @@ This IDE is one of the projects of Copper and Code: [the landing page](https://c
 
 ## Limits
 
-Linux and Windows x86-64 only. User code is Python: C is exported as sources, not uploaded. On Windows the last package a person started on a real Windows is that of 0.6.1; the package of 0.9.11 is published but has not been started on a real Windows yet, and little else has been tried there. The two hardware blocks have run on one board only. The full list is in [the status page](docs/status.md).
+Linux and Windows x86-64 only. User code is Python: C is exported as sources, not uploaded. On Windows the last package a person started on a real Windows is that of 0.6.1; the package of 0.9.12 is published but has not been started on a real Windows yet, and little else has been tried there. The two hardware blocks have run on one board only. The full list is in [the status page](docs/status.md).
 
 ## License
 
