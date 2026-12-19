@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.12 — 2026-12-19
+
+Boards without LVGL, such as a Raspberry Pi Pico with plain MicroPython: programs and files from the IDE and through the MCP server.
 
 ### Fixed
 
@@ -10,7 +12,6 @@
 - **The links in the README of a copied example led nowhere**: those to the other examples and to the documentation were relative paths. In a copy and in the packages they are addresses on GitHub, at the tag of the version; in the repository they stay relative.
 - **EIM-01 at 480×480 showed "ECOSISTEMA" with English too**: the text was Italian in the project, while the app translates its texts from English. Its project is named "EIM-01 — Ecosystem Industrial Monitor", as at 1024×600.
 - **The copy dialog of Open Example took a relative folder**, which started from the folder the IDE was started in: it asks for a full path.
-
 - **A Ctrl-C could be lost in a program with a display, in the simulator on Linux**, or leave the program stuck until Stop, when it arrived while LVGL was drawing: under load, 38 of 900. It now waits for LVGL to finish and then reaches the program: 0 of 900. A function that LVGL calls and that never returns is ended by Stop, no longer by Ctrl-C. Who builds from the sources has to run `runtime/build.sh` again.
 - **The status bar said "Connected to …" with the cable pulled out.** It says that the port does not answer, until it does.
 
