@@ -5,7 +5,23 @@
 os.VfsPosix(folder) alone lets "/.." out of the folder. This one resolves every path itself,
 so that "..", absolute paths and `rm -r /` stay inside: a program sees only its flash.
 """
+import builtins
 import os
+
+
+def hide(*names):
+    """Make built-in modules impossible to import, as on a board whose firmware does not have them.
+
+    The runtime has LVGL compiled in, and a file or an entry of sys.modules cannot take its place.
+    MicroPython calls builtins.__import__ for every import, also those inside imported files."""
+    original = builtins.__import__
+
+    def imported(name, *arguments):
+        if name.split(".")[0] in names:
+            raise ImportError("no module named '%s'" % name)
+        return original(name, *arguments)
+
+    builtins.__import__ = imported
 
 
 def normalize(path, cwd="/"):

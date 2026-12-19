@@ -34,11 +34,12 @@ class RunTargetSelector(QToolButton):
     saveDefaultRequested = Signal()
     clearDefaultRequested = Signal()
 
-    def __init__(self, entries, current, has_default, parent=None):
+    def __init__(self, entries, current, has_default, parent=None, session=lambda: None):
         super().__init__(parent)
         self._entries = entries
         self._current = current
         self._has_default = has_default
+        self._session = session  # the name of a connected board without LVGL, which Start uses instead of the target
         self.setObjectName("runTargetSelector")
         self.setPopupMode(QToolButton.InstantPopup)
         self.setToolButtonStyle(Qt.ToolButtonTextOnly)
@@ -52,6 +53,11 @@ class RunTargetSelector(QToolButton):
         group = QActionGroup(menu)
         self._add_target(menu, group, tr("Simulator"), SIMULATOR_MICROPYTHON)
         menu.addSection(tr("Board"))
+        if self._session():
+            connected = menu.addAction(self._session())
+            connected.setCheckable(True)
+            connected.setChecked(True)
+            connected.setEnabled(False)  # chosen in Device > Connect to; another choice here ends it
         for profile_id, name, port in self._entries():
             self._add_target(menu, group, f"{name} · {port or tr('no port')}", board_target(profile_id))
         menu.addSeparator()
@@ -65,7 +71,7 @@ class RunTargetSelector(QToolButton):
         self.setText(self.label())
 
     def _add_target(self, menu, group, text, target):
-        action = QAction(text, menu, checkable=True, checked=target == self._current())
+        action = QAction(text, menu, checkable=True, checked=target == self._current() and not self._session())
         action.setData(target)
         action.triggered.connect(lambda _checked=False, value=target: self.targetSelected.emit(value))
         group.addAction(action)
@@ -75,6 +81,8 @@ class RunTargetSelector(QToolButton):
         return [action for action in self.menu().actions() if isinstance(action.data(), RunTarget)]
 
     def label(self):
+        if self._session():
+            return self._session()
         current = self._current()
         if current.is_board:
             return next((f"{name} · {port or tr('no port')}" for profile_id, name, port in self._entries() if profile_id == current.profile_id), current.profile_id)

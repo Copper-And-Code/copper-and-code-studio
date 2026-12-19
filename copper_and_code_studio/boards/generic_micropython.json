@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "kind": "plain",
+  "id": "generic_micropython",
+  "revision": 1,
+  "name": "Generic MicroPython board (no LVGL)",
+  "adapter": "mpremote",
+  "firmware": {
+    "modules": []
+  },
+  "config": {
+    "appRoot": "/"
+  }
+}

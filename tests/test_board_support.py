@@ -5,7 +5,7 @@ import pytest
 from PySide6.QtWidgets import QDialog
 
 from copper_and_code_studio.cli import main
-from copper_and_code_studio.core.boards import ProfileStore, adapter_requirements, builtin_profiles, validate_profile
+from copper_and_code_studio.core.boards import ProfileStore, adapter_requirements, builtin_profiles, is_plain, validate_profile
 from copper_and_code_studio.core.i18n import set_language, tr
 from copper_and_code_studio.gen.board_gen import generate_board
 from copper_and_code_studio.core.model import Project
@@ -244,7 +244,7 @@ def test_dynamic_tabs_and_object_names_survive_language_changes(qtbot):
     window.document.undo_stack.setClean()
 
 
-@pytest.mark.parametrize("profile", builtin_profiles(), ids=lambda profile: profile["id"])
+@pytest.mark.parametrize("profile", [item for item in builtin_profiles() if not is_plain(item)], ids=lambda profile: profile["id"])
 def test_every_builtin_board_is_valid_and_generates(tmp_path, profile):
     validate_profile(profile)
     assert adapter_requirements(profile)["modules"] == profile["firmware"]["modules"]

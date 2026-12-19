@@ -11,8 +11,14 @@
 - **EIM-01 at 480×480 showed "ECOSISTEMA" with English too**: the text was Italian in the project, while the app translates its texts from English. Its project is named "EIM-01 — Ecosystem Industrial Monitor", as at 1024×600.
 - **The copy dialog of Open Example took a relative folder**, which started from the folder the IDE was started in: it asks for a full path.
 
+- **A Ctrl-C could be lost in a program with a display, in the simulator on Linux**, or leave the program stuck until Stop, when it arrived while LVGL was drawing: under load, 38 of 900. It now waits for LVGL to finish and then reaches the program: 0 of 900. A function that LVGL calls and that never returns is ended by Stop, no longer by Ctrl-C. Who builds from the sources has to run `runtime/build.sh` again.
+- **The status bar said "Connected to …" with the cable pulled out.** It says that the port does not answer, until it does.
+
 ### Added
 
+- **Boards without LVGL.** Device → Connect to → Generic MicroPython board (no LVGL) opens a session with a board that has plain MicroPython: console, Files panel, Upload Files, Run File on Board, Run on the Board and Stop. Start runs the code of (General) there, from memory and with no file written, or the `.py` file of the current tab. The project keeps its own board, and projects with pages are refused there. Run Program then runs in the simulator with the terminal alone and without `lvgl`. Tried on a Raspberry Pi Pico with MicroPython 1.19.1 ([guide](docs/boards.md#boards-without-lvgl)).
+- **File → Open takes `.py` files too**: the file opens in a tab and its folder in the Files panel, and the open project stays.
+- **Board profiles have a kind**: those without LVGL are `"kind": "plain"` with `schemaVersion` 2, made with New without LVGL or imported; version 1 files are unchanged. 0.9.11 and earlier refuse version 2. `list_boards` and `import_board` of the MCP server give `kind`.
 - **READMEs for EIM-01, at both resolutions, and for Bricks**: every example of the packages has one.
 
 ### Changed

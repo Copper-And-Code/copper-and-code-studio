@@ -40,6 +40,16 @@ def default_language():
 
 
 @pytest.fixture(autouse=True)
+def no_remembered_ports():
+    """The port a test used for a board is not the one the next test connects to."""
+    try:
+        from copper_and_code_studio.ui.app_settings import app_settings
+    except ImportError:
+        return
+    app_settings().remove("device/ports")
+
+
+@pytest.fixture(autouse=True)
 def default_text_sizes():
     """A test that changes the text sizes leaves the defaults for the next one."""
     yield

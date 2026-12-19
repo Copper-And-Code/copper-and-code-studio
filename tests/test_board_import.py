@@ -245,7 +245,7 @@ def test_mcp_imports_lists_selects_and_deletes_a_board(config):
     assert not call("create_project", path=str(project), width=320, height=240).get("isError")
     assert payload(call("import_board", file=str(board_file(config))))["id"] == "test_linux_board"
     listed = next(item for item in payload(call("list_boards")) if item["id"] == "test_linux_board")
-    assert listed == {"id": "test_linux_board", "name": "Test Linux board (320×240)", "width": 320, "height": 240, "fonts": [14, 16, 24], "origin": "imported"}
+    assert listed == {"id": "test_linux_board", "name": "Test Linux board (320×240)", "kind": "lvgl", "width": 320, "height": 240, "fonts": [14, 16, 24], "origin": "imported"}
     again = call("import_board", file=str(board_file(config)))
     assert again["isError"] and "profile.import.exists" in again["content"][0]["text"]
     assert not call("set_board", project=str(project), board="test_linux_board").get("isError")

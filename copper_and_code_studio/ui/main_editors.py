@@ -296,8 +296,11 @@ class EditorTabsMixin:
         self._board_task(lambda: self.device.remove_path(remote), lambda _result: self.files_panel.board.reload_folder(self._parent(remote)))
 
     def _board_program_root(self):
-        """Where a program goes on the board when no folder is chosen: the flash of the STM32 boards, else the root."""
-        board = self.document.project.board or {}
+        """Where a program goes on the board when no folder is chosen: the flash of the STM32 boards, else the root;
+        on a board without LVGL, its own folder for programs."""
+        board = self._session_profile() or {}
+        if self._plain_session():
+            return board.get("config", {}).get("appRoot", "/")
         return "/flash" if str(board.get("config", {}).get("appRoot", "")).startswith("/flash") else "/"
 
     def run_program_on_board(self, entry):

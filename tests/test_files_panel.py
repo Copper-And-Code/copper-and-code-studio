@@ -572,3 +572,28 @@ def test_a_name_with_a_slash_or_a_dot_folder_is_refused(qtbot, tmp_path, monkeyp
     assert panel.new_file(tmp_path) is None
     assert warnings and "/" in warnings[0]
     assert sorted(path.name for path in tmp_path.iterdir()) == before
+
+
+def test_file_open_takes_a_python_file_and_leaves_the_project(qtbot, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QFileDialog
+
+    from copper_and_code_studio.ui.main_window import MainWindow
+
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+    window = MainWindow()
+    qtbot.addWidget(window)
+    (tmp_path / "blink").mkdir()
+    program = tmp_path / "blink" / "blink.py"
+    program.write_text("print('blink')\n")
+    asked = []
+
+    def choose(_parent, _title, _folder, filters):
+        asked.append(filters)
+        return str(program), ""
+
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", choose)
+    project, recent = window.document.project, window.settings.value("recentFiles", [], list)
+    window.open_action.trigger()
+    assert "*.json *.py" in asked[0].split(";;")[0]
+    assert window.tabs.currentWidget().path == program and window.files_panel.folder == program.parent
+    assert window.document.project is project and window.settings.value("recentFiles", [], list) == recent

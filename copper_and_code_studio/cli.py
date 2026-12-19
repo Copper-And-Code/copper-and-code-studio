@@ -68,7 +68,7 @@ def _profile(profile_id=None):
         if profile is None:
             raise ValueError(f"profile.not-found:{profile_id}")
         return profile
-    return builtin_profiles()[0]
+    return builtin_profiles()[0]  # a board with LVGL: the generic board without it is never first
 
 
 def _device_command(args, parser):
@@ -128,12 +128,13 @@ def _visual_tests(args, project):
 
 
 def _board_command(args):
-    from .core.boards import ProfileError, ProfileStore, profile_error_text, write_profile_file
+    from .core.boards import ProfileError, ProfileStore, is_plain, profile_error_text, write_profile_file
 
     store = ProfileStore()
     if args.board_command == "list":
         for profile in store.profiles():
-            print(f"{profile['id']}\t{profile['logicalWidth']}x{profile['logicalHeight']}\t{profile['origin']}\t{profile['name']}")
+            size = "plain" if is_plain(profile) else f"{profile['logicalWidth']}x{profile['logicalHeight']}"
+            print(f"{profile['id']}\t{size}\t{profile['origin']}\t{profile['name']}")
         return 0
     if args.board_command == "import":
         try:

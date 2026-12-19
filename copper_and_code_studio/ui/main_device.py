@@ -6,7 +6,7 @@ import threading
 from PySide6.QtWidgets import QDialog, QDockWidget, QInputDialog, QMessageBox
 
 from copper_and_code_studio.build.compiler import traceback_errors
-from copper_and_code_studio.core.boards import portable_profile
+from copper_and_code_studio.core.boards import is_plain, portable_profile
 from copper_and_code_studio.core.i18n import device_error_text, tr
 from copper_and_code_studio.device import firmware
 from copper_and_code_studio.device.service import DeviceError
@@ -14,6 +14,7 @@ from copper_and_code_studio.gen import live
 from copper_and_code_studio.ui.device_files import UploadFilesDialog, protected_targets, run_line, shadowed_modules
 from copper_and_code_studio.ui.device_panel import DeviceWorker, SelectDeviceDialog, UploadProgress
 from copper_and_code_studio.ui.firmware_dialog import InstallFirmwareDialog
+from copper_and_code_studio.ui.run_target import board_target
 
 
 LIVE_DELAY_MS = 500
@@ -79,7 +80,7 @@ class DeviceMixin:
             self._add_error_row(mapped)
 
     def _board_entries(self):
-        profiles = self.profile_store.profiles()
+        profiles = self.profile_store.display_profiles()  # a board without LVGL runs no project
         board = self.document.project.board
         if board and all(profile["id"] != board["id"] for profile in profiles):
             profiles.insert(0, board)
@@ -92,20 +93,20 @@ class DeviceMixin:
 
     @property
     def selected_port(self):
-        board = self.document.project.board
+        board = self._session_profile()
         return self._port_for(board["id"]) if board else ""
 
     @selected_port.setter
     def selected_port(self, port):
-        self._ports[self.document.project.board["id"]] = port
+        self._ports[self._session_profile()["id"]] = port
 
     def _remember_port(self, port):
         self.selected_port = port
-        self.settings.setValue(f"device/ports/{self.document.project.board['id']}", port)
+        self.settings.setValue(f"device/ports/{self._session_profile()['id']}", port)
 
     def _sync_device_session(self):
         """A session is valid only for the profile it was opened with."""
-        if self._worker is None and self.device.port and self.device.profile is not None and self.device.profile != self._board_profile():
+        if self._worker is None and self.device.port and self.device.profile is not None and self.device.profile != self._session_profile():
             self.device.disconnect()
             self.device_app_active = False
             self._device_info = None
@@ -113,32 +114,104 @@ class DeviceMixin:
     def _board_profile(self):
         return portable_profile(self.document.project.board)
 
+    def _session_profile(self):
+        """The board a connection is opened with: a board without LVGL chosen with Connect to, else the project's."""
+        return self._session_choice or self._board_profile()
+
+    def _plain_session(self):
+        return is_plain(self._session_choice)
+
+    def _plain_session_label(self):
+        """The board without LVGL in use, as the selector next to Start shows it; None with the project's board."""
+        return f"{self._session_choice['name']} · {self.device.port or self.selected_port or tr('no port')}" if self._plain_session() else None
+
+    def choose_run_target(self, target):
+        """The selector next to Start: any choice there ends the session with a board without LVGL."""
+        if self._worker is not None and self._plain_session():
+            return False
+        if not self.select_run_target(target):
+            return False
+        if self._plain_session():
+            if self.device.port:
+                self.connect_disconnect()
+            self._session_choice = None
+            self._update_device_actions()
+        return True
+
+    def connect_to_entries(self):
+        """The boards Device > Connect to offers: the project's first, then the others, those without LVGL apart."""
+        board = self.document.project.board
+        profiles = self.profile_store.profiles()
+        first = [profile for profile in profiles if board and profile["id"] == board["id"]]
+        others = [profile for profile in profiles if not (board and profile["id"] == board["id"])]
+        return first + [profile for profile in others if not is_plain(profile)], [profile for profile in others if is_plain(profile)]
+
+    def _rebuild_connect_to(self):
+        menu = self.connect_to_menu
+        menu.clear()
+        with_lvgl, without = self.connect_to_entries()
+        current = self.device.profile["id"] if self.device.port and self.device.profile else None
+        for title, profiles in ((tr("With LVGL"), with_lvgl), (tr("Without LVGL"), without)):
+            if profiles:
+                menu.addSection(title)
+            for profile in profiles:
+                action = menu.addAction(profile["name"], lambda profile_id=profile["id"]: self.connect_to(profile_id))
+                action.setCheckable(True)
+                action.setChecked(profile["id"] == current)
+
+    def connect_to(self, profile_id):
+        """Open a session with a board. One with LVGL becomes the project's board, as in the run target menu;
+        one without LVGL is only the session's: it serves files and programs, the project keeps its board."""
+        profile = self.profile_store.get(profile_id)
+        if profile is None or self._worker is not None:
+            return False
+        if is_plain(profile):
+            choice = portable_profile(profile)
+        else:
+            if (self.document.project.board or {}).get("id") != profile_id or not self.run_target.is_board:
+                if not self.select_run_target(board_target(profile_id)):
+                    return False
+            choice = None
+        if self.device.port and self.device.profile != (choice or self._board_profile()):
+            self.device.disconnect()
+            self.device_app_active = False
+            self._device_info = None
+        self._session_choice = choice
+        self._update_device_actions()
+        return self._with_connection(lambda: True)
+
     def _update_device_actions(self):
         if not hasattr(self, "run_selector"):
             return
         busy = self._worker is not None and not self._worker_background  # the Files panel reading does not lock the IDE
         connected = bool(self.device.port)
+        plain = self._plain_session()  # a board without LVGL: files and programs, no project
         board = self.run_target.is_board
+        files = board or plain
+        no_project = tr("This board has no LVGL: it runs programs, not projects with pages. Use Upload Files and Run File on Board.") if plain else ""
         running = self.sim_panel.running
         self.run_selector.setText(self.run_selector.label())
         self.run_action.setEnabled(not busy and not running)
         self.run_action.setToolTip(tr("Run on: {target}", target=self.run_selector.label()))
-        self.stop_action.setEnabled(not busy and (running or (board and connected and self.device_app_active)))
-        self.board_stop_action.setEnabled(not busy and connected and self.device_app_active)
+        self.stop_action.setEnabled(not busy and (running or (connected and (plain or (board and self.device_app_active)))))
+        self.board_stop_action.setEnabled(not busy and connected and (self.device_app_active or plain))
         self.restart_action.setEnabled(not board and not busy)
         self.run_program_action.setEnabled(not running)
-        self.upload_action.setEnabled(not busy and board)
-        self.upload_run_action.setEnabled(not busy and board)
-        self.upload_files_action.setEnabled(not busy and board)
-        self.run_file_action.setEnabled(not busy and board)
+        self.upload_action.setEnabled(not busy and board and not plain)
+        self.upload_run_action.setEnabled(not busy and board and not plain)
+        for action in (self.upload_action, self.upload_run_action, self.autostart_install_action, self.autostart_remove_action):
+            action.setToolTip(no_project)  # empty: Qt shows the action's text
+        self.upload_files_action.setEnabled(not busy and files)
+        self.run_file_action.setEnabled(not busy and files)
         self.device_info_action.setEnabled(not busy and connected)
         self.install_firmware_action.setEnabled(not busy)
         self.device_restart_action.setEnabled(not busy and connected)
-        self.autostart_install_action.setEnabled(not busy and connected)
-        self.autostart_remove_action.setEnabled(not busy and connected)
-        self.select_device_action.setEnabled(not busy and board)
+        self.autostart_install_action.setEnabled(not busy and connected and not plain)
+        self.autostart_remove_action.setEnabled(not busy and connected and not plain)
+        self.select_device_action.setEnabled(not busy and files)
+        self.connect_to_menu.setEnabled(not busy)
         self.connect_action.setText(tr("Disconnect") if connected else tr("Connect"))
-        self.connect_action.setEnabled(not busy and (connected or board))
+        self.connect_action.setEnabled(not busy and (connected or files))
         self.project_settings_action.setEnabled(not running and not self.device_app_active and not busy)
         current = self.document.project.board
         catalog = self.profile_store.get(current["id"]) if current else None
@@ -150,9 +223,10 @@ class DeviceMixin:
         self.files_panel.board.set_connected(connected, self.device.port or "")
         if not busy:
             self.files_panel.board.ensure_listed()
-        self.disconnect_button.setVisible(connected or board)
+        self.disconnect_button.setVisible(connected or files)
         if connected:
-            self.device_status.setText(tr("Connected to {port}", port=self.device.port) + (" · " + tr("app active") if self.device_app_active else ""))
+            state = tr("{port} does not answer: is the board plugged in?") if self._port_lost else tr("Connected to {port}")
+            self.device_status.setText(state.format(port=self.device.port) + (" · " + self._session_choice["name"] if plain else "") + (" · " + tr("app active") if self.device_app_active else ""))
         else:
             self.device_status.setText(tr("Board not connected") if board else "")
 
@@ -250,7 +324,7 @@ class DeviceMixin:
             self._device_next = continuation
 
     def select_device(self):
-        if not self.document.project.board:
+        if not self._session_profile():
             return False
         return self._device_task(self.device.list_ports, self._choose_port)
 
@@ -258,7 +332,7 @@ class DeviceMixin:
         """Run action on the board, opening the connection first if it is missing."""
         if self.device.port:
             return action()
-        if not self._board_profile():
+        if not self._session_profile():
             self.append_error(tr("Select a board profile in the project settings."))
             return False
         if self.selected_port:
@@ -273,7 +347,7 @@ class DeviceMixin:
         return self._device_task(self.device.list_ports, found)
 
     def _connect(self, action):
-        profile = self._board_profile()
+        profile = self._session_profile()
         port = self.selected_port
         def connected(info):
             self.device_app_active = False
@@ -283,6 +357,8 @@ class DeviceMixin:
             self.device_console.message(json.dumps(info, ensure_ascii=False, indent=2))
             if info.get("compatible"):
                 self._device_next = action
+            elif is_plain(profile):
+                self.append_error(tr("The board does not have what its profile asks: {missing}", missing=", ".join(info.get("missingRequirements", []))))
             else:
                 self.append_error(tr("Firmware or resolution is incompatible with the profile."))
         return self._device_task(lambda: self.device.connect(port, profile), connected)
@@ -292,6 +368,7 @@ class DeviceMixin:
             self.device.disconnect()
             self.device_app_active = False
             self._device_info = None
+            self._session_choice = None  # the next Connect is the project's board again
             self._update_device_actions()
             return True
         return self._with_connection(lambda: True)
@@ -305,6 +382,9 @@ class DeviceMixin:
         return self._device_task(self.device.info, completed)
 
     def upload_board(self, run=False):
+        if self._plain_session():
+            self.append_error(tr("This board has no LVGL: it runs programs, not projects with pages. Use Upload Files and Run File on Board."))
+            return False
         if not self.run_target.is_board or not self.save_project():
             return False
         return self._with_connection(lambda: self._upload(run))
@@ -339,14 +419,22 @@ class DeviceMixin:
         self._upload_progress.cancelRequested.connect(self.cancel_device_operation)
         return True
 
+    def _console_closed(self):
+        """The port went away: the session stays, since a board that restarts comes back, and the status says so."""
+        self._port_lost = not self.device.console_live  # a console opened meanwhile is another one
+        self._update_device_actions()
+
     def _start_device_console(self):
         """The console follows the board whenever it is connected and the IDE is not using it."""
         if not self.device.port or self._worker is not None:
             return False
         self._console_problem = ""
         try:
-            return self.device.start_console(self._console_pump.push, interactive=True, on_closed=self.consoleClosed.emit)
+            started = self.device.start_console(self._console_pump.push, interactive=True, on_closed=self.consoleClosed.emit)
+            self._port_lost = False
+            return started
         except DeviceError as exc:
+            self._port_lost = True
             self._console_problem = tr("Console not available: {error}", error=device_error_text(exc.code, exc.output))
             return False
 
@@ -361,7 +449,7 @@ class DeviceMixin:
         def stopped(output):
             self.device_app_active = False
             self.device_console.append(output)
-            self.statusBar().showMessage(tr("Board stopped; the last image may remain visible."), 5000)
+            self.statusBar().showMessage(tr("Board stopped") if self._plain_session() else tr("Board stopped; the last image may remain visible."), 5000)
         return self._device_task(self.device.stop, stopped)
 
     def restart_device(self):
@@ -371,7 +459,7 @@ class DeviceMixin:
     # ---- Files and programs outside the project ----
 
     def upload_files(self):
-        dialog = UploadFilesDialog(self.settings, self)
+        dialog = UploadFilesDialog(self.settings, self, root=self._board_program_root() if self._plain_session() else None)
         if dialog.exec() != QDialog.Accepted:
             return False
         items, destination, compile_python = dialog.choice()
@@ -404,7 +492,7 @@ class DeviceMixin:
         return self._device_task(listing, listed)
 
     def _upload_files(self, items, destination, compile_python, then=None):
-        board = self.document.project.board["id"]
+        board = self._session_profile()["id"]
         operation = lambda: self.device.upload_files(items, destination, compile_python, progress=self._worker.progress.emit, cancel=self._device_cancel)
         def completed(result):
             self._show_warnings(result["warnings"])
@@ -425,11 +513,13 @@ class DeviceMixin:
 
     def run_file_on_board(self, text=None):
         if text is None:
-            last = self.settings.value("device/runFile", "/flash/main.py")
+            plain = self._plain_session()
+            key = "device/plainRunFile" if plain else "device/runFile"
+            last = self.settings.value(key, self._board_program_root().rstrip("/") + "/main.py" if plain else "/flash/main.py")
             text, accepted = QInputDialog.getText(self, tr("Run File on Board"), tr("A file of the board, such as /flash/shell.py, or a line of Python:"), text=last)
             if not accepted or not text.strip():
                 return False
-        self.settings.setValue("device/runFile", text.strip())
+        self.settings.setValue("device/plainRunFile" if self._plain_session() else "device/runFile", text.strip())
         return self._with_connection(lambda: self._run_on_board(text))
 
     def _run_on_board(self, text):

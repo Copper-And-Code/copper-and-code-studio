@@ -428,6 +428,11 @@ class Project:
         known = {"schemaVersion", "projectName", "display", "pages", "code", "currentPageId", "assets", "variables", "board", "runTarget", "projectId", "modules"}
         extensions = {key: value for key, value in data.items() if key not in known}
         board = dict(data["board"]) if isinstance(data.get("board"), dict) else None
+        if board is not None:
+            from .boards import is_plain, plain_refusal
+
+            if is_plain(board):  # written by hand, or by a tool that does not know: pages need LVGL
+                raise ValueError(plain_refusal(board))
         project = cls(str(data.get("projectName") or "Untitled"), pages, display, code, data.get("currentPageId"), assets=dict(data.get("assets") or {}), variables=list(data.get("variables") or []), extensions=extensions, board=board, runTarget=_run_target(data.get("runTarget")))
         project.projectId = str(data.get("projectId") or "")  # empty in files created before the id: it gets one when saved
         raw_modules = data.get("modules") if isinstance(data.get("modules"), list) else []

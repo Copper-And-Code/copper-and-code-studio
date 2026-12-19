@@ -147,6 +147,43 @@ print("sleep served", count - before > 15)
     assert "sleep served True" in output
 
 
+@needs_runtime
+def test_a_ctrl_c_during_the_service_waits_for_the_program(tmp_path):
+    """Raised in the service it was lost; raised while LVGL flushed, it left LVGL waiting for ever."""
+    write(tmp_path / "probe.py", """
+import lvsim, sys, time
+inside = [0, 0]
+def slow(_):                      # in the service nearly all the time
+    try:
+        end = time.ticks_add(time.ticks_ms(), 40)
+        while time.ticks_diff(end, time.ticks_ms()) > 0:
+            inside[0] += 1
+    except KeyboardInterrupt:
+        inside[1] += 1
+lvsim.keys()
+lvsim.service(slow, 5)
+got = 0
+for i in range(12):
+    try:
+        if i % 2:
+            sys.stdin.read(1)
+        else:
+            while True:
+                time.sleep_ms(1)
+    except KeyboardInterrupt:
+        got += 1
+def wrong(_):
+    lvsim.service(None, 0)
+    raise ValueError("of the task")
+lvsim.service(wrong, 5)
+time.sleep_ms(100)
+print("got", got, "in the service", inside[1], "ran", inside[0] > 100)
+""")
+    code, output = run_runtime(tmp_path, ["probe.py"], keys=[(0.5, b"")] + [(0.2, b"\x03")] * 12 + [(0.5, b"")])
+    assert code == 0 and "got 12 in the service 0 ran True" in output, output
+    assert output.count("Traceback") == 1 and "ValueError: of the task" in output  # its own errors still show
+
+
 def boot(config, source, keys=(), board="simulator"):
     entry = write(config / "prog" / "main.py", source)
     write(config / "outside.txt", "keep")

@@ -44,6 +44,33 @@ ADAPTERS = {
 ADAPTER_NAME = re.compile(r"[a-z0-9_]{1,64}")
 MAX_PROFILE_BYTES = 64 * 1024  # a board definition is a few hundred bytes
 
+# A board whose firmware has no LVGL ("plain"): it runs programs, not projects with pages. Its profile
+# is version 2 with "kind": "plain", so that a Studio older than these boards refuses it.
+PLAIN_KIND = "plain"
+PLAIN_SCHEMA = 2
+DISPLAY_FIELDS = ("physicalWidth", "physicalHeight", "logicalWidth", "logicalHeight", "scale", "colorFormat", "orientations", "fonts", "buzzer")
+DISPLAY_CONFIG = ("driver", "touch", "buffers", "eventLoop")
+LVGL_MODULES = ("lvgl", "display_driver")
+
+
+def profile_kind(profile):
+    """What a profile is: "plain" for a board without LVGL, "lvgl" for every other, version 1 included.
+
+    The one place that tells them apart: code asks it, and never tests for a missing display field.
+    """
+    return PLAIN_KIND if isinstance(profile, dict) and (profile.get("kind") == PLAIN_KIND or profile.get("schemaVersion") == PLAIN_SCHEMA) else "lvgl"
+
+
+def is_plain(profile):
+    return profile_kind(profile) == PLAIN_KIND
+
+
+def plain_refusal(profile):
+    """Why a board without LVGL cannot take a project with pages, in the language of the IDE."""
+    from copper_and_code_studio.core.i18n import tr
+
+    return tr("{board} has no LVGL: it runs programs, not projects with pages.", board=profile.get("name") or profile.get("id") or "?")
+
 
 def adapter_requirements(profile):
     """What the adapter of a profile needs from the board, or None if the adapter cannot be used.
@@ -104,10 +131,49 @@ def portable_profile(profile):
     return result
 
 
+def _plain_diagnostics(profile):
+    errors = []
+    for field in ("id", "name", "adapter"):
+        if not isinstance(profile.get(field), str) or not profile[field]:
+            errors.append({"code": "profile.required", "path": field, "params": {}})
+    if profile.get("schemaVersion") != PLAIN_SCHEMA:
+        errors.append({"code": "profile.schema", "path": "schemaVersion", "params": {}})
+    if profile.get("kind") != PLAIN_KIND:
+        errors.append({"code": "profile.kind", "path": "kind", "params": {}})
+    if not isinstance(profile.get("revision"), int) or isinstance(profile.get("revision"), bool) or profile.get("revision", 0) < 1:
+        errors.append({"code": "profile.revision", "path": "revision", "params": {}})
+    adapter = profile.get("adapter")
+    # The adapters of the table drive a display; a plain board is reached through mpremote, as a board from a file.
+    if not isinstance(adapter, str) or adapter in ADAPTERS or not ADAPTER_NAME.fullmatch(adapter):
+        errors.append({"code": "profile.adapter", "path": "adapter", "params": {"adapter": str(adapter)}})
+    config = profile.get("config", {})
+    display = [field for field in DISPLAY_FIELDS if field in profile]
+    display += [f"config.{field}" for field in DISPLAY_CONFIG if isinstance(config, dict) and field in config]
+    if display:
+        errors.append({"code": "profile.plain.display", "path": ",".join(display), "params": {}})
+    firmware = profile.get("firmware")
+    modules = firmware.get("modules") if isinstance(firmware, dict) else None
+    if not isinstance(modules, list) or not all(isinstance(name, str) and name for name in modules):
+        errors.append({"code": "profile.firmware", "path": "firmware.modules", "params": {}})
+    elif any(name in LVGL_MODULES for name in modules):
+        errors.append({"code": "profile.plain.lvgl", "path": "firmware.modules", "params": {}})
+    if isinstance(firmware, dict) and "microPython" in firmware and not (isinstance(firmware["microPython"], str) and firmware["microPython"]):
+        errors.append({"code": "profile.firmware", "path": "firmware.microPython", "params": {}})
+    if not isinstance(config, dict):
+        errors.append({"code": "profile.config", "path": "config", "params": {}})
+    else:
+        for field in ("appRoot", "mainPath"):
+            if field in config and not (isinstance(config[field], str) and config[field].startswith("/")):
+                errors.append({"code": "profile.config", "path": f"config.{field}", "params": {}})
+    return errors
+
+
 def profile_diagnostics(profile):
     errors = []
     if not isinstance(profile, dict):
         return [{"code": "profile.object", "path": "", "params": {}}]
+    if is_plain(profile):
+        return _plain_diagnostics(profile)
     for field in ("id", "name", "adapter", "colorFormat"):
         if not isinstance(profile.get(field), str) or not profile[field]:
             errors.append({"code": "profile.required", "path": field, "params": {}})
@@ -244,6 +310,10 @@ class ProfileStore:
         result.extend({**copy.deepcopy(profile), "origin": "imported" if profile_id in self.imported else "custom"} for profile_id, profile in self.custom.items() if profile_id not in builtin_ids)
         return result
 
+    def display_profiles(self):
+        """The boards with LVGL: those a project, a resolution or a run target can use."""
+        return [profile for profile in self.profiles() if not is_plain(profile)]
+
     def get(self, profile_id):
         return next((profile for profile in self.profiles() if profile["id"] == profile_id), None)
 
@@ -254,8 +324,9 @@ class ProfileStore:
         self.hidden = [item for item in self.hidden if item != profile["id"]]
         return profile
 
-    def new_profile(self, source=None):
-        profile = portable_profile(source or builtin_profiles()[0])
+    def new_profile(self, source=None, plain=False):
+        """A new custom profile: a copy of source, or of the first built-in board of the kind asked."""
+        profile = portable_profile(source or next(item for item in builtin_profiles() if is_plain(item) == plain))
         profile["id"] = f"custom_{uuid4().hex}"
         profile["revision"] = 1
         profile["name"] = f"{profile['name']} custom"
@@ -321,5 +392,8 @@ class ProfileStore:
 
 
 def compatible(project, profile):
+    """Whether the project's pages fit the board: never on a board without LVGL."""
     validate_profile(profile)
+    if is_plain(profile):
+        return False
     return project.display.width == profile["logicalWidth"] and project.display.height == profile["logicalHeight"]

@@ -81,6 +81,10 @@ static MP_DEFINE_CONST_FUN_OBJ_0(lvsim_close_py_obj, lvsim_close_py);
 // the main thread return EINTR, so that MicroPython runs what is scheduled and reads again.
 // Keys come through a pipe that this module puts in place of standard input, so that a
 // Ctrl-C becomes a KeyboardInterrupt only while the program lets it, as on a board.
+//
+// A Ctrl-C belongs to the program, never to the LVGL task: raised there it would jump out of
+// LVGL's C code, and from a flush callback it would leave LVGL waiting for ever for a flush that
+// nobody ends. So one that arrives while the task runs is held, and raised when the task is over.
 #if defined(__unix__) && !defined(__EMSCRIPTEN__)
 #include <errno.h>
 #include <pthread.h>
@@ -96,6 +100,40 @@ static volatile int service_on;
 static volatile int service_pending;
 static int service_started;
 static int keys_started;
+static pthread_mutex_t interrupt_lock = PTHREAD_MUTEX_INITIALIZER;
+static int service_running;  // both under interrupt_lock
+static int interrupt_held;
+
+static void service_enter(void) {
+    pthread_mutex_lock(&interrupt_lock);
+    service_running = 1;
+    // One that became pending after MicroPython last looked, just before it called this task.
+    if (MP_STATE_MAIN_THREAD(mp_pending_exception) == MP_OBJ_FROM_PTR(&MP_STATE_VM(mp_kbd_exception))) {
+        MP_STATE_MAIN_THREAD(mp_pending_exception) = MP_OBJ_NULL;
+        interrupt_held = 1;
+    }
+    pthread_mutex_unlock(&interrupt_lock);
+}
+
+static void service_leave(void) {
+    pthread_mutex_lock(&interrupt_lock);
+    service_running = 0;
+    if (interrupt_held) {
+        interrupt_held = 0;
+        mp_sched_keyboard_interrupt();
+    }
+    pthread_mutex_unlock(&interrupt_lock);
+}
+
+static void interrupt_program(void) {
+    pthread_mutex_lock(&interrupt_lock);
+    if (service_running) {
+        interrupt_held = 1;
+    } else {
+        mp_sched_keyboard_interrupt();
+    }
+    pthread_mutex_unlock(&interrupt_lock);
+}
 
 static void service_wake(int signum) {
     (void)signum;  // nothing to do: the signal only interrupts a blocking call
@@ -105,7 +143,16 @@ static mp_obj_t service_run(mp_obj_t arg) {
     service_pending = 0;
     mp_obj_t callback = MP_STATE_VM(lvsim_service_callback);
     if (callback != MP_OBJ_NULL && callback != mp_const_none) {
-        mp_call_function_1(callback, arg);
+        service_enter();
+        nlr_buf_t nlr;
+        if (nlr_push(&nlr) == 0) {
+            mp_call_function_1(callback, arg);
+            nlr_pop();
+            service_leave();
+        } else {
+            service_leave();
+            nlr_jump(nlr.ret_val);  // an error of the task, or SystemExit when the IDE closes the simulator
+        }
     }
     return mp_const_none;
 }
@@ -201,7 +248,7 @@ static void *keys_loop(void *unused) {
             if (buffer[index] == 3 && interrupt_enabled()) {
                 if (write_all(keys_sink, buffer + start, index - start) != 0) goto done;
                 start = index + 1;
-                mp_sched_keyboard_interrupt();
+                interrupt_program();
                 pthread_kill(service_main, SIGUSR1);
             }
         }

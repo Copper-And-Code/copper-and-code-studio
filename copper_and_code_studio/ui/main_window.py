@@ -7,7 +7,7 @@ from PySide6.QtGui import QAction, QDesktopServices, QKeySequence, QPainter
 from PySide6.QtWidgets import QApplication, QDockWidget, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QSizePolicy, QTabBar, QTabWidget, QToolBar, QToolButton, QTreeWidget, QWidget
 
 from copper_and_code_studio import WEBSITE, __version__
-from copper_and_code_studio.core.boards import ProfileStore, portable_profile, validate_profile
+from copper_and_code_studio.core.boards import ProfileStore, is_plain, plain_refusal, portable_profile, validate_profile
 from copper_and_code_studio.core.i18n import DEFAULT_LANGUAGE, set_language, tr
 from copper_and_code_studio.platform import stop_background
 from copper_and_code_studio.device.service import DeviceSession
@@ -63,6 +63,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self._live_page_id = None
         self._live_timer = QTimer(self, singleShot=True, interval=LIVE_DELAY_MS, timeout=self._send_live)
         self._ports = {}
+        self._program_plain = None  # the board without LVGL the last program ran as, if any
+        self._session_choice = None  # a board without LVGL chosen with Device > Connect to
         self.device_app_active = False
         self._worker = None
         self._device_cancel = None
@@ -75,12 +77,13 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self._device_sourcemap = None
         self._device_trace = ""
         self._console_problem = ""
+        self._port_lost = False  # the port of an open session went away, or does not open again
         self._program_entry = None
         self._device_mapped_traces = set()
         self._sim_trace = ""
         self.deviceOutput.connect(self._device_output)
         self._console_pump = OutputPump(self._device_output, self._console_skipped, self)
-        self.consoleClosed.connect(self._update_device_actions)
+        self.consoleClosed.connect(self._console_closed)
         self.setWindowTitle("Copper and Code Studio")
         theme.fit_to_screen(self, 1400, 900)
         self.tabs = QTabWidget()
@@ -174,6 +177,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self.install_firmware_action = QAction(tr("Install Firmware…"), self, triggered=self.install_firmware)
         self.install_firmware_action.setToolTip(tr("Write MicroPython with LVGL to a board, with esptool, dfu-util or a copy to its drive"))
         self.connect_action = QAction(tr("Connect"), self, triggered=self.connect_disconnect)
+        self.connect_to_menu = QMenu(tr("Connect to"), self)
+        self.connect_to_menu.aboutToShow.connect(self._rebuild_connect_to)
         self.device_info_action = QAction(tr("Device Information"), self, triggered=self.show_device_info)
         self.mcp_action = QAction(tr("MCP Server for AI Agents"), self, checkable=True, triggered=self._toggle_mcp)
         self.mcp_action.setChecked(mcp_server.is_enabled())
@@ -235,7 +240,9 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         project_menu.addSeparator()
         project_menu.addActions((self.project_settings_action, self.update_profile_action, self.export_c_action, self.export_python_action))
         device_menu = self.menuBar().addMenu(tr("Device"))
-        device_menu.addActions((self.select_device_action, self.connect_action, self.device_info_action))
+        device_menu.addActions((self.select_device_action, self.connect_action))
+        device_menu.addMenu(self.connect_to_menu)
+        device_menu.addAction(self.device_info_action)
         device_menu.addSeparator()
         device_menu.addAction(self.live_action)
         device_menu.addActions((self.upload_action, self.upload_run_action, self.board_stop_action, self.device_restart_action))
@@ -285,15 +292,15 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         toolbar.addActions((self.undo_action, self.redo_action))
         toolbar.addSeparator()
         toolbar.addActions((self.grid_action, self.zoom_out_action, self.zoom_in_action, self.fit_action))
-        self.resolution_selector = ResolutionSelector(lambda: (self.document.project.display.width, self.document.project.display.height), self.profile_store.profiles, toolbar)
+        self.resolution_selector = ResolutionSelector(lambda: (self.document.project.display.width, self.document.project.display.height), self.profile_store.display_profiles, toolbar)
         self.resolution_selector.sizeSelected.connect(self.change_resolution)
         self.resolution_selector.customRequested.connect(self._custom_resolution)
         toolbar.addWidget(self.resolution_selector)
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
         toolbar.addWidget(spacer)
-        self.run_selector = RunTargetSelector(self._board_entries, lambda: self.run_target, lambda: bool(self.settings.value(DEFAULTS_KEY, "")), toolbar)
-        self.run_selector.targetSelected.connect(self.select_run_target)
+        self.run_selector = RunTargetSelector(self._board_entries, lambda: self.run_target, lambda: bool(self.settings.value(DEFAULTS_KEY, "")), toolbar, session=self._plain_session_label)
+        self.run_selector.targetSelected.connect(self.choose_run_target)
         self.run_selector.changePortRequested.connect(self.select_device)
         self.run_selector.manageProfilesRequested.connect(self.manage_profiles)
         self.run_selector.saveDefaultRequested.connect(self.save_new_project_defaults)
@@ -712,6 +719,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
             profile = self.profile_store.get(target.profile_id)
             try:
                 validate_profile(profile)
+                if is_plain(profile):
+                    raise ValueError(plain_refusal(profile))
             except ValueError as exc:
                 self.append_error(str(exc))
                 self._update_device_actions()

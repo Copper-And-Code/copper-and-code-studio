@@ -19,7 +19,7 @@ RESET_EXIT_CODE = 75  # machine.reset() in the simulator: see runtime/program/ma
 SKIPPED = {"__pycache__", ".git", ".hg", ".svn", ".venv", "node_modules"}
 MAX_BYTES = 64 * 1024 * 1024  # a folder larger than this is not a program for a board
 MAX_FILES = 2000  # nor one with more files: the home folder, chosen by mistake, is stopped here and not walked to the end
-PROGRAM_BOARD = "stm32h7_core_v1_3_1024x600"  # every program runs as this board, whatever project is open
+PROGRAM_BOARD = "stm32h7_core_v1_3_1024x600"  # a program runs as this board, whatever project is open, unless a board without LVGL is chosen
 
 
 def program_board():
@@ -71,8 +71,10 @@ def copy_program(folder, flash):
     return [str(relative) for _path, relative in files]
 
 
-def prepare_program(entry, width, height, board="simulator", runtime_dir=None, upload=True):
+def prepare_program(entry, width, height, board="simulator", runtime_dir=None, upload=True, display=True):
     """Prepare a run of entry, a .py file: returns the folder to start from and the environment.
+
+    display False is a board without LVGL: no size, no screen, and lvgl cannot be imported.
 
     upload False starts again from the flash as the program left it, as a board after machine.reset().
     """
@@ -91,9 +93,9 @@ def prepare_program(entry, width, height, board="simulator", runtime_dir=None, u
         shutil.copyfile(module, boot / module.name)
     if upload:
         copy_program(folder, flash)
+    size = {"LVSIM_WIDTH": str(width), "LVSIM_HEIGHT": str(height)} if display else {"LMS_DISPLAY": "0"}
     environment = {
-        "LVSIM_WIDTH": str(width),
-        "LVSIM_HEIGHT": str(height),
+        **size,
         "LMS_FLASH": str(flash),
         "LMS_ENTRY": entry.name,
         "LMS_BOARD": board or "simulator",

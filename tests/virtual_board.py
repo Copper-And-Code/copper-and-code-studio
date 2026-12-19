@@ -30,6 +30,11 @@ os.mount(SandboxVfs(os.getenv("LMS_FLASH")), "/")
 os.chdir("/")
 sys.path[:] = ["", "/lib", "/flash", "/flash/lib"]
 '''
+# A board without LVGL: importing lvgl or display_driver fails, as without them in the firmware.
+NO_LVGL = '''from lms_sandbox import hide
+hide("lvgl", "display_driver")
+del hide
+'''
 
 
 def available():
@@ -39,7 +44,7 @@ def available():
 
 
 class VirtualBoard:
-    def __init__(self, folder, files=None, size=(480, 480)):
+    def __init__(self, folder, files=None, size=(480, 480), plain=False):
         import pty
         import tty
 
@@ -47,7 +52,7 @@ class VirtualBoard:
 
         self.folder = Path(folder)
         self.flash = self.folder / "flash"             # the root filesystem of the board
-        (self.flash / "flash").mkdir(parents=True, exist_ok=True)
+        (self.flash if plain else self.flash / "flash").mkdir(parents=True, exist_ok=True)   # a plain board has no /flash
         for name, data in (files or {}).items():
             target = self.flash / name.lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -55,7 +60,7 @@ class VirtualBoard:
         self.boot = self.folder / "boot"
         self.boot.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "runtime" / "program" / "lms_sandbox.py", self.boot / "lms_sandbox.py")
-        (self.boot / "lms_board_boot.py").write_text(BOOT, encoding="utf-8")
+        (self.boot / "lms_board_boot.py").write_text(BOOT + (NO_LVGL if plain else ""), encoding="utf-8")
         self.runtime = str(runtime_path())
         self.resets = 0
         self.size = size
