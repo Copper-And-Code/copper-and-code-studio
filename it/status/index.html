@@ -1332,7 +1332,7 @@
 <p class="admonition-title">In inglese</p>
 <p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
 </div>
-<p>Version 0.9.11 is published as a GitHub release, with an AppImage for Linux, the portable package
+<p>Version 0.9.12 is published as a GitHub release, with an AppImage for Linux, the portable package
 for Windows and the kits of the ESP32-4848S040, of the STM32H7_CORE and of the RP2350-Touch-LCD-4
 (the last two drafts). This page separates what has been
 checked from what has only been written.</p>
@@ -1471,6 +1471,20 @@ below as an open question, not as a formality.</p>
 <td>used by a person; Windows, not available</td>
 </tr>
 <tr>
+<td>Boards without LVGL (added on 19 December 2026)</td>
+<td>yes: the profile, the session on a virtual board without LVGL through the real <code>mpremote</code>, what is refused; Run Program without a display, 30 Ctrl-C of 30; a page in headless Chromium</td>
+<td>yes: Run Program without a display, on Linux</td>
+<td>Raspberry Pi Pico (RP2040) with MicroPython 1.19.1, 19 December 2026, driven by a script through the IDE's window: connect, information, files listed, edited and saved, a folder uploaded, a program run, Ctrl-C 10 times of 10, Stop, soft reset, the cable pulled and put back (<a href="../log/2026-12-19-plain-boards-p2/">log</a>); Start on the Code tab, three programs one after the other, Stop, and an error with its line, with no file left on the board. The same day the author connected it from the window and ran a first program from the Code tab with Start, then a <code>.py</code> file opened from the Files panel and from File → Open; with the cable pulled the status bar said that the port does not answer</td>
+<td>longer use by a person; any other board; Run on the Board from its own menu entry; Windows</td>
+</tr>
+<tr>
+<td>MCP tools for programs on a board without LVGL (added on 19 December 2026)</td>
+<td>yes: a program in the simulator, with its time limit and its output cut; on a virtual board without LVGL through the real <code>mpremote</code>: upload, run, read, stop, delete, code from memory, what is refused</td>
+<td></td>
+<td>Raspberry Pi Pico with MicroPython 1.19.1, 19 December 2026, by a script speaking to the server: code from memory with the temperature sensor read, an error with its line, two files uploaded, run, read while running, stopped, read back and deleted; the files as before</td>
+<td>by an agent working on a task; boards with LVGL; Windows</td>
+</tr>
+<tr>
 <td>Display driver contract 1 for programs (Ctrl-C reaches the program, the screen goes on)</td>
 <td>yes: the names, and 30 Ctrl-C of 30 in a loop, in <code>stdin.read()</code> and with an <code>lv.timer</code> busy; the shell stopping <code>sleep 2</code> 10 times of 10</td>
 <td></td>
@@ -1572,7 +1586,7 @@ below as an open question, not as a formality.</p>
 <td>Windows</td>
 <td>yes, under Wine, and natively in continuous integration</td>
 <td>yes, on Windows 11 from the portable package and in continuous integration</td>
-<td>the portable package of 0.6.0 started by the author on Windows 11</td>
+<td>the portable package of 0.6.1, the last one started by the author on Windows 11</td>
 <td>boards and builds on Windows</td>
 </tr>
 <tr>
@@ -1605,10 +1619,10 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>File → Open Example and the examples in the packages (added on 14 December 2026)</td>
-<td>yes: the set and its groups, the files left out, the copy with the MIT text, a folder never written over, the link to the tag, the Italian texts, the menu opening a copy of EIM-01 and the shell offered to Run Program</td>
+<td>yes: the set and its groups, the files left out, the copy with the MIT text, a folder never written over, the link to the tag, the Italian texts, the menu opening a copy of EIM-01 and the shell offered to Run Program; after a review on 14 December 2026: a copy with a <code>projectId</code> of its own, the other resolution not taken for the example, the links of the READMEs, one question about unsaved changes, a relative folder refused, only tracked files in a package</td>
 <td>yes, <code>selftest examples</code>: each of the eight examples found, copied, opened and started in the simulator. Run in an AppImage built from a clean clone of the work branch, from an empty folder (17 steps passed; the whole self-test, 122 steps passed), and again with no network but the loopback (17 steps passed)</td>
 <td></td>
-<td>used by a person; the menu and the copy dialog seen on a screen; the Browse button; the Windows package, built for 0.9.11 but not started on Windows; the shell on Windows, where programs without pages do not run in the simulator</td>
+<td>used by a person; the menu and the copy dialog seen on a screen; the Browse button; the Windows package, built for 0.9.11 but not started on Windows; the shell on Windows, where programs without pages do not run in the simulator; the links of the READMEs go to the tag of the running version, and a README new since that tag is not there until the next release</td>
 </tr>
 <tr>
 <td>AppImage for Linux</td>
@@ -1622,7 +1636,7 @@ below as an open question, not as a formality.</p>
 <td></td>
 <td></td>
 <td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing</td>
-<td>the package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+<td>the package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.10 is that of 0.9.9. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
 </tr>
 </tbody>
 </table>

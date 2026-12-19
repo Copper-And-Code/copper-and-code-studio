@@ -622,6 +622,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#boards-without-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boards without LVGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fonts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1366,6 +1377,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#boards-without-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boards without LVGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fonts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1507,6 +1529,49 @@ copper-and-code-studio<span class="w"> </span>board<span class="w"> </span>delet
 <li>For agents, the MCP tools <code>import_board</code> and <code>delete_board</code>; <code>list_boards</code> shows imported boards with <code>"origin": "imported"</code>, and <code>set_board</code> selects them.</li>
 </ul>
 <p>Imported boards are kept in <code>board-profiles.json</code>, in the settings folder (<code>~/.config/copper-and-code-studio/</code> or <code>XDG_CONFIG_HOME</code>). A project keeps its own copy of its board: it still opens and works after the board is deleted, or on a computer where the board was never imported, and the Output panel says so.</p>
+<h3 id="boards-without-lvgl">Boards without LVGL<a class="headerlink" href="#boards-without-lvgl" title="Permanent link">&para;</a></h3>
+<p>A board with plain MicroPython, without LVGL and without a display, can be used for programs and files. It cannot run a project with pages. The firmware is the one of the board's maker or of <a href="https://micropython.org/download/">micropython.org</a>: <strong>Install Firmware…</strong> does not offer it.</p>
+<p><strong>Device → Connect to</strong> lists the boards in two groups, <strong>With LVGL</strong> and <strong>Without LVGL</strong>. Choose <strong>Generic MicroPython board (no LVGL)</strong>: the board is the one of the connection only, and the open project keeps its own. Choosing a board with LVGL there makes it the project's board, as the selector next to <strong>Start</strong> does.</p>
+<table>
+<thead>
+<tr>
+<th>With a board without LVGL</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works</td>
+<td>Device Console and REPL, Stop, Device Information, Upload Files…, Run File on Board…, Run on the Board…, the board in the <strong>Files</strong> panel: list, open, edit, save</td>
+</tr>
+<tr>
+<td>Not available</td>
+<td>Upload Project, Upload and Run, Live Editing, Install Autostart… and Remove Autostart…; a <code>main.py</code> copied with Upload Files… starts at power-on, and the IDE asks before it replaces one</td>
+</tr>
+<tr>
+<td><strong>Start</strong> (F5)</td>
+<td>runs what the current tab shows: in <strong>Code</strong>, the code of <strong>(General)</strong>, from the memory of the board with no file written; a <code>.py</code> file, as Run on the Board… does. Event code and Python modules of the project are not sent, and the Output panel says so. <strong>Stop</strong> (Shift+F5) ends the program</td>
+</tr>
+<tr>
+<td>Run Program…</td>
+<td>the program runs in the simulator without a screen, see <a href="../manual/#programs-without-pages">Programs without pages</a></td>
+</tr>
+</tbody>
+</table>
+<p>Tried on: Raspberry Pi Pico (RP2040) with MicroPython 1.19.1, on 19 December 2026. Other boards that <code>mpremote</code> can reach should work and have not been tried; the <a href="../status/">status page</a> keeps the list.</p>
+<p>A profile of your own is made in <strong>Device → Manage Board Profiles…</strong> with <strong>New without LVGL</strong>, or imported from a file:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schemaVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plain"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my_plain_board"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"revision"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My board (no LVGL)"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"adapter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mpremote"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"firmware"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[]},</span>
+<span class="w">  </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"appRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>firmware.modules</code> names the modules the board must have, and may be empty. A plain profile has no display fields: one with a size or fonts is refused. Version 0.9.11 and earlier refuse these files.</p>
 <h3 id="fonts">Fonts<a class="headerlink" href="#fonts" title="Permanent link">&para;</a></h3>
 <p>A profile can list the Montserrat sizes of its firmware in <code>fonts</code>, for example <code>"fonts": [14, 16, 24, 32, 40]</code>. Text asked in a size the board lacks is drawn in the nearest one, in the designer preview, in the simulator and on the board alike. A profile without the list is taken to have 14, 16 and 24; a project without a board uses the five sizes of the simulator, 14, 16, 24, 32 and 40.</p>
 <p>On every upload the IDE reads the fonts the firmware really has. If they differ from the profile, the code is generated for the fonts of the board and a notice says so: add the list to the profile to see the same text in the preview. <strong>Device → Device Information</strong> shows the list as <code>fonts</code>.</p>

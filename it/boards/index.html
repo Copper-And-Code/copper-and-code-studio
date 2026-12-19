@@ -622,6 +622,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#board-senza-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board senza LVGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#font" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1366,6 +1377,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#board-senza-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board senza LVGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#font" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1507,6 +1529,49 @@ copper-and-code-studio<span class="w"> </span>board<span class="w"> </span>delet
 <li>Per gli agenti, gli strumenti MCP <code>import_board</code> e <code>delete_board</code>; <code>list_boards</code> mostra le board importate con <code>"origin": "imported"</code>, e <code>set_board</code> le seleziona.</li>
 </ul>
 <p>Le board importate stanno in <code>board-profiles.json</code>, nella cartella delle impostazioni (<code>~/.config/copper-and-code-studio/</code> o <code>XDG_CONFIG_HOME</code>). Un progetto tiene una sua copia della board: si apre e funziona anche dopo che la board è stata eliminata, o su un computer dove non è mai stata importata, e il pannello Output lo dice.</p>
+<h3 id="board-senza-lvgl">Board senza LVGL<a class="headerlink" href="#board-senza-lvgl" title="Permanent link">&para;</a></h3>
+<p>Una board con MicroPython semplice, senza LVGL e senza display, si può usare per programmi e file. Non può eseguire un progetto con pagine. Il firmware è quello del produttore della board o di <a href="https://micropython.org/download/">micropython.org</a>: <strong>Installa firmware…</strong> non lo propone.</p>
+<p><strong>Dispositivo → Connetti a</strong> elenca le board in due gruppi, <strong>Con LVGL</strong> e <strong>Senza LVGL</strong>. Scegli <strong>Generic MicroPython board (no LVGL)</strong>: la board vale solo per la connessione, e il progetto aperto tiene la sua. Se lì scegli una board con LVGL, diventa quella del progetto, come con il selettore accanto ad <strong>Avvia</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Con una board senza LVGL</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funzionano</td>
+<td>Console dispositivo e REPL, Interrompi, Informazioni dispositivo, Carica file…, Esegui file sulla board…, Esegui sulla board…, la board nel pannello <strong>File</strong>: elenco, apertura, modifica, salvataggio</td>
+</tr>
+<tr>
+<td>Non disponibili</td>
+<td>Carica progetto, Carica ed esegui, Modifica dal vivo, Installa avvio automatico… e Rimuovi avvio automatico…; un <code>main.py</code> copiato con Carica file… parte all'accensione, e l'IDE chiede prima di sostituirne uno</td>
+</tr>
+<tr>
+<td><strong>Avvia</strong> (F5)</td>
+<td>esegue ciò che mostra la scheda attiva: in <strong>Codice</strong>, il codice di <strong>(Generale)</strong>, dalla memoria della board e senza scrivere file; un file <code>.py</code>, come fa Esegui sulla board…. Il codice degli eventi e i moduli Python del progetto non vengono inviati, e il pannello Output lo dice. <strong>Interrompi</strong> (Shift+F5) ferma il programma</td>
+</tr>
+<tr>
+<td>Esegui programma…</td>
+<td>il programma gira nel simulatore senza schermo, vedi <a href="../manual/#programmi-senza-pagine">Programmi senza pagine</a></td>
+</tr>
+</tbody>
+</table>
+<p>Provata su: Raspberry Pi Pico (RP2040) con MicroPython 1.19.1, il 19 dicembre 2026. Le altre board che <code>mpremote</code> raggiunge dovrebbero funzionare e non sono state provate; la <a href="../status/">pagina dello stato</a> tiene l'elenco.</p>
+<p>Un profilo tuo si crea in <strong>Dispositivo → Gestisci profili board…</strong> con <strong>Nuovo senza LVGL</strong>, oppure si importa da un file:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schemaVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plain"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my_plain_board"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"revision"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My board (no LVGL)"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"adapter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mpremote"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"firmware"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"modules"</span><span class="p">:</span><span class="w"> </span><span class="p">[]},</span>
+<span class="w">  </span><span class="nt">"config"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"appRoot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>firmware.modules</code> elenca i moduli che la board deve avere, e può essere vuoto. Un profilo senza LVGL non ha campi del display: uno con una dimensione o dei font è rifiutato. La versione 0.9.11 e le precedenti rifiutano questi file.</p>
 <h3 id="font">Font<a class="headerlink" href="#font" title="Permanent link">&para;</a></h3>
 <p>Un profilo può elencare in <code>fonts</code> le misure di Montserrat del suo firmware, per esempio <code>"fonts": [14, 16, 24, 32, 40]</code>. Un testo chiesto in una misura che la board non ha viene disegnato nella più vicina, allo stesso modo nell'anteprima del designer, nel simulatore e sulla board. Un profilo senza elenco vale 14, 16 e 24; un progetto senza board usa le cinque misure del simulatore: 14, 16, 24, 32 e 40.</p>
 <p>A ogni caricamento l'IDE legge i font che il firmware ha davvero. Se sono diversi da quelli del profilo, il codice viene generato per i font della board e un avviso lo dice: aggiungi l'elenco al profilo per vedere lo stesso testo nell'anteprima. <strong>Dispositivo → Informazioni dispositivo</strong> mostra l'elenco come <code>fonts</code>.</p>

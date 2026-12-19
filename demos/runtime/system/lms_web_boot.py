@@ -10,7 +10,8 @@ time, select, micropython and machine. A program that computes for long without 
 the screen still, and the page too.
 
 The page writes lms_board.py (WIDTH, HEIGHT, BOARD, ENTRY) and the program's files in /flash,
-then runs `import lms_web_boot`.
+then runs `import lms_web_boot`. With DISPLAY = False there the board has no LVGL: the display is
+not started, and the program cannot import lvgl, display_driver or lvsim.
 """
 import builtins
 from collections import namedtuple
@@ -28,8 +29,14 @@ except ImportError:  # MicroPython in the browser has none
 
 import js
 import lms_board
-import display_driver
-from lms_sandbox import SandboxVfs
+import lvsim
+from lms_sandbox import SandboxVfs, hide
+
+DISPLAY = getattr(lms_board, "DISPLAY", True)
+if DISPLAY:
+    import display_driver
+else:
+    lvsim.open(1, 1, "")  # never drawn on: without a window lvsim.wait returns at once, and the page would freeze
 
 PERIOD_MS = 5
 _print = builtins.print
@@ -37,7 +44,10 @@ _state = {"keys": "", "interrupt": 3, "dupterm": None, "carriage": False}
 
 
 def _serve(milliseconds=PERIOD_MS):
-    display_driver.serve(milliseconds)
+    if DISPLAY:
+        display_driver.serve(milliseconds)
+    else:
+        lvsim.wait(milliseconds)  # the browser runs meanwhile
 
 
 def _take():
@@ -199,6 +209,9 @@ os.umount("/")
 os.mount(SandboxVfs("/flash"), "/")
 os.chdir("/")
 _sys.path[:] = ["", "/lib"]
+if not DISPLAY:
+    _sys.modules.pop("display_driver", None)
+    hide("lvgl", "lvsim")
 
 
 def _read_line(prompt):

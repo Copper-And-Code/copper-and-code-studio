@@ -697,6 +697,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the agent can do">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#programs-for-a-board-without-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programs for a board without LVGL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1198,6 +1215,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the agent can do">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#programs-for-a-board-without-lvgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programs for a board without LVGL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1288,6 +1322,10 @@
 <td><code>generate_code</code>, <code>build</code></td>
 </tr>
 <tr>
+<td>Programs without pages</td>
+<td><code>run_program</code> in the simulator; <code>device_upload_files</code>, <code>device_run_program</code>, <code>device_list_files</code>, <code>device_read_file</code>, <code>device_delete_file</code> on a board</td>
+</tr>
+<tr>
 <td>Board</td>
 <td><code>device_list_ports</code>, <code>device_connect</code>, <code>device_disconnect</code>, <code>device_info</code>, <code>device_upload</code>, <code>device_stop</code>, <code>device_reset</code>, <code>device_exec</code>, <code>device_read_console</code>, <code>device_live_update</code>, <code>device_autostart_install</code>, <code>device_autostart_remove</code></td>
 </tr>
@@ -1320,6 +1358,16 @@
 <p><code>save_scenario</code> stores a <code>simulate</code> script as a visual test scenario for the current resolution, and <code>visual_test</code> with <code>update</code> writes its baselines. From then on the same touches must give the same pixels.</p>
 <p>The redraw statistics say how many pixels the app redraws per frame and per second. A step <code>reset_redraw</code> starts the count later, to skip the start-up frames. They show the relative cost of a design, not the frame rate of a board, because a board can redraw differently.</p>
 <p>Points come from <code>x</code> and <code>y</code>, or from <code>widget</code> for the centre of a widget. <code>widget</code> uses the project coordinates, so it is wrong for widgets that the code moves at runtime, as the adaptive examples do. Use a screenshot and <code>x</code>, <code>y</code> for those.</p>
+<h3 id="programs-for-a-board-without-lvgl">Programs for a board without LVGL<a class="headerlink" href="#programs-for-a-board-without-lvgl" title="Permanent link">&para;</a></h3>
+<p>A board with plain MicroPython, such as a Raspberry Pi Pico, takes programs and not projects with pages (<a href="../boards/#boards-without-lvgl">guide</a>). An agent works in these steps:</p>
+<ol>
+<li><code>run_program</code> tries the program in the simulator, as a board without LVGL: give <code>path</code>, a <code>.py</code> file of the computer whose folder goes with it, or <code>files</code>, an object such as <code>{"main.py": "print(1)"}</code>. It returns <code>output</code>, and <code>ended</code>, false if the program was still running after <code>seconds</code> (5 by default, 30 at most). <code>keys</code> are typed at the start. Each run starts from a clean flash. There is no hardware: <code>machine.Pin</code> does not exist there. Linux only.</li>
+<li><code>device_connect</code> with <code>board</code> set to <code>generic_micropython</code>.</li>
+<li><code>device_run_program</code> with <code>code</code> runs a program from the memory of the board, with no file written; or <code>device_upload_files</code> copies <code>source</code> or <code>files</code> to the board, and <code>device_run_program</code> with <code>path</code> runs one of them. It returns <code>output</code> and <code>running</code>: the program goes on after the answer.</li>
+<li><code>device_read_console</code> reads what it prints next, <code>device_stop</code> stops it.</li>
+</ol>
+<p><code>device_list_files</code>, <code>device_read_file</code> and <code>device_delete_file</code> work on the files of the board. These tools, except <code>run_program</code> and <code>code</code>, also serve a board with LVGL.</p>
+<p>The files a board runs at power-on, <code>boot.py</code> and a <code>main.py</code> at the top, are refused by <code>device_upload_files</code> unless <code>replace_startup</code> is true. <code>device_delete_file</code> deletes a folder only with <code>recursive</code>, never the root, and cannot be undone. Long outputs keep their last 8000 characters, and <code>truncated</code> says how many were left out.</p>
 <h2 id="client-configuration">Client configuration<a class="headerlink" href="#client-configuration" title="Permanent link">&para;</a></h2>
 <p>Most clients accept this form. Use the path of your installed <code>copper-and-code-studio</code> or AppImage:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
