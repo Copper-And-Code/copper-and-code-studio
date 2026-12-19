@@ -10,7 +10,7 @@ from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.device.common import DeviceError
 from copper_and_code_studio.platform import config_dir
 from copper_and_code_studio.build.program import program_files
-from copper_and_code_studio.ui.device_files import folder_items
+from copper_and_code_studio.device.files import folder_items, program_root
 from copper_and_code_studio.ui.files import FileTab, FilesPanel
 
 
@@ -296,12 +296,7 @@ class EditorTabsMixin:
         self._board_task(lambda: self.device.remove_path(remote), lambda _result: self.files_panel.board.reload_folder(self._parent(remote)))
 
     def _board_program_root(self):
-        """Where a program goes on the board when no folder is chosen: the flash of the STM32 boards, else the root;
-        on a board without LVGL, its own folder for programs."""
-        board = self._session_profile() or {}
-        if self._plain_session():
-            return board.get("config", {}).get("appRoot", "/")
-        return "/flash" if str(board.get("config", {}).get("appRoot", "")).startswith("/flash") else "/"
+        return program_root(self._session_profile())
 
     def run_program_on_board(self, entry):
         """As Run Program, on the board: its folder is uploaded, then the file runs from the board's prompt."""

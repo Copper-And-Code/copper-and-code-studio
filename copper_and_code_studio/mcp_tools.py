@@ -9,6 +9,8 @@ PORT = {"type": "string", "description": "Serial port, from device_list_ports"}
 PROPS = {"type": "object", "description": "Property values, as listed by list_widget_types"}
 MODULE = {"type": "string", "description": "Name of a Python module of the project, as imported by the code (utils for utils.py)"}
 REVISION = {"type": "string", "description": "Revision returned by project_info or get_code. If the file is no longer that revision, nothing changes and the result is a revision_conflict error"}
+FILES = {"type": "object", "additionalProperties": {"type": "string"}, "description": "Text files by relative name, such as {\"main.py\": \"print(1)\"}, instead of a path on the computer"}
+SECONDS = {"type": "number", "description": "5 by default, 30 at most"}
 
 SPECS = {
     "create_project": (
@@ -358,13 +360,25 @@ SPECS = {
         },
         ["project", "board"],
     ),
+    "run_program": (
+        "Run a MicroPython program for a board without LVGL in the simulator, with no board: returns what it prints, until it ends or seconds pass. "
+        "It has no hardware: machine.Pin and the other peripherals do not exist there, and lvgl cannot be imported. Linux only.",
+        {
+            "path": {"type": "string", "description": "A .py file on the computer; the files of its folder are there too"},
+            "files": FILES,
+            "entry": {"type": "string", "description": "With files, the one to run; main.py by default"},
+            "keys": {"type": "string", "description": "Typed at the start, for a program that reads its keyboard"},
+            "seconds": SECONDS,
+        },
+        [],
+    ),
     "device_list_ports": (
         "List serial ports.",
         {},
         [],
     ),
     "device_connect": (
-        "Connect to a board, with the profile of a project or a board id.",
+        "Connect to a board, with the profile of a project or a board id. generic_micropython is any board with plain MicroPython, without LVGL.",
         {
             "port": PORT,
             "project": PROJECT,
@@ -411,6 +425,51 @@ SPECS = {
         "Read the board console for some seconds, at most 30.",
         {
             "seconds": {"type": "number"},
+        },
+        [],
+    ),
+    "device_list_files": (
+        "List a folder of the board, with or without LVGL: names, sizes, and which are folders.",
+        {
+            "path": {"type": "string", "description": "Absolute path on the board; / by default"},
+        },
+        [],
+    ),
+    "device_read_file": (
+        "Read a text file of the board. With save_to the file, text or binary, is copied to the computer instead.",
+        {
+            "path": {"type": "string", "description": "Absolute path on the board"},
+            "save_to": {"type": "string", "description": "Path of a file on the computer, which must not exist"},
+        },
+        ["path"],
+    ),
+    "device_upload_files": (
+        "Copy files to the board, outside any project: programs for a board without LVGL, modules, data. Files of the same name are replaced, nothing else is touched. "
+        "main.py and boot.py at the places where the board runs them at power-on are refused unless replace_startup is true: ask the user first.",
+        {
+            "source": {"type": "string", "description": "A file or folder on the computer; a folder is copied with its name"},
+            "files": FILES,
+            "destination": {"type": "string", "description": "Folder on the board; by default the one for programs: / or /flash"},
+            "compile": {"type": "boolean", "description": "Upload .py files as bytecode, except main.py and boot.py"},
+            "replace_startup": {"type": "boolean"},
+        },
+        [],
+    ),
+    "device_delete_file": (
+        "Delete a file of the board, or a folder with everything in it if recursive is true. It cannot be undone: ask the user first for files you did not upload.",
+        {
+            "path": {"type": "string", "description": "Absolute path on the board"},
+            "recursive": {"type": "boolean"},
+        },
+        ["path"],
+    ),
+    "device_run_program": (
+        "Run a program on the board and return what it prints until it ends or seconds pass; running says whether it goes on. Then read it with device_read_console and stop it with device_stop. "
+        "Give path, a .py file already on the board, or code, which runs from memory with no file written (boards without LVGL only).",
+        {
+            "path": {"type": "string", "description": "Absolute path of a .py file on the board"},
+            "code": {"type": "string"},
+            "seconds": SECONDS,
         },
         [],
     ),
