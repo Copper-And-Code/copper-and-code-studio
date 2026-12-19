@@ -915,6 +915,27 @@ except OSError:
                 raise DeviceError("device.protocol", output)
         return f"exec({LOADED_CODE}, {{'__name__': '__main__'}})"
 
+    def run_line(self, line, seconds):
+        """Type a line at the prompt and read what it prints, until the prompt is back or seconds pass.
+
+        Returns (output, running): a program still running goes on, and its console can be read later."""
+        chunks = []
+        self.start_console(chunks.append, interactive=True)
+        try:
+            self.write(b"\x03" + line.encode("utf-8") + b"\r")  # Ctrl-C first: a program already running stops
+            end = time.monotonic() + seconds
+            while True:
+                text = "".join(chunks)
+                _before, typed, output = text.rpartition(line)
+                done = typed and output.endswith("\n>>> ")
+                if done or time.monotonic() >= end or not self.console_live:
+                    break
+                time.sleep(0.02)
+        finally:
+            self.stop_console()
+        output = (output if typed else text).replace("\r\n", "\n").lstrip("\n")
+        return (output.removesuffix(">>> ") if done else output), not done
+
     def restart(self):
         with self._operation:
             output = self._reset()

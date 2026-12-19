@@ -11,12 +11,14 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import time
 
 from . import __version__
 from .build.budget import measure_budget
 from .build.compiler import CompileError
 from .build.preview import render_with_log
+from .build.program import program_files
 from .build.visual import PASSED, UPDATED, baseline_dir, encode_png, rgb565_to_rgb, run_visual_tests, save_scenario as save_scenario_file
 from .core.actions import SCREEN_ACTIONS, actions_for
 from .core.boards import ProfileError, ProfileStore, is_plain, plain_refusal, portable_profile, profile_error_text, profile_fonts
@@ -27,12 +29,14 @@ from .core import assets
 from .core import modules as user_modules
 from .core.model import Project, file_revision, widget_definitions
 from .core.validation import validate_project
+from .device.files import program_root, protected_targets, run_line, shadowed_modules
 from .device.service import DeviceError, DeviceSession
 from .gen.live import live_script
 from .gen.project_gen import code_warnings, design_warnings
 from .mcp_tools import SPECS
 from .platform import adopt_old_config, config_dir
 from .sim.script import check_script, play
+from .sim.terminal import run_program as run_terminal_program
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 INSTRUCTIONS = (
@@ -43,9 +47,14 @@ INSTRUCTIONS = (
     "project_info and get_code return the file revision; pass it as expected_revision to a tool that changes the project, "
     "so that a file changed in the meantime is reported as revision_conflict and left untouched: read it again before repeating the change. "
     "The device_ tools act on real hardware: connect first, then upload, run and read the console. "
+    "A board without LVGL, such as a Raspberry Pi Pico with plain MicroPython, takes programs and not projects: try one with run_program, "
+    "connect with the board generic_micropython, then use device_upload_files, device_run_program, device_read_console and device_stop. "
     "Copper and Code Studio must not hold the same serial port."
 )
 DISABLED = "The MCP server is off. Turn it on in Copper and Code Studio under Settings → MCP Server for AI Agents."
+PLAIN_BOARD = "generic_micropython"  # what run_program runs as
+MAX_OUTPUT = 8000  # characters of what a program prints
+MAX_TEXT = 60000  # characters of a file of the board
 COLOR = re.compile(r"#[0-9A-Fa-f]{6}")
 
 
@@ -751,6 +760,124 @@ def device_read_console(arguments):
     time.sleep(seconds)
     session.stop_console()
     return {"output": "".join(lines)}
+
+
+def _seconds(arguments):
+    return min(max(arguments.get("seconds", 5), 0), 30)
+
+
+def _last(output):
+    """The end of a long output, which a model pays for."""
+    return {"output": output} if len(output) <= MAX_OUTPUT else {"output": output[-MAX_OUTPUT:], "truncated": len(output) - MAX_OUTPUT}
+
+
+def _write_files(files, folder):
+    """The files given as text, written in a folder of the computer."""
+    if not isinstance(files, dict) or not files:
+        raise ToolError("files must be an object with at least one file, by name")
+    for name, text in files.items():
+        parts = name.split("/")
+        if not all(parts) or ".." in parts or "." in parts or "\\" in name or ":" in name or not isinstance(text, str):
+            raise ToolError(f"Not a relative file name with its text: {name!r}")
+        target = Path(folder) / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _one_of(arguments, *names):
+    given = [name for name in names if arguments.get(name)]
+    if len(given) != 1:
+        raise ToolError("Give one of: " + ", ".join(names))
+    return given[0]
+
+
+def run_program(arguments):
+    with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-mcp-") as folder:
+        if _one_of(arguments, "path", "files") == "files":
+            _write_files(arguments["files"], folder)
+            entry = Path(folder) / arguments.get("entry", "main.py")
+            if arguments.get("entry", "main.py") not in arguments["files"]:
+                raise ToolError("entry is not one of files")
+        else:
+            entry = Path(arguments["path"]).expanduser()
+        result = run_terminal_program(entry, PLAIN_BOARD, _seconds(arguments), arguments.get("keys", ""))
+    return {**result, **_last(result["output"])}
+
+
+def device_list_files(arguments):
+    return _device().list_dir(arguments.get("path", "/"))
+
+
+def device_read_file(arguments):
+    if arguments.get("save_to"):
+        target = Path(arguments["save_to"]).expanduser()
+        if target.exists():
+            raise ToolError(f"{target} exists: it is not replaced")
+        _device().read_file(arguments["path"], target)
+        return {"path": arguments["path"], "saved": str(target), "bytes": target.stat().st_size}
+    with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-mcp-") as folder:
+        data = _device().read_file(arguments["path"], Path(folder) / "file").read_bytes()
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ToolError(f"{arguments['path']} is not text ({len(data)} bytes): use save_to") from None
+    if len(text) > MAX_TEXT:
+        raise ToolError(f"{arguments['path']} is too long to return ({len(data)} bytes): use save_to")
+    return {"path": arguments["path"], "text": text}
+
+
+def device_upload_files(arguments):
+    device = _device()
+    destination = DeviceSession._board_path(arguments.get("destination") or program_root(device.profile))  # /./ must not hide a main.py
+    with tempfile.TemporaryDirectory(prefix="copper-and-code-studio-mcp-") as folder:
+        if _one_of(arguments, "source", "files") == "files":
+            _write_files(arguments["files"], folder)
+            items = [(Path(folder) / name, name) for name in sorted(arguments["files"])]
+        else:
+            source = Path(arguments["source"]).expanduser().resolve()
+            if not source.exists():
+                raise ToolError(f"{source} does not exist")
+            items = [(source, source.name)] if source.is_file() else [(path, f"{source.name}/{name.as_posix()}") for path, name in program_files(source)]
+        if not items:
+            raise ToolError("There is no file to upload")
+        startup = protected_targets(items, destination)
+        if startup and arguments.get("replace_startup") is not True:
+            raise ToolError(f"The board runs these files at power-on: {', '.join(startup)}. Nothing was uploaded. Ask the user, then repeat with replace_startup, or use another name or folder.")
+        try:
+            hidden = shadowed_modules(items, device.list_dir(destination))
+        except DeviceError as exc:
+            if exc.code in ("device.absent", "device.busy"):
+                raise
+            hidden = []  # a folder that the upload creates
+        result = device.upload_files(items, destination, compile_python=bool(arguments.get("compile")))
+    result["warnings"] = result["warnings"] + [f"{name}/ and {name}.py are both in {destination}: import finds the folder" for name in hidden]
+    return result
+
+
+def device_delete_file(arguments):
+    device, path = _device(), arguments["path"]
+    parent, _slash, name = path.rstrip("/").rpartition("/")
+    entry = next((entry for entry in device.list_dir(parent or "/") if entry["name"] == name), None) if name else None
+    if name and entry is None:
+        raise ToolError(f"{path} is not on the board")
+    if entry and entry["dir"] and arguments.get("recursive") is not True:
+        raise ToolError(f"{path} is a folder: recursive deletes it with everything in it")
+    device.remove_path(path)
+    return {"deleted": path}
+
+
+def device_run_program(arguments):
+    device = _device()
+    if _one_of(arguments, "path", "code") == "code":
+        if not is_plain(device.profile):
+            raise ToolError("code runs from memory on a connected board without LVGL only: use device_exec, or upload a file and give its path")
+        line = device.load_code(arguments["code"])
+    else:
+        if not (arguments["path"].startswith("/") and arguments["path"].endswith(".py")):
+            raise ToolError("path must be the absolute path of a .py file on the board")
+        line = run_line(arguments["path"])
+    output, running = device.run_line(line, _seconds(arguments))
+    return {**_last(output), "running": running}
 
 
 def device_live_update(arguments):

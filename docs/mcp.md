@@ -23,6 +23,7 @@ There are no limits compared to the IDE. With the server on, an agent can run pr
 | Python modules | `list_modules`, `create_module`, `rename_module`, `delete_module` |
 | Checks | `render_page`, `simulate`, `visual_test`, `save_scenario`, `measure` |
 | Output | `generate_code`, `build` |
+| Programs without pages | `run_program` in the simulator; `device_upload_files`, `device_run_program`, `device_list_files`, `device_read_file`, `device_delete_file` on a board |
 | Board | `device_list_ports`, `device_connect`, `device_disconnect`, `device_info`, `device_upload`, `device_stop`, `device_reset`, `device_exec`, `device_read_console`, `device_live_update`, `device_autostart_install`, `device_autostart_remove` |
 
 `list_widget_types` returns every type with its properties, default values and events; the list is long, so `names_only` returns just the names and `types` the details of the ones asked for. `list_blocks` describes the blocks: non-visual components such as Digital Output and Digital Input, added with `add_widget` and used from code through their methods. `list_boards` gives the resolution and the Montserrat font sizes of each board. Text asked in a size the target lacks, or with a character outside the built-in font, is reported in the `warnings` of the call that sets it and by `validate`.
@@ -65,6 +66,19 @@ Expressions can call `page()` for the name of the active page and `objects()` fo
 The redraw statistics say how many pixels the app redraws per frame and per second. A step `reset_redraw` starts the count later, to skip the start-up frames. They show the relative cost of a design, not the frame rate of a board, because a board can redraw differently.
 
 Points come from `x` and `y`, or from `widget` for the centre of a widget. `widget` uses the project coordinates, so it is wrong for widgets that the code moves at runtime, as the adaptive examples do. Use a screenshot and `x`, `y` for those.
+
+### Programs for a board without LVGL
+
+A board with plain MicroPython, such as a Raspberry Pi Pico, takes programs and not projects with pages ([guide](boards.md#boards-without-lvgl)). An agent works in these steps:
+
+1. `run_program` tries the program in the simulator, as a board without LVGL: give `path`, a `.py` file of the computer whose folder goes with it, or `files`, an object such as `{"main.py": "print(1)"}`. It returns `output`, and `ended`, false if the program was still running after `seconds` (5 by default, 30 at most). `keys` are typed at the start. Each run starts from a clean flash. There is no hardware: `machine.Pin` does not exist there. Linux only.
+2. `device_connect` with `board` set to `generic_micropython`.
+3. `device_run_program` with `code` runs a program from the memory of the board, with no file written; or `device_upload_files` copies `source` or `files` to the board, and `device_run_program` with `path` runs one of them. It returns `output` and `running`: the program goes on after the answer.
+4. `device_read_console` reads what it prints next, `device_stop` stops it.
+
+`device_list_files`, `device_read_file` and `device_delete_file` work on the files of the board. These tools, except `run_program` and `code`, also serve a board with LVGL.
+
+The files a board runs at power-on, `boot.py` and a `main.py` at the top, are refused by `device_upload_files` unless `replace_startup` is true. `device_delete_file` deletes a folder only with `recursive`, never the root, and cannot be undone. Long outputs keep their last 8000 characters, and `truncated` says how many were left out.
 
 ## Client configuration
 

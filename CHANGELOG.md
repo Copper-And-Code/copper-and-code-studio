@@ -17,6 +17,7 @@
 ### Added
 
 - **Boards without LVGL.** Device → Connect to → Generic MicroPython board (no LVGL) opens a session with a board that has plain MicroPython: console, Files panel, Upload Files, Run File on Board, Run on the Board and Stop. Start runs the code of (General) there, from memory and with no file written, or the `.py` file of the current tab. The project keeps its own board, and projects with pages are refused there. Run Program then runs in the simulator with the terminal alone and without `lvgl`. Tried on a Raspberry Pi Pico with MicroPython 1.19.1 ([guide](docs/boards.md#boards-without-lvgl)).
+- **The MCP server writes programs for boards without LVGL**, with six more tools: `run_program` tries one in the simulator, `device_upload_files`, `device_run_program`, `device_list_files`, `device_read_file` and `device_delete_file` work on the board ([guide](docs/mcp.md#programs-for-a-board-without-lvgl)).
 - **File → Open takes `.py` files too**: the file opens in a tab and its folder in the Files panel, and the open project stays.
 - **Board profiles have a kind**: those without LVGL are `"kind": "plain"` with `schemaVersion` 2, made with New without LVGL or imported; version 1 files are unchanged. 0.9.11 and earlier refuse version 2. `list_boards` and `import_board` of the MCP server give `kind`.
 - **READMEs for EIM-01, at both resolutions, and for Bricks**: every example of the packages has one.

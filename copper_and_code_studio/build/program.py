@@ -71,18 +71,19 @@ def copy_program(folder, flash):
     return [str(relative) for _path, relative in files]
 
 
-def prepare_program(entry, width, height, board="simulator", runtime_dir=None, upload=True, display=True):
+def prepare_program(entry, width, height, board="simulator", runtime_dir=None, upload=True, display=True, base=None):
     """Prepare a run of entry, a .py file: returns the folder to start from and the environment.
 
     display False is a board without LVGL: no size, no screen, and lvgl cannot be imported.
 
+    base is where its boot folder and flash go, instead of those kept for the folder of entry.
     upload False starts again from the flash as the program left it, as a board after machine.reset().
     """
     entry = Path(entry).resolve()
     if entry.suffix != ".py" or not entry.is_file():
         raise ValueError(f"Not a Python file: {entry}")
     folder = entry.parent
-    base = program_dir(folder)
+    base = Path(base) if base else program_dir(folder)
     boot, flash = base / "boot", base / "flash"
     shutil.rmtree(boot, ignore_errors=True)
     boot.mkdir(parents=True)
