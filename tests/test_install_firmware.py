@@ -14,10 +14,11 @@ from copper_and_code_studio.device import firmware
 from copper_and_code_studio.ui import firmware_dialog
 from copper_and_code_studio.ui.firmware_dialog import InstallFirmwareDialog
 
-# The files of the release v0.1.15 of the board repository.
+# The files of the release v0.1.16 of the board repository.
 RELEASE_FILES = {
-    "DEV190806042-v0.1.15.dfu", "ESP32_4848S040-v0.1.15.bin", "FK743M5-XIH6-v0.1.15.dfu", "STM32H7_CORE-V10-v0.1.15.dfu",
-    "STM32H7_CORE-V13-v0.1.15.dfu", "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2",
+    "DEV190806042-v0.1.16.dfu", "ESP32_4848S040-v0.1.16.bin", "FK743M5-XIH6-v0.1.16.dfu", "JC1060P470-v0.1.16.bin",
+    "STM32H7_CORE-V10-v0.1.16.dfu",
+    "STM32H7_CORE-V13-v0.1.16.dfu", "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.16.uf2",
 }
 HEADS = {firmware.ESPTOOL: b"\xe9\x03\x02\x4f", firmware.DFU: b"DfuSe\x01", firmware.UF2: b"UF2\nWQ]\x9e"}
 
@@ -82,6 +83,8 @@ def test_the_commands_of_each_board():
     assert firmware.commands(esp, "fw.bin", "/dev/ttyUSB0") == [[*tool, "--chip", "esp32s3", "-p", "/dev/ttyUSB0", "-b", "460800", "write_flash", "0x0", "fw.bin"]]
     erased = firmware.commands(esp, "fw.bin", "COM3", erase=True)
     assert erased[0] == [*tool, "--chip", "esp32s3", "-p", "COM3", "erase_flash"] and erased[1][-2:] == ["0x0", "fw.bin"]
+    p4 = firmware.commands(firmware.plan_for("jc1060p470_1024x600"), "fw.bin", "COM3")      # the image of an ESP32-P4 starts at 0x2000
+    assert p4 == [[*tool, "--chip", "esp32p4", "-p", "COM3", "-b", "460800", "write_flash", "0x2000", "fw.bin"]]
     with pytest.raises(firmware.FirmwareError, match="serial port"):
         firmware.commands(esp, "fw.bin", "")
     dfu = firmware.plan_for("stm32h7_core_v1_0_1024x600")
@@ -195,7 +198,7 @@ def test_dfu_downloads_the_release_and_says_to_press_reset(qtbot, boards, tmp_pa
     dialog = dialog_for(qtbot, boards, "stm32h7_core_v1_0_1024x600")
     assert dialog.erase.isHidden() and str(stand_in) in dialog.state.text()
     log = run(qtbot, dialog, dialog.install)
-    assert fetched == ["STM32H7_CORE-V10-v0.1.15.dfu"]
+    assert fetched == ["STM32H7_CORE-V10-v0.1.16.dfu"]
     assert "Download done." in log and "'-d', '0483:df11', '-D'" in log
     assert log.rstrip().endswith("Press RESET on the board to start the new firmware.")
 
@@ -219,7 +222,7 @@ def test_uf2_is_copied_to_the_drive_of_the_bootloader(qtbot, boards, tmp_path, m
     dialog.refresh()
     assert str(drive) in dialog.state.text()
     log = run(qtbot, dialog, dialog.install)
-    assert (drive / "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2").exists()
+    assert (drive / "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.16.uf2").exists()
     assert log.rstrip().endswith("The board restarts with the new firmware.")
 
 

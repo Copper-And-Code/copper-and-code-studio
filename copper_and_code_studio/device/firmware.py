@@ -4,7 +4,7 @@
 The firmware is MicroPython with LVGL from a release of the board repository, checked against the
 SHA256SUMS of that release, or a file the user chooses. Each board has its own way in:
 
-- esptool over the serial port, for the ESP32-4848S040; esptool comes with the IDE;
+- esptool over the serial port, for the ESP32 boards; esptool comes with the IDE;
 - dfu-util over the board's own USB, for the STM32H743 boards, from the ROM bootloader; dfu-util
   is a program of the system;
 - a copy of the .uf2 file to the drive the RP2350 shows in its bootloader.
@@ -24,7 +24,7 @@ from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.platform import IS_WINDOWS
 
 BOARDS_REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-mcu-boards"
-RELEASE = "v0.1.15"          # the firmware of the board repository the IDE was tried with
+RELEASE = "v0.1.16"          # the firmware of the board repository the IDE was tried with
 DFU_DEVICE = "0483:df11"    # the ROM bootloader of the STM32, in DFU mode
 
 ESPTOOL, DFU, UF2 = "esptool", "dfu", "uf2"
@@ -33,6 +33,7 @@ SUFFIXES = {ESPTOOL: ".bin", DFU: ".dfu", UF2: ".uf2"}
 # Profile id → how its firmware is written and the name of the file in a release ({release} is its tag).
 BOARDS = {
     "esp32_4848s040_480": {"method": ESPTOOL, "file": "ESP32_4848S040-{release}.bin", "chip": "esp32s3", "address": "0x0"},
+    "jc1060p470_1024x600": {"method": ESPTOOL, "file": "JC1060P470-{release}.bin", "chip": "esp32p4", "address": "0x2000"},
     "stm32h7_core_v1_0_1024x600": {"method": DFU, "file": "STM32H7_CORE-V10-{release}.dfu"},
     "stm32h7_core_v1_3_1024x600": {"method": DFU, "file": "STM32H7_CORE-V13-{release}.dfu"},
     "dev190806042_1024x600": {"method": DFU, "file": "DEV190806042-{release}.dfu"},

@@ -1,0 +1,58 @@
+{
+  "board": "jc1060p470_1024x600",
+  "card": "",
+  "start": "Forecast",
+  "boardFiles": {
+    "main.py": "examples/home/main.py",
+    "lib/home.py": "examples/home/home.py",
+    "lib/keynav.py": "examples/home/keynav.py",
+    "lib/shell.py": "examples/shell/shell.py",
+    "lib/ansiterm.py": "examples/shell/ansiterm.py",
+    "lib/ansifont.py": "examples/shell/ansifont.py",
+    "lib/OFL.txt": "examples/shell/OFL.txt",
+    "bin/vi.py": "examples/shell/vi.py",
+    "bin/edit.py": "examples/shell/edit.py"
+  },
+  "studioFiles": {
+    "boot.py": "examples/480x480/settings/boot.py",
+    "cac_settings.py": "examples/480x480/settings/cac_settings.py"
+  },
+  "kit": {
+    "firmware": {"release": "v0.1.16", "file": "JC1060P470-v0.1.16.bin"},
+    "cardFolders": ["photos"],
+    "texts": ["jc1060p470/README.md", "jc1060p470/LEGGIMI.md"],
+    "licenses": {
+      "groups": ["common", "esp32p4"],
+      "boardFiles": {
+        "copper-and-code-mcu-boards.txt": "LICENSE",
+        "Terminus-OFL.txt": "examples/shell/OFL.txt"
+      },
+      "studioFiles": {
+        "copper-and-code-studio-MIT.txt": "LICENSE-MIT.txt",
+        "MicroPython.txt": "copper_and_code_studio/gen/output/licenses/MicroPython.txt",
+        "LVGL.txt": "copper_and_code_studio/gen/output/licenses/LVGL.txt",
+        "MaterialDesignIcons.txt": "examples/480x480/ha-panel/ICONS-LICENSE.txt"
+      },
+      "readme": "jc1060p470/LICENSES.md"
+    }
+  },
+  "menu": [
+    {"name": "Settings", "example": "settings", "name_it": "Impostazioni"},
+    {"name": "Forecast", "example": "forecast", "name_it": "Meteo"},
+    {"name": "Clock", "example": "clock", "name_it": "Orologio"},
+    {"name": "EIM-01", "example": "eim-01"},
+    {"name": "FTP Server", "example": "ftp-server", "name_it": "Server FTP"},
+    {"name": "Photo Frame", "example": "photo-frame", "name_it": "Cornice"},
+    {"name": "HA Panel", "example": "ha-panel", "name_it": "Pannello HA"},
+    {"name": "Games", "name_it": "Giochi", "apps": [
+      {"name": "Snake", "program": "examples/snake.py"},
+      {"name": "Bricks", "program": "examples/bricks.py"},
+      {"name": "Paddles", "program": "examples/paddles.py"},
+      {"name": "Repeat", "program": "examples/repeat.py"},
+      {"name": "Tic-tac-toe", "program": "examples/tictactoe.py", "name_it": "Tris"},
+      {"name": "Block Drop", "example": "block-drop"},
+      {"name": "Crossword", "example": "crossword", "name_it": "Cruciverba"},
+      {"name": "Fifteen", "example": "fifteen", "name_it": "Quindici"}
+    ]}
+  ]
+}
