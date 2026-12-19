@@ -2446,7 +2446,7 @@
 <li><strong>Informazioni dispositivo</strong>: firmware, versione di LVGL, memoria, touch e compatibilità con il profilo.</li>
 <li><strong>Installa avvio automatico…</strong>: l'app parte da sola all'accensione della board. <strong>Rimuovi avvio automatico…</strong> ripristina il lanciatore di prima, salvato dall'IDE.</li>
 <li><strong>Installa firmware…</strong> scrive MicroPython con LVGL sulla board, con esptool, dfu-util o una copia sulla sua unità, da una release del repository delle board o da un file: vedi <a href="../boards/#installare-il-firmware">Installare il firmware</a>.</li>
-<li><strong>Gestisci profili board…</strong>: i profili descrivono display, touch, buzzer e requisiti di ogni board. <strong>Importa…</strong> aggiunge una board da un file <code>.json</code> ed <strong>Esporta…</strong> ne scrive una: vedi <a href="../boards/#board-definitions-from-a-file">Board definitions from a file</a>.</li>
+<li><strong>Gestisci profili board…</strong>: i profili descrivono display, touch, buzzer e requisiti di ogni board. <strong>Importa…</strong> aggiunge una board da un file <code>.json</code> ed <strong>Esporta…</strong> ne scrive una: vedi <a href="../boards/#definizioni-di-board-da-un-file">Board definitions from a file</a>.</li>
 </ul>
 <p>Ogni progetto ha un identificativo suo, quindi sulla board finisce in una cartella separata e non sovrascrive altre app, anche se hanno lo stesso nome.</p>
 <p>Un progetto nuovo parte per la STM32H7_CORE V1.3, 1024×600, e gira nel simulatore. Nel selettore della destinazione, <strong>Usa come predefinito per i nuovi progetti</strong> fa partire i nuovi progetti con un'altra board e la sua risoluzione.</p>
@@ -2619,7 +2619,7 @@ copper-and-code-studio<span class="w"> </span><span class="nb">test</span><span 
 <p><strong>La porta seriale è occupata.</strong> Un solo programma alla volta può usarla: chiudi altri terminali seriali, o disconnetti l'IDE se la deve usare un agente AI o <code>mpremote</code>.</p>
 <p><strong>Ho cambiato risoluzione e qualcosa si sovrappone.</strong> Ctrl+Z annulla, poi prova l'altra scelta, oppure sistema a mano i widget elencati nell'output come fuori area.</p>
 <p><strong>L'AppImage non parte e cita <code>GLIBC_2.38</code>.</strong> Il sistema è più vecchio di quanto l'AppImage richieda: vedi <a href="#1-installazione-e-avvio">Installazione e avvio</a>.</p>
-<p><strong>È sicuro eseguire un progetto che mi hanno mandato?</strong> Quanto eseguire un loro script Python: nel simulatore e negli eseguibili il codice ha i tuoi permessi e può lanciare comandi e modificare file (<a href="../pc-programs/#safety">dettagli</a>). Esegui solo progetti di cui ti fidi.</p>
+<p><strong>È sicuro eseguire un progetto che mi hanno mandato?</strong> Quanto eseguire un loro script Python: nel simulatore e negli eseguibili il codice ha i tuoi permessi e può lanciare comandi e modificare file (<a href="../pc-programs/#sicurezza">dettagli</a>). Esegui solo progetti di cui ti fidi.</p>
 <p><strong>L'eseguibile a file unico non parte su un Linux vecchio.</strong> Serve glibc 2.34 o successiva, cioè Ubuntu 22.04, Debian 12 o più recenti. Su Windows, se non parte, guarda <code>&lt;progetto&gt;.log</code> accanto al file.</p>
 <p><strong>Windows dice che l'app non è sicura.</strong> Gli eseguibili non sono firmati: <strong>Ulteriori informazioni → Esegui comunque</strong>.</p>
 

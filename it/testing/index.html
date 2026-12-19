@@ -1428,12 +1428,12 @@ Settings and board profiles (a profile duplicated in the Profile Manager, then u
 project), and the files of a board (Connect, the board's files in the Files panel, Upload
 Files, Run File on Board). The board is one the self-test keeps in memory: it answers what
 the window asks, without the serial protocol, which the test suite covers with its own fakes.
-See the <a href="../manual/#self-test">manual</a> for its options and report.</p>
+See the <a href="../manual/#collaudo-automatico">manual</a> for its options and report.</p>
 <h3 id="visual-tests">Visual tests<a class="headerlink" href="#visual-tests" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>copper-and-code-studio<span class="w"> </span><span class="nb">test</span><span class="w"> </span>project.json
 </code></pre></div>
 <p>The reference pictures live next to the project, in <code>visual/&lt;width&gt;x&lt;height&gt;/</code>. The examples
-<code>eim-01</code> and <code>weather</code> have them. See the <a href="../manual/#13-visual-tests">manual</a>.</p>
+<code>eim-01</code> and <code>weather</code> have them. See the <a href="../manual/#13-test-visivi">manual</a>.</p>
 <h3 id="suites-run-by-hand">Suites run by hand<a class="headerlink" href="#suites-run-by-hand" title="Permanent link">&para;</a></h3>
 <p><code>tests/manual</code> holds suites too long for every push. They are skipped unless pytest gets
 <code>--manual</code>, and the CI never runs them:</p>
