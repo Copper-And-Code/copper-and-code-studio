@@ -126,7 +126,7 @@ def test_a_plan_is_found_by_its_name_and_says_where_the_board_has_its_card(tmp_p
     assert board_sd.load_plan("rp2350-touch-lcd-4")["board"] == "waveshare_rp2350_touch_lcd_4_480"
     said = []
     assert board_sd.main([str(tmp_path), "--boards", str(boards), "--plan", "nothing-like-it"], said.append) == 1
-    assert "no such plan; the plans are esp32-4848s040, rp2350-touch-lcd-4, stm32h7-core" in said[-1]
+    assert "no such plan; the plans are esp32-4848s040, jc1060p470, rp2350-touch-lcd-4, stm32h7-core" in said[-1]
     plan = dict(PLAN, card="/media")
     files, _folders, _said = fill(tmp_path, boards, plan)
     menu = json.loads(files["home.json"].read_text())
@@ -381,7 +381,7 @@ def test_the_retired_programs_name_the_new_ones_of_the_plans_and_the_released_ha
     retired = board_sd.load_retired()
     assert set(retired) == {"apps/breakout.py", "apps/pong.py", "apps/simon.py"}
     programs = set()
-    for name in ("esp32-4848s040", "rp2350-touch-lcd-4", "stm32h7-core"):
+    for name in ("esp32-4848s040", "jc1060p470", "rp2350-touch-lcd-4", "stm32h7-core"):
         programs |= {f"apps/{Path(entry['program']).name}" for entry in board_sd.entries(board_sd.load_plan(name)["menu"]) if "program" in entry}
     for old, item in retired.items():
         assert item["now"] in programs and old not in programs

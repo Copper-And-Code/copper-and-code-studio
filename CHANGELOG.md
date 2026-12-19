@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **The JC1060P470C-I-W-Y**, Guition's board with an ESP32-P4 and a 7" 1024×600 touch display: its board profile, its firmware in Install Firmware, and a kit (`tools/board_kit.py --plan jc1060p470`).
+
+### Changed
+
+- **Install Firmware gives the board firmware v0.1.16**, with the correction of a memory fault of MicroPython 1.29.0 for every board.
+
+### Fixed
+
+- **Photo Frame and FTP Server tried to mount again an SD card the home had mounted**, when the card was empty. They and Forecast now mount it only when `/sd` is not a mounted card, and with the right pins on the JC1060P470C-I-W-Y.
+
 ## 0.9.12 — 2026-12-19
 
 Boards without LVGL, such as a Raspberry Pi Pico with plain MicroPython: programs and files from the IDE and through the MCP server.

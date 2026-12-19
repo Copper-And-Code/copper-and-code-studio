@@ -26,6 +26,12 @@ ADAPTERS = {
         "modules": ["lvgl", "display_driver", "gt911"],
         "eventLoop": "driver",
     },
+    # The JC1060P470C-I-W-Y: an ESP32-P4 with a 7" MIPI-DSI panel, reached through mpremote on its USB port.
+    "esp32_jc1060p470": {
+        "colorFormats": {"RGB565"},
+        "modules": ["lvgl", "display_driver", "gt911"],
+        "eventLoop": "driver",
+    },
     # The STM32H743 boards reached on their own USB, through mpremote as the ESP32 and the RP2350.
     "stm32h7_usb": {
         "colorFormats": {"RGB565"},

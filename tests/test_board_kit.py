@@ -175,7 +175,27 @@ def test_the_kit_of_the_rp2350_touch_lcd_4_names_files_that_exist():
     assert plan["menu"] == board_sd.load_plan("esp32-4848s040")["menu"]
 
 
-@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4"])
+def test_the_kit_of_the_jc1060p470_names_files_that_exist():
+    """The ESP32-P4 board at 1024x600: everything in the flash, as on the ESP32-4848S040 (12 MB
+    of file system), Forecast at power-on, the menu of the STM32H7_CORE's kit (its apps have a 1024x600
+    page), and the firmware at 0x2000."""
+    plan = board_sd.load_plan("jc1060p470")
+    board_sd.check_plan(plan)
+    profile = board_sd.profile_of(plan)
+    assert (profile["logicalWidth"], profile["logicalHeight"]) == (1024, 600) and "draft" not in plan
+    kit = plan["kit"]
+    assert [item["file"] for item in board_kit.firmwares(kit)] == ["JC1060P470-v0.1.16.bin"]
+    assert plan["card"] == "" and plan["start"] == "Forecast" and "flashBoardFiles" not in kit and kit["cardFolders"] == ["photos"]
+    assert plan["boardFiles"]["main.py"] == "examples/home/main.py" and {"boot.py", "cac_settings.py"} <= set(plan["studioFiles"])
+    for relative in plan["studioFiles"].values():
+        assert (ROOT / relative).is_file()
+    for text in kit["texts"]:
+        assert kit["firmware"]["file"] in (board_sd.KITS / text).read_text()
+        assert "write_flash 0x2000 " in (board_sd.KITS / text).read_text()
+    assert plan["menu"] == board_sd.load_plan("stm32h7-core")["menu"]
+
+
+@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4", "jc1060p470"])
 def test_the_texts_of_a_kit_in_the_flash_copy_everything_its_flash_folder_has(name):
     """The mpremote line of README and LEGGIMI names each file and folder at the top of flash/."""
     plan = board_sd.load_plan(name)
@@ -194,7 +214,7 @@ def test_a_kit_with_a_missing_or_twice_named_license_is_not_made(tmp_path, board
         assert code == 1 and problem in said[-1] and not kit.exists(), said
 
 
-@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4", "stm32h7-core"])
+@pytest.mark.parametrize("name", ["esp32-4848s040", "rp2350-touch-lcd-4", "stm32h7-core", "jc1060p470"])
 def test_the_licenses_of_each_kit_are_there_and_its_readme_names_them_all(name):
     """The README of licenses/ names each text the kit has, and no other, and the firmware it is about:
     a new firmware asks to look at the licenses again."""
