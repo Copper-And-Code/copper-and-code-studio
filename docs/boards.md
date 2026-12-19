@@ -174,7 +174,7 @@ Common errors:
 - `device.busy`: close REPLs, serial monitors or other IDEs using the port.
 - `device.permissions`: check the serial port permissions and your distribution's rules; do not copy files as root.
 - `device.absent`: reconnect the board and select the port again after a reset or USB disconnection.
-- `device.timeout`: check that the board responds; interrupt any blocked program before retrying.
+- `device.timeout`: check that the board responds; interrupt any blocked program before retrying. After an upload the message names the file that did not pass: the app was not activated.
 - `device.prerequisites`: install a firmware with the required modules, or fix the profile resolution or touch setting.
 - `device.resolution`: set the project to the profile's logical size; 240×240 for this Waveshare, not 480×480.
 - `device.transfer.incomplete`: repeat the upload and check free space and the USB connection.

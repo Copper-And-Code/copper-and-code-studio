@@ -172,6 +172,8 @@
   "Select a board profile in the project before deploying.": "Seleziona un profilo board nel progetto prima del deploy.",
   "The project resolution does not match the board profile resolution.": "La risoluzione del progetto non coincide con quella richiesta dal profilo board.",
   "The device did not respond within the time limit.": "Il dispositivo non ha risposto entro il tempo previsto.",
+  "Not copied to the board: {names}. The app was not activated.": "Non copiato sulla board: {names}. L'app non è stata attivata.",
+  "Not copied to the board: {name}. {done} of {count} files were copied before it.": "Non copiato sulla board: {name}. {done} file su {count} erano già stati copiati.",
   "Device operation cancelled.": "Operazione sul dispositivo annullata.",
   "Insufficient permissions to open the serial port.": "Permessi insufficienti per aprire la porta seriale.",
   "The serial port is occupied by another process.": "La porta seriale è occupata da un altro processo.",

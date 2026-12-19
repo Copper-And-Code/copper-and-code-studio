@@ -43,7 +43,7 @@ def tr(text, **params):
     return translated.format(**params) if params else translated
 
 
-def device_error_text(code, output=""):
+def device_error_text(code, output="", note=""):
     messages = {
         "device.syntax": "The code contains syntax errors; the active version and launcher were not changed.",
         "device.prerequisites": "The firmware does not meet the profile requirements; check versions, modules, APIs, resolution, and touch.",
@@ -69,4 +69,4 @@ def device_error_text(code, output=""):
     }
     explanation = tr(messages.get(code, "The device operation failed."))
     detail = f"\n[{code}] {output.strip()}" if output and output.strip() else f"\n[{code}]"
-    return explanation + detail
+    return explanation + (f"\n{note}" if note else "") + detail

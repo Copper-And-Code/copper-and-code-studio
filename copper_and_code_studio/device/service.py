@@ -60,7 +60,9 @@ LOADED_CODE = "_lms_code"  # the global of the board that holds a program sent b
 
 
 RAW_REPL_FAILED = "could not enter raw repl"
-PUT_SLOWEST = 4096  # bytes per second of the slowest link seen, for the timeout of a copy
+PUT_SLOWEST = 4096  # bytes per second on the slowest link seen, for the timeout of a copy; 115200 baud carry 11520
+PUT_CHUNK_TIME = 0.1  # seconds allowed to each command of a copy with mpremote, besides its bytes: about 0.05 seen
+MPREMOTE_CHUNK = 256  # bytes of the file in each of those commands
 
 
 TOGETHER_FILE = 8192    # a file up to this size is written with others by one script: a copy with mpremote is several exchanges with the board for each file
@@ -68,9 +70,19 @@ TOGETHER_FILES = 24     # files in one script at most
 TOGETHER_BYTES = 16384  # and bytes: the board holds the script, half as long again in base64, while it compiles it
 
 
-def put_timeout(size):
-    """Seconds allowed to copy a file of size bytes: 30, plus what the slowest link needs."""
-    return 30 + size / PUT_SLOWEST
+def put_timeout(sent, commands=0):
+    """Seconds allowed to a copy that sends so many bytes over the link, in so many commands.
+
+    The bytes are those that travel, not those of the file: see mpremote_bytes."""
+    return 30 + sent / PUT_SLOWEST + commands * PUT_CHUNK_TIME
+
+
+def mpremote_bytes(data):
+    """(bytes sent, commands) of mpremote's copy of data: it sends each chunk as w(repr(chunk)).
+
+    A zero travels as \\x00, four characters: a font, mostly zeros, is almost four times its size."""
+    chunks = [data[start:start + MPREMOTE_CHUNK] for start in range(0, len(data), MPREMOTE_CHUNK)]
+    return sum(len(repr(chunk)) + 3 for chunk in chunks), len(chunks)
 
 
 def copy_groups(files, together=True):
@@ -348,7 +360,8 @@ class DeviceSession(AutostartMixin):
     def _put(self, source, destination, cancel=None, written=None):
         """Copy a file to the board. Over the serial adapter `written` follows the bytes; mpremote says nothing until the end."""
         # resume: without it mpremote soft-resets the board first, and a running app dies.
-        timeout = put_timeout(Path(source).stat().st_size)
+        data = Path(source).read_bytes()
+        timeout = put_timeout(*mpremote_bytes(data)) if self._uart is None else put_timeout(len(data) * 4 / 3)  # the adapter sends base64
         if self._uart is None or written is None:
             options = {"cancel": cancel} if cancel is not None else {}
             return self._execute(["connect", self.port, "resume", "fs", "cp", str(source), f":{destination}"], timeout=timeout, **options)
@@ -362,7 +375,8 @@ class DeviceSession(AutostartMixin):
     def _put_together(self, sources, folder, cancel=None):
         """Write several small files in a folder of the board with one script."""
         files = {Path(source).name: Path(source).read_bytes() for source in sources}
-        output = self._run_script(write_script(folder, files), put_timeout(sum(len(data) for data in files.values())), cancel)
+        script = write_script(folder, files)
+        output = self._run_script(script, put_timeout(len(script)), cancel)
         if f"LMS_WROTE={len(files)}" not in output:
             raise DeviceError("device.transfer.incomplete", output)
         return output
@@ -670,6 +684,7 @@ print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace(
             if not compatible(project, profile):
                 raise DeviceError("device.resolution", f"{profile['logicalWidth']}x{profile['logicalHeight']}")
             temporary = tempfile.TemporaryDirectory(prefix="copper-and-code-studio-board-")
+            app_stopped = False
             try:
                 output = Path(output_dir) if output_dir else Path(temporary.name)
                 try:
@@ -695,6 +710,7 @@ print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace(
                 staging = f"{current}.uploading"
                 backup = f"{current}.previous"
                 self._check_cancel(cancel)
+                app_stopped = True
                 self._reset()
                 if (project.assets or {}).get("fonts") and info.get("binfont") is not False:
                     # Asked again now: before the reset the application already on the board held its own
@@ -723,10 +739,15 @@ print('LMS_INFO='+json.dumps(r))'''.replace("@MODULES@", repr(modules)).replace(
                     name = group[0][0] if len(group) == 1 else tr("{count} files", count=len(group))
                     if progress:  # sent bytes, all bytes, what is being written and its size
                         progress(sent, total, name, size)
-                    if len(group) == 1:
-                        self._put(output / name, f"{staging}/{name}", cancel, (lambda done, sent=sent, name=name, size=size: progress(sent + done, total, name, size)) if progress else None)
-                    else:
-                        self._put_together([output / item[0] for item in group], staging, cancel)
+                    try:
+                        if len(group) == 1:
+                            self._put(output / name, f"{staging}/{name}", cancel, (lambda done, sent=sent, name=name, size=size: progress(sent + done, total, name, size)) if progress else None)
+                        else:
+                            self._put_together([output / item[0] for item in group], staging, cancel)
+                    except DeviceError as exc:
+                        if exc.code != "device.cancelled":
+                            exc.note = tr("Not copied to the board: {names}. The app was not activated.", names=", ".join(item[0] for item in group))
+                        raise
                     sent += size
                 if progress:
                     progress(total, total, "", 0)
@@ -759,8 +780,10 @@ except OSError:
                         exc.warnings = generated["warnings"]  # they often say why it did not start
                         raise
                 return {"appPath": current, **generated}
-            except Exception:  # an unexpected error too must leave the session usable
+            except Exception as exc:  # an unexpected error too must leave the session usable
                 self.state = "error"
+                if isinstance(exc, DeviceError):
+                    exc.app_stopped = app_stopped
                 raise
             finally:
                 temporary.cleanup()
@@ -800,12 +823,17 @@ except OSError:
                 if isinstance(free, int) and total > free:
                     raise DeviceError("device.space", tr("{needed} bytes to write, {free} free in {folder}", needed=total, free=free, folder=destination))
                 sent = 0
-                for local, name, size in files:
+                for index, (local, name, size) in enumerate(files):
                     self._check_cancel(cancel)
                     remote = f"{destination}/{name}".replace("//", "/")
                     if progress:
                         progress(sent, total, name, size)
-                    self._put(local, remote + ".lms-part", cancel, (lambda done, sent=sent, name=name, size=size: progress(sent + done, total, name, size)) if progress else None)
+                    try:
+                        self._put(local, remote + ".lms-part", cancel, (lambda done, sent=sent, name=name, size=size: progress(sent + done, total, name, size)) if progress else None)
+                    except DeviceError as exc:
+                        if exc.code != "device.cancelled":
+                            exc.note = tr("Not copied to the board: {name}. {done} of {count} files were copied before it.", name=name, done=index, count=len(files))
+                        raise
                     swap = "import os\nn=%r\nif os.stat(n+'.lms-part')[6]!=%d:raise OSError('incomplete')\ntry:os.remove(n)\nexcept OSError:pass\nos.rename(n+'.lms-part',n)\nprint('LMS_DONE=1')" % (remote, size)
                     if "LMS_DONE=1" not in self._exec(swap, 20):
                         raise DeviceError("device.transfer.incomplete", remote)
