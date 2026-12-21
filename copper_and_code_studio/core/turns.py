@@ -54,7 +54,7 @@ def write_note(path, role, **data):
         target = _note_path(path, role)
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary = target.with_suffix(".tmp")
-        temporary.write_text(json.dumps({"project": str(path), "pid": os.getpid(), "time": time.time(), **data}), encoding="utf-8")
+        temporary.write_text(json.dumps({"project": str(Path(path).expanduser().absolute()), "pid": os.getpid(), "time": time.time(), **data}), encoding="utf-8")
         _patient(lambda: os.replace(temporary, target))
         return True
     except (OSError, ValueError):
@@ -115,6 +115,20 @@ def agents(path):
 def agent_with_turn(path):
     """The note of the agent at work: in the middle of a call, or with one not long ago."""
     return next((note for note in agents(path) if note["age"] < (BUSY_SECONDS if note.get("busy") else TURN_SECONDS)), None)
+
+
+def agents_elsewhere(path):
+    """Notes of the agents at work on projects other than path, which may be None, the latest first."""
+    own = _prefix(path, AGENT) if path else None
+    found = []
+    for note in _read(f"*-{AGENT}-*.json"):
+        try:
+            project = Path(note["project"])
+            if note["age"] < (BUSY_SECONDS if note.get("busy") else TURN_SECONDS) and project.is_absolute() and project.is_file() and _prefix(project, AGENT) != own:
+                found.append(note)
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError):
+            continue
+    return sorted(found, key=lambda note: note["age"])
 
 
 def person_with_turn(path):

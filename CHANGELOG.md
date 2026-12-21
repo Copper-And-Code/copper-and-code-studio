@@ -8,6 +8,7 @@
 - **The IDE says when the open project changed on disk**, by an AI agent, Git or another program, when it cannot show the new version at once. A bar over the pages has Load It, Save a copy… or Later. Until now it noticed only when saving. A file deleted, or that cannot be opened, is told too, and the project in the IDE stays as it is.
 - **The IDE follows changes made outside**: with no unsaved changes here, the new version of the project appears by itself, as a step of Undo. The selection, the cursor in the code and the zoom stay; a drag, a value being typed, a dialog or the simulator make it wait. Live Editing never sends such a change to a board. Settings → Follow Changes Made Outside turns it off.
 - **What changed outside is shown**: a border on the canvas for a moment, yellow around new widgets and orange around changed ones, one for a group, and one line in the Output. Settings → Go to the Page Changed Outside, off by default, opens the page that changed.
+- **The IDE offers to open the project an agent creates**, or works on, when another one is open here: a bar with Open and Not Now. It never opens it by itself.
 - **The person and an AI agent take turns on a project open in the IDE.** While the agent works, a bar says so and the project cannot be changed; **Take Over** gives it to the person at once, and **Give Back** returns it. While the person has the turn, or unsaved changes, the tools of the MCP server that change the project write nothing and answer `person_editing`.
 
 ### Changed

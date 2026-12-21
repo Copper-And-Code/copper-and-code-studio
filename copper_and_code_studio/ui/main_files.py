@@ -216,6 +216,10 @@ class FilesMixin:
         self._give_button = self.turn_bar.add_button(tr("Give Back"), lambda: self.turn.give_back())
         self.turn = ProjectTurn(self.document, self.properties.being_edited, self)
         self.turn.changed.connect(self._show_turn)
+        self.offer_bar.add_button(tr("Open"), self._open_offered)
+        self.offer_bar.add_button(tr("Not Now"), self.turn.put_off)
+        self.turn.elsewhere_changed.connect(self._show_offer)
+        self._show_offer()
         self.document.refused.connect(self.turn_bar.stand_out)
         self._show_turn()
 
@@ -232,6 +236,17 @@ class FilesMixin:
         self._give_button.setToolTip(tr("Save the project first: the agent works on the saved file.") if self.document.modified else "")
         self.turn_bar.setToolTip((self.turn.agent or {}).get("client") or "")
         self.turn_bar.show_text(text)
+
+    def _show_offer(self):
+        """An agent creates a project, or works on one that is not open here. The IDE never opens it by itself."""
+        note = self.turn.elsewhere
+        path = Path(note["project"]) if note else None
+        self.offer_bar.setToolTip(str(path) if path else "")
+        self.offer_bar.show_text(tr("An agent is working on {name}, which is not open here.", name=f"{path.parent.name}/{path.name}") if path else "")
+
+    def _open_offered(self):
+        if self.turn.elsewhere is not None and self.open_project(self.turn.elsewhere["project"]):
+            self.turn.refresh()
 
     def load_external(self):
         """Load It in the bar. Nothing is asked: Undo brings back what was here, unsaved changes included."""
