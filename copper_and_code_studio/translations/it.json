@@ -911,5 +911,7 @@
   "and {count} more": "e altri {count}",
   "Changed outside: {changes}": "Modificato fuori: {changes}",
   "Go to the Page Changed Outside": "Vai alla pagina modificata fuori",
-  "When an AI agent or another program changes a page, show that page: to watch an agent at work": "Quando un agente AI o un altro programma modifica una pagina, mostrala: per guardare un agente al lavoro"
+  "When an AI agent or another program changes a page, show that page: to watch an agent at work": "Quando un agente AI o un altro programma modifica una pagina, mostrala: per guardare un agente al lavoro",
+  "Not Now": "Non ora",
+  "An agent is working on {name}, which is not open here.": "Un agente sta lavorando su {name}, che qui non è aperto."
 }

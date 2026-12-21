@@ -947,7 +947,10 @@ def _call_tool(params):
         return _run_tool(params)
     _leave_note(arguments, busy=True)
     try:
-        return _run_tool(params)
+        result = _run_tool(params)
+        if params["name"] == "create_project" and not result.get("isError"):  # the IDE can offer to open it at once
+            _leave_note({"project": arguments["path"]}, busy=False)
+        return result
     finally:
         _leave_note(arguments, busy=False)
 

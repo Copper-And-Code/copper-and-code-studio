@@ -86,6 +86,7 @@ The IDE and the agent take turns, so that one does not write over the other.
 
 - At every call that names a project, reading calls included, the IDE shows "An agent is working on this project" over the pages of that project. The person can look, select and copy, but not change. The turn ends when the server ends, or after 5 minutes without calls.
 - **Take Over** in that bar gives the project to the person at once. **Give Back** returns it; it also goes back after 5 minutes without changes, once saved.
+- When an agent creates a project, or works on one that is not open in the IDE, the IDE offers to open it. The person decides.
 - From the first unsaved change in the IDE the project belongs to the person until it is saved.
 
 While the person has the turn, a tool that changes the project writes nothing and answers with an error, also in `structuredContent`:

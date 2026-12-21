@@ -9,18 +9,24 @@ from PySide6.QtWidgets import QApplication
 from copper_and_code_studio.core import turns
 
 
+KEEP_SECONDS = 10  # an agent that goes from one project to another must not change the bar under the mouse
+
+
 class ProjectTurn(QObject):
     """agent: the note of the agent that has the turn, or None while nobody has it or the hand is busy. taken: the person took it from an agent
     still connected. The document is locked while the agent has the turn, and only from when the
     hand is free: what the person had begun ends first, and is then an unsaved change."""
 
     changed = Signal()
+    elsewhere_changed = Signal()  # elsewhere: the note of an agent at work on a project that is not open here, or None
 
     def __init__(self, document, hand_busy=lambda: False, parent=None):
         super().__init__(parent)
         self.document = document
         self.agent = None
         self.taken = False
+        self.elsewhere = None
+        self._put_off = set()  # (project, process) the person does not want to open now
         self._hand_busy = hand_busy
         self._path = None
         self._shown = None
@@ -71,6 +77,35 @@ class ProjectTurn(QObject):
         if shown != self._shown:
             self._shown = shown
             self.changed.emit()
+        self._look_elsewhere(path, working)
+
+    def put_off(self):
+        """Not Now: silent about that agent on that project."""
+        if self.elsewhere is not None:
+            self._put_off.add(self._key(self.elsewhere))
+            self._set_elsewhere(None)
+            self.refresh()
+
+    @staticmethod
+    def _key(note):
+        return note["project"], note["pid"]
+
+    def _look_elsewhere(self, path, working):
+        notes = [note for note in turns.agents_elsewhere(path) if self._key(note) not in self._put_off]
+        kept = next((note for note in notes if self.elsewhere is not None and self._key(note) == self._key(self.elsewhere)), None)
+        found = notes[0] if notes else None
+        if kept is not None and (kept["age"] < KEEP_SECONDS or found["project"] == kept["project"]):
+            found = kept
+        elif kept is None and found is not None and working is not None and working["age"] <= found["age"]:
+            found = None  # its last work is on the project open here
+        # The bar moves the page: it comes and goes when the hand is free, or when its project was opened.
+        if self.hand_free() or (kept is None and self.elsewhere is not None and path is not None):
+            self._set_elsewhere(found)
+
+    def _set_elsewhere(self, note):
+        before, self.elsewhere = self.elsewhere, note
+        if (before and before["project"]) != (note and note["project"]):
+            self.elsewhere_changed.emit()
 
     def _watch(self):
         """The timer is enough; the watch only makes the bar appear at once."""
