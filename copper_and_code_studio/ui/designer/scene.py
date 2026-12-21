@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import copy
+import time
 
-from PySide6.QtCore import QMimeData, QPoint, QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QBrush, QColor, QDrag, QFontMetrics, QKeySequence, QPainter, QPen, QPixmap
+from PySide6.QtCore import QMimeData, QPoint, QPointF, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QBrush, QColor, QDrag, QFontMetrics, QGuiApplication, QKeySequence, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QGraphicsItem,
@@ -74,6 +75,17 @@ def snapped(value, grid):
     return round(value / grid) * grid if grid > 1 else round(value)
 
 
+ADDED_COLOR, CHANGED_COLOR, MARK_EDGE = "#FFD600", "#FF7A00", "#202020"
+MOST_MARKS, WHOLE_PAGE = 8, "page"  # with more than these, one border around the page
+MARK_SECONDS, MARK_FADE = 2.0, 1.0  # still for a second, then it fades
+
+
+def less_motion():
+    """The system asks for less motion: the border then stays and goes, without fading."""
+    hints = QGuiApplication.styleHints()  # kept in a name: without it the object of accessibility() is gone before it is read
+    return hints.accessibility().motionPreference() == Qt.MotionPreference.ReducedMotion
+
+
 class ResizeHandle(QGraphicsRectItem):
     def __init__(self, owner, index):
         super().__init__(-4, -4, 8, 8, owner)
@@ -95,6 +107,9 @@ class ResizeHandle(QGraphicsRectItem):
 
     def mouseMoveEvent(self, event):
         if self._origin is None:
+            return
+        if self.owner.designer_scene.document.blocked():
+            self._origin = None
             return
         start, rect, pos = self._origin
         delta = event.scenePos() - start
@@ -271,6 +286,9 @@ class WidgetItem(QGraphicsItem):
     def mouseMoveEvent(self, event):
         if self._origin is None:
             return
+        if self.designer_scene.document.blocked():
+            self._origin = None
+            return
         start, positions = self._origin
         grid = self.designer_scene.grid_size
         delta = event.scenePos() - start
@@ -331,6 +349,9 @@ class DesignerScene(QGraphicsScene):
         self.drop_preview = None
         self.show_preview = False
         self.preview_image = None
+        self._marks = {}  # id of a widget: (color, since when), after a change made outside
+        self._marks_still = False
+        self._marks_timer = QTimer(self, interval=40, timeout=self._marks_fade)
         self.document.reset.connect(self.rebuild)
         self.selectionChanged.connect(self._selection_changed)
         self.rebuild()
@@ -356,7 +377,7 @@ class DesignerScene(QGraphicsScene):
         self.update()
 
     def rebuild(self):
-        selected = self.selected_names()
+        selected = {item.widget_id for item in self.selectedItems() if isinstance(item, WidgetItem)}  # not by name: it may be the name that changed
         self._rebuilding = True
         self.drop_preview = None
         self.clear()
@@ -377,10 +398,55 @@ class DesignerScene(QGraphicsScene):
                     item.setParentItem(parent)
                 item.setZValue(len(self.widget_items))
                 self.widget_items[widget.id] = item
-                if widget.name in selected:
+                if widget.id in selected:
                     item.setSelected(True)
             pending = deferred
         self._rebuilding = False
+
+    def mark(self, added, changed):
+        """A border around what others added or changed, for the time of noticing it: one for a group, not one each."""
+        now = time.monotonic()
+        areas = {key: self.widget_items[key].sceneBoundingRect() for key in added if key in self.widget_items}
+        order = list(areas)
+        outer = [key for number, key in enumerate(order) if not any(
+            areas[other].contains(areas[key]) and (areas[other] != areas[key] or position < number)
+            for position, other in enumerate(order) if other != key)]
+        for keys, color in ((outer, ADDED_COLOR), ([key for key in changed if key in self.widget_items], CHANGED_COLOR)):
+            self._marks.update({key: (color, now) for key in (keys if len(keys) <= MOST_MARKS else [WHOLE_PAGE])})
+        if self._marks:
+            self._marks_still = less_motion()
+            self._marks_timer.start()
+            self.update()
+
+    def _marks_fade(self):
+        now = time.monotonic()
+        self._marks = {key: mark for key, mark in self._marks.items() if now - mark[1] < MARK_SECONDS}
+        if not self._marks:
+            self._marks_timer.stop()
+        if not self._marks or not self._marks_still:
+            self.update()
+
+    def drawForeground(self, painter, rect):
+        """Over the widgets and never in them: the picture of LVGL stays what the board shows."""
+        if not self._marks:
+            return
+        now = time.monotonic()
+        for key, (name, since) in self._marks.items():
+            if key == WHOLE_PAGE:
+                area = QRectF(0, 0, self.document.project.display.width, self.document.project.display.height)
+            elif key in self.widget_items:
+                area = self.widget_items[key].sceneBoundingRect()
+            else:
+                continue
+            painter.setOpacity(1.0 if self._marks_still else max(0.0, min(1.0, (MARK_SECONDS - (now - since)) / MARK_FADE)))
+            painter.setBrush(Qt.NoBrush)
+            area = area.adjusted(-3, -3, 3, 3)
+            for width, tint in ((8, MARK_EDGE), (5, name)):  # dark around it: yellow is lost on white
+                pen = QPen(QColor(tint), width)
+                pen.setCosmetic(True)
+                painter.setPen(pen)
+                painter.drawRect(area)
+        painter.setOpacity(1.0)
 
     def drawBackground(self, painter, rect):
         painter.fillRect(rect, canvas_color())
@@ -752,14 +818,15 @@ class ComponentTray(QListWidget):
 
     def rebuild(self):
         self.blockSignals(True)
-        selected = {item.data(Qt.UserRole) for item in self.selectedItems()}
+        selected = {item.data(Qt.UserRole + 1) for item in self.selectedItems()}
         self.clear()
         for widget in self.document.project.widgets:
             if is_component(widget.type):
                 item = QListWidgetItem(widget_icon(widget.type), widget.name)
                 item.setData(Qt.UserRole, widget.name)
+                item.setData(Qt.UserRole + 1, widget.id)
                 self.addItem(item)
-                item.setSelected(widget.name in selected)
+                item.setSelected(widget.id in selected)
         self.blockSignals(False)
 
     def _selection_changed(self):

@@ -37,6 +37,9 @@ QToolButton#runButton:disabled { background: palette(mid); color: palette(midlig
 QDockWidget::title { padding: 4px 6px; }
 QTabBar::tab { padding: 5px 12px; }
 QStatusBar QLabel { padding: 0 6px; }
+QFrame#noticeBar { background: palette(alternate-base); border: none; border-left: 3px solid #B26A00; }
+QFrame#noticeBar[alert="true"] { background: #B26A00; }
+QFrame#noticeBar[alert="true"] QLabel { color: #FFFFFF; }
 QListWidget#componentTray::item { padding: 3px 8px; }
 """
 

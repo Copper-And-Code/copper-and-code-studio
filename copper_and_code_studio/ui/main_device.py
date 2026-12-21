@@ -34,8 +34,16 @@ class DeviceMixin:
 
     def _schedule_live(self, *_ignored):
         self._remember_live_page()
-        if self.live_action.isChecked() and self.device_app_active and self._live_upload_key is not None:
+        if self.live_action.isChecked() and self.device_app_active and self._live_upload_key is not None and not self._changed_outside():
             self._live_timer.start()
+
+    def _changed_outside(self):
+        """A board does not move by itself: once a version written by others is here, only an upload sends it."""
+        if self.document.outside_changes == self._live_outside:
+            return False
+        self._live_timer.stop()
+        self.statusBar().showMessage(tr("The project changed outside the IDE: press F5 to send it to the board."), 8000)
+        return True
 
     def _live_page(self):
         self._remember_live_page()
@@ -45,7 +53,7 @@ class DeviceMixin:
         return ids.index(page_id) if page_id in ids else 0
 
     def _send_live(self):
-        if not self.live_action.isChecked() or not self.device_app_active or self._live_upload_key is None:
+        if not self.live_action.isChecked() or not self.device_app_active or self._live_upload_key is None or self._changed_outside():
             return
         if self._worker is not None:
             self._live_timer.start()
@@ -398,6 +406,7 @@ class DeviceMixin:
         output = base / "build" / "board" / project.board["id"]
         self.errors.clear()
         self.statusBar().showMessage(tr("Uploading…"))
+        outside = self.document.outside_changes  # one that comes during the upload is not on the board
         operation = lambda: self.device.upload(project, output, run=run, progress=self._worker.progress.emit, cancel=self._device_cancel)
         def completed(result):
             self._show_warnings(result.get("warnings", []))
@@ -408,6 +417,7 @@ class DeviceMixin:
             self._device_mapped_traces.clear()
             self._device_output(result.get("output", ""))
             self.device_app_active = bool(run and result.get("active"))
+            self._live_outside = outside
             self._live_upload_key = live.upload_key(project) if self.device_app_active else None
             self._live_design_key = live.design_key(project, next((index for index, page in enumerate(project.pages) if page.id == project.currentPageId), 0)) if self.device_app_active else None
             message = tr("Board application started; the LVGL timer remains active after bootstrap.") if run else tr("Upload completed")

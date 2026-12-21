@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import copy
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -28,13 +29,15 @@ class SnapshotCommand(QUndoCommand):
         self.before = copy.deepcopy(document.project.to_dict())
         self.after = None
         self.merge_id = merge_id
+        self.applied = False
 
     def redo(self):
         if self.after is None:
             self.mutator(self.document.project)
             self.after = copy.deepcopy(self.document.project.to_dict())
-        else:
+        elif self.applied:
             self.document._restore(self.after)
+        self.applied = True
 
     def undo(self):
         self.document._restore(self.before)
@@ -49,12 +52,43 @@ class SnapshotCommand(QUndoCommand):
         return True
 
 
+JOIN_SECONDS = 1.0  # writes of an agent closer than this are one step of Undo
+
+
+class ExternalCommand(SnapshotCommand):
+    """The version another program wrote on disk, as a step of Undo."""
+
+    def __init__(self, document, project):
+        super().__init__(document, "Change Outside the IDE", None)
+        self.absorb(project)  # so the first redo, made by push, has nothing to do
+
+    def absorb(self, project):
+        """Take a later version as the result of this same step."""
+        self.after = _shared(copy.deepcopy(project.to_dict()), self.before)
+        self.written = time.monotonic()
+
+
+def _shared(new, old):
+    """new, with the long strings that did not change taken from old: the images are in every step of
+    Undo, and those read from the file again would be copies."""
+    if isinstance(new, str):
+        return old if isinstance(old, str) and len(new) > 200 and new == old else new
+    if isinstance(new, dict) and isinstance(old, dict):
+        return {key: _shared(value, old.get(key)) for key, value in new.items()}
+    if isinstance(new, list) and isinstance(old, list):
+        return [_shared(value, old[index] if index < len(old) else None) for index, value in enumerate(new)]
+    return new
+
+
 class ProjectDocument(QObject):
     reset = Signal()
     page_changed = Signal()
     code_changed = Signal()
     path_changed = Signal()
     modified_changed = Signal(bool)
+    lock_changed = Signal()
+    outside_loaded = Signal(object, object)  # to_dict() before and after a version written by others
+    refused = Signal()  # the person tried to change the project while an agent has the turn
 
     def __init__(self, project=None):
         super().__init__()
@@ -62,14 +96,48 @@ class ProjectDocument(QObject):
         self.path = None
         self.undo_stack = QUndoStack(self)
         self.undo_stack.cleanChanged.connect(self.modified_changed)
-        self.read_only = False
+        self._read_only = False
+        self._agent_turn = False
         self.clipboard = []
         # Revision of the file as we last read or wrote it; None if there is no file.
         self.disk_revision = None
+        self.outside_changes = 0  # how many times a version written by others was loaded
 
     @property
     def modified(self):
         return not self.undo_stack.isClean()
+
+    @property
+    def read_only(self):
+        """The simulator runs the project."""
+        return self._read_only
+
+    @read_only.setter
+    def read_only(self, value):
+        if value != self._read_only:
+            self._read_only = value
+            self.lock_changed.emit()
+
+    @property
+    def agent_turn(self):
+        """An agent is working on the project, through the MCP server."""
+        return self._agent_turn
+
+    @agent_turn.setter
+    def agent_turn(self, value):
+        if value != self._agent_turn:
+            self._agent_turn = value
+            self.lock_changed.emit()
+
+    @property
+    def locked(self):
+        return self._read_only or self._agent_turn
+
+    def blocked(self):
+        """True if the project cannot be changed now. To ask before a dialog, or before a drag moves something."""
+        if self._agent_turn:
+            self.refused.emit()
+        return self.locked
 
     def _restore(self, data):
         project_id = self.project.projectId  # the identity does not follow undo and redo
@@ -81,7 +149,7 @@ class ProjectDocument(QObject):
 
     def execute(self, description, mutator, merge_id=-1, code_only=False):
         """code_only: only code changes, so canvas and properties are not rebuilt."""
-        if self.read_only:
+        if self.blocked():
             return False
         command = SnapshotCommand(self, description, mutator, merge_id)
         self.undo_stack.push(command)
@@ -125,8 +193,41 @@ class ProjectDocument(QObject):
             return "deleted"
         return "changed" if current != self.disk_revision else None
 
+    def apply_external(self):
+        """Take the version on disk as a step of Undo. False if there is nothing new, or not now.
+
+        Undo gives back what was here before, unsaved changes included; saving that is no
+        conflict, because the version on disk is known. If the file is not readable raise the
+        error and leave the document as it is. An agent having the turn does not stop this.
+        """
+        if self.read_only or self.external_change() != "changed":
+            return False
+        project, revision = Project.load_with_revision(self.path)
+        stack, was_modified = self.undo_stack, self.modified
+        last = stack.command(stack.index() - 1) if stack.index() else None
+        stack.blockSignals(True)  # clean before and after: whoever listens must not see "modified" in between
+        try:
+            if not was_modified and stack.index() == stack.count() and isinstance(last, ExternalCommand) and time.monotonic() - last.written < JOIN_SECONDS:
+                last.absorb(project)
+            else:
+                stack.push(ExternalCommand(self, project))
+            stack.setClean()
+        finally:
+            stack.blockSignals(False)
+        self.disk_revision = revision
+        self.outside_changes += 1
+        before, self.project = self.project, project
+        self.reset.emit()
+        self.page_changed.emit()
+        self.code_changed.emit()
+        if was_modified:
+            self.modified_changed.emit(True)  # as cleanChanged: clean
+        self.outside_loaded.emit(before.to_dict(), project.to_dict())
+        return True
+
     def reload(self):
         """Read the open file again. If it is not readable raise the error and leave the document as it is."""
+        self.outside_changes += 1
         self.open(self.path)
 
     def save(self, path=None, overwrite_external=False):

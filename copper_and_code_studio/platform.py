@@ -102,6 +102,38 @@ def adopt_old_config(base):
     return current
 
 
+def process_alive(pid):
+    """Is there a process with this number? When the system does not say, yes."""
+    if pid <= 0:
+        return False
+    if IS_WINDOWS:
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = kernel.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE: enough to ask whether it ended
+        if not handle:
+            return ctypes.get_last_error() == 5  # access denied: it exists, and belongs to someone else
+        try:
+            return kernel.WaitForSingleObject(handle, 0) != 0  # 0: it ended, and someone still holds it
+        finally:
+            kernel.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)  # signal 0 only asks
+    except ProcessLookupError:
+        return False
+    except (OSError, OverflowError):
+        return True
+    try:  # on Linux a killed process nobody has collected yet still answers
+        return Path(f"/proc/{pid}/stat").read_text(errors="replace").rpartition(")")[2].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
+
+
 def micropython_path(*entries):
     return os.pathsep.join(str(entry) for entry in entries)
 

@@ -80,6 +80,24 @@ A board with plain MicroPython, such as a Raspberry Pi Pico, takes programs and 
 
 The files a board runs at power-on, `boot.py` and a `main.py` at the top, are refused by `device_upload_files` unless `replace_startup` is true. `device_delete_file` deletes a folder only with `recursive`, never the root, and cannot be undone. Long outputs keep their last 8000 characters, and `truncated` says how many were left out.
 
+### Working while the project is open in the IDE
+
+The IDE and the agent take turns, so that one does not write over the other.
+
+- At every call that names a project, reading calls included, the IDE shows "An agent is working on this project" over the pages of that project. The person can look, select and copy, but not change. The turn ends when the server ends, or after 5 minutes without calls.
+- **Take Over** in that bar gives the project to the person at once. **Give Back** returns it; it also goes back after 5 minutes without changes, once saved.
+- From the first unsaved change in the IDE the project belongs to the person until it is saved.
+
+While the person has the turn, a tool that changes the project writes nothing and answers with an error, also in `structuredContent`:
+
+```json
+{"error": "person_editing", "message": "The project has unsaved changes in the IDE. Ask the person to save them. …", "project": "/home/me/game.json", "reason": "unsaved"}
+```
+
+`reason` is `unsaved` or `taken`. The agent should stop, tell the person, and read the project again before going on. It must not write the file another way. Reading tools keep working on the saved version, and say so when the IDE has unsaved changes.
+
+The turn is a note in the `turns` folder of the IDE's configuration, never beside the project. A note of a program that ended or crashed does not count. The turn avoids collisions; what protects the file is still the revision, also between two agents.
+
 ## Client configuration
 
 Most clients accept this form. Use the path of your installed `copper-and-code-studio` or AppImage:
@@ -99,8 +117,10 @@ A configuration written for an earlier version, with the command `lvgl-mpy-studi
 
 ## Limits
 
-- The server edits project files. If the same project is open in the IDE, the IDE notices the agent's changes when it saves and asks whether to reload, save a copy or overwrite; it does not watch the file, so it shows them only after a reload. The server itself refuses to write over a save it has not read, except in the brief race described above.
+- The server edits project files. If the same project is open in the IDE, the IDE shows the agent's changes as they are written, without being asked. With unsaved changes in the IDE, or with **Settings → Follow Changes Made Outside** off, it says so in a bar and waits for **Load It**. While its simulator runs, the changes wait until it stops. The server itself refuses to write over a save it has not read, except in the brief race described above.
 - Only one program can hold a serial port: disconnect in the IDE before using the `device_` tools.
-- Agent changes do not enter the IDE's undo history. Use Git to review or revert them.
+- An agent's changes are steps of Undo in the IDE only while it has the project open; writes less than a second apart are one step. Use Git to review them all.
+- The IDE marks for a moment what an agent changed on the canvas and names it in the Output panel. The marks are only in the window: `render_page` and the board never show them.
+- Live Editing never sends an agent's changes to a board: the IDE says to press F5.
 - With the virtual clock, code that measures real time, such as a benchmark, sees simulated time instead. The redraw statistics then describe simulated seconds: use `clock: "real"` for a feel of the frame rate on a PC, which still says nothing precise about a board.
 - Long board operations block the server until they finish, and some clients stop waiting after a timeout.

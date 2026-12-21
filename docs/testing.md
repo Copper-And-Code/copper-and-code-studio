@@ -286,13 +286,20 @@ simulator ran out of memory. A move, undo and redo take close to a second each o
 each change keeps a copy of the whole project: that is the speed work of the plan, not done yet.
 
 **MCP and the window together.** An agent changes the project through MCP while the window has
-it open and a person works on it. The window finds out when it saves, and asks: Cancel keeps
+it open and a person works on it, with unsaved changes. When it saves, the window asks: Cancel keeps
 both versions where they are, Reload shows the agent's change, Save a Copy keeps the person's
 version in another file, Overwrite keeps the person's; after each the window agrees with its
 project. An agent writing with a revision older than the person's save is refused; a widget
 the agent removed is gone from the canvas and the Properties panel after Reload; Start after a
-change by the agent asks first. Nothing found; the window learns of the change only when it
-saves, which can be long after.
+change by the agent asks first. Nothing found.
+
+**A person and an agent at random.** `tests/manual/test_person_and_agent.py` drives the window at
+random while a real MCP server in another process, and now and then a program that ignores the
+turn, write the same project. After each step: unsaved changes are still there, the window agrees
+with the file when it has none, a hand that drags is not interrupted, and no exception is raised.
+Another part does the same with a virtual board and Live Editing on, and counts the bytes sent to
+the board: none. Four runs of ten minutes on 21 December 2026 found nothing in the IDE; the shorter
+ones before them found mistakes of the test itself. `LMS_PAIR_SECONDS` sets the length, 60 by default.
 
 **Killed while saving.** A second process runs the window and saves without pause a large
 project, a program open in a tab and the board profiles; it is killed with SIGKILL at a random

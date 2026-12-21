@@ -6,6 +6,8 @@ from PySide6.QtCore import QBuffer, QByteArray, QIODevice, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QImage, QPixmap, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QAbstractSpinBox,
+    QApplication,
     QColorDialog,
     QComboBox,
     QCompleter,
@@ -26,7 +28,7 @@ from PySide6.QtWidgets import (
 from copper_and_code_studio.core.assets import AssetError, add_font, add_image, font_name, fonts, free_image_name
 from copper_and_code_studio.core.blocks import parse_pin
 from copper_and_code_studio.core.components import COMPONENTS
-from copper_and_code_studio.core.events import EVENTS, events_for
+from copper_and_code_studio.core.events import EVENTS, events_for, handler_name
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.model import Project, widget_definitions
 from copper_and_code_studio.core.names import validate_name
@@ -138,7 +140,7 @@ class PropertiesPanel(QWidget):
     def __init__(self, document, parent=None):
         super().__init__(parent)
         self.document = document
-        self.names = []
+        self._ids = []
         self._loading = False
         self.definitions = {**widget_definitions(), **COMPONENTS}
         layout = QVBoxLayout(self)
@@ -183,11 +185,27 @@ class PropertiesPanel(QWidget):
         self.order.currentTextChanged.connect(self.rebuild)
         self.model.itemChanged.connect(self._item_changed)
         self.events_view.doubleClicked.connect(self._event_activated)
+        self.document.reset.connect(self._forget_removed)
         self.document.reset.connect(self.schedule_rebuild)
+        self.document.lock_changed.connect(self._lock_changed)
+        self.document.refused.connect(self.schedule_rebuild)
+        self.view.clicked.connect(lambda index: index.column() == 1 and self.document.agent_turn and self.document.blocked())
         self.rebuild()
 
     def apply_error_color(self):
         self.error.setStyleSheet(f"color: {error_color()}; padding: 3px")
+
+    def _lock_changed(self):
+        self.view.setEditTriggers(QAbstractItemView.NoEditTriggers if self.document.agent_turn else QAbstractItemView.AllEditTriggers)
+
+    def being_edited(self):
+        """A value typed and not yet stored. A field opened by selecting its row is not one."""
+        field = QApplication.focusWidget()
+        if isinstance(field, QAbstractSpinBox):
+            field = field.lineEdit()
+        elif isinstance(field, QComboBox):
+            field = field.lineEdit()
+        return isinstance(field, QLineEdit) and self.view.isAncestorOf(field) and field.isModified()
 
     def retranslate(self):
         self.model.setHorizontalHeaderLabels((tr("Properties"), tr("Value")))
@@ -197,8 +215,23 @@ class PropertiesPanel(QWidget):
     def schedule_rebuild(self):
         QTimer.singleShot(0, self.rebuild)
 
+    @property
+    def names(self):
+        """The widgets shown, by the name they have now: they are kept by id, which a rename does not change."""
+        by_id = {widget.id: widget.name for widget in self.document.project.widgets}
+        return [by_id[item] for item in self._ids if item in by_id]
+
+    @names.setter
+    def names(self, names):
+        widgets = [self.document.project.find_widget(name) for name in names]
+        self._ids = [widget.id for widget in widgets if widget is not None]
+
+    def _forget_removed(self):
+        """A widget deleted, cut or undone away is no longer selected: an Undo that brings it back must not show it as if it were."""
+        self.names = self.names
+
     def set_selection(self, names):
-        self.names = [name for name in names if self.document.project.find_widget(name)]
+        self.names = names
         self.rebuild()
 
     def _widgets(self):
@@ -224,8 +257,6 @@ class PropertiesPanel(QWidget):
         return descriptors
 
     def rebuild(self):
-        # A widget deleted, cut or undone away is no longer selected: an Undo that brings it back must not show it as if it were.
-        self.names = [name for name in self.names if self.document.project.find_widget(name)]
         self._loading = True
         self.model.removeRows(0, self.model.rowCount())
         self.events_model.removeRows(0, self.events_model.rowCount())
@@ -295,6 +326,9 @@ class PropertiesPanel(QWidget):
             return
         descriptor = item.data(DESCRIPTOR_ROLE)
         if not descriptor:
+            return
+        if self.document.blocked():
+            self.schedule_rebuild()
             return
         name, kind, text = descriptor["name"], descriptor.get("type"), item.text()
         widgets = self._widgets()
@@ -392,5 +426,9 @@ class PropertiesPanel(QWidget):
             return
         event = self.events_model.item(index.row(), 0).text()
         widget_name = self.names[0]
-        self.document.execute(tr("Create Handler"), lambda project: project.ensure_handler(widget_name, event))
+        if self.document.locked and handler_name(widget_name, event) in self.document.project.code.handlers:
+            self.handlerRequested.emit(widget_name, event)  # it can be read
+            return
+        if not self.document.execute(tr("Create Handler"), lambda project: project.ensure_handler(widget_name, event)):
+            return
         self.handlerRequested.emit(widget_name, event)
