@@ -110,6 +110,7 @@ class RunMixin:
         self.code_panel.set_running(locked)
         for _index, view in self.designers.values():
             view.setEnabled(not locked)
+        self._show_file_notice()
         self._update_device_actions()
 
     # ---- Programs without pages ----

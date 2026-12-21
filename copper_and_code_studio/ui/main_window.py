@@ -4,7 +4,7 @@ import json
 
 from PySide6.QtCore import QRectF, QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QKeySequence, QPainter
-from PySide6.QtWidgets import QApplication, QDockWidget, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QSizePolicy, QTabBar, QTabWidget, QToolBar, QToolButton, QTreeWidget, QWidget
+from PySide6.QtWidgets import QApplication, QDockWidget, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QSizePolicy, QTabBar, QTabWidget, QToolBar, QToolButton, QTreeWidget, QVBoxLayout, QWidget
 
 from copper_and_code_studio import WEBSITE, __version__
 from copper_and_code_studio.core.boards import ProfileStore, is_plain, plain_refusal, portable_profile, validate_profile
@@ -28,7 +28,8 @@ from copper_and_code_studio.ui.sim_panel import SimPanel
 from copper_and_code_studio.ui.main_device import LIVE_DELAY_MS, DeviceMixin
 from copper_and_code_studio.ui.main_editors import EditorTabsMixin
 from copper_and_code_studio.ui.main_tree import ProjectTreeMixin
-from copper_and_code_studio.ui.main_files import DEFAULTS_KEY, FilesMixin
+from copper_and_code_studio.ui.notice_bar import NoticeBar
+from copper_and_code_studio.ui.main_files import DEFAULTS_KEY, FOLLOW_KEY, FOLLOW_PAGE_KEY, FilesMixin
 from copper_and_code_studio.ui.main_examples import ExamplesMixin
 from copper_and_code_studio.ui.main_resolution import ResolutionMixin
 from copper_and_code_studio.ui.main_run import RunMixin
@@ -61,6 +62,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self._live_upload_key = None
         self._live_design_key = None
         self._live_page_id = None
+        self._live_outside = 0  # the changes made outside that the board has: Live never sends one
         self._live_timer = QTimer(self, singleShot=True, interval=LIVE_DELAY_MS, timeout=self._send_live)
         self._ports = {}
         self._program_plain = None  # the board without LVGL the last program ran as, if any
@@ -88,7 +90,16 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         theme.fit_to_screen(self, 1400, 900)
         self.tabs = QTabWidget()
         self.tabs.setTabsClosable(False)
-        self.setCentralWidget(self.tabs)
+        self.turn_bar = NoticeBar()
+        self.notice_bar = NoticeBar()
+        central = QWidget()
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        layout.addWidget(self.turn_bar)
+        layout.addWidget(self.notice_bar)
+        layout.addWidget(self.tabs, 1)
+        self.setCentralWidget(central)
         self.designers = {}
         self._make_actions()
         self._make_menus()
@@ -101,6 +112,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self.document.code_changed.connect(self._schedule_budget)
         self.document.path_changed.connect(self._update_title)
         self.document.modified_changed.connect(self._update_title)
+        self._make_file_watch()
+        self._make_turn()
         self._document_changed()
         self._update_title()
         self._restore_layout()
@@ -120,6 +133,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self.redo_action.setShortcut(QKeySequence.Redo)
         self.document.reset.connect(self._update_undo_text)
         self.document.code_changed.connect(self._update_undo_text)
+        self.document.lock_changed.connect(self._update_undo_enabled)
         self.cut_action = QAction(tr("Cut"), self, shortcut=QKeySequence.Cut, triggered=lambda: self._clipboard("cut"))
         self.copy_action = QAction(tr("Copy"), self, shortcut=QKeySequence.Copy, triggered=lambda: self._clipboard("copy"))
         self.paste_action = QAction(tr("Paste"), self, shortcut=QKeySequence.Paste, triggered=lambda: self._clipboard("paste"))
@@ -183,6 +197,12 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self.mcp_action = QAction(tr("MCP Server for AI Agents"), self, checkable=True, triggered=self._toggle_mcp)
         self.mcp_action.setChecked(mcp_server.is_enabled())
         self.mcp_action.setToolTip(tr("Lets an AI agent use the IDE through the copper-and-code-studio mcp command, including uploading and running code on the board. Off by default."))
+        self.follow_action = QAction(tr("Follow Changes Made Outside"), self, checkable=True, triggered=self._toggle_follow)
+        self.follow_action.setChecked(self.settings.value(FOLLOW_KEY, True, bool))
+        self.follow_action.setToolTip(tr("When an AI agent, Git or another program changes the open project and there are no unsaved changes here, show the new version at once. Undo goes back."))
+        self.follow_page_action = QAction(tr("Go to the Page Changed Outside"), self, checkable=True, triggered=lambda enabled: self.settings.setValue(FOLLOW_PAGE_KEY, enabled))
+        self.follow_page_action.setChecked(self.settings.value(FOLLOW_PAGE_KEY, False, bool))
+        self.follow_page_action.setToolTip(tr("When an AI agent or another program changes a page, show that page: to watch an agent at work"))
         self.live_action = QAction(tr("Live Editing"), self, checkable=True, triggered=self._toggle_live)
         self.live_action.setChecked(self.settings.value("device/live", True, bool))
         self.upload_action = QAction(tr("Upload Project"), self, triggered=lambda: self.upload_board(False))
@@ -255,6 +275,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         device_menu.addAction(self.profiles_action)
         settings_menu = self.menuBar().addMenu(tr("Settings"))
         settings_menu.addAction(self.mcp_action)
+        settings_menu.addAction(self.follow_action)
+        settings_menu.addAction(self.follow_page_action)
         settings_menu.addAction(self.blocks_action)
         settings_menu.addAction(self.text_size_action)
         self.language_menu = settings_menu.addMenu(tr("Language"))
@@ -553,6 +575,9 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
     def _clipboard(self, operation):
         text = self._focused_text()
         if text is not None:
+            if operation != "copy" and text is self.code_panel.editor and text.isReadOnly():
+                self.document.blocked()
+                return
             getattr(text, operation)()
             return
         view = self._active_designer()
@@ -565,6 +590,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         if isinstance(text, QPlainTextEdit):
             if not text.isReadOnly():
                 text.textCursor().removeSelectedText()
+            elif text is self.code_panel.editor:
+                self.document.blocked()
         elif text is not None:
             text.del_()
         elif self._active_designer() is not None:
@@ -579,13 +606,16 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
 
     def _request_preview(self, *_ignored):
         view = self.tabs.currentWidget()
-        if not self.preview_action.isChecked() or not isinstance(view, DesignerView):
-            return
+        if isinstance(view, DesignerView):
+            self._request_page_preview(view.designer_scene.page_id)
+
+    def _request_page_preview(self, page_id):
+        """True when a new picture of the page will come."""
+        if not self.preview_action.isChecked():
+            return False
         pages = self.document.project.pages
-        page_id = view.designer_scene.page_id
         index = next((position for position, page in enumerate(pages) if page.id == page_id), None)
-        if index is not None:
-            self.preview_renderer.request(self.document.project, page_id, index)
+        return index is not None and self.preview_renderer.request(self.document.project, page_id, index)
 
     def _preview_drag(self):
         """While dragging the real frame follows the widget, without duplicates."""
@@ -611,6 +641,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         entry = self.designers.get(page_id)
         if entry and self.preview_action.isChecked():
             entry[1].designer_scene.set_preview(True, frame_image(pixels, width, height) if pixels else None)
+        if page_id == self._reveal_page and not self.preview_renderer.waiting:
+            self._reveal()
         if self._drag_frame_pending:
             self._drag_frame_pending = False
             self._preview_drag()
@@ -678,7 +710,14 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         if view is not None and view.fitted_size != self._display_size():
             self._fit_canvas()
 
+    def _update_undo_enabled(self):
+        """The actions of the stack look only at the stack: here also at who may change the project."""
+        stack, free = self.document.undo_stack, not self.document.locked
+        self.undo_action.setEnabled(free and stack.canUndo())
+        self.redo_action.setEnabled(free and stack.canRedo())
+
     def _update_undo_text(self):
+        self._update_undo_enabled()
         stack = self.document.undo_stack
         index = stack.index()
         self.undo_action.setText(tr("Undo {command}", command=stack.command(index - 1).text()) if index else tr("Undo"))
@@ -695,6 +734,8 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
             command._lvgl_source_text = source
             command.setText(tr(source))
         self._update_undo_text()
+        self._show_file_notice()
+        self._show_turn()
         self.statusBar().showMessage(tr("Ready"))
         self._update_device_actions()
 
@@ -710,6 +751,10 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         if target == self.run_target:
             self._update_device_actions()
             return True
+        if self.document.agent_turn:
+            self.document.blocked()
+            self._update_device_actions()
+            return False
         profile = None
         if target.is_board and (self.document.project.board or {}).get("id") != target.profile_id:
             if self.sim_panel.running or self.device_app_active or self._worker is not None:
@@ -806,6 +851,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         if not self.confirm_files() or not self._confirm_discard():
             event.ignore()
             return
+        self.turn.stop()
         self.budget_monitor.stop()
         self.preview_renderer.stop()
         stop_background()  # a measurement or a preview still running would outlive the window

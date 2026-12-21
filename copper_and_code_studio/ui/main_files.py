@@ -3,10 +3,11 @@ import copy
 import json
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 
+from copper_and_code_studio.core.changes import compare
 from copper_and_code_studio.core.boards import compatible, is_plain, portable_profile
 from copper_and_code_studio.core.i18n import device_error_text, tr
 from copper_and_code_studio.core.model import Project
@@ -14,9 +15,14 @@ from copper_and_code_studio.device.service import DeviceError
 from copper_and_code_studio.gen.board_gen import BoardSyntaxError, changed_exports, export_board
 from copper_and_code_studio.ui.background import run_in_background
 from copper_and_code_studio.ui.document import ExternalChangeError
+from copper_and_code_studio.ui.file_watch import ProjectFileWatch
+from copper_and_code_studio.ui.turn import ProjectTurn
 
 
 DEFAULTS_KEY = "defaults/newProject"
+FOLLOW_KEY = "files/followOutside"
+FOLLOW_PAGE_KEY = "files/followPage"
+REVEAL_MS = 1500  # the longest wait for a picture of the page before showing what changed without it
 NEW_PROJECT_BOARD = "stm32h7_core_v1_3_1024x600"  # without saved defaults, a new project is for this board
 
 
@@ -72,6 +78,9 @@ class FilesMixin:
         try:
             self.document.save(overwrite_external=overwrite_external)
         except ExternalChangeError as exc:
+            self.file_watch.check()
+            if self._follow():  # written a moment ago, and here there was nothing to save
+                return True
             return self._resolve_external_change(exc.deleted)
         except OSError as exc:
             QMessageBox.critical(self, tr("Save Error"), str(exc))
@@ -89,6 +98,159 @@ class FilesMixin:
         if choice == "overwrite":
             return self.save_project(overwrite_external=True)
         return False
+
+    # ---- The bar over the pages: the file changed while the project is open ----
+
+    def _make_file_watch(self):
+        self._load_button = self.notice_bar.add_button(tr("Load It"), self.load_external)
+        self._copy_button = self.notice_bar.add_button(tr("Save a copy…"), lambda: self.save_project_as(self._copy_name()))
+        self.notice_bar.add_button(tr("Later"), self._put_off_notice)
+        self.document.outside_loaded.connect(self._show_what_changed)
+        self._reveal_page, self._reveal_from, self._reveal_marks = None, None, []
+        self._reveal_timer = QTimer(self, singleShot=True, interval=REVEAL_MS, timeout=self._reveal)
+        self._notice_put_off = None
+        self._notice_timer = QTimer(self, singleShot=True, interval=100, timeout=self._show_file_notice)
+        self._follow_timer = QTimer(self, singleShot=True, interval=100, timeout=self._follow)
+        self.file_watch = ProjectFileWatch(self.document, self)
+        self.file_watch.changed.connect(self._show_file_notice)
+        self.document.modified_changed.connect(self._show_file_notice)
+        QGuiApplication.instance().focusWindowChanged.connect(self._look_at_file)
+
+    def _look_at_file(self, focused):
+        if focused is not None and focused is self.windowHandle():
+            self.file_watch.check()
+
+    def _notice_key(self):
+        return self.document.path, self.file_watch.state, self.file_watch.revision
+
+    def _put_off_notice(self):
+        """Silent until the file changes again. Saving asks in any case."""
+        self._notice_put_off = self._notice_key()
+        self._show_file_notice()
+
+    def _toggle_follow(self, enabled):
+        self.settings.setValue(FOLLOW_KEY, enabled)
+        self._show_file_notice()
+
+    def _show_what_changed(self, before, after):
+        """After a version written by others: a line in the Output, a border on the canvas, the page if asked."""
+        changes = compare(before, after)
+        if not changes:
+            return
+        self.output.appendPlainText(tr("Changed outside: {changes}", changes=changes.text()))
+        self._reveal_marks += [(page.id, [key for key, _name in page.added], [key for key, _name, _what in page.changed]) for page in changes.pages]
+        front = self.tabs.currentWidget()
+        page_id = next((key for key, (_position, view) in self.designers.items() if view is front), None)
+        if self.follow_page_action.isChecked() and changes.page_to_show in self.designers:
+            page_id = changes.page_to_show
+        self._reveal_page, self._reveal_from = page_id, front
+        if page_id is not None and self._request_page_preview(page_id):
+            self._reveal_timer.start()
+        else:
+            self._reveal()
+
+    def _reveal(self):
+        """The page to show and the borders, together with the picture of LVGL: before it they would lie on the old one."""
+        self._reveal_timer.stop()
+        page_id, marks = self._reveal_page, self._reveal_marks
+        self._reveal_page, self._reveal_marks = None, []
+        if page_id in self.designers and self.tabs.currentWidget() is self._reveal_from:  # unless the person went elsewhere
+            self.tabs.setCurrentWidget(self.designers[page_id][1])
+        self._reveal_from = None
+        for key, added, changed in marks:
+            if key in self.designers:
+                self.designers[key][1].designer_scene.mark(added, changed)
+
+    def _can_follow(self):
+        """Only with nothing to lose here. While the simulator runs the project the change waits."""
+        return self.follow_action.isChecked() and self.file_watch.state == "changed" and not self.document.modified and not self.document.read_only
+
+    def _follow(self):
+        """Show the version on disk, when the hand is free: the last one, whatever came before it."""
+        if not self._can_follow():
+            return False
+        if not self.turn.hand_free():
+            self._follow_timer.start(100)
+            return False
+        try:
+            followed = self.document.apply_external()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):  # being written again
+            followed = False
+            self._follow_timer.start(200)  # once more, unless the watch finds that it cannot be opened
+        self.file_watch.check()
+        if followed:
+            self._say_loaded()
+        return followed
+
+    def _show_file_notice(self, *_ignored):
+        if self._can_follow():
+            self.notice_bar.show_text("")
+            self._follow_timer.start(0)  # not here: the stack of Undo may be in the middle of a step
+            return
+        if QGuiApplication.mouseButtons() != Qt.NoButton:  # the bar moves the page: not under a widget being dragged
+            self._notice_timer.start()
+            return
+        state, modified, name = self.file_watch.state, self.document.modified, self.document.path.name if self.document.path else ""
+        if state is None or self._notice_put_off == self._notice_key():
+            self.notice_bar.show_text("")
+            return
+        if state == "deleted":
+            text = tr("{name} was deleted or moved. The project is still open here: Save asks where to write it.", name=name)
+        elif state == "unreadable":
+            text = tr("{name} changed on disk and the new version cannot be opened: {error}", name=name, error=self.file_watch.detail.splitlines()[0][:160] if self.file_watch.detail else "")
+        elif modified:
+            text = tr("{name} changed on disk, and here it has unsaved changes.", name=name)
+        else:
+            text = tr("{name} changed on disk.", name=name)
+        self._load_button.setVisible(state == "changed")
+        self._load_button.setEnabled(not self.document.read_only)
+        self._load_button.setToolTip(tr("Stop the simulator first.") if self.document.read_only else "")
+        self._copy_button.setVisible(state != "deleted" and modified)
+        self.notice_bar.show_text(text)
+
+    # ---- The bar over the pages: an agent has the turn ----
+
+    def _make_turn(self):
+        self._take_button = self.turn_bar.add_button(tr("Take Over"), lambda: self.turn.take())
+        self._take_button.setToolTip(tr("You can change the project at once; the agent is told to stop and to ask you."))
+        self._give_button = self.turn_bar.add_button(tr("Give Back"), lambda: self.turn.give_back())
+        self.turn = ProjectTurn(self.document, self.properties.being_edited, self)
+        self.turn.changed.connect(self._show_turn)
+        self.document.refused.connect(self.turn_bar.stand_out)
+        self._show_turn()
+
+    def _show_turn(self):
+        if self.turn.taken:
+            text = tr("You are working on this project: the agent waits.")
+        elif self.turn.agent is not None:
+            text = tr("An agent is working on this project.")
+        else:
+            text = ""
+        self._take_button.setVisible(not self.turn.taken)
+        self._give_button.setVisible(self.turn.taken)
+        self._give_button.setEnabled(not self.document.modified)
+        self._give_button.setToolTip(tr("Save the project first: the agent works on the saved file.") if self.document.modified else "")
+        self.turn_bar.setToolTip((self.turn.agent or {}).get("client") or "")
+        self.turn_bar.show_text(text)
+
+    def load_external(self):
+        """Load It in the bar. Nothing is asked: Undo brings back what was here, unsaved changes included."""
+        modified = self.document.modified
+        try:
+            loaded = self.document.apply_external()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            QMessageBox.critical(self, tr("Open Error"), tr("The version on disk cannot be opened; your changes stay in the IDE: {error}", error=exc))
+            return False
+        self.file_watch.check()
+        if loaded:
+            self._say_loaded(tr("Undo brings back your unsaved changes.") if modified else "")
+        return loaded
+
+    def _say_loaded(self, more=""):
+        text = more or tr("{name} changed on disk: this is the new version.", name=self.document.path.name)
+        if self.device_app_active:  # the board still has the version before
+            text = (more + " " if more else "") + tr("The project changed outside the IDE: press F5 to send it to the board.")
+        self.statusBar().showMessage(text, 8000)
 
     def _copy_name(self):
         """A free name next to the file: the copy must not land on another project."""

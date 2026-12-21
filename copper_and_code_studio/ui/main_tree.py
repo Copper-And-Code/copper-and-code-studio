@@ -144,7 +144,7 @@ class ProjectTreeMixin:
             self.statusBar().showMessage(tr("Code still imports a module that no longer has that name: see Output ({count})", count=len(warnings)), 8000)
 
     def new_module(self):
-        if self.document.read_only:
+        if self.document.blocked():
             return False
         name = self._ask_module_name(tr("New Python Module"))
         if name is None:
@@ -159,7 +159,7 @@ class ProjectTreeMixin:
 
     def rename_module(self):
         old = self._selected_module_name()
-        if old is None or self.document.read_only:
+        if old is None or self.document.blocked():
             return False
         name = self._ask_module_name(tr("Rename Module"), old)
         if name is None:
@@ -180,7 +180,7 @@ class ProjectTreeMixin:
 
     def delete_module(self):
         name = self._selected_module_name()
-        if name is None or self.document.read_only:
+        if name is None or self.document.blocked():
             return False
         references = module_references(self.document.project, name)
         question = tr("Delete the module {name}.py? Undo can bring it back.", name=name)
@@ -215,6 +215,8 @@ class ProjectTreeMixin:
         return self.current_designer().designer_scene.page
 
     def rename_page(self):
+        if self.document.blocked():
+            return
         page = self._selected_page()
         name, accepted = QInputDialog.getText(self, tr("Rename Page"), tr("Name:"), text=page.name)
         if not accepted or not name or name == page.name:

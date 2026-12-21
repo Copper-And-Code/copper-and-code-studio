@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+import difflib
 import json
 import re
 import tempfile
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QRect, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QKeyEvent
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QSyntaxHighlighter, QTextCharFormat, QTextCursor, QKeyEvent
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit, QPushButton, QSplitter, QTextEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
 from copper_and_code_studio.build.compiler import CompileError, compile_python, map_error
@@ -128,6 +129,8 @@ class SuggestionList(QListWidget):
 
 
 class CodeEditor(QPlainTextEdit):
+    changeRefused = Signal()  # typing in a text that cannot be changed now
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.line_area = LineNumberArea(self)
@@ -199,6 +202,12 @@ class CodeEditor(QPlainTextEdit):
         super().wheelEvent(event)
 
     def keyPressEvent(self, event: QKeyEvent):
+        if self.isReadOnly():  # Qt ignores what is typed, not the insertions made below; Tab moves the focus, before arriving here
+            typed = event.text().isprintable() and event.text() and not event.modifiers() & (Qt.ControlModifier | Qt.AltModifier)
+            if typed or event.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Backspace, Qt.Key_Delete) or event.matches(QKeySequence.Paste) or event.matches(QKeySequence.Cut):
+                self.changeRefused.emit()
+            super().keyPressEvent(event)
+            return
         if event.key() == Qt.Key_Space and event.modifiers() & Qt.ControlModifier:
             self.update_completion(forced=True)
             return
@@ -251,6 +260,9 @@ class CodeEditor(QPlainTextEdit):
         return "#" in line or line.count('"') % 2 == 1 or line.count("'") % 2 == 1
 
     def update_completion(self, forced=False):
+        if self.isReadOnly():
+            self.suggestions.hide()
+            return
         text = self.textCursor().block().text()[:self.textCursor().positionInBlock()]
         match = re.search(r"([A-Za-z_][A-Za-z0-9_.]*)$", text)
         qualified = match.group(1) if match else ""
@@ -383,6 +395,7 @@ class CodePanel(QWidget):
         self.document = document
         self.current = ("module", "module")
         self._unsaved_handler = None
+        self._owner = None  # (id, event) of the widget or page of the handler shown
         self._loading = False
         self._edit_session = 0
         self._errors = []
@@ -443,6 +456,8 @@ class CodePanel(QWidget):
         self.editor.completion_provider = self._entries
         self.document.reset.connect(self.populate)
         self.document.code_changed.connect(self._sync_text)
+        self.document.lock_changed.connect(self._lock_changed)
+        self.editor.changeRefused.connect(self.document.blocked)
         self.check_timer = QTimer(self)
         self.check_timer.setSingleShot(True)
         self.check_timer.setInterval(500)
@@ -458,7 +473,7 @@ class CodePanel(QWidget):
         self.error.setStyleSheet(f"color: {error_color()}")
 
     def insert_action(self, code):
-        if self.document.read_only:
+        if self.document.blocked():
             return
         self.editor.setFocus()
         cursor = self.editor.textCursor()
@@ -492,6 +507,8 @@ class CodePanel(QWidget):
         if self._loading:
             return
         current = self.current
+        if current[0] == "handler" and current[1] not in self.document.project.code.handlers:
+            current = self._renamed(current)
         if current[0] == "handler":
             handler = self.document.project.code.handlers.get(current[1])
             if handler:
@@ -522,6 +539,17 @@ class CodePanel(QWidget):
         self._loading = False
         self._load_object()
         self._rebuild_helper()
+
+    def _renamed(self, current):
+        """The handler shown, under the new name of its widget or page, or not there any more:
+        the person stays on that event."""
+        owner = self._owner and next((item for item in (*self.document.project.widgets, *self.document.project.pages) if item.id == self._owner[0]), None)
+        if owner is None:
+            return current
+        kind, event = "page" if owner in self.document.project.pages else "widget", self._owner[1]
+        self.current = ("handler", handler_name(owner.name, event))
+        self._unsaved_handler = (kind, owner.name, self.current[1], event)
+        return self.current
 
     def _rebuild_helper(self):
         kind, name = self.object_combo.currentData() or (None, None)
@@ -577,6 +605,7 @@ class CodePanel(QWidget):
         if data is None or procedure is None:
             return
         kind, name = data
+        shown, self._owner = self.current, None
         if kind == "module":
             self.current = ("module", "module")
             body, signature = self.document.project.code.module, "' " + tr("(General)")
@@ -592,18 +621,23 @@ class CodePanel(QWidget):
             event = self.procedure_combo.currentText()
             procedure = handler_name(name, event)
             existing = self.document.project.code.handlers.get(procedure)
-            if existing and (existing.widget != name or existing.event != event):
+            if existing and not self.document.locked and (existing.widget != name or existing.event != event):
                 # Orphan handler of an object created again with the same name: it is attached again.
                 self._loading = True
                 self.document.execute("Create Handler", lambda project: project.ensure_handler(name, event))
                 existing = self.document.project.code.handlers[procedure]
             self.current = ("handler", procedure)
+            owner = self.document.project.find_widget(name) or next((page for page in self.document.project.pages if page.name == name), None)
+            self._owner = (owner.id, event) if owner is not None else None
             self._unsaved_handler = None if existing else (kind, name, procedure, event)
             body, signature = existing.body if existing else "", f"def {procedure}(e):"
         self._edit_session += 1
         self._loading = True
         self.signature.setText(signature)
-        self.editor.setPlainText(body)
+        if self.current == shown:
+            self._replace_text(body)
+        else:
+            self.editor.setPlainText(body)
         self.editor.setEnabled(not self.document.read_only)
         self._loading = False
         self.module_hint.setVisible(kind == "pymodule")
@@ -649,8 +683,11 @@ class CodePanel(QWidget):
         self.editor.setFocus()
 
     def set_running(self, running):
-        self.editor.setReadOnly(running)
+        self.editor.setReadOnly(running or self.document.agent_turn)
         self.running_bar.setVisible(running)
+
+    def _lock_changed(self):
+        self.editor.setReadOnly(self.document.agent_turn or not self.running_bar.isHidden())
 
     def mark_line(self, line):
         """The line of an error opened from the Errors panel: highlighted, so it shows even when read-only."""
@@ -688,16 +725,44 @@ class CodePanel(QWidget):
     def _sync_text(self):
         body = self._stored_text()
         if self.editor.toPlainText() != body:
-            position = self.editor.textCursor().position()
             self._loading = True
-            self.editor.setPlainText(body)
-            cursor = self.editor.textCursor()
-            cursor.setPosition(min(position, len(body)))
-            self.editor.setTextCursor(cursor)
+            self._replace_text(body)
             self._loading = False
 
+    def _replace_text(self, body):
+        """Another version of the text shown: the cursor and the view stay on the same line of code."""
+        old = self.editor.toPlainText()
+        if old == body:
+            return
+        before, after = old.split("\n"), body.split("\n")
+        blocks = difflib.SequenceMatcher(None, before, after).get_matching_blocks()
+
+        def moved(line):
+            """Where a line went; one that is not there any more, where it was between those that are."""
+            block = next((block for block in reversed(blocks) if block.a <= line and block.size), None)
+            return min(line if block is None else block.b + min(line - block.a, block.size), len(after) - 1)
+
+        def place(position):
+            block = self.editor.document().findBlock(position)
+            return moved(block.blockNumber()), position - block.position()
+
+        def position_of(line, column):
+            block = self.editor.document().findBlockByNumber(line)
+            return block.position() + min(column, max(0, block.length() - 1))
+
+        cursor, vertical, horizontal = self.editor.textCursor(), self.editor.verticalScrollBar(), self.editor.horizontalScrollBar()
+        anchor, position, column = place(cursor.anchor()), place(cursor.position()), horizontal.value()
+        top = moved(self.editor.firstVisibleBlock().blockNumber()) if vertical.value() else 0
+        self.editor.setPlainText(body)
+        cursor = self.editor.textCursor()
+        cursor.setPosition(position_of(*anchor))
+        cursor.setPosition(position_of(*position), QTextCursor.KeepAnchor)
+        self.editor.setTextCursor(cursor)
+        vertical.setValue(self.editor.document().findBlockByNumber(top).firstLineNumber())
+        horizontal.setValue(column)
+
     def _text_changed(self):
-        if self._loading or self.document.read_only:
+        if self._loading or self.document.locked:
             return
         kind, name = self.current
         body = self.editor.toPlainText()

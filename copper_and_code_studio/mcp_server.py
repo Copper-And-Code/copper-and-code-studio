@@ -27,6 +27,7 @@ from .core.events import events_for
 from .core.i18n import device_error_text, set_language
 from .core import assets
 from .core import modules as user_modules
+from .core import turns
 from .core.model import Project, file_revision, widget_definitions
 from .core.validation import validate_project
 from .device.files import program_root, protected_targets, run_line, shadowed_modules
@@ -46,6 +47,8 @@ INSTRUCTIONS = (
     "Python modules of the project are files the code imports: list_modules, create_module, rename_module, delete_module, and get_code or patch_code with module. "
     "project_info and get_code return the file revision; pass it as expected_revision to a tool that changes the project, "
     "so that a file changed in the meantime is reported as revision_conflict and left untouched: read it again before repeating the change. "
+    "The person can have the same project open in the IDE. A change is refused with person_editing while they have unsaved changes or have taken over: "
+    "nothing was written, so stop, tell the person, and go on when they say so. Never write the project file another way. Reading still works, and reads the saved version. "
     "The device_ tools act on real hardware: connect first, then upload, run and read the console. "
     "A board without LVGL, such as a Raspberry Pi Pico with plain MicroPython, takes programs and not projects: try one with run_program, "
     "connect with the board generic_micropython, then use device_upload_files, device_run_program, device_read_console and device_stop. "
@@ -73,6 +76,21 @@ class RevisionConflict(ToolError):
             "project": str(path),
             "expected_revision": expected,
             "current_revision": current,
+        }
+        super().__init__(self.data["message"])
+
+
+class PersonEditing(ToolError):
+    """The person has the turn on the project: no change, the agent stops and asks."""
+
+    def __init__(self, path, reason):
+        self.data = {
+            "error": "person_editing",
+            "message": ("The project has unsaved changes in the IDE. Ask the person to save them." if reason == "unsaved"
+                        else "The person has taken over the project in the IDE. Stop here and ask them to give it back.")
+            + " Nothing was changed. Do not write the project file another way: when they are done, read the project again and repeat the change if it still applies.",
+            "project": str(path),
+            "reason": reason,
         }
         super().__init__(self.data["message"])
 
@@ -135,6 +153,9 @@ def _save(path, project, arguments):
     replacement of the file, in which an outside write would be lost: it is not a transaction,
     and without a lock it cannot be one.
     """
+    person = turns.person_with_turn(path)
+    if person is not None:
+        raise PersonEditing(path, person.get("reason"))
     warnings = validate_project(project) + design_warnings(project) + code_warnings(project)
     current = file_revision(path)
     if current != arguments[LOADED]:
@@ -898,7 +919,48 @@ def device_autostart_remove(arguments):
 TOOLS = {name: (globals()[name], *spec) for name, spec in SPECS.items()}  # (function, description, arguments, required)
 
 
+_client = ""  # the name the client gave itself in initialize
+_noted = set()  # projects with a note of this server
+
+
+def _leave_note(arguments, busy):
+    """Tell the IDE that an agent works on the project of this call, if it names one."""
+    try:
+        path = Path(arguments["project"]).expanduser()
+        if not path.is_file():
+            return
+    except (KeyError, TypeError, ValueError, OSError, RuntimeError):
+        return
+    if turns.write_note(path, turns.AGENT, client=_client, busy=busy):
+        _noted.add(path)
+
+
+def _remove_notes():
+    while _noted:
+        turns.remove_note(_noted.pop(), turns.AGENT)
+
+
 def _call_tool(params):
+    arguments = params.get("arguments") or {}
+    known = is_enabled() and params.get("name") in TOOLS and isinstance(arguments, dict)
+    if not known:
+        return _run_tool(params)
+    _leave_note(arguments, busy=True)
+    try:
+        return _run_tool(params)
+    finally:
+        _leave_note(arguments, busy=False)
+
+
+def _saved_version_note(arguments):
+    """What to add to an answer read from a project with unsaved changes in the IDE."""
+    if LOADED not in arguments or SAVED in arguments:
+        return ""
+    person = turns.person_with_turn(Path(arguments["project"]).expanduser())
+    return "This is the saved version: the project has unsaved changes in the IDE." if person and person.get("reason") == "unsaved" else ""
+
+
+def _run_tool(params):
     name, arguments = params.get("name"), params.get("arguments") or {}
     if not is_enabled():
         return {"content": [{"type": "text", "text": DISABLED}], "isError": True}
@@ -911,7 +973,7 @@ def _call_tool(params):
             raise ToolError(f"Missing arguments: {missing}")
         arguments = {key: value for key, value in arguments.items() if key not in (LOADED, SAVED)}
         result = function(arguments)
-    except RevisionConflict as exc:
+    except (RevisionConflict, PersonEditing) as exc:
         return {"content": [{"type": "text", "text": _text(exc.data)}], "structuredContent": exc.data, "isError": True}
     except DeviceError as exc:
         warnings = "".join(f"\nWarning: {warning}" for warning in exc.warnings)
@@ -922,13 +984,15 @@ def _call_tool(params):
         return {"content": [{"type": "text", "text": str(exc)}], "isError": True}
     except Exception as exc:  # malformed arguments or a defect: the server must stay up and say what happened
         return {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}], "isError": True}
+    note = _saved_version_note(arguments)
     if isinstance(result, Content):
-        return {"content": result}
+        return {"content": [*result, {"type": "text", "text": note}] if note else result}
     if isinstance(result, dict) and result.get("type") == "image":
-        return {"content": [result]}
+        return {"content": [result, {"type": "text", "text": note}] if note else [result]}
     if isinstance(result, dict) and SAVED in arguments:
         result["revision"] = arguments[SAVED]
-    return {"content": [{"type": "text", "text": _text(result)}]}
+    content = [{"type": "text", "text": _text(result)}]
+    return {"content": [*content, {"type": "text", "text": note}] if note else content}
 
 
 def _text(result):
@@ -944,6 +1008,9 @@ def _list_tools():
 
 
 def _initialize(params):
+    global _client
+    client = params.get("clientInfo")
+    _client = str(client.get("name") or "")[:80] if isinstance(client, dict) else ""
     requested = params.get("protocolVersion")
     return {
         "protocolVersion": requested if requested in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
@@ -969,6 +1036,7 @@ def handle(message):
 def serve(stdin=None, stdout=None):
     stdin, stdout = stdin or sys.stdin, stdout or sys.stdout
     set_language("en")  # agents read descriptions and errors in the same language
+    turns.sweep()
     sys.stdout = sys.stderr  # stdout belongs to the protocol: nothing must be printed there
     try:
         for line in stdin:
@@ -988,4 +1056,5 @@ def serve(stdin=None, stdout=None):
                 stdout.flush()
     finally:
         sys.stdout = stdout
+        _remove_notes()
     return 0

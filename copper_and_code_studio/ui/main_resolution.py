@@ -30,7 +30,7 @@ class ResolutionMixin:
         if self.sim_panel.running or self.device_app_active:
             self.append_error(tr("Stop the session before changing the resolution or profile."))
             return True
-        return False
+        return self.document.blocked()
 
     def change_resolution(self, width, height):
         project = self.document.project
@@ -110,8 +110,7 @@ class ResolutionMixin:
         def mutate(project):
             project.board = portable_profile(profile)
             project.scale_to(profile["logicalWidth"], profile["logicalHeight"])
-        self.document.execute(tr("Update Project Profile"), mutate)
-        return True
+        return self.document.execute(tr("Update Project Profile"), mutate)
 
     def manage_profiles(self):
         dialog = ProfileManagerDialog(self.profile_store, self)

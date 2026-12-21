@@ -37,6 +37,11 @@ class PreviewRenderer(QObject):
     def busy(self):
         return self._running
 
+    @property
+    def waiting(self):
+        """A newer picture is on its way: the one just given is already old."""
+        return self._running or self._timer.isActive()
+
     def request(self, project, page_id, page_index, immediate=False):
         key = design_key(project, page_index)
         if self._done.get(page_id) == key:

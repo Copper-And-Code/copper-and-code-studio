@@ -369,3 +369,36 @@ As of 2026-10-28, the public commit above still declares LVGL 9.3 for MicroPytho
   Code tab and expected Start to run it. The code of (General) goes to the memory of the board through
   the raw REPL and is run by a line at the prompt, so that the program reads its keys from the console
   and leaves no file. Event code is not sent: without LVGL there are no events.
+
+## The person and an agent on the same open project (2026-12-21)
+
+- This replaces two entries: "version 1 has no shared undo and needs the project closed in the IDE",
+  of 7 November, and "no file watcher yet" with "a reload clears the undo history", of 10 November.
+  The file is still the only meeting point: the server knows nothing of the window, nor the reverse.
+- **The revision protects, the turn is a courtesy.** Every write is still checked against the
+  revision. The turn only keeps the two from working at the same moment, so a program that ignores
+  it gets the old behaviour and nothing is lost.
+- The turn is a note for each process in the configuration folder. The reasons for refusing lock
+  files were that they stay after a crash and that Windows treats them differently: a note of a
+  process that no longer exists does not count, it is never beside the project, and it locks nothing
+  in the file system. An agent's turn ends with its server or after 5 minutes without a call; of 686
+  pauses measured in real sessions, 7 were longer.
+- The person can always take the turn, without the agent's consent. The agent cannot, and unsaved
+  changes alone keep it from writing.
+- The watcher follows the file, or its folder while the file is missing. An atomic replacement ends
+  the watch on a file, so it starts again after each signal. It also looks when the window comes to
+  the front, for folders that give no signal, and compares revisions, so the IDE's own save is not
+  news.
+- With nothing unsaved, the new version is shown without asking: there is nothing to lose, and each
+  version is a step of Undo. Writes less than a second apart are one step, or an agent would fill
+  the history. With unsaved changes nothing moves until the person chooses. It is on by default.
+- It waits while the person drags, types a value, has a dialog or a menu open, or runs the
+  simulator, and then takes the last version only.
+- **A change from outside never reaches a board by itself, and starts no code.** After one, Live
+  Editing sends nothing, the person's changes included, until the next upload: the design on the
+  canvas holds both, and sending it would send the agent's part too.
+- What changed is compared by id, so a rename is a change and not a new widget. The borders on the
+  canvas come with the new picture of LVGL, not before it, and there is one for a group: with one for
+  each widget an agent that draws a page covered it.
+- Not solved: two writes in the time between the last check and `os.replace`, as in the entry of 10
+  November.
