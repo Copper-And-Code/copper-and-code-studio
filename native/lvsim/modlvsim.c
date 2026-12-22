@@ -97,7 +97,7 @@ MP_REGISTER_ROOT_POINTER(mp_obj_t lvsim_service_callback);
 static pthread_t service_main;
 static volatile int service_period_ms;
 static volatile int service_on;
-static volatile int service_pending;
+static volatile enum { SERVICE_IDLE, SERVICE_WAITING, SERVICE_RUNNING } service_state;
 static int service_started;
 static int keys_started;
 static pthread_mutex_t interrupt_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -140,7 +140,7 @@ static void service_wake(int signum) {
 }
 
 static mp_obj_t service_run(mp_obj_t arg) {
-    service_pending = 0;
+    service_state = SERVICE_RUNNING;
     mp_obj_t callback = MP_STATE_VM(lvsim_service_callback);
     if (callback != MP_OBJ_NULL && callback != mp_const_none) {
         service_enter();
@@ -151,9 +151,11 @@ static mp_obj_t service_run(mp_obj_t arg) {
             service_leave();
         } else {
             service_leave();
+            service_state = SERVICE_IDLE;
             nlr_jump(nlr.ret_val);  // an error of the task, or SystemExit when the IDE closes the simulator
         }
     }
+    service_state = SERVICE_IDLE;
     return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(service_run_obj, service_run);
@@ -165,15 +167,21 @@ static void *service_loop(void *unused) {
         struct timespec delay = { period / 1000, (long)(period % 1000) * 1000000L };
         while (nanosleep(&delay, &delay) == -1 && errno == EINTR) {
         }
-        if (!service_on || service_pending) {
-            continue;  // one task at a time, as the board's driver
+        if (!service_on || service_state == SERVICE_RUNNING) {
+            // One task at a time, as the board's driver. A signal now would be spent on the task: the
+            // program would go back to waiting for its input with the next task never run.
+            continue;
         }
-        service_pending = 1;
-        if (mp_sched_schedule(MP_OBJ_FROM_PTR(&service_run_obj), mp_const_none)) {
-            pthread_kill(service_main, SIGUSR1);
-        } else {
-            service_pending = 0;  // the queue is full: the next period catches up
+        if (service_state == SERVICE_IDLE) {
+            service_state = SERVICE_WAITING;
+            if (!mp_sched_schedule(MP_OBJ_FROM_PTR(&service_run_obj), mp_const_none)) {
+                service_state = SERVICE_IDLE;  // the queue is full: the next period catches up
+                continue;
+            }
         }
+        // Again at each period until the task runs: a signal that comes just before the program
+        // starts to wait does not wake it.
+        pthread_kill(service_main, SIGUSR1);
     }
     return NULL;
 }
