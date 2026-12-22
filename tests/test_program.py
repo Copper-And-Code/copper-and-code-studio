@@ -184,6 +184,27 @@ print("got", got, "in the service", inside[1], "ran", inside[0] > 100)
     assert output.count("Traceback") == 1 and "ValueError: of the task" in output  # its own errors still show
 
 
+@needs_runtime
+def test_the_display_goes_on_while_the_program_waits_for_a_key_and_the_task_is_slow(tmp_path):
+    """A task longer than its period was signalled while it ran, and never again until a key came."""
+    write(tmp_path / "probe.py", """
+import lvsim, sys, time
+count = 0
+def slow(_):
+    global count
+    count += 1
+    end = time.ticks_add(time.ticks_ms(), 12)
+    while time.ticks_diff(end, time.ticks_ms()) > 0:
+        pass
+lvsim.keys()
+lvsim.service(slow, 5)
+sys.stdin.read(1)
+print("ran", count)
+""")
+    code, output = run_runtime(tmp_path, ["probe.py"], keys=[(1.5, b"a")])
+    assert code == 0 and int(output.split("ran ")[1]) > 20, output  # 2 before; about 80 on a free computer
+
+
 def boot(config, source, keys=(), board="simulator"):
     entry = write(config / "prog" / "main.py", source)
     write(config / "outside.txt", "keep")
