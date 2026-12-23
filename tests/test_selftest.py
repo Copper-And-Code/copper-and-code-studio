@@ -26,6 +26,24 @@ def test_report_counts_and_fails_when_a_step_failed(tmp_path):
     assert stored["result"] == FAILED and [step["outcome"] for step in stored["steps"]] == [PASSED, FAILED, SKIPPED]
 
 
+def test_the_settings_of_the_person_are_not_touched(tmp_path):
+    """The settings go in the folder of the run, on the systems that do not keep them in files too."""
+    code = """if True:
+        import sys
+        from pathlib import Path
+        from PySide6.QtCore import QSettings
+        from copper_and_code_studio.selftest.runner import isolate_settings
+        from copper_and_code_studio.ui.app_settings import app_settings
+        before = app_settings()
+        assert before.format() == QSettings.NativeFormat
+        isolate_settings(sys.argv[1])
+        during = app_settings()
+        assert during.format() == QSettings.IniFormat and Path(sys.argv[1]) in Path(during.fileName()).parents
+        """
+    done = subprocess.run([sys.executable, "-c", code, str(tmp_path)], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+
+
 def run(tmp_path, *arguments):
     return subprocess.run([sys.executable, "-m", "copper_and_code_studio", "selftest", *arguments], cwd=tmp_path, capture_output=True, text=True, timeout=180)
 

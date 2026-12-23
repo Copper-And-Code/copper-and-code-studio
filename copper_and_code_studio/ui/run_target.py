@@ -6,6 +6,7 @@ from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import QMenu, QToolButton
 
 from copper_and_code_studio.core.i18n import tr
+from copper_and_code_studio.ui.menus import add_section
 
 
 @dataclass(frozen=True)
@@ -52,7 +53,7 @@ class RunTargetSelector(QToolButton):
         menu.clear()
         group = QActionGroup(menu)
         self._add_target(menu, group, tr("Simulator"), SIMULATOR_MICROPYTHON)
-        menu.addSection(tr("Board"))
+        add_section(menu, tr("Board"))
         if self._session():
             connected = menu.addAction(self._session())
             connected.setCheckable(True)

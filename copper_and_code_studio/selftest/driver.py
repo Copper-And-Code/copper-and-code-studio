@@ -212,7 +212,12 @@ class Ide:
             # The name is set in one go: typed key by key, the dialog follows each folder of the path.
             dialog.findChild(QLineEdit, "fileNameEdit").setText(str(path))
             buttons = dialog.findChild(QDialogButtonBox)
-            QTest.mouseClick(buttons.button(QDialogButtonBox.Save) or buttons.button(QDialogButtonBox.Open), Qt.LeftButton)
+            button = buttons.button(QDialogButtonBox.Save) or buttons.button(QDialogButtonBox.Open)
+            if not button.isEnabled():  # the dialog refuses the path: left open, it would stop the self-test for ever
+                self._unexpected.append(f"{describe(dialog)} does not accept {path}")
+                dialog.reject()
+                return
+            QTest.mouseClick(button, Qt.LeftButton)
 
         self.answer_next_dialog(handler)
 

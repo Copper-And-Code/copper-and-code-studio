@@ -27,6 +27,35 @@ jobs:
           name: selftest-report-linux
           path: selftest-report/
           if-no-files-found: ignore
+  test-macos:
+    # Studio is not given out for the Mac: this keeps what already builds there building.
+    # A part of the suite, the one that depends on the system, so that it ends before the job on Linux.
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: brew install pkg-config sdl2
+      - run: python -m pip install -e '.[dev]'
+      - run: ./runtime/build.sh
+      - run: >-
+          QT_QPA_PLATFORM=offscreen python -m pytest -q -ra -o faulthandler_timeout=300
+          tests/test_fonts.py tests/test_program.py tests/test_plain_program.py tests/test_virtual_board.py
+          tests/test_plain_virtual_board.py tests/test_mcp_programs.py tests/test_runtime.py tests/test_release.py
+          tests/test_sim_panel.py tests/test_main_window.py tests/test_theme.py tests/test_files_panel.py
+          tests/test_file_watch.py tests/test_follow.py tests/test_turns.py tests/test_properties.py
+          tests/test_code_editor.py tests/test_device_gui.py tests/test_gen_c.py tests/test_menus.py tests/test_mac_keys.py
+      - name: Self-test of the IDE
+        run: QT_QPA_PLATFORM=offscreen python -m copper_and_code_studio selftest --output selftest-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest-report-macos
+          path: selftest-report/
+          if-no-files-found: ignore
   core-windows:
     runs-on: windows-latest
     steps:

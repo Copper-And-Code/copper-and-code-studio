@@ -7,7 +7,7 @@ from copper_and_code_studio.device.service import DeviceSession
 
 from virtual_board import VirtualBoard, available
 
-pytestmark = pytest.mark.skipif(not available(), reason="needs the Linux runtime: runtime/build.sh")
+pytestmark = pytest.mark.skipif(not available(), reason="needs pseudo-terminals and the runtime: runtime/build.sh")
 
 
 @pytest.fixture

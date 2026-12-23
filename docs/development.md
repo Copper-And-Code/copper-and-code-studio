@@ -13,6 +13,31 @@ python3 -m venv .venv
 .venv/bin/copper-and-code-studio
 ```
 
+### On a Mac
+
+macOS is experimental: there is no package, and nobody has tried Studio on a real Mac yet ([what was checked](status.md#how-each-area-was-checked)). With these commands the CI builds it on a Mac of GitHub and runs a part of the tests. They need the Xcode command line tools (`xcode-select --install`) and [Homebrew](https://brew.sh); on a Mac with an Intel processor Homebrew compiles SDL2 and CMake from their sources, which can take most of an hour.
+
+```bash
+brew install python@3.12 pkg-config sdl2
+python3.12 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+./runtime/build.sh
+.venv/bin/copper-and-code-studio
+```
+
+What is different there:
+
+- `build` creates `dist/<project>-macos-arm64/`, or `-macos-x86_64`, which needs the SDL2 of Homebrew on the Mac that runs it.
+- There is no single-file executable for a Mac: Apple's signature does not accept a launcher with the game added at its end, so `runtime/build.sh` does not build it. `--for linux` and `--for windows` work with a launcher built on Linux.
+- The fonts of a project are drawn by FreeType through `freetype-py`, so that a project gives the same pixels as on Linux.
+
+If you try it, [open an issue](https://github.com/Copper-And-Code/copper-and-code-studio/issues), also when everything works. What helps:
+
+- the model of the Mac, its processor and the version of macOS;
+- the first step that failed, with the text of the terminal;
+- the `report.txt` of `.venv/bin/copper-and-code-studio selftest --show`, where the IDE uses itself on the screen for some minutes;
+- what you tried by hand: above all a board over USB, the trackpad, and how the window looks on a Retina screen.
+
 ## CLI
 
 ```bash
@@ -82,7 +107,7 @@ MicroPython and C share `lvsim_io`: loopback TCP with a token in the IDE panel, 
 QT_QPA_PLATFORM=offscreen .venv/bin/pytest -q
 ```
 
-The suite covers generation, fuzzing, the runtime, the GUI, the protocol, all 30 widgets and MicroPython/C pixel parity. The tests use a temporary configuration folder and never open serial ports. The whole suite takes about ten minutes; without `tests/test_windows_c.py` and `tests/test_parity.py`, about four. A CI workflow runs the suite and the self-test on Linux and on Windows at each push; it does not build packages.
+The suite covers generation, fuzzing, the runtime, the GUI, the protocol, all 30 widgets and MicroPython/C pixel parity. The tests use a temporary configuration folder and never open serial ports. The whole suite takes about ten minutes; without `tests/test_windows_c.py` and `tests/test_parity.py`, about four. A CI workflow runs the suite and the self-test on Linux and on Windows, and a part of the suite and the self-test on a Mac, at each push; it does not build packages.
 
 ```bash
 .venv/bin/copper-and-code-studio selftest

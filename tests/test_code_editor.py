@@ -1,8 +1,11 @@
+import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
+from copper_and_code_studio.platform import IS_MACOS
 from copper_and_code_studio.ui.code.editor import CodePanel, PythonHighlighter
 from copper_and_code_studio.ui.document import ProjectDocument
+from copper_and_code_studio.ui.keys import control
 
 
 def make_panel(qtbot):
@@ -179,7 +182,7 @@ def test_suggestion_keys_move_escape_and_tab(qtbot):
 def test_ctrl_space_lists_objects_on_an_empty_line(qtbot):
     _document, panel = make_panel(qtbot)
     show_panel(qtbot, panel)
-    qtbot.keyClick(panel.editor, Qt.Key_Space, Qt.ControlModifier)
+    qtbot.keyClick(panel.editor, Qt.Key_Space, control())
     assert {"button1", "label1"} <= set(suggestion_names(panel.editor))
 
 
@@ -220,10 +223,14 @@ def test_real_double_click_inserts_the_action_once(qtbot):
     position = tree.visualItemRect(helper_action(panel)).center()
     qtbot.mouseClick(tree.viewport(), Qt.LeftButton, pos=position)
     qtbot.mouseDClick(tree.viewport(), Qt.LeftButton, pos=position)
+    qtbot.mouseRelease(tree.viewport(), Qt.LeftButton, pos=position)  # without it Qt believes the button pressed in the next tests
     assert panel.editor.toPlainText() == 'ui.label1.set_text("")'
 
 
-def test_enter_inserts_the_action_once(qtbot):
+@pytest.mark.parametrize("on_mac", (False, True))
+def test_enter_inserts_the_action_once(qtbot, monkeypatch, on_mac):
+    if on_mac:
+        monkeypatch.setattr("copper_and_code_studio.ui.enter_key.IS_MACOS", True)
     _document, panel = make_panel(qtbot)
     show_panel(qtbot, panel)
     panel.open_handler("button1")
@@ -270,7 +277,7 @@ def test_orphan_handler_remains_editable_through_undo_and_reload(qtbot, tmp_path
     assert len(document.project.code.handlers) == 1
 
 
-def test_monospace_font_has_windows_fallbacks(qtbot):
+def test_monospace_font_has_the_names_of_each_system(qtbot):
     _document, panel = make_panel(qtbot)
-    assert panel.editor.font().families() == ["Cascadia Mono", "Consolas", "Monospace"]
-    assert panel.signature.font().families() == ["Cascadia Mono", "Consolas", "Monospace"]
+    names = ["Menlo"] if IS_MACOS else ["Cascadia Mono", "Consolas", "Monospace"]
+    assert panel.editor.font().families() == panel.signature.font().families() == names

@@ -19,6 +19,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from copper_and_code_studio.platform import runtime_path
+from copper_and_code_studio.ui.keys import control
 from sweep import Board, Empty, Sweep, settle, wait
 
 pytestmark = pytest.mark.manual
@@ -70,7 +71,7 @@ def test_a_program_floods_its_terminal_and_ctrl_c_stops_it(qtbot, tmp_path, monk
         slowest = watch(window, SECONDS)
         check(slowest, memory() - start, problems, "terminal")
         terminal.setFocus()
-        QTest.keyClick(terminal, Qt.Key_C, Qt.ControlModifier)
+        QTest.keyClick(terminal, Qt.Key_C, control())
         if not wait(lambda: "KeyboardInterrupt" in terminal.text() or not window.sim_panel.running, 5):
             problems.append("Ctrl-C did not stop the program")
         window.stop_simulation()

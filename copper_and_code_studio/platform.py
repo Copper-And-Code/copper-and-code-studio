@@ -7,6 +7,7 @@ import sys
 
 
 IS_WINDOWS = sys.platform == "win32"
+IS_MACOS = sys.platform == "darwin"
 CREATE_NO_WINDOW = 0x08000000 if IS_WINDOWS else 0
 
 

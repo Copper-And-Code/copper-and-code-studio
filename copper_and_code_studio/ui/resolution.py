@@ -5,6 +5,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFormLayout, QLabel, QMenu, QRadioButton, QSpinBox, QToolButton, QVBoxLayout
 
 from copper_and_code_studio.core.i18n import tr
+from copper_and_code_studio.ui.menus import add_section
 
 COMMON_SIZES = ((240, 240), (480, 480), (1024, 600), (1024, 1024))
 MODE_KEY = "resolution/mode"
@@ -93,10 +94,10 @@ class ResolutionSelector(QToolButton):
             size = (profile["logicalWidth"], profile["logicalHeight"])
             boards.setdefault(size, []).append(board_name(profile))
         if boards:
-            menu.addSection(tr("Board"))
+            add_section(menu, tr("Board"))
             for size in sorted(boards):
                 self._add(menu, size, f"{size[0]}×{size[1]} — {', '.join(boards[size])}")
-        menu.addSection(tr("Common"))
+        add_section(menu, tr("Common"))
         for size in COMMON_SIZES:  # even if a board has the same size: here only the resolution is chosen
             self._add(menu, size, f"{size[0]}×{size[1]}")
         menu.addSeparator()

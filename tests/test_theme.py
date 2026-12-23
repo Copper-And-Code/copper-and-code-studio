@@ -1,3 +1,4 @@
+import pytest
 from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QColor, QTextCharFormat
 from PySide6.QtTest import QTest
@@ -107,9 +108,10 @@ def test_dragging_a_category_header_does_nothing(qtbot):
     toolbox.startDrag(Qt.CopyAction)
 
 
-def test_a_new_resolution_fits_the_page_again(qtbot, monkeypatch):
+@pytest.mark.parametrize("size", [(1200, 800), (1200, 720), (1240, 680), (1480, 760)])  # the last three left a strip under a scroll bar
+def test_a_new_resolution_fits_the_page_again(qtbot, monkeypatch, size):
     window = window_for(qtbot)
-    window.resize(1200, 800)
+    window.resize(*size)
     window.show()
     qtbot.waitExposed(window)
     monkeypatch.setattr("copper_and_code_studio.ui.resolution.ResizeDialog.exec", lambda self: QDialog.Accepted)

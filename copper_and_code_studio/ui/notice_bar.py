@@ -1,14 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A line of text with its buttons over the pages, for what the person should know and may answer later."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QWidget
+from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QWidget
 
 
 class NoticeBar(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("noticeBar")
-        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         self.text = QLabel()
         self.text.setTextFormat(Qt.PlainText)  # it may hold the name of a file or an error
         self.text.setWordWrap(True)

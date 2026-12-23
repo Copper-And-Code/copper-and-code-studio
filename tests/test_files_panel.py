@@ -180,11 +180,15 @@ def test_rename_and_new_file_errors_are_shown(qtbot, tmp_path, monkeypatch):
     ide = window(qtbot)
     panel = ide.files_panel
 
-    def refuse(*arguments, **keywords):
-        raise PermissionError("Permission denied")
+    def refusing(method):
+        def refuse(path, *arguments, **keywords):
+            if folder in path.parents:  # not the temporary files of a syntax check that is late
+                raise PermissionError("Permission denied")
+            return method(path, *arguments, **keywords)
+        return refuse
 
-    monkeypatch.setattr(Path, "rename", refuse)
-    monkeypatch.setattr(Path, "write_text", refuse)
+    monkeypatch.setattr(Path, "rename", refusing(Path.rename))
+    monkeypatch.setattr(Path, "write_text", refusing(Path.write_text))
     assert panel.rename(folder / "a.py") is None
     assert panel.new_file(folder) is None
     assert warned == ["Permission denied", "Permission denied"]

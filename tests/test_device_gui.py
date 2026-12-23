@@ -13,6 +13,7 @@ from copper_and_code_studio.device.service import DeviceError
 from copper_and_code_studio.gen.components import BUZZER_MODULE
 from copper_and_code_studio.gen.gen_c import generate_c
 from copper_and_code_studio.ui.device_panel import DeviceConsole, UploadProgress
+from copper_and_code_studio.ui.keys import control
 from copper_and_code_studio.ui.main_window import MainWindow
 from copper_and_code_studio.ui.project_settings import ProjectSettingsDialog
 from copper_and_code_studio.ui.run_target import SIMULATOR_MICROPYTHON, board_target
@@ -543,7 +544,7 @@ def test_device_console_preserves_utf8_and_sends_keys_only_when_ready(qtbot):
     console.set_ready(True)
     qtbot.keyClicks(console.terminal, "1+1")
     qtbot.keyClick(console.terminal, Qt.Key_Return)
-    qtbot.keyClick(console.terminal, Qt.Key_C, Qt.ControlModifier)
+    qtbot.keyClick(console.terminal, Qt.Key_C, control())
     assert b"".join(received) == b"1+1\r\x03"
     console.append("tracce à\n")
     assert console.text() == "tracce à\n"

@@ -15,6 +15,7 @@ from copper_and_code_studio.ui.device_files import UploadFilesDialog, protected_
 from copper_and_code_studio.ui.device_panel import DeviceWorker, SelectDeviceDialog, UploadProgress
 from copper_and_code_studio.ui.firmware_dialog import InstallFirmwareDialog
 from copper_and_code_studio.ui.run_target import board_target
+from copper_and_code_studio.ui.menus import add_section
 
 
 LIVE_DELAY_MS = 500
@@ -161,7 +162,7 @@ class DeviceMixin:
         current = self.device.profile["id"] if self.device.port and self.device.profile else None
         for title, profiles in ((tr("With LVGL"), with_lvgl), (tr("Without LVGL"), without)):
             if profiles:
-                menu.addSection(title)
+                add_section(menu, title)
             for profile in profiles:
                 action = menu.addAction(profile["name"], lambda profile_id=profile["id"]: self.connect_to(profile_id))
                 action.setCheckable(True)

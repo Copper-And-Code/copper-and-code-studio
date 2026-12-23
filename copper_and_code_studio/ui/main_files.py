@@ -12,6 +12,7 @@ from copper_and_code_studio.core.boards import compatible, is_plain, portable_pr
 from copper_and_code_studio.core.i18n import device_error_text, tr
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.device.service import DeviceError
+from copper_and_code_studio.platform import IS_MACOS
 from copper_and_code_studio.gen.board_gen import BoardSyntaxError, changed_exports, export_board
 from copper_and_code_studio.ui.background import run_in_background
 from copper_and_code_studio.ui.document import ExternalChangeError
@@ -388,6 +389,9 @@ class FilesMixin:
         return True
 
     def build_single_file(self):
+        if IS_MACOS:
+            self.append_error(tr("A single-file executable cannot be made for a Mac: Apple's signature does not accept a launcher with the game added at its end. Build Executable makes a folder"))
+            return False
         return self.build_executable(single_file=True)
 
     def program_in_browser(self, entry=None):

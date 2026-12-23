@@ -16,7 +16,8 @@ from copper_and_code_studio.core.events import PAGE_EVENTS, default_event, event
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.modules import set_module_source
 from copper_and_code_studio.gen.gen_python import page_constant
-from copper_and_code_studio.ui import fonts
+from copper_and_code_studio.ui import fonts, keys
+from copper_and_code_studio.ui.enter_key import enter_activates
 from copper_and_code_studio.ui.theme import code_colors, error_color
 from copper_and_code_studio.gen.project_gen import generate_project
 
@@ -208,7 +209,7 @@ class CodeEditor(QPlainTextEdit):
                 self.changeRefused.emit()
             super().keyPressEvent(event)
             return
-        if event.key() == Qt.Key_Space and event.modifiers() & Qt.ControlModifier:
+        if event.key() == Qt.Key_Space and event.modifiers() & keys.control():
             self.update_completion(forced=True)
             return
         if self.suggestions.isVisible():
@@ -325,6 +326,7 @@ class ActionHelper(QWidget):
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
         self.tree.itemActivated.connect(self._activated)
+        enter_activates(self.tree)
         layout.addWidget(self.tree, 1)
         self.hint = QLabel(tr("Double-click to insert the code"))
         self.hint.setWordWrap(True)

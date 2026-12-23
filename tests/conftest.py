@@ -7,13 +7,19 @@ import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-# Tests do not touch the configuration of whoever runs them: on Linux QSettings (recent files,
-# language, layout), custom board profiles, MCP and autostart backups follow XDG_CONFIG_HOME.
-# It must be set before Qt reads the path, that is before any QSettings. On Windows
-# QSettings uses the registry and this is not enough.
+# Tests do not touch the configuration of whoever runs them: custom board profiles, MCP and autostart
+# backups follow XDG_CONFIG_HOME, and the settings (recent files, language, layout) go to a file in the
+# same folder: the registry of Windows and the preferences of a Mac know nothing of that variable.
+# It must be done before Qt reads the path, that is before any QSettings.
 _config = tempfile.mkdtemp(prefix="copper-and-code-studio-tests-config-")
 os.environ["XDG_CONFIG_HOME"] = _config
 atexit.register(shutil.rmtree, _config, ignore_errors=True)
+try:  # the tests of the core run also where Qt is not installed
+    from copper_and_code_studio.selftest.runner import isolate_settings
+
+    isolate_settings(_config)
+except ImportError:
+    pass
 
 from copper_and_code_studio.core.i18n import set_language  # noqa: E402
 

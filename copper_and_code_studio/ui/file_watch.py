@@ -5,8 +5,10 @@ import json
 from PySide6.QtCore import QFileSystemWatcher, QObject, QTimer, Signal
 
 from copper_and_code_studio.core.model import Project, file_revision
+from copper_and_code_studio.platform import IS_MACOS
 
 JOIN_MS = 50  # an agent writes the file many times in a row: one look for all
+POLL_MS = 100  # on macOS, where the signal of Qt comes late
 
 
 class ProjectFileWatch(QObject):
@@ -25,12 +27,27 @@ class ProjectFileWatch(QObject):
         self._watcher = QFileSystemWatcher(self)
         self._watcher.fileChanged.connect(self._signalled)
         self._watcher.directoryChanged.connect(self._signalled)
+        self._stamp = self._poll_timer = None
+        if IS_MACOS:
+            self._poll_timer = QTimer(self, interval=POLL_MS, timeout=self._poll)
+            self._poll_timer.start()
         document.path_changed.connect(self.check)  # opened, saved, saved elsewhere, new
         self.check()
 
     def _signalled(self, _path):
         if not self._timer.isActive():  # not started again: writes that never pause would put it off for ever
             self._timer.start()
+
+    def _poll(self):
+        """Look at the date and the size of the file only: its content is read when they change."""
+        try:
+            status = self.document.path.stat() if self.document.path is not None else None
+            stamp = status and (status.st_mtime_ns, status.st_size, status.st_ino)
+        except OSError:
+            stamp = None
+        if stamp != self._stamp:
+            self._stamp = stamp
+            self._signalled("")
 
     def _watch(self):
         """Watch the file, or its folder while there is no file: one created again gives no signal of its own."""

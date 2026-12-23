@@ -11,7 +11,7 @@ from copper_and_code_studio.platform import runtime_path
 
 from test_program import run_runtime, write
 
-needs_runtime = pytest.mark.skipif(sys.platform.startswith("win") or not runtime_path().exists(), reason="needs the Linux runtime")
+needs_runtime = pytest.mark.skipif(sys.platform.startswith("win") or not runtime_path().exists(), reason="programs without pages do not run on Windows, or the runtime is not built")
 CHROME = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")))
 
 

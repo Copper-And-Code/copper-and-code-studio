@@ -155,7 +155,7 @@ def test_a_card_in_the_board_is_brought_up_to_date_through_the_serial_port(tmp_p
     from virtual_board import ROOT as REPOSITORY, VirtualBoard, available
 
     if not available():
-        pytest.skip("needs the Linux runtime: runtime/build.sh")
+        pytest.skip("needs pseudo-terminals and the runtime: runtime/build.sh")
     from copper_and_code_studio.device.service import DeviceSession
 
     driver = (REPOSITORY / "runtime/program/display_driver.py").read_text()

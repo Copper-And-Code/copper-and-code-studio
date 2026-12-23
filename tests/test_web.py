@@ -59,6 +59,21 @@ def test_web_build_replaces_a_folder_written_under_the_old_name(tmp_path):
     assert folder == old and not (folder / "vecchio.txt").exists() and (folder / web.MARKER).exists()
 
 
+def test_the_local_server_asks_nothing_of_the_network(tmp_path, monkeypatch):
+    """Asked the name of 127.0.0.1, a Mac waited half a minute and wanted a permission from the person."""
+    import socket
+    from urllib.request import urlopen
+
+    monkeypatch.setattr(socket, "getfqdn", lambda *arguments: pytest.fail("the name of the computer was asked"))
+    (tmp_path / "index.html").write_text("here", encoding="utf-8")
+    server, url = web.serve(tmp_path)
+    try:
+        assert urlopen(url, timeout=5).read() == b"here"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def test_web_build_without_runtime_says_how_to_get_it(tmp_path, monkeypatch):
     monkeypatch.setattr(web, "web_runtime", lambda: tmp_path / "missing")
     with pytest.raises(FileNotFoundError, match="build_web.sh"):

@@ -9,7 +9,7 @@ Ctrl-D in the raw REPL ends the Linux process; a board soft-resets. The bridge s
 "MPY: soft reboot", starts the runtime again and, if it was in the raw REPL, goes back there.
 It counts the resets: a test can tell whether an operation restarted the board.
 
-Linux only (pseudo-terminals); the tests that use it skip elsewhere.
+Not on Windows, which has no pseudo-terminals: the tests that use it skip there.
 """
 import os
 import select
@@ -40,7 +40,7 @@ del hide
 def available():
     from copper_and_code_studio.platform import runtime_path
 
-    return sys.platform.startswith("linux") and runtime_path().exists()
+    return sys.platform != "win32" and runtime_path().exists()
 
 
 class VirtualBoard:

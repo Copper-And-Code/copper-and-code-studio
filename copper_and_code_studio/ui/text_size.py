@@ -3,7 +3,7 @@
 from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFormLayout, QLabel, QSpinBox, QVBoxLayout
 
 from copper_and_code_studio.core.i18n import tr
-from copper_and_code_studio.ui import fonts
+from copper_and_code_studio.ui import fonts, keys
 
 
 class TextSizeDialog(QDialog):
@@ -22,7 +22,7 @@ class TextSizeDialog(QDialog):
         self.interface.setAccessibleName(tr("Interface"))
         form.addRow(tr("Interface"), self.interface)
         layout.addLayout(form)
-        note = QLabel(tr("Code: the code editors and the terminals, at once; Ctrl+wheel in an editor changes it too. Interface: menus, panels and dialogs, as a share of the system font, from the next start. The canvas of the designer keeps the fonts of the project."))
+        note = QLabel(keys.shortcut_text(tr("Code: the code editors and the terminals, at once; Ctrl+wheel in an editor changes it too. Interface: menus, panels and dialogs, as a share of the system font, from the next start. The canvas of the designer keeps the fonts of the project.")))
         note.setWordWrap(True)
         layout.addWidget(note)
         self.restart = QLabel(tr("The interface changes size when the IDE starts again."))

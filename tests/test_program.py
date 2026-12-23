@@ -126,7 +126,7 @@ def tick(_):
 lvsim.keys()
 lvsim.service(tick, 5)
 c = sys.stdin.read(1)
-print("got", repr(c), "ticks", count > 40)
+print("got", repr(c), "ticks", count > LEAST)
 try:
     while True:
         sys.stdin.read(1)
@@ -137,8 +137,8 @@ print("key", repr(sys.stdin.read(1)))
 micropython.kbd_intr(3)
 before = count
 time.sleep(0.2)
-print("sleep served", count - before > 15)
-""")
+print("sleep served", count - before > LEAST * 3 // 8)
+""".replace("LEAST", "10" if sys.platform == "darwin" else "40"))  # the Macs of GitHub wake a thread later than asked
     code, output = run_runtime(tmp_path, ["probe.py"], keys=[(0.5, b"a"), (0.3, b"\x03"), (0.3, b"\x03")])
     assert code == 0, output
     assert "got 'a' ticks True" in output
@@ -211,6 +211,26 @@ def boot(config, source, keys=(), board="simulator"):
     prepared = program.prepare_program(entry, 320, 240, board)
     code, output = run_runtime(prepared["boot"], prepared["arguments"], keys=keys, env=prepared["environment"])
     return code, output, prepared["flash"]
+
+
+@needs_runtime
+def test_the_garbage_collector_stops_the_threads_while_the_service_runs(tmp_path):
+    """Both wake a thread with a signal: with the same one, a collection would never end."""
+    write(tmp_path / "main.py", """
+import _thread, gc, time
+import lvsim
+lvsim.service(lambda _: None, 2)
+def work():
+    while True:
+        time.sleep_ms(1)
+_thread.start_new_thread(work, ())
+for _ in range(100):
+    gc.collect()
+    time.sleep_ms(1)
+print("collected")
+""")
+    result = subprocess.run([str(runtime_path()), "main.py"], cwd=tmp_path, capture_output=True, text=True, timeout=20)
+    assert "collected" in result.stdout, result.stderr
 
 
 @needs_runtime

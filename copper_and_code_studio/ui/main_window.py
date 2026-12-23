@@ -2,7 +2,7 @@
 import copy
 import json
 
-from PySide6.QtCore import QRectF, QSize, Qt, QTimer, QUrl, Signal
+from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QKeySequence, QPainter
 from PySide6.QtWidgets import QApplication, QDockWidget, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QSizePolicy, QTabBar, QTabWidget, QToolBar, QToolButton, QTreeWidget, QVBoxLayout, QWidget
 
@@ -18,6 +18,7 @@ from copper_and_code_studio.ui.designer.preview import PreviewRenderer, frame_im
 from copper_and_code_studio.ui.designer.scene import ComponentTray, DesignerView, ToolboxPanel
 from copper_and_code_studio.ui.device_panel import DeviceConsole, OutputPump
 from copper_and_code_studio.ui.document import ProjectDocument
+from copper_and_code_studio.ui.enter_key import enter_activates
 from copper_and_code_studio.ui.gc_guard import install as install_gc_guard
 from copper_and_code_studio.ui.app_settings import adopt_old_settings
 from copper_and_code_studio.ui.language import apply_language, install_qt_translation
@@ -430,6 +431,7 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self.errors.setAccessibleName(tr("Errors"))
         self.errors.setHeaderLabels((tr("File"), tr("Line"), tr("Message")))
         self.errors.itemActivated.connect(self._error_activated)
+        enter_activates(self.errors)
         self._dock(tr("Errors"), self.errors, Qt.BottomDockWidgetArea, "errorsDock")
         self.device_console = DeviceConsole()
         self.device_console.keysTyped.connect(self.console_write)
@@ -702,7 +704,14 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         view = self._active_designer()
         if view is not None:
             width, height = view.fitted_size = self._display_size()
-            view.fitInView(QRectF(-8, -8, width + 16, height + 16), Qt.KeepAspectRatio)
+            # Not fitInView: the scale brings the scroll bars in or takes them away, and one that comes after covers
+            # a strip of the page. The room is always the one left by both.
+            room = view.maximumViewportSize()
+            scale = min((room.width() - view.verticalScrollBar().sizeHint().width()) / (width + 16),
+                        (room.height() - view.horizontalScrollBar().sizeHint().height()) / (height + 16))
+            view.resetTransform()
+            view.scale(max(scale, 0.01), max(scale, 0.01))
+            view.centerOn(width / 2, height / 2)
 
     def _fit_if_resized(self, *_ignored):
         """A new resolution leaves the page too big or too small for the window: show it whole again.
