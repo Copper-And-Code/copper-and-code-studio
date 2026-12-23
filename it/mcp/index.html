@@ -711,6 +711,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#working-while-the-project-is-open-in-the-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working while the project is open in the IDE
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1229,6 +1240,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#working-while-the-project-is-open-in-the-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Working while the project is open in the IDE
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1368,6 +1390,19 @@
 </ol>
 <p><code>device_list_files</code>, <code>device_read_file</code> and <code>device_delete_file</code> work on the files of the board. These tools, except <code>run_program</code> and <code>code</code>, also serve a board with LVGL.</p>
 <p>The files a board runs at power-on, <code>boot.py</code> and a <code>main.py</code> at the top, are refused by <code>device_upload_files</code> unless <code>replace_startup</code> is true. <code>device_delete_file</code> deletes a folder only with <code>recursive</code>, never the root, and cannot be undone. Long outputs keep their last 8000 characters, and <code>truncated</code> says how many were left out.</p>
+<h3 id="working-while-the-project-is-open-in-the-ide">Working while the project is open in the IDE<a class="headerlink" href="#working-while-the-project-is-open-in-the-ide" title="Permanent link">&para;</a></h3>
+<p>The IDE and the agent take turns, so that one does not write over the other.</p>
+<ul>
+<li>At every call that names a project, reading calls included, the IDE shows "An agent is working on this project" over the pages of that project. The person can look, select and copy, but not change. The turn ends when the server ends, or after 5 minutes without calls.</li>
+<li><strong>Take Over</strong> in that bar gives the project to the person at once. <strong>Give Back</strong> returns it; it also goes back after 5 minutes without changes, once saved.</li>
+<li>When an agent creates a project, or works on one that is not open in the IDE, the IDE offers to open it. The person decides.</li>
+<li>From the first unsaved change in the IDE the project belongs to the person until it is saved.</li>
+</ul>
+<p>While the person has the turn, a tool that changes the project writes nothing and answers with an error, also in <code>structuredContent</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"person_editing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The project has unsaved changes in the IDE. Ask the person to save them. …"</span><span class="p">,</span><span class="w"> </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/me/game.json"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unsaved"</span><span class="p">}</span>
+</code></pre></div>
+<p><code>reason</code> is <code>unsaved</code> or <code>taken</code>. The agent should stop, tell the person, and read the project again before going on. It must not write the file another way. Reading tools keep working on the saved version, and say so when the IDE has unsaved changes.</p>
+<p>The turn is a note in the <code>turns</code> folder of the IDE's configuration, never beside the project. A note of a program that ended or crashed does not count. The turn avoids collisions; what protects the file is still the revision, also between two agents.</p>
 <h2 id="client-configuration">Client configuration<a class="headerlink" href="#client-configuration" title="Permanent link">&para;</a></h2>
 <p>Most clients accept this form. Use the path of your installed <code>copper-and-code-studio</code> or AppImage:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -1382,9 +1417,11 @@
 <p>A configuration written for an earlier version, with the command <code>lvgl-mpy-studio</code> and that server name, still works: the old command is kept as an alias. Only the name the server gives itself in <code>serverInfo</code> changed.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The server edits project files. If the same project is open in the IDE, the IDE notices the agent's changes when it saves and asks whether to reload, save a copy or overwrite; it does not watch the file, so it shows them only after a reload. The server itself refuses to write over a save it has not read, except in the brief race described above.</li>
+<li>The server edits project files. If the same project is open in the IDE, the IDE shows the agent's changes as they are written, without being asked. With unsaved changes in the IDE, or with <strong>Settings → Follow Changes Made Outside</strong> off, it says so in a bar and waits for <strong>Load It</strong>. While its simulator runs, the changes wait until it stops. The server itself refuses to write over a save it has not read, except in the brief race described above.</li>
 <li>Only one program can hold a serial port: disconnect in the IDE before using the <code>device_</code> tools.</li>
-<li>Agent changes do not enter the IDE's undo history. Use Git to review or revert them.</li>
+<li>An agent's changes are steps of Undo in the IDE only while it has the project open; writes less than a second apart are one step. Use Git to review them all.</li>
+<li>The IDE marks for a moment what an agent changed on the canvas and names it in the Output panel. The marks are only in the window: <code>render_page</code> and the board never show them.</li>
+<li>Live Editing never sends an agent's changes to a board: the IDE says to press F5.</li>
 <li>With the virtual clock, code that measures real time, such as a benchmark, sees simulated time instead. The redraw statistics then describe simulated seconds: use <code>clock: "real"</code> for a feel of the frame rate on a PC, which still says nothing precise about a board.</li>
 <li>Long board operations block the server until they finish, and some clients stop waiting after a timeout.</li>
 </ul>

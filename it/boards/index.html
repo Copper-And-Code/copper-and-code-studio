@@ -556,6 +556,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#jc1060p470c-i-w-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JC1060P470C-I-W-Y
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installare-il-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1311,6 +1322,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#jc1060p470c-i-w-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JC1060P470C-I-W-Y
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installare-il-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1426,7 +1448,7 @@
 <li><strong>Dispositivo → Connetti</strong> e <strong>Informazioni dispositivo</strong> servono a verificare firmware, LVGL, memoria, buffer, touch e compatibilità senza avviare nulla. Il controllo importa <code>display_driver</code> e può inizializzare il display; non avviene durante la semplice enumerazione delle porte.</li>
 <li><strong>Carica progetto</strong> copia senza avviare; <strong>Carica ed esegui</strong> copia e avvia. F5 usa la voce scelta nel selettore, Shift+F5 la ferma.</li>
 </ol>
-<p>Il componente <strong>Buzzer</strong> usa il pin della chiave <code>buzzer</code> del profilo board: GPIO1 sulla Waveshare RP2350, l'altoparlante tramite <code>audio.py</code> sulla ESP32-4848S040 e il DAC su PA5 tramite <code>audio.py</code> sulle STM32H7_CORE V1.0 e V1.3. Lo hanno dal firmware v0.1.14 del repository delle board in poi; <strong>Dispositivo → Installa firmware…</strong> e i kit danno la v0.1.15. Dalla v0.1.14 in poi il DAC suona, e il suono si sente con un amplificatore collegato a PA5; senza amplificatore il DAC suona lo stesso e non si sente nulla. Con un firmware precedente le chiamate non fanno nulla. In entrambi i casi l'app continua. Se il profilo non la indica, come sulla DEV190806042 e sulla FK743M5-XIH6, le chiamate non fanno nulla e l'IDE lo segnala. Un progetto il cui profilo salvato è precedente a questa chiave usa quella del profilo incluso con lo stesso id.</p>
+<p>Il componente <strong>Buzzer</strong> usa il pin della chiave <code>buzzer</code> del profilo board: GPIO1 sulla Waveshare RP2350, l'altoparlante tramite <code>audio.py</code> sulla ESP32-4848S040 e sulla JC1060P470C-I-W-Y e il DAC su PA5 tramite <code>audio.py</code> sulle STM32H7_CORE V1.0 e V1.3. Lo hanno dal firmware v0.1.14 del repository delle board in poi; <strong>Dispositivo → Installa firmware…</strong> installa la v0.1.18 e il loro kit la v0.1.15. Dalla v0.1.14 in poi il DAC suona, e il suono si sente con un amplificatore collegato a PA5; senza amplificatore il DAC suona lo stesso e non si sente nulla. Con un firmware precedente le chiamate non fanno nulla. In entrambi i casi l'app continua. Se il profilo non la indica, come sulla DEV190806042 e sulla FK743M5-XIH6, le chiamate non fanno nulla e l'IDE lo segnala. Un progetto il cui profilo salvato è precedente a questa chiave usa quella del profilo incluso con lo stesso id.</p>
 <p>La scelta del selettore e il profilo board vengono salvati nel progetto (<code>runTarget</code>, <code>board</code>) e viaggiano con il file; la porta seriale no, perché dipende dal computer. <strong>Usa come predefinito per i nuovi progetti</strong>, nello stesso selettore, salva destinazione, board e risoluzione nelle preferenze locali; <strong>Rimuovi predefinito</strong> torna al comportamento iniziale.</p>
 <p>L'applicazione viene generata in <code>build/board/&lt;id-profilo&gt;/</code> e trasferita in <code>/lms_apps/app_&lt;hash&gt;/</code>. L'hash deriva dal <code>projectId</code> salvato nel progetto, quindi progetti con lo stesso nome non si sostituiscono a vicenda; <strong>Salva con nome</strong> crea un nuovo id. I progetti creati prima dell'id lo ricevono al salvataggio successivo nell'IDE, e la loro vecchia cartella resta sulla board. La CLI non salva, quindi per quei file continua a usare la cartella basata sul nome. Prima del reset e del trasferimento tutti i sorgenti vengono compilati; gli errori sono ricollegati al gestore e alla riga originale e non attivano la nuova versione. Il probe verifica le versioni minime di MicroPython/LVGL, i moduli, le API, la risoluzione e il touch richiesti dal profilo del progetto. L'upload usa una directory temporanea, verifica le dimensioni dei file e conserva la versione precedente in <code>.previous</code>. Un file che la board ha già, con le stesse dimensioni e lo stesso SHA-256 nella versione attiva, viene copiato dentro la board invece di essere inviato di nuovo, così un secondo upload dopo una piccola modifica invia solo ciò che è cambiato. I font e le immagini del progetto sono file a sé (<code>lms_font_&lt;hash&gt;.bin</code>, <code>lms_image_&lt;hash&gt;.png</code>), letti da <code>ui.py</code> all'avvio, quindi viaggiano solo quando cambiano; un firmware senza <code>hashlib</code> riceve tutti i file. <strong>Esporta codice MicroPython</strong> li lascia dentro <code>ui.py</code>, così un'esportazione è fatta di soli sorgenti. Non cancella altre directory o file utente. Dopo un trasferimento interrotto ripeti l'upload: la directory temporanea viene ricreata e l'ultima versione attiva non viene sostituita fino alla verifica.</p>
 <p>Il driver del firmware possiede framebuffer, touch e timer LVGL. Il codice generato non importa <code>lvsim</code>, non alloca un altro framebuffer e non crea un secondo event loop. Al termine del bootstrap l'app resta attiva grazie al timer del driver.</p>
@@ -1443,8 +1465,10 @@
 <h3 id="esp32-4848s040">ESP32-4848S040<a class="headerlink" href="#esp32-4848s040" title="Permanent link">&para;</a></h3>
 <p>Il profilo <strong>ESP32-4848S040 (480×480)</strong> usa la risoluzione nativa 480×480 RGB565, touch GT911 e scala 1×. Richiede MicroPython 1.29 o successivo, LVGL 9.5 o successivo e i moduli <code>display_driver</code> e <code>gt911</code>. Il driver del display integra il supporto al pannello: il modulo separato <code>rgbpanel</code> non è richiesto. La connessione USB seriale usa <code>mpremote</code>, normalmente su <code>/dev/ttyUSB0</code>; le app vengono installate in <code>/lms_apps/</code> senza modificare <code>boot.py</code> o <code>main.py</code>.</p>
 <p>Su questa board un'app installata si può avviare anche da un menu: la home del repository delle board (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/examples/home"><code>examples/home</code></a>) avvia all'accensione l'app scelta nella pagina Start di Settings, Forecast finché non se ne sceglie un'altra, oppure una shell sul display, dove un tocco apre un menu delle app elencate in <code>home.json</code> (nella flash di questa board), con cartelle come Games. Ogni app ha un pulsante home che torna al menu, nascosto finché non lo si tira giù dal bordo superiore, così non copre niente dell'app. Gli esempi Settings, Forecast, Clock, FTP Server e Photo Frame di Studio sono scritti per questo menu: legge le reti WiFi, la luminosità e la lingua che Settings tiene in <code>cac_settings.json</code>. L'<a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/examples/480x480/settings">esempio Settings</a> mostra le righe di <code>home.json</code> per loro.</p>
+<h3 id="jc1060p470c-i-w-y">JC1060P470C-I-W-Y<a class="headerlink" href="#jc1060p470c-i-w-y" title="Permanent link">&para;</a></h3>
+<p>Il profilo <strong>JC1060P470C-I-W-Y (1024×600)</strong> è per la board di Guition con un ESP32-P4, un pannello MIPI-DSI da 7" e un ESP32-C6 per Wi-Fi e Bluetooth: 1024×600 RGB565 nativi, touch GT911, scala 1×. Richiede il firmware v0.1.16 del repository delle board o successivo, e un ESP32-P4 di revisione 3 o successiva. Usa la porta USB che compare come "USB JTAG/serial debug unit", normalmente <code>/dev/ttyACM0</code> su Linux. Una delle nostre board, con un solo cavo USB, si riavviava all'accensione della retroilluminazione: con entrambe le porte USB collegate no. Home, menu e app funzionano come sulla ESP32-4848S040, e il suo <a href="https://github.com/Copper-And-Code/copper-and-code-studio/tree/main/tools/kits/jc1060p470">kit</a> ha le app con una pagina 1024×600.</p>
 <h3 id="installare-il-firmware">Installare il firmware<a class="headerlink" href="#installare-il-firmware" title="Permanent link">&para;</a></h3>
-<p><strong>Dispositivo → Installa firmware…</strong> scrive MicroPython con LVGL su una board. Il firmware viene dalla release v0.1.15 del <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15">repository delle board</a>, scaricato una volta sola e controllato con il <code>SHA256SUMS</code> di quella release, oppure da un file che scegli tu, di cui si controlla l'intestazione prima di scrivere qualsiasi cosa. La finestra chiede conferma prima di scrivere e mostra cosa stampa lo strumento.</p>
+<p><strong>Dispositivo → Installa firmware…</strong> scrive MicroPython con LVGL su una board. Il firmware viene dalla release v0.1.18 del <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.18">repository delle board</a>, scaricato una volta sola e controllato con il <code>SHA256SUMS</code> di quella release, oppure da un file che scegli tu, di cui si controlla l'intestazione prima di scrivere qualsiasi cosa. La finestra chiede conferma prima di scrivere e mostra cosa stampa lo strumento.</p>
 <table>
 <thead>
 <tr>
@@ -1455,7 +1479,7 @@
 </thead>
 <tbody>
 <tr>
-<td>ESP32-4848S040</td>
+<td>ESP32-4848S040, JC1060P470C-I-W-Y</td>
 <td>esptool, incluso nell'IDE, attraverso la porta seriale</td>
 <td>esptool riavvia da solo la board nel bootloader; se non risponde, tieni premuto BOOT, premi RESET, lascia BOOT</td>
 </tr>
@@ -1476,7 +1500,7 @@
 <li><strong>Cosa resta.</strong> Sulla ESP32 i file sulla board restano, a meno di spuntare <strong>Prima cancella tutta la flash</strong>: spuntalo su una board che aveva un altro firmware, altrimenti può fermarsi all'avvio con "The filesystem appears to be corrupted". Il DFU scrive solo la flash interna dello STM32, quindi <code>/flash</code> tiene i suoi file; anche la RP2350 li tiene.</li>
 <li><strong>dfu-util</strong> non fa parte dell'IDE: <code>sudo apt install dfu-util</code> su Debian e Ubuntu, che installa anche la regola udev; il tuo utente deve essere nel gruppo <code>plugdev</code>. Su Windows la board in modalità DFU ha bisogno del driver WinUSB, da installare con <a href="https://zadig.akeo.ie">Zadig</a>, e <code>dfu-util.exe</code> deve essere nel <code>PATH</code>.</li>
 <li><strong>La porta seriale.</strong> Prima che uno strumento la apra, l'IDE chiude la propria connessione alla board.</li>
-<li>Le procedure vengono dal repository delle board: <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/flash-dfu.md">DFU</a>, <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/esp32-4848s040.md">ESP32-4848S040</a>. L'installazione dall'IDE non è ancora stata provata su una board: la <a href="../status/">pagina dello stato</a> dirà quando lo sarà.</li>
+<li>Le procedure vengono dal repository delle board: <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/flash-dfu.md">DFU</a>, <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/esp32-4848s040.md">ESP32-4848S040</a>, <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/jc1060p470.md">JC1060P470C-I-W-Y</a>. L'installazione dall'IDE non è ancora stata provata su una board: la <a href="../status/">pagina dello stato</a> dirà quando lo sarà.</li>
 </ul>
 <h3 id="modifica-dal-vivo">Modifica dal vivo<a class="headerlink" href="#modifica-dal-vivo" title="Permanent link">&para;</a></h3>
 <p>Mentre un'applicazione avviata dall'IDE è in esecuzione, <strong>Dispositivo → Modifica dal vivo</strong> invia le modifiche grafiche alla board circa mezzo secondo dopo l'ultima modifica, senza riavviare. Ricrea tutte le pagine fuori schermo, mostra la pagina aperta nel designer e poi elimina le vecchie. Lo stato dei moduli Python resta, ma quello dei widget, come un testo digitato o la posizione di uno slider, torna ai valori del progetto. Le modifiche a codice, Buzzer o Timer non vengono inviate: la barra di stato chiede di premere F5.</p>
@@ -1580,7 +1604,7 @@ copper-and-code-studio<span class="w"> </span>board<span class="w"> </span>delet
 <li><code>device.busy</code>: chiudi REPL, monitor seriali o altre IDE che usano la porta.</li>
 <li><code>device.permissions</code>: verifica i permessi della porta seriale e le regole della distribuzione; non copiare file come root.</li>
 <li><code>device.absent</code>: ricollega la board e seleziona di nuovo la porta dopo un reset o una disconnessione USB.</li>
-<li><code>device.timeout</code>: controlla che la board risponda; interrompi eventuali programmi bloccati prima di riprovare.</li>
+<li><code>device.timeout</code>: controlla che la board risponda; interrompi eventuali programmi bloccati prima di riprovare. Dopo un caricamento il messaggio dice quale file non è passato: l'app non è stata attivata.</li>
 <li><code>device.prerequisites</code>: installa un firmware con i moduli richiesti oppure correggi risoluzione/touch del profilo.</li>
 <li><code>device.resolution</code>: imposta il progetto sulle dimensioni logiche del profilo; per questa Waveshare 240×240, non 480×480.</li>
 <li><code>device.transfer.incomplete</code>: ripeti l'upload e controlla spazio libero e collegamento USB.</li>

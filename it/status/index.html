@@ -1332,10 +1332,10 @@
 <p class="admonition-title">In inglese</p>
 <p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
 </div>
-<p>Version 0.9.12 is published as a GitHub release, with an AppImage for Linux, the portable package
-for Windows and the kits of the ESP32-4848S040, of the STM32H7_CORE and of the RP2350-Touch-LCD-4
-(the last two drafts). This page separates what has been
-checked from what has only been written.</p>
+<p>Version 0.10.0 is published as a GitHub release, with an AppImage for Linux, the portable package
+for Windows and the kits of the ESP32-4848S040, of the JC1060P470C-I-W-Y, of the STM32H7_CORE and
+of the RP2350-Touch-LCD-4 (the last two drafts). There is no package for macOS, which is
+experimental. This page separates what has been checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
 <p>The project was built broad on purpose: features expected to be useful were included from the
 start, so that the design would not need to be reopened later. The automated tests are many.
@@ -1507,10 +1507,10 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Install Firmware (added on 29 November 2026)</td>
-<td>yes: the files of each board in the release v0.1.15, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td>yes: the files of each board in the release v0.1.18, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
 <td></td>
-<td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3</td>
-<td><strong>on any board</strong>: esptool on the ESP32-4848S040, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
+<td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3. ESP32-4848S040, 23 December 2026, by the author, from the trial AppImage of 0.10.0: the window downloaded the firmware v0.1.18 and wrote it, and the board works; then a program with a moving screen, sent and started with Run on the Board, received ten Ctrl-C of ten from Device Console, and the screen never stopped</td>
+<td>the other boards: esptool on the JC1060P470C-I-W-Y from the window, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
 </tr>
 <tr>
 <td>Programs without pages in the browser (the shell demo)</td>
@@ -1597,6 +1597,13 @@ below as an open question, not as a formality.</p>
 <td>the board tools, on hardware</td>
 </tr>
 <tr>
+<td>The IDE and an AI agent on the same open project: turns, following changes made outside, showing what changed (added on 21 December 2026)</td>
+<td>yes: the turn, the notes of crashed programs, each version as a step of Undo, nothing followed over unsaved changes or during a drag, what changed by id, the borders. By hand, a person and an agent at random, four sessions of ten minutes: nothing lost and no exception, before what changed was shown; one minute each after it. On a virtual board with Live Editing on, no byte sent</td>
+<td></td>
+<td>by the author, 21 December 2026, on a copy of Weather, with Claude making the changes through the MCP server from a script: the bar, a refused drag, Take Over, Give Back, an old revision refused; then four changes appearing by themselves, undone, redone and saved. What changed was seen by the author in videos of the IDE with a recorded session played again</td>
+<td>the offer to open a project an agent creates, tried only with a real server and a script; Windows, by a person; a real board with Live Editing; an agent that works alone and meets <code>person_editing</code>; an older IDE or server beside the new one; a system set to less motion; the dark theme, looked at</td>
+</tr>
+<tr>
 <td>Visual tests</td>
 <td>yes</td>
 <td></td>
@@ -1613,9 +1620,9 @@ below as an open question, not as a formality.</p>
 <tr>
 <td>Self-test, visible mode (<code>--show</code>)</td>
 <td></td>
+<td>yes, run by hand on 23 December 2026 on Linux, on the author's computer (127 steps passed)</td>
 <td></td>
-<td></td>
-<td>never run</td>
+<td>on Windows</td>
 </tr>
 <tr>
 <td>File → Open Example and the examples in the packages (added on 14 December 2026)</td>
@@ -1637,6 +1644,13 @@ below as an open question, not as a formality.</p>
 <td></td>
 <td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing</td>
 <td>the package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.10 is that of 0.9.9. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+</tr>
+<tr>
+<td>macOS, experimental: built from the sources (added on 23 December 2026)</td>
+<td>on GitHub's Macs with Apple's chip: the commands of <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#on-a-mac">On a Mac</a> as written, then a part of the suite, on macOS 15 and 27 (446 passed, none failed, 18 skipped for what is not there); the same part for each pull request, on macOS 15</td>
+<td>without a screen, on macOS 15 and 27 (127 steps passed); the window of the IDE opened on macOS 15, 26 and 27</td>
+<td></td>
+<td>a real Mac; a board over USB, a trackpad, a Retina screen; a package, which does not exist. On GitHub's Intel Macs with macOS 26 no window opens, not even an empty one of Qt, which waits for the icon service of the system: whether a real one does the same is not known</td>
 </tr>
 </tbody>
 </table>
@@ -1749,9 +1763,21 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   before a display: a test of <code>tests/test_runtime.py</code> checks it in the simulator's runtime; the
   firmware v0.1.12 is not tried on a board. The firmware v0.1.14, on the same commit, with the
   sound of the STM32H7_CORE V1.0 and V1.3, passed the hardware tests of the board repository on
-  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. Install Firmware and
-  the kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board; Install
-  Firmware itself is not tried on a board with either.</li>
+  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. Install Firmware
+  gives v0.1.18, whose code is that of v0.1.17, tried by the board repository on the V1.3, the
+  ESP32-4848S040, the RP2350 and the JC1060P470C-I-W-Y in December 2026, and not on the V1.0, the
+  DEV190806042 and the FK743M5-XIH6. The author installed it on an
+  ESP32-4848S040 with the window of Install Firmware on 23 December 2026, and ran a program on it
+  from Studio. The kit of the
+  JC1060P470C-I-W-Y gives v0.1.16, tried on the same four boards on 19 December 2026; the other
+  kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board. The code of
+  Install Firmware, without its window, downloaded v0.1.16 and wrote it on a JC1060P470C-I-W-Y that
+  day.</li>
+<li><strong>A kit for the JC1060P470C-I-W-Y</strong> (<code>tools/kits/jc1060p470.json</code>), the ESP32-P4 board with a 7"
+  1024×600 display. Put on a board from scratch on 16 December 2026. On 19 December 2026 the same
+  board got the firmware v0.1.16 and the kit's 114 flash files with <code>tools/board_sd.py</code>: its 15
+  programs start with no error, and the owner tried Forecast, the menu, Photo Frame, Fifteen and
+  Clock by hand. Not tried: the kit with v0.1.16 on an erased board, and the other apps by hand.</li>
 <li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
@@ -1782,7 +1808,7 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
 <li>Extensions that run inside the IDE: blocks are data and MicroPython code, nothing more.</li>
 <li>Blocks for PWM, ADC, I2C, SPI and UART: planned in <a href="https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/plugins-plan.md">the plan</a>, not written.</li>
 <li>A debugger. Errors are reported with file and line; there are no breakpoints.</li>
-<li>macOS.</li>
+<li>A package for macOS, which is experimental and built from the sources.</li>
 </ul>
 <h2 id="how-to-check-for-yourself">How to check for yourself<a class="headerlink" href="#how-to-check-for-yourself" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">        </span><span class="c1"># the whole suite, about ten minutes</span>

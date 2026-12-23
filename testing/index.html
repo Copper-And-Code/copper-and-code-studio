@@ -1363,7 +1363,7 @@ says what is checked, by what, how to run it, and what no automated check can se
 <tr>
 <td>Self-test</td>
 <td>the real IDE window driven as a person would, through 15 scenarios and 127 steps on Linux</td>
-<td>at each push, in the CI, on Linux and Windows</td>
+<td>at each push, in the CI, on Linux and Windows; for each pull request on a Mac</td>
 <td>about 30 seconds</td>
 </tr>
 <tr>
@@ -1410,8 +1410,12 @@ other in the main window at 1280×800, the window and the large dialogs no large
 screen, and no text, tooltip or menu entry left in English after switching to Italian.</p>
 <p>The CI (<code>.github/workflows/ci.yml</code>) runs at each push to <code>main</code> and on pull requests. On Linux
 it runs the whole suite and the self-test; on Windows the parts that depend on the system
-(the core, the Windows runtime and packages, the GUI) and the self-test. It does not build
-the packages.</p>
+(the core, the Windows runtime and packages, the GUI) and the self-test. It does not build the
+packages.</p>
+<p>macOS, which is experimental, has a workflow of its own (<code>.github/workflows/macos.yml</code>), on pull
+requests and by hand: on a Mac it builds the runtime and runs the same kind of parts and the
+self-test. GitHub cancels it when no Mac is free for 15 minutes. That says nothing of Studio: run
+it again.</p>
 <h3 id="self-test">Self-test<a class="headerlink" href="#self-test" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>.venv/bin/copper-and-code-studio<span class="w"> </span>selftest
 </code></pre></div>
@@ -1720,13 +1724,19 @@ The first run found that such a project did not start: mpy-cross and the runtime
 simulator ran out of memory. A move, undo and redo take close to a second each on it, because
 each change keeps a copy of the whole project: that is the speed work of the plan, not done yet.</p>
 <p><strong>MCP and the window together.</strong> An agent changes the project through MCP while the window has
-it open and a person works on it. The window finds out when it saves, and asks: Cancel keeps
+it open and a person works on it, with unsaved changes. When it saves, the window asks: Cancel keeps
 both versions where they are, Reload shows the agent's change, Save a Copy keeps the person's
 version in another file, Overwrite keeps the person's; after each the window agrees with its
 project. An agent writing with a revision older than the person's save is refused; a widget
 the agent removed is gone from the canvas and the Properties panel after Reload; Start after a
-change by the agent asks first. Nothing found; the window learns of the change only when it
-saves, which can be long after.</p>
+change by the agent asks first. Nothing found.</p>
+<p><strong>A person and an agent at random.</strong> <code>tests/manual/test_person_and_agent.py</code> drives the window at
+random while a real MCP server in another process, and now and then a program that ignores the
+turn, write the same project. After each step: unsaved changes are still there, the window agrees
+with the file when it has none, a hand that drags is not interrupted, and no exception is raised.
+Another part does the same with a virtual board and Live Editing on, and counts the bytes sent to
+the board: none. Four runs of ten minutes on 21 December 2026 found nothing in the IDE; the shorter
+ones before them found mistakes of the test itself. <code>LMS_PAIR_SECONDS</code> sets the length, 60 by default.</p>
 <p><strong>Killed while saving.</strong> A second process runs the window and saves without pause a large
 project, a program open in a tab and the board profiles; it is killed with SIGKILL at a random
 moment, forty times. Each time the project must open and validate, the program must be one of
