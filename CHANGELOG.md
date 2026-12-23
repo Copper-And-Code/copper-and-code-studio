@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 — 2026-12-23
+
+The IDE follows an AI agent that works on the project open in it, and the two take turns; a new board, the JC1060P470C-I-W-Y with an ESP32-P4; and macOS, as an experiment, built from the sources.
 
 ### Added
 
@@ -14,7 +16,7 @@
 
 ### Changed
 
-- **Install Firmware gives the board firmware v0.1.16**, with the correction of a memory fault of MicroPython 1.29.0 for every board.
+- **Install Firmware gives the board firmware v0.1.18**: a memory fault of MicroPython 1.29.0 corrected for every board, a Ctrl-C no longer lost while the display driver is at work, and, on the ESP32 boards, a screen that goes on after the schedule queue of MicroPython was full. The kits keep the firmware they had, v0.1.15, and the new one of the JC1060P470C-I-W-Y has v0.1.16.
 
 ### Fixed
 
