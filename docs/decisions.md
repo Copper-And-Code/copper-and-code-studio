@@ -440,3 +440,11 @@ The plan was to say nothing in public before a person had used Studio on a real 
 - Experimental means: built from the sources, checked on GitHub's machines, no package, and no promise that a defect found on a Mac can be reproduced here.
 - Every text that names macOS says that nobody has tried it on a real Mac, until somebody has.
 - The Intel processor is not excluded, and not recommended: Homebrew compiles SDL2 and CMake there, and on GitHub's Intel machines with macOS 26 no window opens. Qt asks the system for an icon when a window takes the focus, and the answer never comes.
+
+## The Mac has a workflow of its own (2026-12-23)
+
+The job on a Mac was one of `ci.yml`. The first merge after it found no free Mac at GitHub, twice in an hour: the job was cancelled before it started, and the badge of the README said that the CI failed, with every test of Linux and Windows passed.
+
+- `macos.yml` runs on pull requests and by hand, with the same tests. It does not run after a merge: the content is the one the pull request has just tried, unless another merge came in between; then it is started by hand.
+- The badge speaks of Linux and Windows, the systems with a package.
+- A job cancelled for want of a machine is run again, or the author merges without it, knowing it. It is not made to pass: a green sign for tests that did not run would be false.

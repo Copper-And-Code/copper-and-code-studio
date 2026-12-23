@@ -9,7 +9,7 @@ says what is checked, by what, how to run it, and what no automated check can se
 | Check | What it is | When it runs | Time |
 |---|---|---|---|
 | Test suite | more than 1,380 pytest tests: generation, fuzzing, the runtime, the GUI, the protocol with the board, all the widgets, MicroPython/C pixel parity | at each push, in the CI | about 11 minutes |
-| Self-test | the real IDE window driven as a person would, through 15 scenarios and 127 steps on Linux | at each push, in the CI, on Linux, Windows and a Mac | about 30 seconds |
+| Self-test | the real IDE window driven as a person would, through 15 scenarios and 127 steps on Linux | at each push, in the CI, on Linux and Windows; for each pull request on a Mac | about 30 seconds |
 | Visual tests | the pages of a project compared pixel by pixel with stored pictures, also after touches | by hand, per project | seconds per page |
 | Suites run by hand | every action and context menu, every dialog, the looks, faults, random use, in `tests/manual` | when someone decides to | minutes each |
 | Board tests | tests on a real board | only with its owner present | |
@@ -38,9 +38,13 @@ screen, and no text, tooltip or menu entry left in English after switching to It
 
 The CI (`.github/workflows/ci.yml`) runs at each push to `main` and on pull requests. On Linux
 it runs the whole suite and the self-test; on Windows the parts that depend on the system
-(the core, the Windows runtime and packages, the GUI) and the self-test; on a Mac the runtime
-is built and runs the same kind of parts and the self-test, though macOS is experimental.
-It does not build the packages.
+(the core, the Windows runtime and packages, the GUI) and the self-test. It does not build the
+packages.
+
+macOS, which is experimental, has a workflow of its own (`.github/workflows/macos.yml`), on pull
+requests and by hand: on a Mac it builds the runtime and runs the same kind of parts and the
+self-test. GitHub cancels it when no Mac is free for 15 minutes. That says nothing of Studio: run
+it again.
 
 ### Self-test
 

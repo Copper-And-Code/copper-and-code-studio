@@ -107,7 +107,7 @@ MicroPython and C share `lvsim_io`: loopback TCP with a token in the IDE panel, 
 QT_QPA_PLATFORM=offscreen .venv/bin/pytest -q
 ```
 
-The suite covers generation, fuzzing, the runtime, the GUI, the protocol, all 30 widgets and MicroPython/C pixel parity. The tests use a temporary configuration folder and never open serial ports. The whole suite takes about ten minutes; without `tests/test_windows_c.py` and `tests/test_parity.py`, about four. A CI workflow runs the suite and the self-test on Linux and on Windows, and a part of the suite and the self-test on a Mac, at each push; it does not build packages.
+The suite covers generation, fuzzing, the runtime, the GUI, the protocol, all 30 widgets and MicroPython/C pixel parity. The tests use a temporary configuration folder and never open serial ports. The whole suite takes about ten minutes; without `tests/test_windows_c.py` and `tests/test_parity.py`, about four. A CI workflow runs the suite and the self-test on Linux and on Windows at each push; it does not build packages. Another one runs a part of the suite and the self-test on a Mac, for each pull request.
 
 ```bash
 .venv/bin/copper-and-code-studio selftest
