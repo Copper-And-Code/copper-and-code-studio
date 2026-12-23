@@ -28,7 +28,7 @@ Una riproduzione automatica dell'IDE vero, accelerata: [altri video](https://cop
 >
 > [Guida](https://copper-and-code.github.io/copper-and-code-studio/it/ha-panel/) · [Guarda il video](https://copper-and-code.github.io/copper-and-code-studio/videos/#ha-panel) · [Provalo nel browser](https://copper-and-code.github.io/copper-and-code-studio/demos/ha-panel/) · [English](https://copper-and-code.github.io/copper-and-code-studio/ha-panel/) · [Deutsch](https://copper-and-code.github.io/copper-and-code-studio/ha-panel-de/)
 
-> **Stato: 0.9.12 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove fatte da persone sono poche: molto è stato scritto e verificato dalle macchine, e poco è stato usato davvero. [Cosa è verificato, e come](docs/status.md) lo dice area per area.
+> **Stato: 0.10.0 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove fatte da persone sono poche: molto è stato scritto e verificato dalle macchine, e poco è stato usato davvero. [Cosa è verificato, e come](docs/status.md) lo dice area per area.
 
 ## Se stai valutando questo progetto
 
@@ -101,7 +101,7 @@ Questo IDE è uno dei progetti di Copper and Code: [la pagina di presentazione](
 
 ## Limiti
 
-Linux e Windows x86-64, e macOS in via sperimentale. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'ultimo pacchetto avviato da una persona su un Windows vero è quello della 0.6.1; il pacchetto della 0.9.12 è pubblicato ma non è ancora stato avviato su un Windows vero, e poco altro è stato provato lì. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
+Linux e Windows x86-64, e macOS in via sperimentale. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'ultimo pacchetto avviato da una persona su un Windows vero è quello della 0.6.1; il pacchetto della 0.10.0 è pubblicato ma non è ancora stato avviato su un Windows vero, e poco altro è stato provato lì. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
 
 macOS è sperimentale: non c'è un pacchetto, Studio si compila dai sorgenti ([come](docs/development.md#on-a-mac)). Supera i suoi test sui Mac di GitHub con chip Apple, macOS 15 e 27, e nessuno l'ha ancora provato su un Mac vero. Se lo fai, [raccontaci com'è andata](https://github.com/Copper-And-Code/copper-and-code-studio/issues), nel bene e nel male.
 
