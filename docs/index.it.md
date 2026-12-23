@@ -39,7 +39,7 @@ Sul PC lo stesso MicroPython è un programma del sistema operativo: un'applicazi
 
 ![L'IDE con un monitor industriale in esecuzione nel simulatore, e il pannello File](images/ide-simulator.png)
 
-> **Stato: 0.9.4 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove di persone poche: molto è stato scritto e controllato da macchine, poco è stato usato da persone. [Cosa è verificato, e come](status.md) descrive ogni area (in inglese).
+> **Stato: 0.10.0 ([scarica](https://github.com/Copper-And-Code/copper-and-code-studio/releases/latest)).** I test automatici sono molti e le prove di persone poche: molto è stato scritto e controllato da macchine, poco è stato usato da persone. [Cosa è verificato, e come](status.md) descrive ogni area (in inglese).
 
 <div class="home-grid" markdown>
 <div class="home-card" markdown>
