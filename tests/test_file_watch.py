@@ -6,10 +6,11 @@ import os
 import pytest
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMessageBox
+from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QMessageBox, QTabWidget, QVBoxLayout, QWidget
 
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.ui.main_window import MainWindow
+from copper_and_code_studio.ui.notice_bar import NoticeBar
 
 
 def outside(path, name):
@@ -75,6 +76,23 @@ def test_many_writes_in_a_row_are_one_notice_and_do_not_put_it_off(qtbot, window
     assert len(told) < 12 and set(told) == {"changed"}
     click(window, "Load It")
     assert window.document.project.projectName == "n11"
+
+
+def test_on_a_mac_a_change_is_noticed_without_the_signal_of_qt(qtbot, tmp_path, monkeypatch):
+    from copper_and_code_studio.ui import file_watch
+    from copper_and_code_studio.ui.document import ProjectDocument
+
+    monkeypatch.setattr(file_watch, "IS_MACOS", True)
+    monkeypatch.setattr(file_watch.ProjectFileWatch, "_watch", lambda self: None)
+    path = tmp_path / "game.json"
+    Project().save(path)
+    document = ProjectDocument()
+    document.open(path)
+    watch = file_watch.ProjectFileWatch(document)
+    outside(path, "from the agent")
+    qtbot.waitUntil(lambda: watch.state == "changed", timeout=2000)
+    path.unlink()
+    qtbot.waitUntil(lambda: watch.state == "deleted", timeout=2000)
 
 
 def test_unsaved_changes_are_never_lost(qtbot, window, monkeypatch, tmp_path):
@@ -177,6 +195,8 @@ def test_the_ide_does_not_tell_its_own_writes(qtbot, window, monkeypatch, tmp_pa
 def test_the_window_looks_when_it_comes_to_the_front(qtbot, window):
     """Folders that send no signal: here the watcher is made deaf."""
     window.file_watch._watcher.blockSignals(True)
+    if window.file_watch._poll_timer:
+        window.file_watch._poll_timer.stop()
     outside(window.document.path, "from the network")
     qtbot.wait(250)
     assert not shown(window)
@@ -207,11 +227,11 @@ def test_the_bar_fits_a_small_window_in_both_languages(qtbot, window, language):
         outside(window.document.path, "from the agent")
         qtbot.waitUntil(lambda: shown(window), timeout=3000)
         edit(window)
-        qtbot.wait(50)
-        assert window.size() == size and window.tabs.width() == bare
-        assert ("modifiche non salvate" if language == "it" else "unsaved changes") in window.notice_bar.text.text()
         label = window.notice_bar.text
-        assert label.height() >= label.heightForWidth(label.width())
+        assert ("modifiche non salvate" if language == "it" else "unsaved changes") in label.text()
+        qtbot.wait(50)
+        qtbot.waitUntil(lambda: label.height() >= label.heightForWidth(label.width()), timeout=3000)  # a slow computer needs longer
+        assert window.size() == size and window.tabs.width() == bare
         for button in buttons(window).values():
             assert button.width() >= button.sizeHint().width()
             assert window.notice_bar.rect().contains(button.mapTo(window.notice_bar, QPoint(button.width() - 1, button.height() - 1)))
@@ -219,6 +239,28 @@ def test_the_bar_fits_a_small_window_in_both_languages(qtbot, window, language):
         assert ("unsaved changes" if language == "it" else "modifiche non salvate") in window.notice_bar.text.text()
     finally:
         window.change_language("en")
+
+
+def test_a_notice_is_read_whole_at_every_width(qtbot):
+    """The bar grows with the lines of its text, and by no more than that."""
+    host = QWidget()
+    qtbot.addWidget(host)
+    layout = QVBoxLayout(host)
+    bar = NoticeBar()
+    bar.add_button("Load It", lambda: None)
+    layout.addWidget(bar)
+    layout.addWidget(QTabWidget(), 1)
+    host.show()
+    cut, tall = [], []
+    for width in range(200, 1200, 20):
+        bar.show_text("")
+        host.resize(width, 500)
+        bar.show_text("game.json changed on disk and the new version cannot be opened: " + "a reason of many words, " * 6)
+        QApplication.processEvents()
+        lines = bar.text.heightForWidth(bar.text.width())
+        cut += [width] * (bar.text.height() < lines)
+        tall += [width] * (bar.height() > lines + 2 * bar._buttons.sizeHint().height())
+    assert not cut and not tall
 
 
 def test_a_project_file_read_while_it_is_written_by_hand(qtbot, window):

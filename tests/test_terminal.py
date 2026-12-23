@@ -142,6 +142,7 @@ def test_a_long_output_is_fast():
 def test_keys_become_the_bytes_of_xterm(qtbot):
     from PySide6.QtCore import Qt
 
+    from copper_and_code_studio.ui.keys import control
     from copper_and_code_studio.ui.terminal import TerminalView
 
     view = TerminalView()
@@ -155,7 +156,7 @@ def test_keys_become_the_bytes_of_xterm(qtbot):
         (Qt.Key_Up, Qt.NoModifier), (Qt.Key_Left, Qt.NoModifier), (Qt.Key_Home, Qt.NoModifier),
         (Qt.Key_Delete, Qt.NoModifier), (Qt.Key_PageDown, Qt.NoModifier), (Qt.Key_Tab, Qt.NoModifier),
         (Qt.Key_Backspace, Qt.NoModifier), (Qt.Key_Return, Qt.NoModifier), (Qt.Key_Escape, Qt.NoModifier),
-        (Qt.Key_A, Qt.ControlModifier), (Qt.Key_S, Qt.ControlModifier), (Qt.Key_BracketRight, Qt.ControlModifier),
+        (Qt.Key_A, control()), (Qt.Key_S, control()), (Qt.Key_BracketRight, control()),
     ):
         qtbot.keyClick(view, key, modifiers)
     from PySide6.QtCore import QEvent

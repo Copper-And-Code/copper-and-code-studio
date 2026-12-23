@@ -7,6 +7,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import shutil
+import socketserver
 import threading
 
 from copper_and_code_studio.gen.project_gen import app_modules, generate_project
@@ -159,8 +160,16 @@ class _QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+class _LocalServer(ThreadingHTTPServer):
+    def server_bind(self):
+        """Not HTTPServer's: it asks the network for the name of 127.0.0.1, which nobody uses. On a Mac
+        that takes up to half a minute, and the system asks to let the program find devices on local networks."""
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def serve(directory, port=0):
     """Serve the folder on 127.0.0.1: JavaScript modules do not load from file://. Return (server, url)."""
-    server = ThreadingHTTPServer(("127.0.0.1", port), partial(_QuietHandler, directory=str(directory)))
+    server = _LocalServer(("127.0.0.1", port), partial(_QuietHandler, directory=str(directory)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_address[1]}/"

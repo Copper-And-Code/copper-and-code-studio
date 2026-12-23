@@ -10,6 +10,7 @@
 - **What changed outside is shown**: a border on the canvas for a moment, yellow around new widgets and orange around changed ones, one for a group, and one line in the Output. Settings → Go to the Page Changed Outside, off by default, opens the page that changed.
 - **The IDE offers to open the project an agent creates**, or works on, when another one is open here: a bar with Open and Not Now. It never opens it by itself.
 - **The person and an AI agent take turns on a project open in the IDE.** While the agent works, a bar says so and the project cannot be changed; **Take Over** gives it to the person at once, and **Give Back** returns it. While the person has the turn, or unsaved changes, the tools of the MCP server that change the project write nothing and answer `person_editing`.
+- **macOS, as an experiment**: Studio is built from its sources on a Mac, with the commands of [Building, testing and packaging](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#on-a-mac), and a part of its tests runs there at each push. There is no package, and nobody has tried it on a real Mac yet: reports are welcome.
 
 ### Changed
 
@@ -19,7 +20,9 @@
 
 - **The upload of a project with a large font stopped at a time limit** on a board behind a USB serial adapter, such as the ESP32-4848S040, and the app did not start. The limit followed the size of the file, while `mpremote` sends a zero byte as four characters: it follows what travels.
 - **An upload that fails names the file that was not copied and says that the app was not activated**, in the IDE, in the CLI and through the MCP server. The IDE no longer shows "app active" for the app that ran before, which the upload had stopped.
+- **Fit to Window could leave a thin strip of the page under a scroll bar**, which the new scale had brought in.
 - **The display of a program without pages stopped in the simulator** while the program waited for a key, when drawing it took longer than 5 ms: it moved again only at the next key.
+- **The self-test changed the settings of the person who ran it**, on Windows: the recent files, the layout of the window. It keeps its own now, as on Linux.
 - **Undo and Redo changed the project while the simulator was running it.** They are off until it stops, like every other change.
 - **Photo Frame and FTP Server tried to mount again an SD card the home had mounted**, when the card was empty. They and Forecast now mount it only when `/sd` is not a mounted card, and with the right pins on the JC1060P470C-I-W-Y.
 

@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFileDialog, QHBoxLayou
 from copper_and_code_studio.core.examples import GROUPS, bundled_examples, copy_example, default_destination, is_copy_of, more_examples_url
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.platform import IS_WINDOWS
+from copper_and_code_studio.ui.menus import add_section
 
 
 def documents_folder():
@@ -78,7 +79,7 @@ class ExamplesMixin:
             entries = [example for example in examples if example.group == group]
             if not entries:
                 continue
-            self.examples_menu.addSection(tr(group))
+            add_section(self.examples_menu, tr(group))
             for example in entries:
                 action = self.examples_menu.addAction(f"{example.name} — {tr(example.description)}…", lambda checked=False, value=example: self.open_example(value))
                 action.setData(example.folder)

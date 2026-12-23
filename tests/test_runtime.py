@@ -4,6 +4,7 @@ from pathlib import Path
 import select
 import socket
 import subprocess
+import sys
 import time
 
 import pytest
@@ -186,6 +187,40 @@ def test_socket_close_stops_runtime(tmp_path):
         close_ide_session(server, connection, process)
 
 
+def test_a_sleep_ends_among_signals_where_select_does_not_say_what_remains(tmp_path):
+    """macOS leaves the timeout of an interrupted select as it was: macos_select.h, tried with one that does so."""
+    source = tmp_path / "sleep.c"
+    source.write_text("""
+#include <sys/select.h>
+static int as_macos(int n, fd_set *r, fd_set *w, fd_set *e, struct timeval *t) { struct timeval copy = *t; return select(n, r, w, e, &copy); }
+#define select as_macos
+#include "macos_select.h"
+#include <signal.h>
+#include <stdio.h>
+static int woken;
+static void wake(int signum) { (void)signum; ++woken; }
+int main(void) {
+    struct sigaction action = { .sa_handler = wake };
+    struct itimerval every = { { 0, 5000 }, { 0, 5000 } };
+    struct timeval left = { 0, 200000 };
+    struct timespec before, after;
+    sigaction(SIGALRM, &action, NULL);
+    setitimer(ITIMER_REAL, &every, NULL);
+    clock_gettime(CLOCK_MONOTONIC, &before);
+    while (select(0, NULL, NULL, NULL, &left) == -1 && errno == EINTR) {
+    }
+    clock_gettime(CLOCK_MONOTONIC, &after);
+    printf("%ld %d", (after.tv_sec - before.tv_sec) * 1000 + (after.tv_nsec - before.tv_nsec) / 1000000, woken);
+    return 0;
+}
+""")
+    folder = Path(__file__).parents[1] / "native" / "lvsim"
+    subprocess.run(["cc", "-D_GNU_SOURCE", "-Wall", "-Werror", f"-I{folder}", str(source), "-o", str(tmp_path / "sleep")], check=True, capture_output=True, text=True)
+    slept, woken = map(int, subprocess.run([str(tmp_path / "sleep")], capture_output=True, text=True, timeout=10).stdout.split())
+    assert 190 <= slept < 2000 and woken > 10
+
+
+@pytest.mark.skipif(sys.platform == "darwin", reason="Xvfb is a display for Linux; on a Mac the self-test on the screen opens the window")
 def test_sdl_selftest_under_xvfb(tmp_path):
     output = generate(tmp_path, make_project())
     env = os.environ.copy()

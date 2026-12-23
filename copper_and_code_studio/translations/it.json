@@ -705,6 +705,7 @@
   "Run a program first: Run → Run Program…": "Esegui prima un programma: Esegui → Esegui programma…",
   "Erase the simulated flash of {folder}? The files the program wrote are lost; your folder is not touched.": "Cancellare la flash simulata di {folder}? I file scritti dal programma vanno persi; la tua cartella non viene toccata.",
   "Program flash erased.": "Flash del programma cancellata.",
+  "A single-file executable cannot be made for a Mac: Apple's signature does not accept a launcher with the game added at its end. Build Executable makes a folder": "Un eseguibile a file unico non si può creare per un Mac: la firma di Apple non accetta un file con il gioco aggiunto in fondo. Crea eseguibile fa una cartella",
   "Programs without pages run only in the Linux simulator for now.": "Per ora i programmi senza pagine girano solo nel simulatore per Linux.",
   "Not enough free space on the board for these files; none was copied.": "Spazio libero insufficiente sulla board per questi file; nessuno è stato copiato.",
   "{needed} bytes to write, {free} free in {folder}": "{needed} byte da scrivere, {free} liberi in {folder}",

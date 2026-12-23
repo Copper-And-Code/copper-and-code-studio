@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from copper_and_code_studio.build.release import build_c_release, build_micropython_release
+from copper_and_code_studio.build.release import build_c_release, build_micropython_release, output_name
 from copper_and_code_studio.cli import main
 from copper_and_code_studio.core.model import Project
 
@@ -22,7 +22,7 @@ def project():
 @pytest.mark.parametrize("target,builder", [("micropython", build_micropython_release), ("c", build_c_release)])
 def test_standalone_release_selftest(tmp_path, target, builder):
     runner = builder(project(), tmp_path / "dist")
-    assert runner.parent.name == "release_test-x86_64"
+    assert runner.parent.name == output_name(project())
     result = subprocess.run([str(runner), "--selftest"], cwd=runner.parent, capture_output=True, text=True, timeout=20)
     assert result.returncode == 0, result.stderr
     assert (runner.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
@@ -39,7 +39,7 @@ def test_cli_generate_and_build(tmp_path):
     assert (output / "app").exists()
     dist = tmp_path / "dist"
     assert main(["build", str(path), "--target", "c", "--output", str(dist)]) == 0
-    assert (dist / "release_test-x86_64/run.sh").exists()
+    assert (dist / output_name(project()) / "run.sh").exists()
 
 
 def test_frozen_release_selftest(tmp_path):
@@ -171,6 +171,49 @@ def test_windows_single_file_runs_under_wine(tmp_path):
     assert result.returncode == 0, result.stderr
     assert (executable.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
     assert "FAKE" not in (executable.parent / "release_test.log").read_text(encoding="utf-8", errors="replace")
+
+
+@pytest.mark.parametrize("windows, macos, machine, name", [
+    (False, False, "x86_64", "release_test-x86_64"), (True, False, "AMD64", "release_test-win64"),
+    (False, True, "arm64", "release_test-macos-arm64"), (False, True, "x86_64", "release_test-macos-x86_64")])
+def test_the_folder_of_an_executable_says_the_system(monkeypatch, windows, macos, machine, name):
+    from copper_and_code_studio.build import release
+
+    monkeypatch.setattr(release, "IS_WINDOWS", windows)
+    monkeypatch.setattr(release, "IS_MACOS", macos)
+    monkeypatch.setattr(release.platform, "machine", lambda: machine)
+    assert output_name(project()) == name
+
+
+def test_on_a_mac_a_single_file_is_made_only_for_the_other_systems(tmp_path, monkeypatch):
+    from copper_and_code_studio.build import release
+
+    stub = tmp_path / "stub"
+    monkeypatch.setattr(release, "IS_WINDOWS", False)
+    monkeypatch.setattr(release, "IS_MACOS", True)
+    monkeypatch.setattr(release, "onefile_runtime", lambda windows: stub)
+    with pytest.raises(ValueError, match="Apple's signature"):
+        release.build_single_file(project(), tmp_path / "dist")
+    with pytest.raises(FileNotFoundError, match="built on Linux"):
+        release.build_single_file(project(), tmp_path / "dist", windows=False)
+    stub.write_bytes(b"\x7fELF stub")
+    game = release.build_single_file(project(), tmp_path / "dist", windows=False)
+    assert game.name == "release_test" and game.read_bytes().endswith(release.ONEFILE_MAGIC)
+
+
+def test_the_ide_on_a_mac_says_why_there_is_no_single_file(qtbot, monkeypatch):
+    from copper_and_code_studio.build import release
+    from copper_and_code_studio.ui import main_files
+    from copper_and_code_studio.ui.main_window import MainWindow
+
+    window = MainWindow()
+    qtbot.addWidget(window)
+    monkeypatch.setattr(main_files, "IS_MACOS", True)
+    monkeypatch.setattr(window, "save_project", lambda: pytest.fail("nothing to save"))
+    said = []
+    monkeypatch.setattr(window, "append_error", said.append)
+    window.single_file_action.trigger()
+    assert said == [release.NO_SINGLE_FILE_FOR_MAC]
 
 
 def test_a_linux_game_built_on_windows_keeps_its_execute_permission(tmp_path, monkeypatch):

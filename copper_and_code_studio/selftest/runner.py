@@ -17,7 +17,7 @@ def isolate_settings(directory):
     os.environ["XDG_CONFIG_HOME"] = str(directory)
     from PySide6.QtCore import QSettings
 
-    QSettings.setDefaultFormat(QSettings.IniFormat)  # on Windows the native format is the registry
+    QSettings.setDefaultFormat(QSettings.IniFormat)  # the native one is the registry on Windows and the preferences on a Mac
     QSettings.setPath(QSettings.IniFormat, QSettings.UserScope, str(directory))
 
 

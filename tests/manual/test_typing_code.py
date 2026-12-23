@@ -23,6 +23,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from copper_and_code_studio.ui.keys import control
 from sweep import Example, Sweep, settle, wait
 
 pytestmark = pytest.mark.manual
@@ -129,7 +130,7 @@ def test_suggestions_come_move_and_are_written(ide):
     # A word alone suggests the widgets: the first letters of one, Ctrl+Space, Enter.
     name = a_button(window)
     QTest.keyClicks(editor, name[:2])
-    QTest.keyClick(editor, Qt.Key_Space, Qt.ControlModifier)
+    QTest.keyClick(editor, Qt.Key_Space, control())
     wait(lambda: editor.suggestions.isVisible(), 2)
     if not editor.suggestions.isVisible():
         problems.append(f"Ctrl+Space shows no suggestions after {name[:2]!r}")

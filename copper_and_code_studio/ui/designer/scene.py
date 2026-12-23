@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from copper_and_code_studio.core.components import COMPONENTS, is_component
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.model import Widget, widget_definitions
+from copper_and_code_studio.ui.keys import deletes
 from copper_and_code_studio.ui.theme import canvas_color, icon
 
 WIDGET_ICONS = {
@@ -749,7 +750,7 @@ class DesignerView(QGraphicsView):
         moves = {Qt.Key_Left: (-step, 0), Qt.Key_Right: (step, 0), Qt.Key_Up: (0, -step), Qt.Key_Down: (0, step)}
         if event.key() in moves:
             self.designer_scene.move_selected(*moves[event.key()])
-        elif event.key() == Qt.Key_Delete:
+        elif deletes(event):
             self.designer_scene.delete_selected()
         elif event.matches(QKeySequence.Copy):
             self.designer_scene.copy_selected()
@@ -836,7 +837,7 @@ class ComponentTray(QListWidget):
 
     def keyPressEvent(self, event):
         names = [item.data(Qt.UserRole) for item in self.selectedItems()]
-        if event.key() == Qt.Key_Delete and names:
+        if deletes(event) and names:
             self.document.execute("Delete Widget", lambda project: [project.remove_widget(name) for name in names])
             event.accept()
             return

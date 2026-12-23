@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The scenarios of the self-test. Each one starts from a new window and an empty folder."""
 
+import shutil
+
 from PySide6.QtCore import Qt
 
 from copper_and_code_studio.core.model import Project
@@ -289,6 +291,8 @@ def assets(ide):
     with ide.step("Choose a font for the label with the “…” button"):
         font = any_font()
         ide.check(font is not None, "no TrueType font was found on this computer")
+        # A copy: on a Mac the dialog does not open a file inside a hidden folder, as LVGL's own font is here.
+        font = shutil.copy(font, ide.directory / font.name)
         ide.select(label)
         stored = ide.choose_file_property("font", font)
         ide.equal([item["name"] for item in fonts(ide.project)], [stored], "fonts stored in the project")

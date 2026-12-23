@@ -2,12 +2,12 @@
 """The terminal widget of the Device Console: draws a vt.Screen and turns keys into bytes."""
 
 from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QColor, QFont, QFontMetrics, QGuiApplication, QPainter
+from PySide6.QtGui import QAction, QColor, QFont, QFontMetrics, QGuiApplication, QKeySequence, QPainter
 from PySide6.QtWidgets import QAbstractScrollArea, QMenu
 
 from copper_and_code_studio.core.i18n import tr
 from copper_and_code_studio.core.vt import DEFAULT_BG, DEFAULT_FG, Screen, palette
-from copper_and_code_studio.ui import fonts
+from copper_and_code_studio.ui import fonts, keys
 
 REPAINT_MS = 16  # output is drawn at most this often, not at every byte
 
@@ -24,8 +24,10 @@ CONTROL_SYMBOLS = {Qt.Key_BracketLeft: 0x1B, Qt.Key_Backslash: 0x1C, Qt.Key_Brac
 
 def key_bytes(key, modifiers, text):
     """The bytes xterm sends for a key, or b"" for a key that sends nothing."""
-    control = bool(modifiers & Qt.ControlModifier)
-    alt = bool(modifiers & Qt.AltModifier)
+    if keys.IS_MACOS and modifiers & Qt.ControlModifier:
+        return b""  # Command is for the menus
+    control = bool(modifiers & keys.control())
+    alt = bool(modifiers & Qt.AltModifier) and not keys.IS_MACOS  # there Option writes characters: [ and @ on many keyboards
     if key in SPECIAL_KEYS:
         return SPECIAL_KEYS[key]
     if control and Qt.Key_A <= key <= Qt.Key_Z:
@@ -189,18 +191,27 @@ class TerminalView(QAbstractScrollArea):
         if event.type() == QEvent.KeyPress and event.key() in (Qt.Key_Tab, Qt.Key_Backtab):
             self.keyPressEvent(event)  # Tab belongs to the program, not to the focus chain
             return True
-        if event.type() == QEvent.ShortcutOverride and self.input_enabled and key_bytes(event.key(), event.modifiers(), event.text()):
-            event.accept()  # Ctrl-S, Ctrl-Z and the others go to the board, not to the menus
-            return True
+        if event.type() == QEvent.ShortcutOverride:
+            to_program = self.input_enabled and key_bytes(event.key(), event.modifiers(), event.text())
+            if to_program or self._clipboard_command(event):
+                event.accept()  # Ctrl-S, Ctrl-Z and the others go to the board, not to the menus
+                return True
         return super().event(event)
 
+    def _clipboard_command(self, event):
+        """What the keys ask of the clipboard, or None: Ctrl+Shift+C and V, because Ctrl+C belongs to the
+        program; on a Mac Command+C, V and A, which are nobody else's."""
+        if keys.IS_MACOS:
+            wanted = ((QKeySequence.Copy, self.copy), (QKeySequence.Paste, self.paste), (QKeySequence.SelectAll, self.select_all))
+            return next((command for sequence, command in wanted if event.matches(sequence)), None)
+        if event.modifiers() & Qt.ControlModifier and event.modifiers() & Qt.ShiftModifier:
+            return {Qt.Key_C: self.copy, Qt.Key_V: self.paste}.get(event.key())
+        return None
+
     def keyPressEvent(self, event):
-        shifted_control = event.modifiers() & Qt.ControlModifier and event.modifiers() & Qt.ShiftModifier
-        if shifted_control and event.key() == Qt.Key_C:
-            self.copy()
-            return
-        if shifted_control and event.key() == Qt.Key_V:
-            self.paste()
+        command = self._clipboard_command(event)
+        if command is not None:
+            command()
             return
         data = key_bytes(event.key(), event.modifiers(), event.text())
         if not data:

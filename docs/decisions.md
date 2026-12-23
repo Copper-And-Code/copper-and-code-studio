@@ -402,3 +402,41 @@ As of 2026-10-28, the public commit above still declares LVGL 9.3 for MicroPytho
   each widget an agent that draws a page covered it.
 - Not solved: two writes in the time between the last check and `os.replace`, as in the entry of 10
   November.
+
+## The fonts of a project where Qt does not draw with FreeType (2026-12-22)
+
+A first look at macOS, on the machines of GitHub and never by a person, found that a project with a font of its own came out different there: Qt draws glyphs with Apple's engine, one row taller and with other pixels. Its setting for FreeType came closer and not close enough.
+
+- On macOS `fontconv.py` asks FreeType directly, through `freetype-py`. Linux and Windows still draw with Qt, and their packages do not contain it.
+- FreeType has to be asked for exactly what Qt asks it for on Linux: light hinting, thicker stems for PostScript outlines, the first named style of a variable font, the symbol map of a symbol font. With the library Qt itself uses, no glyph differed over the 2700 fonts of the author's computer at three sizes. The tests compare the two on Linux at every run.
+- The FreeType inside `freetype-py` is built with HarfBuzz, which changes the hinting of a few fonts: FreeSans, FreeMono and FreeSerif among those tried. Accepted: a build of our own would be one more thing to keep for ten files.
+- A font with pictures only, such as NotoColorEmoji, is refused on macOS with a message.
+- Kerning comes there from HarfBuzz, through `uharfbuzz`: with Qt the IDE stopped for ever, in the thread that draws the page, when it took away the font it had added to measure the pairs. Among ASCII characters 2056 of 2060 fonts give the same pairs on Linux; in the others Qt had measured another font. With Greek and Cyrillic Qt misses the pairs of punctuation with the first letter of each script.
+
+## Fit to Window without `fitInView` (2026-12-22)
+
+The scale of `fitInView` brings the scroll bars of the page in or takes them away, and one that comes after covers a strip of the page: 10 times of 294 on Linux, trying window sizes with a change of resolution. Fitting a second time was not enough, because Qt starts again from a scale of 1, with the scroll bars of that scale. The room is now always the one left by both scroll bars: the page is a little smaller, and always whole.
+
+## A part of the tests on a Mac (2026-12-22)
+
+- A job of the CI builds the runtime on a Mac and runs the tests that depend on the system, and the self-test. Not the whole suite: it would be the longest job, and most tests do not know which system they are on. It does not make macOS a supported system.
+- The tests of the board use a virtual one behind a pseudo-terminal. They were skipped off Linux for a reason that was true only on Windows.
+- The names of an executable's folder carry the processor on a Mac, because one built for Apple's chip does not start on an Intel Mac.
+
+## The keys of a Mac (2026-12-22)
+
+- Qt gives Command as `ControlModifier` there, which is right for the menus, and the key called Control as `MetaModifier`. The terminal read the first one, so Control-C did not stop a program and Command-C did. `ui/keys.py` holds the few keys that differ.
+- In the terminal Control belongs to the program and Command to the IDE: Command-C, V and A copy, paste and select, and the others reach the menus. Option writes the characters of the keyboard and never sends an Esc first: on an Italian or German Mac `[` and `@` are typed with it.
+- The suggestions stay on Control and Space, as in other editors there: Command and Space open the search of the system. Backspace deletes the widgets selected on a page, because a MacBook has no other key for it.
+
+## The settings of a run that must not touch the person's (2026-12-22)
+
+`QSettings(organization, application)` ignores the default format: the self-test set it, and still wrote in the registry on Windows and in the preferences on a Mac. The IDE now names the default format when it opens its settings, which is the native one unless the self-test or the tests change it. The tests do the same as the self-test, on every system.
+
+## macOS is declared experimental (2026-12-23)
+
+The plan was to say nothing in public before a person had used Studio on a real Mac. The author decided to say it now, with its limits, because it is the way to find who tries it.
+
+- Experimental means: built from the sources, checked on GitHub's machines, no package, and no promise that a defect found on a Mac can be reproduced here.
+- Every text that names macOS says that nobody has tried it on a real Mac, until somebody has.
+- The Intel processor is not excluded, and not recommended: Homebrew compiles SDL2 and CMake there, and on GitHub's Intel machines with macOS 26 no window opens. Qt asks the system for an icon when a window takes the focus, and the answer never comes.

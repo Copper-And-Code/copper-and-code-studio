@@ -260,15 +260,14 @@ def test_of_two_old_configuration_folders_the_newest_is_copied(tmp_path, monkeyp
 
 @pytest.mark.parametrize("old_name", ("LVGL MPY Studio", "LVGL IDE"))
 def test_settings_saved_under_an_old_name_are_kept(qtbot, old_name):
-    from PySide6.QtCore import QSettings
-    from copper_and_code_studio.ui.app_settings import app_settings
+    from copper_and_code_studio.ui.app_settings import _settings, app_settings
     from copper_and_code_studio.ui.main_window import MainWindow
 
     names = ("LVGL MPY Studio", "LVGL IDE")
     for name in names:
-        QSettings("CopperAndCode", name).clear()
+        _settings(name).clear()
     app_settings().clear()
-    old = QSettings("CopperAndCode", old_name)
+    old = _settings(old_name)
     old.setValue("recentFiles", ["/tmp/old.json"])
     old.sync()
     try:
@@ -276,7 +275,7 @@ def test_settings_saved_under_an_old_name_are_kept(qtbot, old_name):
         qtbot.addWidget(window)
         assert window.settings.value("recentFiles", [], list) == ["/tmp/old.json"]
         assert window.windowTitle().endswith("Copper and Code Studio")
-        assert QSettings("CopperAndCode", old_name).value("recentFiles", [], list) == ["/tmp/old.json"]  # left for an older IDE
+        assert _settings(old_name).value("recentFiles", [], list) == ["/tmp/old.json"]  # left for an older IDE
         old.setValue("recentFiles", ["/tmp/changed.json"])
         old.sync()
         second = MainWindow()  # copied once: what the old IDE writes later is not taken again
@@ -284,24 +283,23 @@ def test_settings_saved_under_an_old_name_are_kept(qtbot, old_name):
         assert second.settings.value("recentFiles", [], list) == ["/tmp/old.json"]
     finally:
         for name in names:
-            QSettings("CopperAndCode", name).clear()
+            _settings(name).clear()
         app_settings().clear()
 
 
 def test_of_two_old_settings_the_newest_are_kept(qtbot):
-    from PySide6.QtCore import QSettings
-    from copper_and_code_studio.ui.app_settings import adopt_old_settings, app_settings
+    from copper_and_code_studio.ui.app_settings import _settings, adopt_old_settings, app_settings
 
     app_settings().clear()
     try:
         for name, value in (("LVGL IDE", "0.4"), ("LVGL MPY Studio", "0.7")):
-            old = QSettings("CopperAndCode", name)
+            old = _settings(name)
             old.setValue("language", value)
             old.sync()
         assert adopt_old_settings().value("language") == "0.7"
     finally:
         for name in ("LVGL MPY Studio", "LVGL IDE"):
-            QSettings("CopperAndCode", name).clear()
+            _settings(name).clear()
         app_settings().clear()
 
 

@@ -2,12 +2,13 @@
 import hashlib
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import struct
 import subprocess
 
-from copper_and_code_studio.platform import CREATE_NO_WINDOW, IS_WINDOWS, exe_name, runtime_path
+from copper_and_code_studio.platform import CREATE_NO_WINDOW, IS_MACOS, IS_WINDOWS, exe_name, runtime_path
 from .c_compiler import compile_c
 from .compiler import cache_root, compile_python, default_mpy_cross, root_dir
 from copper_and_code_studio.gen.gen_c import generate_c
@@ -35,7 +36,10 @@ def project_name(project):
 
 
 def output_name(project):
-    suffix = "win64" if IS_WINDOWS else "x86_64"
+    if IS_MACOS:
+        suffix = f"macos-{platform.machine()}"  # arm64 or x86_64: one does not start on the other's Mac
+    else:
+        suffix = "win64" if IS_WINDOWS else "x86_64"
     return f"{project_name(project)}-{suffix}"
 
 
@@ -89,6 +93,7 @@ def _frozen_runtime(generated):
     return executable
 
 
+NO_SINGLE_FILE_FOR_MAC = "A single-file executable cannot be made for a Mac: Apple's signature does not accept a launcher with the game added at its end. Build Executable makes a folder"
 ONEFILE_MAGIC = b"LMSAPP01"  # the launcher in runtime/onefile/lms_boot.py looks for the same
 
 
@@ -115,10 +120,14 @@ def build_single_file(project, dist_root=None, windows=None):
     profile. windows chooses the target system; normally it is the one the IDE runs on. The
     bytecode is the same, so Linux can also build the .exe for Windows, and the other way round.
     """
+    if IS_MACOS and windows is None:
+        raise ValueError(NO_SINGLE_FILE_FOR_MAC)
     windows = IS_WINDOWS if windows is None else windows
     stub = onefile_runtime(windows)
     if not stub.exists():
         script = "runtime/build_onefile_windows.sh" if windows else "runtime/build_onefile.sh"
+        if IS_MACOS:
+            raise FileNotFoundError(f"Single-file launcher not found: {stub}. It is built on Linux, by {script}")
         raise FileNotFoundError(f"Single-file launcher not found: run {script}")
     dist_root = Path(dist_root) if dist_root else root_dir() / "dist"
     target = dist_root / (project_name(project) + (".exe" if windows else ""))

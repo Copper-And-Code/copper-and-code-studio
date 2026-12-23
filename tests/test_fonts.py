@@ -7,16 +7,17 @@ TrueType file, so a font converted here must give the same glyphs.
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-from copper_and_code_studio import mcp_server
+from copper_and_code_studio import fontconv, mcp_server
 from copper_and_code_studio.build.preview import render_with_log
 from copper_and_code_studio.core import assets
 from copper_and_code_studio.core.boards import builtin_profiles
 from copper_and_code_studio.core.model import Project
-from copper_and_code_studio.fontconv import convert, rasterise
+from copper_and_code_studio.fontconv import convert, draw_with_freetype, draw_with_qt, kerning_with_harfbuzz, kerning_with_qt, rasterise
 from copper_and_code_studio.gen.binfont import write_binfont
 from copper_and_code_studio.gen.board_gen import generate_board
 from copper_and_code_studio.gen.gen_c import generate_c
@@ -25,6 +26,7 @@ from copper_and_code_studio.platform import runtime_environment, runtime_path
 
 LVGL = Path(__file__).parents[1] / ".reference" / "omnipython-lvgl" / "lvgl"
 MONTSERRAT = LVGL / "scripts" / "generators" / "built_in_font" / "Montserrat-Medium.ttf"
+ICONS = Path(__file__).parents[1] / "examples" / "480x480" / "ha-panel" / "ha_icons.ttf"
 ASCII = "".join(chr(code) for code in range(32, 127))
 
 pytestmark = pytest.mark.skipif(not MONTSERRAT.exists(), reason="LVGL sources not available")
@@ -46,8 +48,9 @@ def builtin(size):
 
 
 @pytest.mark.parametrize("size", (14, 24, 40))
-def test_glyphs_match_the_font_lvgl_ships(size):
-    font, missing = rasterise(MONTSERRAT.read_bytes(), size, ASCII)
+@pytest.mark.parametrize("draw", (rasterise, draw_with_freetype))
+def test_glyphs_match_the_font_lvgl_ships(draw, size):
+    font, missing = draw(MONTSERRAT.read_bytes(), size, ASCII)
     assert not missing
     reference = builtin(size)
     pixels = different = 0
@@ -58,6 +61,38 @@ def test_glyphs_match_the_font_lvgl_ships(size):
         pixels += len(expected)
         different += sum(mine != theirs for mine, theirs in zip(glyph["pixels"], expected))
     assert different < pixels / 500  # one level of sixteen, on fewer than two pixels in a thousand
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="elsewhere Qt draws with the engine of the system")
+@pytest.mark.parametrize("font", (MONTSERRAT, ICONS), ids=("Montserrat", "icons"))
+@pytest.mark.parametrize("size", (11, 14, 24, 40))
+def test_a_mac_draws_the_glyphs_linux_draws(font, size):
+    characters = ASCII + "\t\u00a0èß€Жα\u4e2d" + "".join(chr(code) for code in range(0xF0000, 0xF1000))
+    assert draw_with_freetype(font.read_bytes(), size, characters) == draw_with_qt(font.read_bytes(), size, characters)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="on a Mac Qt is not asked for kerning")
+def test_a_mac_kerns_as_linux():
+    data, accented = MONTSERRAT.read_bytes(), ASCII + "".join(chr(code) for code in range(0xC0, 0x180))
+    for size, characters in ((14, ASCII), (24, ASCII), (40, accented), (24, "АБВГДЕЖЗ абвгд.,"), (14, "7")):
+        assert kerning_with_harfbuzz(data, size, characters) == kerning_with_qt(data, size, characters)
+    assert kerning_with_harfbuzz(data, 24, "AVЖ")[ord("A"), ord("V")] < 0
+    assert kerning_with_harfbuzz(ICONS.read_bytes(), 24, "\U000f0004\U000f0015") == {}
+
+
+def test_what_is_not_a_font_is_refused_on_a_mac_too():
+    for data in (b"", b"not a font", MONTSERRAT.read_bytes()[:200]):
+        with pytest.raises(ValueError):
+            draw_with_freetype(data, 14, "A")
+
+
+def test_on_a_mac_fonts_are_converted_without_the_engine_of_the_system(monkeypatch):
+    monkeypatch.setattr(fontconv, "IS_MACOS", True)
+    monkeypatch.setattr(fontconv, "draw_with_qt", None)
+    monkeypatch.setattr(fontconv, "kerning_with_qt", None)
+    on_mac = convert(MONTSERRAT.read_bytes(), 14, ASCII)
+    monkeypatch.undo()
+    assert "output" in on_mac and on_mac == convert(MONTSERRAT.read_bytes(), 14, ASCII)
 
 
 def builtin_kerning(size):

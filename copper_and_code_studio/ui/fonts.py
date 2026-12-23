@@ -12,13 +12,15 @@ its own size.
 from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QFont, QFontDatabase
 
+from copper_and_code_studio.platform import IS_MACOS
 from copper_and_code_studio.ui.app_settings import app_settings
 
 CODE_KEY = "fonts/codeSize"
 INTERFACE_KEY = "fonts/interfacePercent"
 CODE_DEFAULT, CODE_MIN, CODE_MAX = 10, 8, 24
 INTERFACE_DEFAULT, INTERFACE_MIN, INTERFACE_MAX = 100, 90, 150
-CODE_FAMILIES = ["Cascadia Mono", "Consolas", "Monospace"]
+# on a Mac the names it does not have would cost half a second at the start, while Qt looks for them
+CODE_FAMILIES = ["Menlo"] if IS_MACOS else ["Cascadia Mono", "Consolas", "Monospace"]
 
 
 def _clamp(value, low, high, default):

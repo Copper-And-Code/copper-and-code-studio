@@ -60,7 +60,7 @@ analysis = Analysis(
     hiddenimports=collect_submodules("mpremote") + collect_submodules("qtawesome") + collect_submodules("esptool"),  # esptool: Device → Install Firmware
     hookspath=[],
     runtime_hooks=[],
-    excludes=["pytest", "hypothesis"],
+    excludes=["pytest", "hypothesis", "freetype", "uharfbuzz"],  # the last two: fontconv.py uses them on a Mac only
     noarchive=False,
 )
 # The PyInstaller hook adds every QtAwesome font: the others have different licences and are not needed.

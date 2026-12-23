@@ -80,7 +80,7 @@ def test_the_menu_lists_the_set_and_opens_a_copy(qtbot, tmp_path, monkeypatch):
     qtbot.addWidget(window)
     window.examples_menu.aboutToShow.emit()
     actions = window.examples_menu.actions()
-    sections = [action.text() for action in actions if action.isSeparator() and action.text()]
+    sections = [action.text() for action in actions if action.text() and (action.isSeparator() or not action.isEnabled())]  # on a Mac an entry off
     assert sections == list(GROUPS)
     assert [action.data() for action in actions if action.data()] == [example.folder for example in BUNDLED]
     assert actions[-1].text() == "More Examples on GitHub"

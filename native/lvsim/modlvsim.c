@@ -85,12 +85,22 @@ static MP_DEFINE_CONST_FUN_OBJ_0(lvsim_close_py_obj, lvsim_close_py);
 // A Ctrl-C belongs to the program, never to the LVGL task: raised there it would jump out of
 // LVGL's C code, and from a flush callback it would leave LVGL waiting for ever for a flush that
 // nobody ends. So one that arrives while the task runs is held, and raised when the task is over.
-#if defined(__unix__) && !defined(__EMSCRIPTEN__)
+// Clang for macOS does not define __unix__.
+#if (defined(__unix__) || defined(__APPLE__)) && !defined(__EMSCRIPTEN__)
+#define LVSIM_SERVICE 1
 #include <errno.h>
 #include <pthread.h>
 #include <signal.h>
 #include <time.h>
 #include <unistd.h>
+
+// On macOS, which has no real-time signals, MicroPython's threads use SIGUSR1 for the garbage
+// collector: taking it would leave a collection waiting for ever.
+#ifdef __APPLE__
+#define SERVICE_SIGNAL SIGUSR2
+#else
+#define SERVICE_SIGNAL SIGUSR1
+#endif
 
 MP_REGISTER_ROOT_POINTER(mp_obj_t lvsim_service_callback);
 
@@ -181,7 +191,7 @@ static void *service_loop(void *unused) {
         }
         // Again at each period until the task runs: a signal that comes just before the program
         // starts to wait does not wake it.
-        pthread_kill(service_main, SIGUSR1);
+        pthread_kill(service_main, SERVICE_SIGNAL);
     }
     return NULL;
 }
@@ -191,7 +201,7 @@ static void service_signal(void) {
     memset(&action, 0, sizeof(action));
     action.sa_handler = service_wake;  // without SA_RESTART: a blocking read returns EINTR
     sigemptyset(&action.sa_mask);
-    sigaction(SIGUSR1, &action, NULL);
+    sigaction(SERVICE_SIGNAL, &action, NULL);
 }
 
 // service(callback, period_ms): calls callback every period from the main thread; None stops.
@@ -257,7 +267,7 @@ static void *keys_loop(void *unused) {
                 if (write_all(keys_sink, buffer + start, index - start) != 0) goto done;
                 start = index + 1;
                 interrupt_program();
-                pthread_kill(service_main, SIGUSR1);
+                pthread_kill(service_main, SERVICE_SIGNAL);
             }
         }
         if (write_all(keys_sink, buffer + start, (size_t)count - start) != 0) break;
@@ -307,7 +317,7 @@ static const mp_rom_map_elem_t lvsim_globals_table[] = {
     { MP_ROM_QSTR(MP_QSTR_wait), MP_ROM_PTR(&lvsim_wait_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_ticks_ms), MP_ROM_PTR(&lvsim_ticks_ms_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_close), MP_ROM_PTR(&lvsim_close_py_obj) },
-    #if defined(__unix__) && !defined(__EMSCRIPTEN__)
+    #ifdef LVSIM_SERVICE
     { MP_ROM_QSTR(MP_QSTR_service), MP_ROM_PTR(&lvsim_service_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_keys), MP_ROM_PTR(&lvsim_keys_py_obj) },
     #endif
