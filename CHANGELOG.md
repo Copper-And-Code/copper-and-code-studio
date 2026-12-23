@@ -10,7 +10,7 @@
 - **What changed outside is shown**: a border on the canvas for a moment, yellow around new widgets and orange around changed ones, one for a group, and one line in the Output. Settings → Go to the Page Changed Outside, off by default, opens the page that changed.
 - **The IDE offers to open the project an agent creates**, or works on, when another one is open here: a bar with Open and Not Now. It never opens it by itself.
 - **The person and an AI agent take turns on a project open in the IDE.** While the agent works, a bar says so and the project cannot be changed; **Take Over** gives it to the person at once, and **Give Back** returns it. While the person has the turn, or unsaved changes, the tools of the MCP server that change the project write nothing and answer `person_editing`.
-- **macOS, as an experiment**: Studio is built from its sources on a Mac, with the commands of [Building, testing and packaging](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#on-a-mac), and a part of its tests runs there at each push. There is no package, and nobody has tried it on a real Mac yet: reports are welcome.
+- **macOS, as an experiment**: Studio is built from its sources on a Mac, with the commands of [Building, testing and packaging](https://github.com/Copper-And-Code/copper-and-code-studio/blob/main/docs/development.md#on-a-mac), and a part of its tests runs there for each pull request. There is no package, and nobody has tried it on a real Mac yet: reports are welcome.
 
 ### Changed
 
