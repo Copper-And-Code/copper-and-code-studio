@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **An app exported for the browser has the licence texts of all it contains.** `licenses/` had those of LVGL, MicroPython, omnipython-lvgl and SDL2; now also those of the parts inside them (AnimatedGIF, code128, LodePNG, printf, qrcodegen, the fonts Montserrat and Font Awesome 5, re1.5, uzlib, yuv2rgb) and those of Emscripten and of its C library, musl. The parts inside LVGL, MicroPython and SDL2 are in the exports for Linux and Windows too, and their `licenses/` folder and `--licenses` have these texts as well. If you published an export of 0.10.1 or earlier, export it again.
+- **The same for the exports for Linux and Windows.** Those for Linux now also have the texts of the parts that only their MicroPython holds, Berkeley DB, littlefs, Mbed TLS and oofatfs; those for Windows the text of the runtime of MinGW-w64.
+
 ## 0.10.1 — 2026-12-31
 
 Smaller packages, which say what they hold of others and come with the sources of the LGPL and GPL parts; and a simulator that starts also on a Linux computer without GTK.

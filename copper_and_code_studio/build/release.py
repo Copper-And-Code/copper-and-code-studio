@@ -14,7 +14,15 @@ from .compiler import cache_root, compile_python, default_mpy_cross, root_dir
 from copper_and_code_studio.gen.gen_c import generate_c
 from copper_and_code_studio.gen.project_gen import app_modules, generate_project
 
-THIRD_PARTY_LICENSES = Path(__file__).parents[1] / "gen" / "output" / "licenses"
+THIRD_PARTY_LICENSES = Path(__file__).parents[1] / "gen" / "output" / "licenses"  # of what an exported app holds, all of it in the browser
+WEB_LICENSES = ("Emscripten.txt", "musl.txt")  # in the browser only
+
+
+def copy_licenses(target, system=None):
+    """The licence texts of what an app exported for a computer holds. "unix" and "windows" have some of their own."""
+    shutil.copytree(THIRD_PARTY_LICENSES, target, ignore=shutil.ignore_patterns(*WEB_LICENSES), dirs_exist_ok=True)
+    if system:
+        shutil.copytree(THIRD_PARTY_LICENSES.with_name(f"licenses-{system}"), target, dirs_exist_ok=True)
 
 
 RUN_SH = '''#!/bin/sh
@@ -208,7 +216,7 @@ def build_micropython_release(project, dist_root=None, profile="debug"):
                 raise FileNotFoundError(f"Compiled module missing: {source}")
             shutil.copy2(source, output / source.name)
     shutil.rmtree(generated)
-    shutil.copytree(THIRD_PARTY_LICENSES, output / "licenses", dirs_exist_ok=True)
+    copy_licenses(output / "licenses", "windows" if IS_WINDOWS else "unix")
     if IS_WINDOWS:
         executable = output / runtime_name
         shutil.make_archive(str(output), "zip", root_dir=output.parent, base_dir=output.name)
@@ -233,7 +241,7 @@ def build_c_release(project, dist_root=None):
         shutil.copy2(sdl, output / "SDL2.dll")
         make_windows_gui(output / app_name)
     shutil.rmtree(generated)
-    shutil.copytree(THIRD_PARTY_LICENSES, output / "licenses", dirs_exist_ok=True)
+    copy_licenses(output / "licenses", "windows" if IS_WINDOWS else None)  # the parts for unix are inside MicroPython, not here
     if IS_WINDOWS:
         result = output / app_name
         shutil.make_archive(str(output), "zip", root_dir=output.parent, base_dir=output.name)

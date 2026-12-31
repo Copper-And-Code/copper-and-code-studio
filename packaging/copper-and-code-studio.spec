@@ -50,6 +50,8 @@ datas = [
     (str(root / "LICENSING.md"), "share/doc/copper-and-code-studio"),
     (str(root / "packaging/licenses"), "share/doc/copper-and-code-studio/licenses"),
     (str(root / "copper_and_code_studio/gen/output/licenses"), "copper_and_code_studio/gen/output/licenses"),
+    (str(root / "copper_and_code_studio/gen/output/licenses-unix"), "copper_and_code_studio/gen/output/licenses-unix"),
+    (str(root / "copper_and_code_studio/gen/output/licenses-windows"), "copper_and_code_studio/gen/output/licenses-windows"),
     (str(root / "THIRD_PARTY.md"), "share/doc/copper-and-code-studio"),
     (str(examples), "examples"),
 ]

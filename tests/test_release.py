@@ -1,11 +1,12 @@
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
 import pytest
 
-from copper_and_code_studio.build.release import build_c_release, build_micropython_release, output_name
+from copper_and_code_studio.build.release import build_c_release, build_micropython_release, copy_licenses, output_name
 from copper_and_code_studio.cli import main
 from copper_and_code_studio.core.model import Project
 
@@ -28,6 +29,8 @@ def test_standalone_release_selftest(tmp_path, target, builder):
     assert (runner.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
     assert (runner.parent / "licenses" / "LVGL.txt").exists()
     assert (runner.parent / "licenses" / "MicroPython.txt").exists()
+    assert (runner.parent / "licenses" / "AnimatedGIF.txt").exists()  # one of the parts inside LVGL
+    assert not (runner.parent / "licenses" / "Emscripten.txt").exists()  # in the browser only
     assert not (runner.parent / "generated").exists()
 
 
@@ -111,7 +114,9 @@ def test_single_file_runs_alone(tmp_path):
     assert result.returncode == 0 and "FAKE" not in result.stdout, result.stdout + result.stderr
     assert (elsewhere / "selftest.raw").stat().st_size == 800 * 480 * 2
     licenses = subprocess.run([str(executable), "--licenses"], capture_output=True, text=True, timeout=20).stdout
-    assert "===== SDL2 =====" in licenses and "===== LVGL =====" in licenses
+    copy_licenses(tmp_path / "texts", "unix")
+    texts = {path.stem for path in (tmp_path / "texts").iterdir()}
+    assert set(re.findall(r"^===== (.+) =====$", licenses, re.MULTILINE)) == texts
     libraries = subprocess.run(["ldd", str(executable)], capture_output=True, text=True).stdout
     assert "libSDL2" not in libraries and "libffi" not in libraries
 

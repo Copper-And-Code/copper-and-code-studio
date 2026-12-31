@@ -100,7 +100,7 @@ cp "$ROOT/packaging/NOTICE.txt" "$ROOT/THIRD_PARTY.md" "$ROOT/README.md" "$ROOT/
 # The examples of File → Open Example, without the files of the tests.
 (cd "$ROOT" && "$HOST_PYTHON" -m copper_and_code_studio.core.examples "$OUT/examples")
 mkdir -p "$OUT/licenses"
-cp "$ROOT"/packaging/licenses/* "$ROOT"/copper_and_code_studio/gen/output/licenses/* "$OUT/licenses/"
+cp "$ROOT"/packaging/licenses/* "$ROOT"/copper_and_code_studio/gen/output/licenses{,-unix,-windows}/* "$OUT/licenses/"
 
 # The icon of the .exe: Explorer shows the first icon resource of the file.
 x86_64-w64-mingw32-windres -I "$ROOT/copper_and_code_studio" "$ROOT/packaging/windows_launcher.rc" -O coff -o "$BUILD/windows_launcher_icon.o"

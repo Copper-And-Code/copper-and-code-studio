@@ -14,10 +14,11 @@ fi
 test -f "$SDL_DIR/lib/libSDL2.a" || { echo "SDL2 for MinGW not found: run runtime/build_windows.sh" >&2; exit 1; }
 mkdir -p "$BUILD/frozen"
 cp "$ROOT/runtime/onefile/lms_boot.py" "$ROOT/runtime/onefile/manifest.py" "$BUILD/frozen/"
-python3 - "$ROOT/copper_and_code_studio/gen/output/licenses" "$BUILD/frozen/lms_licenses.py" <<'PY'
+python3 - "$ROOT/copper_and_code_studio/gen/output/licenses" "$ROOT/copper_and_code_studio/gen/output/licenses-windows" "$BUILD/frozen/lms_licenses.py" <<'PY'
 import pathlib, sys
-texts = [f"===== {path.stem} =====\n{path.read_text(encoding='utf-8')}" for path in sorted(pathlib.Path(sys.argv[1]).glob("*.txt"))]
-pathlib.Path(sys.argv[2]).write_text(f"print({chr(10).join(texts)!r})\n", encoding="utf-8")
+paths = [path for folder in sys.argv[1:3] for path in pathlib.Path(folder).glob("*.txt") if path.name not in ("Emscripten.txt", "musl.txt")]  # these two: in the browser only
+texts = [f"===== {path.stem} =====\n{path.read_text(encoding='utf-8')}" for path in sorted(paths, key=lambda path: path.name)]
+pathlib.Path(sys.argv[3]).write_text(f"print({chr(10).join(texts)!r})\n", encoding="utf-8")
 PY
 # mpy-cross of the building system: frozen modules are compiled here, not on Windows.
 make -C "$DEPS/micropython/mpy-cross" -j"$JOBS" BUILD="$BUILD/mpy-cross" > /dev/null

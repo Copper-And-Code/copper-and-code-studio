@@ -67,7 +67,8 @@ def text_file(name):
     """Where a text is: among the notices, or with the licences the packages already had."""
     if name == "GPL-3.0.txt":
         return ROOT / "LICENSE"
-    folders = (TEXTS, HERE / "licenses", ROOT / "copper_and_code_studio/gen/output/licenses")
+    exported = ROOT / "copper_and_code_studio/gen/output"
+    folders = (TEXTS, HERE / "licenses", exported / "licenses", exported / "licenses-unix")
     return next((folder / name for folder in folders if (folder / name).is_file()), None)
 
 

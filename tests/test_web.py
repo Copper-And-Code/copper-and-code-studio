@@ -7,6 +7,7 @@ import urllib.request
 import pytest
 
 from copper_and_code_studio.build import web
+from copper_and_code_studio.build.release import THIRD_PARTY_LICENSES
 from copper_and_code_studio.cli import main
 from copper_and_code_studio.core.model import Project
 
@@ -28,6 +29,7 @@ def test_web_folder_has_the_page_runtime_and_game(tmp_path):
     assert folder.name == "Gioco-bello-web"
     names = {path.name for path in folder.iterdir()}
     assert {"index.html", "lms_web.js", "micropython.mjs", "micropython.wasm", "game", "licenses"} <= names
+    assert {path.name for path in (folder / "licenses").iterdir()} == {path.name for path in THIRD_PARTY_LICENSES.iterdir()}
     page = (folder / "index.html").read_text(encoding="utf-8")
     assert '<html lang="en">' in page
     assert "<title>Gioco &lt;bello&gt;</title>" in page and 'width="320" height="240"' in page and "{" + "width}" not in page
