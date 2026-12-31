@@ -223,6 +223,35 @@ the reason. Then look for the optional parts in the new libraries, and correct `
 
 When `APPIMAGE_RUNTIME` changes, everything inside it is to be looked at again.
 
+## The archive of the sources
+
+`build_in_container.sh` also makes `dist/Copper_and_Code_Studio-<version>-sources.tar`, with the sources
+of what the two packages hold under the LGPL and the GPL. `packaging/sources.py` makes it, after the
+AppImage and in the same container: the versions of the Ubuntu packages are the ones `dpkg-query` gives
+there, and a container started later could have others. It goes to the release with the packages, from
+the same build as the AppImage: `NOTICE.txt` and `LIST.md` send whoever wants the sources there, and
+[`packaging/release.py`](#making-a-release) makes no release without it. A package given out for a trial is in no
+release: give the archive of its build with it.
+
+It has:
+
+- **`ubuntu/`**: the `.dsc` and the tarballs of each package of `linux-files.txt` whose licence in
+  `notices.toml` names the GPL or the LGPL, as `apt-get source` downloads them. `[left_out]` of
+  `packaging/sources.toml` names the ones that stay out, with the reason: their licence offers another
+  one, or has an exception;
+- **`qt/`**: the modules of Qt in the packages, and pyside-setup;
+- **`esptool/`**: esptool, and the programs it sends to a chip, whose sources are in another repository.
+  For a new esptool, look at `targets/stub_flasher/1/README.md` of its wheel: it names their release;
+- **`appimage-runtime/`**: libfuse, which is LGPL and linked statically, with type2-runtime, which has its
+  patch and the scripts of its build, and the sources of the other libraries linked with it;
+- `README.txt`, which says what is what, and `SHA256SUMS`.
+
+Every file is checked by its SHA-256, also the ones already downloaded: for Ubuntu with the index of its
+archive, whose signature apt checks; for the others with the sum written in `sources.toml`. The build
+stops at another sum, and when Ubuntu no longer has the source of a version. The downloads stay in
+`cache/sources/`. A new version of Qt, of esptool or of the runtime of the AppImage needs its addresses and its sums
+in `sources.toml`: the tests compare them with `notices.toml` and `pyproject.toml`.
+
 ## Checking a package
 
 A package is not done until it has run.
@@ -261,6 +290,55 @@ What to look at before giving a package out:
 
 Record in [the status page](status.md) what was checked and on which system.
 
+## Making a release
+
+Releases are made by hand: no workflow builds or uploads the packages.
+
+1. In a pull request: the new version in `copper_and_code_studio/__init__.py`, the changelog, and what was tried in
+   [the status page](status.md). Merge it.
+2. Put the tag on that commit: `git tag -a v<version> -m "Copper and Code Studio <version>"`, then
+   `git push origin v<version>`.
+3. From a clean clone at the tag: [the runtimes](#building-the-runtimes), `packaging/build_in_container.sh` and
+   `packaging/build_windows_portable.sh`. Then [check the packages](#checking-a-package).
+4. Make the two [files for the IDE in the browser](#the-files-for-the-ide-in-the-browser), and the kits of the boards with
+   [`tools/board_kit.py`](development.md).
+5. Put all of them in one folder, `dist/release-<version>`, with the two packages and the archive of the sources, and
+   write their sums there: `sha256sum *.AppImage *.zip *.tar > SHA256SUMS.txt`.
+6. Write the notes in a file outside that folder: every file in it goes to the release. Then, with `gh` signed in:
+
+```bash
+packaging/release.py check dist/release-<version>
+packaging/release.py create dist/release-<version> notes.md
+```
+
+`check` only looks. `create` looks again, and then runs:
+
+```bash
+gh release create v<version> -R Copper-And-Code/copper-and-code-studio --verify-tag \
+    --title "Copper and Code Studio <version>" --notes-file notes.md \
+    Copper_and_Code_Studio-x86_64.AppImage \
+    Copper_and_Code_Studio-<version>-portable-win64.zip \
+    Copper_and_Code_Studio-<version>-sources.tar \
+    SHA256SUMS.txt   # and the other files of the folder
+```
+
+Do not run that command by hand: the packages say that the archive of the sources is in the release of their version,
+and the script is what keeps it true. It makes no release when:
+
+- the archive of the sources, one of the two packages or `SHA256SUMS.txt` is missing or empty;
+- the version in `copper_and_code_studio/__init__.py` has a release already, or the draft of one. The files of a
+  release are not replaced: a correction is a new version;
+- a file of the folder is not in `SHA256SUMS.txt`, or the other way round, or its sum is another;
+- the `LIST.md` in a package does not name this archive: the name of the AppImage does not have the version, and one
+  of before looks the same;
+- a package has a library of Ubuntu whose source, in that version, is not in the archive: they are of two builds;
+- GitHub does not answer.
+
+It does not compare the sources of Qt, esptool and the runtime of the AppImage with the packages, which the tests do
+with the lists they are made from, and it does not start the packages.
+
+Then build the site again and publish it with `tools/publish_site.sh`: its home page names the version.
+
 ## The files for the IDE in the browser
 
 The [IDE in the browser](https://github.com/Copper-And-Code/copper-and-code-studio-web) holds this
@@ -282,8 +360,6 @@ checks them against the lock. Their history and the reasons are in that reposito
 ## What is not done
 
 - Binaries are not signed: Windows SmartScreen asks for **More info → Run anyway**.
-- Releases are made by hand: no workflow builds or uploads the packages. The two packages, the two
-  files for the browser and the checksums are attached to a GitHub release with `gh release create`.
 - The AppImage is built on Ubuntu 24.04 and needs glibc 2.38 or later: it does not start on
   Ubuntu 22.04 or Debian 12. The self-test of the 0.7.0 package passed on Ubuntu 24.04, Debian 13, Fedora 43
   and Arch Linux, in containers without a display.

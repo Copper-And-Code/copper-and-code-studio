@@ -1,0 +1,119 @@
+# What packaging/sources.py puts in the archive of the sources, besides those of the Ubuntu packages, whose
+# versions are the ones of the container of the build. "part" is the name in notices.toml.
+
+# The packages of Ubuntu whose licence in notices.toml names the GPL or the LGPL, and whose sources stay out:
+# the licence offers another one, or has an exception for who uses the library.
+[left_out]
+"libcap2" = "BSD-3-clause or GPL-2"
+"libcups2t64" = "Apache-2.0; the exception is for programs under the GPL"
+"libdbus-1-3" = "AFL-2.1 or GPL-2+"
+"libgcc-s1" = "GCC Runtime Library Exception"
+"libstdc++6" = "GCC Runtime Library Exception"
+"libzstd1" = "BSD-3-clause or GPL-2"
+
+# Qt and PySide6, LGPL-3.0, for both packages. The sums of the six modules are the ones Qt publishes next to them.
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz"
+sha256 = "a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307"
+
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtimageformats-everywhere-src-6.12.0.tar.xz"
+sha256 = "0943132b5db8de6b6a7f1d162682173e8763c7ed94e80fd39113292845f67762"
+
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtmultimedia-everywhere-src-6.12.0.tar.xz"
+sha256 = "3143f53b64257ba2a0685c940f5dce476c75871ff86b516de45cfd54ea93a62d"
+
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtsvg-everywhere-src-6.12.0.tar.xz"
+sha256 = "e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331"
+
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qttranslations-everywhere-src-6.12.0.tar.xz"
+sha256 = "85929c0c30d6f273f23bd879bb69803ea17b010ab73cab2f8abf95357f6f6bbb"
+
+[[source]]
+part = "Qt"
+folder = "qt"
+url = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/qtwayland-everywhere-src-6.12.0.tar.xz"
+sha256 = "ae14d9bcf1bb3c300a3ab2e6a53f50284e5c6c966a4ac4cc5aedcb1bc74e4d02"
+
+[[source]]
+part = "PySide6 and Shiboken"
+folder = "qt"
+url = "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/pyside-setup-everywhere-src-6.12.0.tar.xz"
+sha256 = "099c1a597cf33c1b000e11cf68a0b82d216fb802bf81726efc720394f10c7751"
+
+# esptool, GPL-2.0-or-later, for both packages: in the AppImage it is compiled. The programs it sends to the chip,
+# in targets/stub_flasher/1, are GPL too, and their README names the release they come from. That the 14 files
+# are those of v1.11.1 was checked by their SHA-256, on 31 December 2026.
+[[source]]
+part = "esptool"
+folder = "esptool"
+url = "https://files.pythonhosted.org/packages/9c/e6/d7c32b04ef02258cb15d48a20e4efc68d7b273136e787a9a038132680245/esptool-4.14.0.tar.gz"
+sha256 = "8432bebf1f1a545186b627bce16cff64cb04edfcdb06401c313020d695e95dec"
+
+[[source]]
+part = "esptool"
+folder = "esptool"
+file = "esptool-legacy-flasher-stub-1.11.1.tar.gz"
+url = "https://github.com/espressif/esptool-legacy-flasher-stub/archive/refs/tags/v1.11.1.tar.gz"
+sha256 = "f056a3f717178c6ec6f66a4560e32b23d180c67119dbb9d1da774845b49c2bfc"
+
+# The runtime of the AppImage. libfuse is LGPL-2.1 and linked statically: with it goes what is needed to link the
+# runtime again with a changed libfuse. type2-runtime has the patch to libfuse and the scripts of its build, which
+# fetch libfuse and squashfuse with these same sums; the others are packages of Alpine 3.21 there.
+[[source]]
+part = "type2-runtime, the runtime of the AppImage"
+folder = "appimage-runtime"
+file = "type2-runtime-20251108.tar.gz"
+url = "https://github.com/AppImage/type2-runtime/archive/refs/tags/20251108.tar.gz"
+sha256 = "4c4f6df4647c9f01f871d7edd3716d8aeeffda9d22ffbebe3fccd95a6ab52c95"
+
+[[source]]
+part = "libfuse"
+folder = "appimage-runtime"
+url = "https://github.com/libfuse/libfuse/releases/download/fuse-3.15.0/fuse-3.15.0.tar.xz"
+sha256 = "70589cfd5e1cff7ccd6ac91c86c01be340b227285c5e200baa284e401eea2ca0"
+
+[[source]]
+part = "squashfuse"
+folder = "appimage-runtime"
+file = "squashfuse-0.5.2.tar.gz"
+url = "https://github.com/vasi/squashfuse/archive/0.5.2.tar.gz"
+sha256 = "db0238c5981dabbd80ee09ae15387f390091668ca060a7bc38047912491443d3"
+
+[[source]]
+part = "Zstandard"
+folder = "appimage-runtime"
+url = "https://github.com/facebook/zstd/releases/download/v1.5.6/zstd-1.5.6.tar.gz"
+sha256 = "8c29e06cf42aacc1eafc4077ae2ec6c6fcb96a626157e0593d5e82a34fd403c1"
+
+[[source]]
+part = "zlib"
+folder = "appimage-runtime"
+url = "https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz"
+sha256 = "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+
+[[source]]
+part = "mimalloc"
+folder = "appimage-runtime"
+file = "mimalloc-2.1.7.tar.gz"
+url = "https://github.com/microsoft/mimalloc/archive/refs/tags/v2.1.7.tar.gz"
+sha256 = "0eed39319f139afde8515010ff59baf24de9e47ea316a315398e8027d198202d"
+
+[[source]]
+part = "musl"
+folder = "appimage-runtime"
+url = "https://musl.libc.org/releases/musl-1.2.5.tar.gz"
+sha256 = "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"

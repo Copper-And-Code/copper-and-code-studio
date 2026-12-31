@@ -3,7 +3,6 @@
 import importlib.util
 from pathlib import Path
 import re
-import subprocess
 import tomllib
 
 import pytest
@@ -144,14 +143,15 @@ def ubuntu(tmp_path, monkeypatch):
     (tmp_path / "common/LGPL-2.1").write_text("the long text", encoding="utf-8")
     monkeypatch.setattr(notices, "UBUNTU_DOC", tmp_path / "doc")
     monkeypatch.setattr(notices, "COMMON_LICENSES", tmp_path / "common")
-    monkeypatch.setattr(notices.subprocess, "run", lambda command, **options: subprocess.CompletedProcess(command, 0, "1.2-3ubuntu4"))
+    monkeypatch.setattr(notices, "ubuntu_source", lambda package: ("1:1.2-3ubuntu4", "first", "1.2-3"))
+    monkeypatch.setattr(notices, "is_wanted", lambda package: package == "libfirst1")
     monkeypatch.setitem(notices.NOTICES, "ubuntu", {"libfirst1": {"licence": "LGPL-2.1+", "line": 2, "text": "License: LGPL-2.1+"}})
     return doc
 
 
 def test_the_packages_of_ubuntu_have_the_version_of_the_computer_that_builds(ubuntu, tmp_path):
     rows = notices.ubuntu_rows({"libfirst.so.1": "libfirst1"}, tmp_path / "out")
-    assert rows == [("libfirst1", "1.2-3ubuntu4", ["libfirst.so.1"], "LGPL-2.1+", "line 2: “License: LGPL-2.1+”", "")]
+    assert rows == [("libfirst1", "1:1.2-3ubuntu4", ["libfirst.so.1"], "LGPL-2.1+", "line 2: “License: LGPL-2.1+”", "", "first 1.2-3, in the archive")]
     assert (tmp_path / "out/ubuntu/libfirst1/copyright").read_text(encoding="utf-8") == ubuntu.read_text(encoding="utf-8")
     assert (tmp_path / "out/ubuntu/common-licenses/LGPL-2.1").is_file()
 
