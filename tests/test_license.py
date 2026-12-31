@@ -1,6 +1,7 @@
 from pathlib import Path
 import tomllib
 
+from copper_and_code_studio.build.release import THIRD_PARTY_LICENSES as LICENSES, WEB_LICENSES, copy_licenses
 from copper_and_code_studio.core.boards import builtin_profiles
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.gen.board_gen import generate_board
@@ -50,16 +51,34 @@ def test_board_buzzer_keeps_the_notice(tmp_path):
 
 def test_third_party_license_texts_are_shipped():
     embedded = {path.name: path.read_text(encoding="utf-8") for path in (ROOT / "copper_and_code_studio/gen/output/licenses").iterdir()}
-    assert set(embedded) == {"LVGL.txt", "MicroPython.txt", "SDL2.txt", "omnipython-lvgl.txt"}
+    inside = {"AnimatedGIF.txt", "code128.txt", "FontAwesome5.txt", "lodepng.txt", "Montserrat-OFL.txt", "printf.txt", "qrcodegen.txt", "re1.5.txt", "uzlib.txt"}
+    assert set(embedded) == {"LVGL.txt", "MicroPython.txt", "SDL2.txt", "omnipython-lvgl.txt", "yuv2rgb.txt", *inside, *WEB_LICENSES}
+    # The same texts elsewhere in the repository: a new version changes both.
+    assert all(embedded[name] == (ROOT / "tools/kits/licenses/common" / name).read_text(encoding="utf-8") for name in inside)
+    assert embedded["Emscripten.txt"].endswith((ROOT / "packaging/notices/emscripten-7.0.0.txt").read_text(encoding="utf-8"))
+    assert embedded["musl.txt"].endswith((ROOT / "packaging/notices/musl-1.2.6-emscripten.txt").read_text(encoding="utf-8"))
     assert all(len(text) > 500 for text in embedded.values())
+    kits = ROOT / "tools/kits/licenses"
+    for name, folder in (("berkeley-db.txt", "esp32"), ("littlefs.txt", "common"), ("oofatfs.txt", "common")):
+        assert (LICENSES.with_name("licenses-unix") / name).read_bytes() == (kits / folder / name).read_bytes()
+    assert "Mbed TLS 3.6.6" in (LICENSES.with_name("licenses-unix") / "MbedTLS.txt").read_text(encoding="utf-8")
+    assert (LICENSES.with_name("licenses-windows") / "mingw-w64.txt").read_bytes().endswith((ROOT / "packaging/notices/mingw-w64-runtime-11.0.1.txt").read_bytes())
     packaged = {path.name for path in (ROOT / "packaging/licenses").iterdir()}
     assert packaged == {"LGPL-2.1.txt", "LGPL-3.0.txt", "MaterialDesignIcons.txt", "Python-PSF.txt", "QtAwesome.txt", "QtPy.txt", "pyserial.txt", "GPL-2.0.txt", "intelhex.txt"}
+
+
+def test_each_export_has_the_texts_of_what_it_holds(tmp_path):
+    common = {path.name for path in LICENSES.iterdir()} - set(WEB_LICENSES)
+    for system, own in (("unix", {"berkeley-db.txt", "littlefs.txt", "MbedTLS.txt", "oofatfs.txt"}), ("windows", {"mingw-w64.txt"}), (None, set())):
+        copy_licenses(tmp_path / str(system), system)
+        assert {path.name for path in (tmp_path / str(system)).iterdir()} == common | own
 
 
 def test_packages_include_the_license_folders():
     for name in ("copper-and-code-studio.spec", "build_windows_portable.sh"):
         source = (ROOT / "packaging" / name).read_text(encoding="utf-8")
         assert "packaging/licenses" in source and "copper_and_code_studio/gen/output/licenses" in source and "LICENSE" in source
+        assert "-unix" in source and "-windows" in source  # an app for Windows can be exported on Linux, and the other way round
 
 
 def test_packages_carry_only_the_licensed_icon_font():

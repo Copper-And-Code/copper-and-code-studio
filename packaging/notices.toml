@@ -345,10 +345,11 @@ files = [
 name = "MicroPython"
 version = "1.29.0"
 version_read = "in every program: “{holds}”"
-licence = "MIT"
-read = "LICENSE at v1.29.0"
+licence = "MIT; inside the runtimes also re1.5 BSD-3-Clause, uzlib Zlib, and the SHA-256 of Brad Conte, public domain; inside those for Linux also Berkeley DB 1.85 BSD-3-Clause, littlefs BSD-3-Clause, Mbed TLS 3.6.6 Apache-2.0, oofatfs BSD-1-Clause"
+read = "LICENSE at v1.29.0, and the files each text names"
 source = "https://github.com/micropython/micropython/tree/v1.29.0"
-texts = ["MicroPython.txt"]
+note = "Mbed TLS is offered under Apache-2.0 or GPL-2.0-or-later: it is here under Apache-2.0"
+texts = ["MicroPython.txt", "re1.5.txt", "uzlib.txt", "berkeley-db.txt", "littlefs.txt", "MbedTLS.txt", "oofatfs.txt"]
 files = [
     "runtime/out/lvsim-{onefile,runtime}",
     "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
@@ -362,11 +363,11 @@ holds = "v1.29.0"
 name = "LVGL"
 version = "9.6.0"
 version_rebuilt = "the commit the programs are built from, named in docs/target.md, whose lv_version.h says 9.6.0. No text of the files says it; the runtime for Linux, asked with lv.version_info, answers 9.6.0"
-licence = "MIT"
-read = "LICENCE.txt of the submodule of omnipython-lvgl 9.6.4"
+licence = "MIT; inside it AnimatedGIF Apache-2.0, code128 BSD-2-Clause, LodePNG Zlib, printf and qrcodegen MIT, the fonts Montserrat and Font Awesome 5 OFL-1.1"
+read = "LICENCE.txt of the submodule of omnipython-lvgl 9.6.4, and the files each text names; what is inside, from the objects of the build and from the map of the runtime for the browser, linked again identical"
 source = "https://github.com/lvgl/lvgl/tree/d8a4e1dfb7e9ff0d81956fbab601969f682beb28"
 note = "COPYRIGHTS.md of LVGL, on what it holds of others, is in the package with its sources"
-texts = ["LVGL.txt"]
+texts = ["LVGL.txt", "AnimatedGIF.txt", "code128.txt", "lodepng.txt", "printf.txt", "qrcodegen.txt", "Montserrat-OFL.txt", "FontAwesome5.txt"]
 files = [
     "runtime/out/lvsim-{onefile,runtime}",
     "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
@@ -392,11 +393,11 @@ files = [
 name = "SDL2"
 version = "2.30.9"
 version_read = "in SDL2.dll, libSDL2.a and the two lvsim-onefile: “{holds}”. The other three libraries come from the same archive"
-licence = "Zlib"
-read = "LICENSE.txt of SDL2-devel-2.30.9-mingw.tar.gz"
+licence = "Zlib; inside it yuv2rgb BSD-3-Clause"
+read = "LICENSE.txt of SDL2-devel-2.30.9-mingw.tar.gz, and src/video/yuv2rgb/LICENSE"
 source = "https://github.com/libsdl-org/SDL/tree/release-2.30.9"
 note = "SDL2.dll and the libraries come from the package of its authors; it is inside lvsim-onefile, for Windows and for Linux"
-texts = ["SDL2.txt"]
+texts = ["SDL2.txt", "yuv2rgb.txt"]
 files = [
     "runtime/out-win64/SDL2.dll",
     "runtime/out-win64/SDL2/lib/{libSDL2.a,libSDL2.dll.a,libSDL2_test.a,libSDL2main.a}",
@@ -409,10 +410,10 @@ holds = "2.30.9"
 name = "SDL2, the port of Emscripten"
 version = "2.32.10"
 version_read = "in the file: “{holds}”"
-licence = "Zlib"
-read = "the same text as SDL2"
+licence = "Zlib; inside it yuv2rgb BSD-3-Clause"
+read = "the same texts as SDL2"
 source = "https://github.com/libsdl-org/SDL/tree/release-2.32.10"
-texts = ["SDL2.txt"]
+texts = ["SDL2.txt", "yuv2rgb.txt"]
 files = ["runtime/out-web/micropython.wasm"]
 holds = "SDL-release-2.32.10"
 

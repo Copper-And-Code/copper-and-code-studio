@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- **An app exported for the browser has the licence texts of all it contains.** `licenses/` had those of LVGL, MicroPython, omnipython-lvgl and SDL2; now also those of the parts inside them (AnimatedGIF, code128, LodePNG, printf, qrcodegen, the fonts Montserrat and Font Awesome 5, re1.5, uzlib, yuv2rgb) and those of Emscripten and of its C library, musl. The parts inside LVGL, MicroPython and SDL2 are in the exports for Linux and Windows too, and their `licenses/` folder and `--licenses` have these texts as well. If you published an export of 0.10.1 or earlier, export it again.
+- **The same for the exports for Linux and Windows.** Those for Linux now also have the texts of the parts that only their MicroPython holds, Berkeley DB, littlefs, Mbed TLS and oofatfs; those for Windows the text of the runtime of MinGW-w64.
 - **A game exported to a single file, or for the browser, no longer holds the path of the folder it was built in.** The bytecode kept the whole path of each source file, such as `/home/<name>/…/main.py`, so whoever received the game could read in it the user name of whoever made it. Now it keeps the file name only, as the files uploaded to a board already did. Games exported with 0.10.1 or earlier still have the path: export them again to remove it.
 
 ## 0.10.1 — 2026-12-31
