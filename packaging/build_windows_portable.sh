@@ -114,6 +114,7 @@ printf '%s\r\n' 'Copper and Code Studio - portable Windows x86-64 version' '' \
     'For the C target see docs/windows-c.md.' > "$OUT/README.txt"
 
 "$HOST_PYTHON" "$ROOT/packaging/package_files.py" check windows "$OUT"
+"$HOST_PYTHON" "$ROOT/packaging/notices.py" windows "$OUT" "$VC_EXTRACT"
 mkdir -p "$ROOT/dist"
 ARCHIVE="$ROOT/dist/Copper_and_Code_Studio-$IDE_VERSION-portable-win64"
 rm -f "$ARCHIVE.zip"

@@ -1,0 +1,6 @@
+Unicode Character Database (UCD) 36
+Licence: Unicode License Agreement - Data Files and Software (2016) (Unicode-3.0)
+In the sources of Qt 6.12.0: qtbase/src/corelib/text
+Home page: https://www.unicode.org/ucd/
+
+Copyright (C) 1991-2025 Unicode, Inc.

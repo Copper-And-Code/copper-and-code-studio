@@ -1,6 +1,11 @@
+import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
+# By its path: "packaging" is also the name of a package of PyPI.
+spec = importlib.util.spec_from_file_location("notices", ROOT / "packaging/notices.py")
+notices = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(notices)
 
 
 def test_windows_packaging_configuration():
@@ -19,11 +24,15 @@ def test_packages_carry_the_application_icon():
 
 def test_windows_packages_leave_icu_to_windows():
     # Qt6Core imports unversioned names from the icuuc.dll of Windows: a bundled
-    # ICU hides it and only exports versioned names, so Qt does not load.
-    for name in ("build_windows_portable.sh", "windows-files.txt"):
-        source = (ROOT / "packaging" / name).read_text(encoding="utf-8").lower()
-        assert not any(word in source for word in ("icu4c", "icuuc72", "icuin", "icudt", "icu_archive")), name
-    assert "ICU" not in (ROOT / "THIRD_PARTY.md").read_text(encoding="utf-8")
+    # ICU hides it and only exports versioned names, so Qt does not load. The AppImage has one, from
+    # the wheel of PySide6: THIRD_PARTY.md names it, and the notices of the Windows package do not.
+    listed = notices.read_list(notices.LISTS["windows"])
+    assert not [name for name in listed if "icu" in Path(name).name.lower()]
+    build = (ROOT / "packaging/build_windows_portable.sh").read_text(encoding="utf-8").lower()
+    assert not any(word in build for word in ("icu4c", "icuuc72", "icuin", "icudt", "icu_archive"))
+    icu = next(part for part in notices.NOTICES["part"] if part["name"] == "ICU")
+    assert notices.files_of(icu, listed) == []
+    assert len(notices.files_of(icu, notices.read_list(notices.LISTS["linux"]))) == 3
 
 
 def test_windows_portable_bundles_msvc_runtime():
@@ -38,5 +47,5 @@ def test_windows_portable_bundles_msvc_runtime():
 def test_packages_carry_the_runtime_of_programs_without_pages():
     """Run Program and Run in the Browser need runtime/program; the browser page needs runtime/web too."""
     portable = (ROOT / "packaging/build_windows_portable.sh").read_text(encoding="utf-8")
-    assert 'runtime/program/*.py' in portable and 'cp -r "$ROOT/runtime/web"' in portable
+    assert "runtime/program/*.py" in portable and 'cp -r "$ROOT/runtime/web"' in portable
     assert '"runtime/program"' in (ROOT / "packaging/copper-and-code-studio.spec").read_text(encoding="utf-8")

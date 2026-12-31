@@ -1,0 +1,6 @@
+MD5
+Licence: Public Domain (CC0-1.0)
+In the sources of Qt 6.12.0: qtbase/src/3rdparty/md5
+Home page: -
+
+Written by Colin Plumb in 1993, no copyright is claimed. Ian Jackson <ian@chiark.greenend.org.uk>.

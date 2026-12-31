@@ -8,6 +8,8 @@
 - **The packages are smaller.** The AppImage goes from 97 to 76 MB, the portable package for Windows from 284 to 52 MB, and from 774 to 145 MB once extracted. They carried modules of Qt that Studio does not use: WebEngine, which is a whole browser, Quick and QML, PDF, 3D and charts, the virtual keyboard, the Designer; and FFmpeg and a software OpenGL. The sound of the simulator does not need FFmpeg.
 - **The AppImage is built in a clean Ubuntu 24.04**, no longer with the libraries of the author's computer, and each package is compared with a written list of its files: a library that is not in the list, or one that is missing, stops the build. The tool that makes the AppImage and the small program at its head have a fixed version, checked by its SHA-256: before, they were the newest of the day.
 
+- **Each package says what it holds of others**: the list of every program and library, with its version, its licence, the text and the sources, in `licenses/third-party/LIST.md` on Windows and in `share/doc/copper-and-code-studio/licenses/third-party/LIST.md` in the AppImage. The build writes it, and stops if a library has no notice. It says how each version was found, read in the package or reconstructed. Until now the notices did not name the libraries of Ubuntu in the AppImage, ICU, what Qt and Python have inside, the runtime of the AppImage, and three Python packages: argcomplete, packaging and platformdirs.
+
 ### Removed
 
 - **The scripts of the installer for Windows** and of the package PyInstaller made there: not run since 0.4, and in no release. The portable package is the only one for Windows, as before.

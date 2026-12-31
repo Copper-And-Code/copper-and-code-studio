@@ -1,0 +1,6 @@
+tl::expected 41d3e1f48d682992a2230b2a715bca38b848b269
+Licence: Creative Commons Zero v1.0 Universal (CC0-1.0)
+In the sources of Qt 6.12.0: qtbase/src/corelib/global
+Home page: https://github.com/TartanLlama/expected/
+
+To the extent possible under law, Sy Brand has waived all copyright and related or neighboring rights to the expected library. This work is published from: United Kingdom.
