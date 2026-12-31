@@ -22,6 +22,11 @@ The notices distributed with the application are in `packaging/NOTICE.txt`.
 
 For the tests only, not in the packages: **aioesphomeapi**, MIT, <https://github.com/esphome/aioesphomeapi>, the client library of Home Assistant, which checks `examples/480x480/ha-panel/native_api.py`; the message definitions of that module were read from it.
 
+For macOS and the tests only, not in the packages: `copper_and_code_studio/fontconv.py` draws the fonts of a project with them on macOS, where there is no package and pip installs them from PyPI.
+
+- **freetype-py 2.5.1**: BSD-3-Clause, <https://github.com/rougier/freetype-py>. Its wheel contains FreeType 2.13.2 (FreeType License or GPL-2.0-or-later) and HarfBuzz 8.3.0 ("Old MIT" license).
+- **uharfbuzz 0.57.0**: Apache-2.0, <https://github.com/harfbuzz/uharfbuzz>. Its wheel contains HarfBuzz 15.0.0 ("Old MIT" license).
+
 MSYS2 and w64devkit are detected but neither included nor installed automatically. Pinned versions are in `docs/target.md` and `pyproject.toml`.
 
 Full texts are in `packaging/licenses/` and `copper_and_code_studio/gen/output/licenses/`. The latter are also copied into executables built with the IDE, because those contain LVGL, MicroPython and SDL2. A single-file executable links SDL2 statically and carries the same texts inside, printed by `--licenses`.
