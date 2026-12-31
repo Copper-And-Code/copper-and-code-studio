@@ -78,6 +78,8 @@
 "libunistring5"          = { licence = "LGPL-3+ or GPL-2+", line = 8, text = "License: LGPL-3+ or GPL-2+" }
 "libvorbis0a"            = { licence = "BSD-3-Clause", line = 8, text = "License: BSD-3-Clause" }
 "libvorbisenc2"          = { licence = "BSD-3-Clause", line = 8, text = "License: BSD-3-Clause" }
+"libwayland-cursor0"     = { licence = "MIT / X11 style", line = 30, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libwayland-egl1"        = { licence = "MIT / X11 style", line = 30, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
 "libx11-xcb1"            = { licence = "MIT / X11 style", line = 22, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
 "libx11-6"               = { licence = "MIT / X11 style", line = 22, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
 "libxcb-cursor0"         = { licence = "MIT/X", line = 8, text = "License: MIT/X" }

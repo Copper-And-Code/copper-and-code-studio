@@ -6,7 +6,7 @@ The sources of the parts under the LGPL and the GPL are in one archive, `Copper_
 
 - **Qt 6.12.0 and PySide6 6.12.0**: LGPL-3.0-only for the modules used; separate libraries, which can be replaced. Sources: <https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/> (qtbase, qtimageformats, qtmultimedia, qtsvg, qttranslations and, for Linux, qtwayland) and <https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/pyside-setup-everywhere-src-6.12.0.tar.xz>. What they hold of others (FreeType, HarfBuzz, libjpeg, libpng, PCRE2, zlib and more) is in the list. LGPL text: <https://www.gnu.org/licenses/lgpl-3.0.txt>.
 - **ICU 73.2**: Unicode licence, <https://github.com/unicode-org/icu/tree/release-73-2>; in the AppImage only, from the wheel of PySide6. On Windows Qt uses the one of the system.
-- **The libraries of Ubuntu 24.04**: in the AppImage only, 106 packages under their own licences, many of them LGPL; the list has the version, the licence and the copyright file of each.
+- **The libraries of Ubuntu 24.04**: in the AppImage only, 108 packages under their own licences, many of them LGPL; the list has the version, the licence and the copyright file of each.
 - **The runtime of the AppImage 20251108** (type2-runtime): MIT, <https://github.com/AppImage/type2-runtime/tree/20251108>. It has inside, linked statically, libfuse 3.15.0 (LGPL-2.1), squashfuse 0.5.2, Zstandard 1.5.6, zlib 1.3.1, mimalloc 2.1.7 and musl 1.2.5.
 - **PyInstaller**: GPL-2.0-or-later with the Bootloader Exception, <https://github.com/pyinstaller/pyinstaller>; the program that starts the AppImage.
 - **SDL2**: zlib, <https://www.libsdl.org>.

@@ -83,6 +83,8 @@ libthai.so.0             libthai0
 libunistring.so.5        libunistring5
 libvorbis.so.0           libvorbis0a
 libvorbisenc.so.2        libvorbisenc2
+libwayland-cursor.so.0   libwayland-cursor0
+libwayland-egl.so.1      libwayland-egl1
 libX11-xcb.so.1          libx11-xcb1
 libX11.so.6              libx11-6
 libxcb-cursor.so.0       libxcb-cursor0

@@ -45,7 +45,7 @@ MinGW-w64 and GCC runtimes, in the programs for Windows: licenses of the respect
 Runtime Library Exception, https://mingw-w64.org and https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
 
 In the AppImage only:
-The libraries of 106 packages of Ubuntu 24.04, many of them LGPL: one copyright file each in third-party/ubuntu
+The libraries of 108 packages of Ubuntu 24.04, many of them LGPL: one copyright file each in third-party/ubuntu
 ICU 73.2: Unicode license, https://github.com/unicode-org/icu/tree/release-73-2
 argcomplete: Apache-2.0, https://github.com/kislyuk/argcomplete
 PyInstaller, its bootloader: GPL-2.0-or-later with the Bootloader Exception, https://github.com/pyinstaller/pyinstaller

@@ -155,13 +155,13 @@ files for other systems included. Both builds stop when the package and its list
   in the `.spec` for Linux.
 - `not in the package`: something is no longer there. On Linux it is most often a package missing from
   the list in `build_in_container.sh`, because PyInstaller only warns about a library it does not find.
-- `needed and not in the package`, on Linux only: a file asks for a library that is neither in the
-  package nor in `OF_THE_SYSTEM` of `package_files.py`, the few that every computer with a desktop has. On
-  a computer that has it the package works, so running it there does not tell.
+- `needed and not in the package`: a file asks for a library that is neither in the package nor of the
+  system. Of the system are, on Linux, the few names in `OF_THE_SYSTEM` of `package_files.py`, which every
+  computer with a desktop has, and on Windows the DLLs of `packaging/windows-system.txt`. On a computer that has
+  the library the package works, so running it there does not tell. See
+  [what each check sees](#what-each-check-of-the-libraries-sees).
 
-On Windows the list also decides: a file of the wheels of Qt that is not in it stays out. Nothing here
-tells that a DLL Studio needs was left out, only a run on Windows does. After a new version of
-PySide6, look at what the DLLs of the list import.
+On Windows the list also decides: a file of the wheels of Qt that is not in it stays out.
 
 Qt comes with much more than Studio uses. Left out of both packages are WebEngine, Quick and QML, PDF,
 the 3D and chart modules, the virtual keyboard, FFmpeg and, on Windows, the software OpenGL
@@ -263,6 +263,18 @@ dist/Copper_and_Code_Studio-x86_64.AppImage --version
 dist/Copper_and_Code_Studio-x86_64.AppImage selftest          # RESULT: PASSED, 127 steps
 ```
 
+Then on an Ubuntu that has next to nothing, in a container, with Docker:
+
+```bash
+packaging/check_appimage.sh                                   # about a minute; results in build/check-appimage
+```
+
+It runs the whole self-test, then the IDE on X11, with the GTK theme GNOME asks for, and on Wayland. The screens and
+the sound card are in a second container, so that nothing is installed next to the AppImage. The simulator plays
+a note, and the check fails if it does not arrive at the sound card. The loader writes down every library it looks
+for: one that is not found, and is not in `packaging/linux-optional.txt` with the reason why Studio does without it,
+is a failure.
+
 **Windows.** Wine is not a check: it starts a program whose libraries lack functions, and
 has hidden real faults. On a real Windows, after extracting the archive:
 
@@ -290,6 +302,17 @@ What to look at before giving a package out:
 
 Record in [the status page](status.md) what was checked and on which system.
 
+### What each check of the libraries sees
+
+| Check | When | Sees | Does not see |
+|---|---|---|---|
+| The lists of the files | in both builds | a program or a library that came in or went away | whether what is in the list is enough |
+| What the files ask for, Linux: the `NEEDED` names of each program and library | in the build | a library that is missing for any file of the package, also for a part nobody tried | a library opened by the code while it runs (`dlopen`); one that is in the package, but in a folder where the loader does not look; one in a version without a function that is needed; a wrong name in `OF_THE_SYSTEM`: `libwayland-egl` was there, and not every computer has it |
+| What the files ask for, Windows: the import table and the delay-load table of each `.exe`, `.dll` and `.pyd` | in the build | a DLL that is missing, or that is in a folder where Windows does not look for it: next to the file, next to `python.exe`, `PySide6`, `shiboken6` | a DLL opened by the code (`LoadLibrary`), as Qt does with its plugins and with some of Windows; one without a function that is needed; a DLL of `windows-system.txt` that an edition of Windows does not have, such as Media Foundation in the N editions; the DLLs of the programs for Linux in the package, which are not read |
+| `check_appimage.sh`: the log of the loader on a bare Ubuntu | by hand, before a release | the libraries opened by the code too, by Studio, Qt, GTK, SDL2 and the programs Studio starts, and that a sound arrives | what the self-test does not do: printing, a download, the file dialogs of the system, a board on a serial port; a file opened by its full path, as Qt's plugins, when it is the plugin itself that is missing; files that are not libraries, such as the keyboard layouts of `xkb-data`; the graphics card, because the container has none; other distributions |
+
+Nothing of the kind of `check_appimage.sh` exists for Windows: only a run on a real one tells the rest.
+
 ## Making a release
 
 Releases are made by hand: no workflow builds or uploads the packages.
@@ -299,7 +322,7 @@ Releases are made by hand: no workflow builds or uploads the packages.
 2. Put the tag on that commit: `git tag -a v<version> -m "Copper and Code Studio <version>"`, then
    `git push origin v<version>`.
 3. From a clean clone at the tag: [the runtimes](#building-the-runtimes), `packaging/build_in_container.sh` and
-   `packaging/build_windows_portable.sh`. Then [check the packages](#checking-a-package).
+   `packaging/build_windows_portable.sh`. Then [check the packages](#checking-a-package), with `packaging/check_appimage.sh` too.
 4. Make the two [files for the IDE in the browser](#the-files-for-the-ide-in-the-browser), and the kits of the boards with
    [`tools/board_kit.py`](development.md).
 5. Put all of them in one folder, `dist/release-<version>`, with the two packages and the archive of the sources, and

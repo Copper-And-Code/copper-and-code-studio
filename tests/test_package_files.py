@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import re
 import shutil
+import struct
 import sys
 import zipfile
 
@@ -63,9 +64,93 @@ def test_what_a_program_asks_for_is_read_from_the_program():
     assert "libc.so.6" in package_files.needed_by("/usr/bin/env")
 
 
-def test_the_sound_of_the_simulator_has_what_it_needs_on_linux():
+def test_the_simulator_has_what_it_needs_on_linux():
     names = set(package_files.read_list(package_files.LISTS["linux"]))
-    assert {"PySide6/Qt/lib/libQt6Multimedia.so.6", "PySide6/Qt/lib/libQt6Concurrent.so.6"} <= names
+    assert {"PySide6/Qt/lib/libQt6Multimedia.so.6", "PySide6/Qt/lib/libQt6Concurrent.so.6"} <= names  # its sound
+    assert {"libSDL2-2.0.so.0", "libwayland-cursor.so.0", "libwayland-egl.so.1"} <= names  # the simulator itself
+    assert "libwayland-client.so.0" not in names  # it goes with the graphics driver of the computer
+
+
+def windows_file(imports=(), delayed=(), bits=64):
+    """The least of a program of Windows: its headers, one section, and the tables of the DLLs it asks for."""
+    section, address = bytearray(), 0x1000
+
+    def table(names, step, name_at):
+        texts = []
+        for name in names:
+            texts.append(address + len(section))
+            section.extend(name.encode() + b"\0")
+        if not names:
+            return 0
+        start = address + len(section)
+        for text in [*texts, 0]:
+            row = bytearray(step)
+            struct.pack_into("<I", row, name_at, text)
+            section.extend(row)
+        return start
+
+    directories = [0] * 32
+    directories[2], directories[26] = table(imports, 20, 12), table(delayed, 32, 4)
+    optional = struct.pack("<H", 0x20B if bits == 64 else 0x10B).ljust(112 if bits == 64 else 96, b"\0") + struct.pack("<32I", *directories)
+    head = b"MZ".ljust(0x3C, b"\0") + struct.pack("<I", 0x40) + b"PE\0\0" + struct.pack("<2H12x2H", 0x8664, 1, len(optional), 0) + optional
+    head += b".rdata\0\0" + struct.pack("<4I16x", len(section), address, len(section), 0x400)
+    return head.ljust(0x400, b"\0") + section
+
+
+@pytest.mark.parametrize("bits", [32, 64])
+def test_the_dlls_a_file_asks_for_are_read_from_its_two_tables(tmp_path, bits):
+    (tmp_path / "a.dll").write_bytes(windows_file(["KERNEL32.dll", "Qt6Core.dll"], ["ole32.dll"], bits))
+    assert package_files.dlls_of(tmp_path / "a.dll") == {"kernel32.dll", "qt6core.dll", "ole32.dll"}
+    (tmp_path / "b.dll").write_bytes(windows_file())
+    assert package_files.dlls_of(tmp_path / "b.dll") == set()
+
+
+def test_a_dll_that_nobody_gives_is_told(tmp_path):
+    site = package_files.SITE_PACKAGES
+    for name, content in {
+        "Studio.exe": windows_file(["kernel32.dll"]),
+        "python/python.exe": windows_file(["python312.dll", "KERNEL32.dll"]),
+        "python/python312.dll": windows_file(["kernel32.dll"]),
+        site + "PySide6/Qt6Gui.dll": windows_file(["Qt6Core.dll"], ["Gone.dll"]),
+        site + "PySide6/Qt6Core.dll": windows_file(["kernel32.dll"]),
+        site + "PySide6/plugins/a/qa.dll": windows_file(["Qt6Gui.dll", "beside.dll"]),
+        site + "PySide6/plugins/a/beside.dll": windows_file(["python312.dll"]),
+        "runtime/SDL2.dll": windows_file(["kernel32.dll"]),
+        "runtime/game.exe": windows_file(["SDL2.dll"]),  # next to it
+        site + "PySide6/QtGui.pyd": windows_file(["SDL2.dll"]),  # there, but not where Windows looks
+        "runtime/linux": ELF,
+    }.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(content)
+    assert package_files.dlls_not_found(tmp_path, {"Kernel32.dll": "the system"}) == [
+        f"needed and not in the package: gone.dll  by {site}PySide6/Qt6Gui.dll",
+        f"needed and not in the package: sdl2.dll  by {site}PySide6/QtGui.pyd",
+    ]
+
+
+def test_the_command_stops_a_package_for_windows_without_a_dll(tmp_path, monkeypatch, capsys):
+    """Also when the line of the DLL is gone from the list with it: nothing else would tell."""
+    written = tmp_path / "windows-files.txt"
+    written.write_text("a.dll  Python\n", encoding="utf-8")
+    monkeypatch.setitem(package_files.LISTS, "windows", written)
+    (tmp_path / "package").mkdir()
+    (tmp_path / "package/a.dll").write_bytes(windows_file(["b.dll", "USER32.dll"]))
+    assert package_files.main(["check", "windows", str(tmp_path / "package")]) == 1
+    assert "needed and not in the package: b.dll  by a.dll" in capsys.readouterr().err
+    (tmp_path / "package/a.dll").write_bytes(windows_file(["USER32.dll"]))
+    assert package_files.main(["check", "windows", str(tmp_path / "package")]) == 0
+
+
+def test_no_dll_is_both_of_windows_and_in_the_package():
+    """icuuc.dll of the package hid the one of Windows once: Studio did not start."""
+    system = {name.lower() for name in package_files.read_list(package_files.WINDOWS_SYSTEM)}
+    carried = {Path(name).name.lower() for name in package_files.read_list(package_files.LISTS["windows"])}
+    assert system & carried == set() and "icuuc.dll" in system
+    assert not [name for name in system if re.match(r"(msvcp|vcruntime|concrt|vcomp|mfc|qt6|python)\d", name)]  # installed by others
+
+
+def test_many_files_that_ask_for_the_same_library_make_a_short_line():
+    assert package_files.needed({"liba": list("defgh"), "libb": ["c"]}) == ["needed and not in the package: liba  by d, e, f and 2 more", "needed and not in the package: libb  by c"]
 
 
 def test_the_command_stops_a_build_that_does_not_agree(tmp_path, monkeypatch, capsys):

@@ -1,0 +1,82 @@
+# The DLLs that the package for Windows asks for and does not carry, because Windows 10 and 11 have them.
+# package_files.py stops the build at any other. Before adding a line, look for the DLL in the documentation of
+# Microsoft: one that a program installed on your computer brought is not part of Windows.
+
+# The base of Windows
+advapi32.dll                            services, registry, users
+authz.dll                               access rights
+bcrypt.dll                              cryptography
+cabinet.dll                             .cab archives, for Python's _msi
+comdlg32.dll                            the dialogs to open, save and print
+crypt32.dll                             certificates
+dnsapi.dll                              network names
+gdi32.dll                               drawing
+imm32.dll                               input of Asian languages
+iphlpapi.dll                            network cards
+kernel32.dll                            the system itself
+mpr.dll                                 network drives
+mscms.dll                               colour profiles
+msi.dll                                 the installer, for Python's _msi
+msvcrt.dll                              the C library of Windows, which MinGW uses: Studio's launchers, and SDL2
+ncrypt.dll                              keys
+netapi32.dll                            network of a company
+ntdll.dll                               the system itself
+ole32.dll                               COM
+oleaut32.dll                            COM
+propsys.dll                             properties of files and devices
+rpcrt4.dll                              calls between programs
+secur32.dll                             network logon
+setupapi.dll                            devices
+shell32.dll                             Explorer
+shlwapi.dll                             Explorer
+uiautomationcore.dll                    screen readers
+user32.dll                              windows, mouse and keyboard
+userenv.dll                             the folders of a user
+uxtheme.dll                             the look of the windows
+version.dll                             versions of files
+winhttp.dll                             proxies
+winmm.dll                               sound and timers
+winspool.drv                            printers
+ws2_32.dll                              network
+wtsapi32.dll                            sessions
+
+# Graphics and sound
+avrt.dll                                priority of the threads of the sound
+d3d11.dll                               Direct3D
+d3d12.dll                               Direct3D
+d3d9.dll                                Direct3D
+d3dcompiler_47.dll                      Direct3D, for vcamp140.dll of Microsoft's runtime. Part of Windows since 8.1
+dwmapi.dll                              composition of the desktop
+dwrite.dll                              text
+dxgi.dll                                graphics cards
+# Media Foundation, for Qt's windowsmediaplugin.dll. The N editions of Windows have it only with the Media Feature Pack
+dxva2.dll                               Media Foundation
+evr.dll                                 Media Foundation
+mf.dll                                  Media Foundation
+mfplat.dll                              Media Foundation
+mfreadwrite.dll                         Media Foundation
+
+# Since a version of Windows 10
+icuuc.dll                               Unicode, since Windows 10 1703. The package must not carry it: see docs/status.md
+api-ms-win-core-path-l1-1-0.dll         a name for functions of the system
+api-ms-win-core-synch-l1-2-0.dll        a name for functions of the system
+api-ms-win-core-winrt-error-l1-1-0.dll  a name for functions of the system
+api-ms-win-core-winrt-error-l1-1-1.dll  a name for functions of the system
+api-ms-win-core-winrt-l1-1-0.dll        a name for functions of the system
+api-ms-win-core-winrt-string-l1-1-0.dll a name for functions of the system
+api-ms-win-shcore-scaling-l1-1-1.dll    a name for functions of the system
+
+# The Universal C Runtime, part of Windows 10
+api-ms-win-crt-conio-l1-1-0.dll         Universal C Runtime
+api-ms-win-crt-convert-l1-1-0.dll       Universal C Runtime
+api-ms-win-crt-environment-l1-1-0.dll   Universal C Runtime
+api-ms-win-crt-filesystem-l1-1-0.dll    Universal C Runtime
+api-ms-win-crt-heap-l1-1-0.dll          Universal C Runtime
+api-ms-win-crt-locale-l1-1-0.dll        Universal C Runtime
+api-ms-win-crt-math-l1-1-0.dll          Universal C Runtime
+api-ms-win-crt-process-l1-1-0.dll       Universal C Runtime
+api-ms-win-crt-runtime-l1-1-0.dll       Universal C Runtime
+api-ms-win-crt-stdio-l1-1-0.dll         Universal C Runtime
+api-ms-win-crt-string-l1-1-0.dll        Universal C Runtime
+api-ms-win-crt-time-l1-1-0.dll          Universal C Runtime
+api-ms-win-crt-utility-l1-1-0.dll       Universal C Runtime

@@ -1,0 +1,8 @@
+# Libraries that Studio or Qt look for by themselves while the AppImage runs, and do without. The names are those of the
+# loader's log. loaded_libraries.py fails on a library that is not found and is not here: before adding a line, find
+# out what stops working without it.
+libpipewire-0.3.so.0  Qt plays through PipeWire if it is there, else through PulseAudio, whose library is in the package. PipeWire answers to it too
+libpipewire-0.3       the same library: Qt tries more than one form of its name
+pipewire-0.3          the same library: Qt tries more than one form of its name
+pipewire-0.3.so.0     the same library: Qt tries more than one form of its name
+libGLX.so.1           libepoxy, of GTK, tries this name and then libGL.so.1. The library of Ubuntu's libglx0 is libGLX.so.0
