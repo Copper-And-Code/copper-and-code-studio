@@ -155,6 +155,9 @@ files for other systems included. Both builds stop when the package and its list
   in the `.spec` for Linux.
 - `not in the package`: something is no longer there. On Linux it is most often a package missing from
   the list in `build_in_container.sh`, because PyInstaller only warns about a library it does not find.
+- `needed and not in the package`, on Linux only: a file asks for a library that is neither in the
+  package nor in `OF_THE_SYSTEM` of `package_files.py`, the few that every computer with a desktop has. On
+  a computer that has it the package works, so running it there does not tell.
 
 On Windows the list also decides: a file of the wheels of Qt that is not in it stays out. Nothing here
 tells that a DLL Studio needs was left out, only a run on Windows does. After a new version of

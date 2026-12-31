@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 import re
+import shutil
+import sys
 import zipfile
 
 import pytest
@@ -48,10 +50,29 @@ def test_a_library_missing_from_the_package_is_told(tmp_path):
     assert package_files.check(tmp_path, {"liba": "liba1", "libgone": "libgone1"}) == ["not in the package: libgone  libgone1"]
 
 
+def test_a_library_that_nobody_gives_is_told(tmp_path, monkeypatch):
+    """ldd finds it on the computer that builds, if it has it: here only the package and the system count."""
+    needs = {"libsound": ["libc.so.6", "liba", "libgone"], "libother": ["libgone"], "liba": []}
+    monkeypatch.setattr(package_files, "needed_by", lambda path: needs[path.name])
+    package(tmp_path, Qt__libsound=ELF, libother=ELF, liba=ELF, game__exe=b"MZ")
+    assert package_files.not_found(tmp_path) == ["needed and not in the package: libgone  by Qt/libsound, libother"]
+
+
+@pytest.mark.skipif(sys.platform != "linux" or not shutil.which("readelf"), reason="needs Linux and readelf, of binutils")
+def test_what_a_program_asks_for_is_read_from_the_program():
+    assert "libc.so.6" in package_files.needed_by("/usr/bin/env")
+
+
+def test_the_sound_of_the_simulator_has_what_it_needs_on_linux():
+    names = set(package_files.read_list(package_files.LISTS["linux"]))
+    assert {"PySide6/Qt/lib/libQt6Multimedia.so.6", "PySide6/Qt/lib/libQt6Concurrent.so.6"} <= names
+
+
 def test_the_command_stops_a_build_that_does_not_agree(tmp_path, monkeypatch, capsys):
     written = tmp_path / "linux-files.txt"
     written.write_text("# a comment\n\nliba  liba1  # the reason\n", encoding="utf-8")
     monkeypatch.setitem(package_files.LISTS, "linux", written)
+    monkeypatch.setattr(package_files, "needed_by", lambda path: [])
     folder = package(tmp_path / "package", liba=ELF)
     assert package_files.main(["check", "linux", str(folder)]) == 0
     (folder / "liba").unlink()

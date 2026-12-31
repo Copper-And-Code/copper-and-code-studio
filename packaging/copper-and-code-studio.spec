@@ -68,10 +68,11 @@ analysis = Analysis(
 analysis.datas = [item for item in analysis.datas if "qtawesome/fonts" not in item[0].replace("\\", "/") or "materialdesignicons6" in item[0]]
 # Qt modules and plugins Studio does not use, with the libraries only they need: PyInstaller's hooks and the
 # optional imports of QtPy bring them. What remains is written in linux-files.txt. The GTK 3 plugin stays, it
-# says whether the desktop is light or dark, and so does CUPS, for printing.
+# says whether the desktop is light or dark, and so does CUPS, for printing. libQt6Concurrent stays without its
+# Python module: libQt6Multimedia, the sound of the simulator, does not load without it.
 unused = re.compile(r"""(^|/)(
     Qt(Concurrent|DataVisualization|MultimediaWidgets|OpenGL|OpenGLWidgets)\.abi3\.so
-  | libQt6(Concurrent|DataVisualization|EglFSDeviceIntegration|EglFsKms\w*|MultimediaWidgets|OpenGLWidgets|Pdf|Qml\w*|Quick|VirtualKeyboard\w*)\.so\.6
+  | libQt6(DataVisualization|EglFSDeviceIntegration|EglFsKms\w*|MultimediaWidgets|OpenGLWidgets|Pdf|Qml\w*|Quick|VirtualKeyboard\w*)\.so\.6
   | plugins/(egldeviceintegrations|generic|networkinformation)/.*
   | plugins/imageformats/libqpdf\.so | plugins/platforminputcontexts/libqtvirtualkeyboardplugin\.so
   | plugins/platforms/libq(eglfs|linuxfb|minimal|minimalegl|vkkhrdisplay|vnc)\.so

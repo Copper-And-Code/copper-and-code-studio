@@ -9,14 +9,16 @@
 A line of a list is a path in the package and what the file comes from: a package of Ubuntu, a wheel, Python,
 Studio itself.
 
-check stops the build when a program or a library of the package is not in the list, or when a file of the
-list is not in the package. A library that comes in unseen has no licence notice, and one that is missing is
-found only by whoever starts the package on a computer without it: PyInstaller warns and goes on.
+check stops the build when a program or a library of the package is not in the list, when a file of the
+list is not in the package, and, on Linux, when a file asks for a library that is neither in the package nor
+one every computer with a desktop has. A library that comes in unseen has no licence notice, and one that is
+missing is found only by whoever starts the package on a computer without it: PyInstaller warns and goes on.
 
 unpack takes from the wheels of Qt the files of windows-files.txt and nothing else: whole, they weigh 300 MB.
 """
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +30,11 @@ LISTS = {"linux": HERE / "linux-files.txt", "windows": HERE / "windows-files.txt
 NATIVE = (b"\x7fELF", b"MZ", b"!<arch>\n", b"\0asm")  # Linux, Windows, static libraries, WebAssembly
 QT_WHEELS = ("PySide6_Essentials", "PySide6_Addons", "shiboken6")
 SITE_PACKAGES = "python/Lib/site-packages/"
+# What the AppImage leaves to the computer: the C library, and what goes with its screen and its graphics driver.
+OF_THE_SYSTEM = {
+    "ld-linux-x86-64.so.2", "libc.so.6", "libdl.so.2", "libm.so.6", "libpthread.so.0", "libresolv.so.2", "librt.so.1",
+    "libEGL.so.1", "libGL.so.1", "libdrm.so.2", "libwayland-client.so.0", "libwayland-cursor.so.0", "libwayland-egl.so.1", "libxcb.so.1",
+}  # fmt: skip
 
 
 def read_list(path):
@@ -66,6 +73,31 @@ def ubuntu_package(name):
     return answer.partition(":")[0].strip()
 
 
+def needed_by(path):
+    """The libraries a program or a library of Linux asks for by name."""
+    answer = subprocess.run(["readelf", "--dynamic", "--wide", path], capture_output=True, text=True, check=True).stdout
+    return re.findall(r"\(NEEDED\).*\[(.+)\]", answer)
+
+
+def not_found(folder):
+    """The libraries that the files of a package for Linux ask for and that nobody gives, one line each.
+
+    ldd would find them on a computer that has them, as the one of whoever builds: a package without
+    libQt6Concurrent had its sound there, and none on a computer without Qt.
+    """
+    names = native_files(folder)
+    given = {path.name for path in Path(folder).rglob("*")} | OF_THE_SYSTEM
+    missing = {}
+    for name in sorted(names):
+        with (Path(folder) / name).open("rb") as stream:
+            if stream.read(4) != b"\x7fELF":
+                continue
+        for library in needed_by(Path(folder) / name):
+            if library not in given:
+                missing.setdefault(library, []).append(name)
+    return [f"needed and not in the package: {library}  by {', '.join(users)}" for library, users in sorted(missing.items())]
+
+
 def check(folder, listed):
     """The differences between a package and its list, one line each: none when they agree."""
     folder = Path(folder)
@@ -94,7 +126,7 @@ def main(arguments):
     match arguments:
         case ["check", ("linux" | "windows") as system, folder]:
             listed = read_list(LISTS[system])
-            differences = check(folder, listed)
+            differences = check(folder, listed) + (not_found(folder) if system == "linux" else [])
             if differences:
                 print("\n".join(differences), file=sys.stderr)
                 print(f"The package and packaging/{LISTS[system].name} do not agree: {len(differences)} differences.", file=sys.stderr)

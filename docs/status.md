@@ -158,7 +158,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   WebAssembly runtime, Wine, a browser. Packages are built and checked by hand.
 - **The smaller packages are in no release yet** (since 31 December 2026). The AppImage, without the
   modules of Qt it does not use: the self-test from an empty folder (127 steps passed), and the window
-  opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The package for Windows was not
+  opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The first of these packages lacked
+  `libQt6Concurrent`, which the sound of the simulator needs: silent, with no message, on a computer without
+  Qt. Corrected, and the build now looks for such a library. The package for Windows was not
   started on Windows. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
   self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.
 - **An upload that sends only what changed is tried on one board**, the ESP32-4848S040. Whether
