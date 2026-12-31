@@ -43,8 +43,6 @@ Estrai **tutta** la cartella `Copper_and_Code_Studio-<versione>-portable-win64.z
 
 Gli eseguibili non sono firmati: al primo avvio Windows SmartScreen può mostrare un avviso. Scegli **Ulteriori informazioni → Esegui comunque**.
 
-Esiste anche un installer (`Copper_and_Code_Studio-<versione>-Setup-win64.exe`) che installa in `%LOCALAPPDATA%` senza permessi di amministratore.
-
 ### Lingua e tema
 
 L'IDE parte in inglese ed è disponibile anche in italiano: **Settings → Language**, poi **Impostazioni → Lingua**. Il tema segue quello del sistema, chiaro o scuro.

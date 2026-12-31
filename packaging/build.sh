@@ -3,6 +3,23 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PYTHON=${PYTHON:-"$ROOT/.venv/bin/python"}
 JOBS=${JOBS:-4}
+# The tool that makes the AppImage, and the runtime it puts at its head, which the tool would download by
+# itself, the newest every time: fixed versions, checked. Why these: docs/packaging.md.
+APPIMAGETOOL=1.9.1
+APPIMAGETOOL_SHA256=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+APPIMAGE_RUNTIME=20251108
+APPIMAGE_RUNTIME_SHA256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
+
+fetch() {  # <address> <SHA-256> <file>: downloaded once, checked at every build
+    if [ ! -f "$3" ]; then
+        curl -fL --retry 3 "$1" -o "$3.part"
+        mv "$3.part" "$3"
+    fi
+    if ! echo "$2  $3" | sha256sum --check --status; then
+        echo "$3 is not the file expected from $1: its SHA-256 is not $2. Remove it to download it again." >&2
+        return 1
+    fi
+}
 test -x "$ROOT/runtime/out/lvsim-runtime"
 test -x "$ROOT/runtime/out/mpy-cross"
 test -x "$ROOT/runtime/out/lvsim-onefile"
@@ -13,6 +30,7 @@ if [ "$(printf '%s\n' "$ONEFILE_GLIBC" GLIBC_2.34 | sort -V | tail -1)" != GLIBC
     echo "Warning: single-file games will need $ONEFILE_GLIBC. To ship them to older systems too, run runtime/build_onefile_portable.sh." >&2
 fi
 "$PYTHON" -m PyInstaller --noconfirm --clean --distpath "$ROOT/dist" --workpath "$ROOT/build/pyinstaller" "$ROOT/packaging/copper-and-code-studio.spec"
+"$PYTHON" "$ROOT/packaging/package_files.py" check linux "$ROOT/dist/copper-and-code-studio/_internal"
 APPDIR="$ROOT/build/AppDir"
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/applications" "$APPDIR/usr/share/icons/hicolor/scalable/apps"
@@ -23,14 +41,10 @@ cp "$ROOT/packaging/copper-and-code-studio.desktop" "$APPDIR/copper-and-code-stu
 cp "$ROOT/packaging/copper-and-code-studio.desktop" "$APPDIR/usr/share/applications/"
 cp "$ROOT/packaging/copper-and-code-studio.svg" "$APPDIR/copper-and-code-studio.svg"
 cp "$ROOT/packaging/copper-and-code-studio.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/"
-if command -v appimagetool >/dev/null; then
-    TOOL=$(command -v appimagetool)
-else
-    TOOL="$ROOT/cache/appimagetool-x86_64.AppImage"
-    if [ ! -x "$TOOL" ]; then
-        mkdir -p "$ROOT/cache"
-        curl -fL "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" -o "$TOOL"
-        chmod +x "$TOOL"
-    fi
-fi
-ARCH=x86_64 "$TOOL" --appimage-extract-and-run "$APPDIR" "$ROOT/dist/Copper_and_Code_Studio-x86_64.AppImage"
+mkdir -p "$ROOT/cache"
+TOOL="$ROOT/cache/appimagetool-$APPIMAGETOOL-x86_64.AppImage"
+RUNTIME="$ROOT/cache/appimage-runtime-$APPIMAGE_RUNTIME-x86_64"
+fetch "https://github.com/AppImage/appimagetool/releases/download/$APPIMAGETOOL/appimagetool-x86_64.AppImage" "$APPIMAGETOOL_SHA256" "$TOOL"
+fetch "https://github.com/AppImage/type2-runtime/releases/download/$APPIMAGE_RUNTIME/runtime-x86_64" "$APPIMAGE_RUNTIME_SHA256" "$RUNTIME"
+chmod +x "$TOOL"
+ARCH=x86_64 "$TOOL" --appimage-extract-and-run --runtime-file "$RUNTIME" "$APPDIR" "$ROOT/dist/Copper_and_Code_Studio-x86_64.AppImage"

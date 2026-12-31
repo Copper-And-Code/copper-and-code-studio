@@ -456,3 +456,13 @@ The job on a Mac was one of `ci.yml`. The first merge after it found no free Mac
 - LVGL is the same commit, `d8a4e1d`, so the drawing does not change: the reference images of the examples are not made again. `runtime/lv_conf.h` is the one of v9.6.4; it only lets a build turn LodePNG off, which Studio does not do.
 - 9.6.4 clears a style's transition when it is set to `None` ([#63](https://github.com/PyDevices/omnipython-lvgl/pull/63)). With the earlier commits the simulator died at the next change of state of the widget. The firmware up to v0.1.19 is built on the same code, so a board can still die where the simulator no longer does; it was not tried on one.
 - Install Firmware and the kits keep the firmware they have: no release of the board repository is built on 9.6.4 yet.
+
+## What the packages carry is written down (2026-12-31)
+
+A look inside the packages of 0.10.0 found about a hundred libraries of Ubuntu that no notice named, two of them from the archive of another distribution, the one on the author's computer, and a whole browser engine for Windows that nothing used.
+
+- The AppImage to give out is built in a container, from Ubuntu 24.04's own packages. With the list of packages in the script, PyInstaller collects there the same files as on the author's computer; with fewer, it warns, goes on, and the package does not start elsewhere.
+- Each package has a list of its programs and libraries, with what each comes from, and the build stops when they differ. The list is in the repository, so a library that comes in is seen in a review.
+- The modules of Qt that Studio does not import stay out, and so does FFmpeg. The GTK 3 plugin stays, because without it Qt does not know whether the desktop is light or dark, and so does CUPS, for the printers.
+- Of the wheels of Qt for Windows, the build takes the files of the list, and not all but some: a new version of PySide6 brings new files, and they must not come in by themselves.
+- The `.spec` for Windows, `build_windows.ps1` and the Inno Setup installer are removed. The first served the second, the second made the folder for the third, none had run since 0.4, and the portable package never used them. They are in the history, if an installer is wanted again.

@@ -34,7 +34,6 @@ https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
 MinGW-w64 and GCC runtime: licenses of the respective components with the GCC Runtime Library Exception,
 https://mingw-w64.org and https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
 The MSYS2/w64devkit toolchain is not included: it is only needed to rebuild the C target.
-FFmpeg: LGPL-2.1 or later, included with Qt Multimedia, https://ffmpeg.org
 
 Exact versions are listed in docs/target.md and pyproject.toml.
 Full license texts are in the licenses folder.

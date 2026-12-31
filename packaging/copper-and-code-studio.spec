@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -65,6 +66,22 @@ analysis = Analysis(
 )
 # The PyInstaller hook adds every QtAwesome font: the others have different licences and are not needed.
 analysis.datas = [item for item in analysis.datas if "qtawesome/fonts" not in item[0].replace("\\", "/") or "materialdesignicons6" in item[0]]
+# Qt modules and plugins Studio does not use, with the libraries only they need: PyInstaller's hooks and the
+# optional imports of QtPy bring them. What remains is written in linux-files.txt. The GTK 3 plugin stays, it
+# says whether the desktop is light or dark, and so does CUPS, for printing.
+unused = re.compile(r"""(^|/)(
+    Qt(Concurrent|DataVisualization|MultimediaWidgets|OpenGL|OpenGLWidgets)\.abi3\.so
+  | libQt6(Concurrent|DataVisualization|EglFSDeviceIntegration|EglFsKms\w*|MultimediaWidgets|OpenGLWidgets|Pdf|Qml\w*|Quick|VirtualKeyboard\w*)\.so\.6
+  | plugins/(egldeviceintegrations|generic|networkinformation)/.*
+  | plugins/imageformats/libqpdf\.so | plugins/platforminputcontexts/libqtvirtualkeyboardplugin\.so
+  | plugins/platforms/libq(eglfs|linuxfb|minimal|minimalegl|vkkhrdisplay|vnc)\.so
+    # FFmpeg: Studio plays its tones with QAudioSink, which does not need it. libbz2.so.1 is a second copy, for FFmpeg.
+  | plugins/multimedia/libffmpegmediaplugin\.so | lib(avcodec|avformat|avutil|swresample|swscale)\.so\.\d+ | libQt6FFmpegStub.* | libbz2\.so\.1
+    # Of the system's libxcb, which PyInstaller leaves to the system: nothing in the package uses them.
+  | libXau\.so\.6 | libXdmcp\.so\.6 | libbsd\.so\.0 | libmd\.so\.0
+)$""", re.VERBOSE)
+analysis.binaries = [item for item in analysis.binaries if not unused.search(item[0])]
+analysis.datas = [item for item in analysis.datas if not unused.search(item[0])]
 pyz = PYZ(analysis.pure)
 exe = EXE(pyz, analysis.scripts, [], exclude_binaries=True, name="copper-and-code-studio", console=False)
 collection = COLLECT(exe, analysis.binaries, analysis.datas, name="copper-and-code-studio")

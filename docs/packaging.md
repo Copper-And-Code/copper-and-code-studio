@@ -9,7 +9,7 @@ package, because a package needs runtimes it does not compile.
 With the runtimes already built, as on a computer where packages were made before:
 
 ```bash
-./packaging/build.sh                     # dist/Copper_and_Code_Studio-x86_64.AppImage
+./packaging/build_in_container.sh        # dist/Copper_and_Code_Studio-x86_64.AppImage
 ./packaging/build_windows_portable.sh    # dist/Copper_and_Code_Studio-<version>-portable-win64.zip
 ```
 
@@ -42,8 +42,9 @@ python3 -m venv .venv
 .venv/bin/pip install -e '.[dev,packaging]'
 ```
 
-- **Docker**, for the Linux launcher of single-file games. It is built in an Ubuntu 22.04
-  container so that the games also start on systems with an older C library.
+- **Docker**, for the AppImage, built in an Ubuntu 24.04 container, and for the Linux launcher
+  of single-file games. The launcher is built in an Ubuntu 22.04 container so that the games also
+  start on systems with an older C library.
 - **Emscripten**, for the browser runtime. `runtime/build_web.sh` looks for `emcc` on the
   `PATH`, or for an emsdk in `cache/emsdk`; the runtime in use was built with Emscripten 7.0.0:
 
@@ -89,12 +90,21 @@ objdump -T runtime/out/lvsim-onefile | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail
 ## The AppImage for Linux
 
 ```bash
-./packaging/build.sh
+./packaging/build_in_container.sh
 ```
 
-About half a minute. It runs PyInstaller with `packaging/copper-and-code-studio.spec`, assembles
-the AppDir and calls `appimagetool`, downloaded to `cache/` the first time. It stops with a
-message if a runtime is missing. Output: `dist/Copper_and_Code_Studio-x86_64.AppImage`, about 95 MB.
+A minute and a half, more the first time, when it downloads the wheels to `cache/pip-container/`.
+PyInstaller copies into the package about a hundred libraries of the system it runs on, so the
+package to give out is built in a clean Ubuntu 24.04: the image is pinned by its digest, updated
+when the build starts, and the packages installed in it are written in the script.
+
+Inside, it runs `packaging/build.sh`: PyInstaller with `packaging/copper-and-code-studio.spec`, the
+check of [the list of the files](#the-lists-of-the-files), the AppDir and
+[`appimagetool`](#appimagetool-and-its-runtime). It stops with a message if a runtime is missing.
+Output: `dist/Copper_and_Code_Studio-x86_64.AppImage`, about 76 MB.
+
+`./packaging/build.sh` alone builds the package with the libraries of this computer, in half a
+minute: enough to try a change, not to give it out.
 
 ## The portable package for Windows
 
@@ -104,8 +114,9 @@ message if a runtime is missing. Output: `dist/Copper_and_Code_Studio-x86_64.App
 
 Under a minute after the first time, when it downloads to `cache/windows-portable/` the
 embeddable Python 3.12.10, the Windows wheels of the pinned dependencies and Microsoft's
-Visual C++ runtime. It compiles `Copper_and_Code_Studio.exe`, a small launcher with the icon, with
-MinGW. Output: `dist/Copper_and_Code_Studio-<version>-portable-win64.zip`, about 280 MB.
+Visual C++ runtime. Of the wheels of Qt it takes only the files of
+[the list](#the-lists-of-the-files). It compiles `Copper_and_Code_Studio.exe`, a small launcher with
+the icon, with MinGW. Output: `dist/Copper_and_Code_Studio-<version>-portable-win64.zip`, about 52 MB.
 
 The archive is extracted whole and started with `Copper_and_Code_Studio.exe`; Python need not be
 installed. `Copper_and_Code_Studio_console.bat` starts the same program with a console, for the
@@ -114,16 +125,45 @@ command line and for diagnostics.
 **Do not add ICU to this package.** Qt uses the `icuuc.dll` of Windows; a copy next to Qt hides
 it and Qt does not load. Version 0.4 had this fault, and tests under Wine did not show it.
 
-### The installer for Windows
+### appimagetool and its runtime
 
-`packaging/build_windows.ps1` builds, on Windows, a PyInstaller folder, a zip and an Inno
-Setup installer. It has not been run since 0.4 and is not part of the packages given out
-today. From PowerShell, with Python and Inno Setup 6:
+An AppImage is a small program, the runtime, followed by the files of the package: the runtime mounts
+them and starts Studio. `appimagetool` puts the two together. `packaging/build.sh` downloads both to
+`cache/` the first time, and checks their SHA-256 at every build:
 
-```powershell
-python -m pip install -e '.[packaging]'
-powershell -ExecutionPolicy Bypass -File packaging/build_windows.ps1
-```
+| | Version | From |
+|---|---|---|
+| `appimagetool` | 1.9.1 | [AppImage/appimagetool](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
+| the runtime | 20251108 | [AppImage/type2-runtime](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
+
+They are the last releases with a number, on 31 December 2026. Until 0.10.0 the build took the release
+called `continuous`, whose files are replaced at every change of the project, and `appimagetool`
+downloaded its own runtime, also `continuous`, at every build: the same sources could give another
+package, with another program at its head, and nothing would have said so.
+
+For a newer version, change its number and its SHA-256 at the top of `build.sh`, then start the
+AppImage on a computer other than the one that built it.
+
+## The lists of the files
+
+`packaging/linux-files.txt` and `packaging/windows-files.txt` name every program and library of the
+two packages, and what each one comes from: a package of Ubuntu, a wheel of Qt, Python, Microsoft's
+runtime, SDL2, or Studio for what is built here. They cover the whole package, static libraries and the
+files for other systems included. Both builds stop when the package and its list do not agree:
+
+- `not in the list`: something new came in. If Studio needs it, add its line; if not, leave it out,
+  in the `.spec` for Linux.
+- `not in the package`: something is no longer there. On Linux it is most often a package missing from
+  the list in `build_in_container.sh`, because PyInstaller only warns about a library it does not find.
+
+On Windows the list also decides: a file of the wheels of Qt that is not in it stays out. Nothing here
+tells that a DLL Studio needs was left out, only a run on Windows does. After a new version of
+PySide6, look at what the DLLs of the list import.
+
+Qt comes with much more than Studio uses. Left out of both packages are WebEngine, Quick and QML, PDF,
+the 3D and chart modules, the virtual keyboard, FFmpeg and, on Windows, the software OpenGL
+(`opengl32sw.dll`). Code that starts to use one of them works from the sources and not from a
+package: put it in the list first.
 
 ## Checking a package
 
@@ -186,7 +226,7 @@ checks them against the lock. Their history and the reasons are in that reposito
 - Binaries are not signed: Windows SmartScreen asks for **More info → Run anyway**.
 - Releases are made by hand: no workflow builds or uploads the packages. The two packages, the two
   files for the browser and the checksums are attached to a GitHub release with `gh release create`.
-- The AppImage is built on the author's Ubuntu 24.04 and needs glibc 2.38 or later: it does not start on
+- The AppImage is built on Ubuntu 24.04 and needs glibc 2.38 or later: it does not start on
   Ubuntu 22.04 or Debian 12. The self-test of the 0.7.0 package passed on Ubuntu 24.04, Debian 13, Fedora 43
   and Arch Linux, in containers without a display.
 

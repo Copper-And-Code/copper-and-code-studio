@@ -15,7 +15,8 @@ def square_wave(frequency, milliseconds, rate=SAMPLE_RATE):
 class TonePlayer(QObject):
     """Play the buzzer tones; without an audio device it stays silent.
 
-    QtMultimedia loads FFmpeg: it is initialised only at the first sound.
+    QtMultimedia loads FFmpeg when it finds it: it is initialised only at the first sound. The
+    packages carry no FFmpeg, which QAudioSink does not need; QMediaPlayer would.
     """
 
     def __init__(self, parent=None):

@@ -20,8 +20,10 @@ if [ ! -f "$VC_REDIST" ]; then
     curl -fL --retry 3 "$VC_URL" -o "$VC_REDIST"
 fi
 if ! compgen -G "$WHEELS/qtawesome-*.whl" >/dev/null; then
+    # PySide6 alone would bring Qt WebEngine and Qt PDF too, which Studio does not use.
     "$HOST_PYTHON" -m pip download --dest "$WHEELS" --only-binary=:all: --platform win_amd64 \
-        --python-version 3.12 --implementation cp --abi cp312 PySide6==6.12.0 mpremote==1.29.0 pyserial==3.5 qtawesome==1.4.2 intelhex==2.3.0
+        --python-version 3.12 --implementation cp --abi cp312 \
+        PySide6_Essentials==6.12.0 PySide6_Addons==6.12.0 shiboken6==6.12.0 mpremote==1.29.0 pyserial==3.5 qtawesome==1.4.2 intelhex==2.3.0
 fi
 if ! compgen -G "$WHEELS/esptool-*.whl" >/dev/null; then
     # esptool is published only as source: pure Python, so a wheel built here serves Windows too.
@@ -56,8 +58,11 @@ mkdir -p "$OUT/python/Lib/site-packages" "$OUT/runtime/out-win64" "$OUT/docs" "$
 unzip -q "$PYTHON_ARCHIVE" -d "$OUT/python"
 printf 'python312.zip\n.\n..\nLib\\site-packages\nimport site\n' > "$OUT/python/python312._pth"
 for wheel in "$WHEELS"/*.whl; do
+    case "$(basename "$wheel")" in pyside6*|shiboken6*) continue ;; esac
     unzip -q -o "$wheel" -d "$OUT/python/Lib/site-packages"
 done
+# Of Qt, only the files written in windows-files.txt.
+"$HOST_PYTHON" "$ROOT/packaging/package_files.py" unpack "$WHEELS" "$OUT/python/Lib/site-packages"
 for path in "$VC_RUNTIME"/*.dll_amd64; do
     name=$(basename "$path" _amd64)
     cp "$path" "$OUT/python/$name"
@@ -108,6 +113,7 @@ printf '%s\r\n' 'Copper and Code Studio - portable Windows x86-64 version' '' \
     'The MicroPython Debug target needs no toolchain.' \
     'For the C target see docs/windows-c.md.' > "$OUT/README.txt"
 
+"$HOST_PYTHON" "$ROOT/packaging/package_files.py" check windows "$OUT"
 mkdir -p "$ROOT/dist"
 ARCHIVE="$ROOT/dist/Copper_and_Code_Studio-$IDE_VERSION-portable-win64"
 rm -f "$ARCHIVE.zip"
