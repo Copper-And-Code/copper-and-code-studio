@@ -1357,7 +1357,7 @@ says in which repository each layer lives.</p>
 <tr>
 <td>3. Binding</td>
 <td><code>import lvgl as lv</code> in MicroPython, generated from LVGL's headers</td>
-<td><a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a> by PyDevices, built from the fork <a href="https://github.com/Copper-And-Code/omnipython-lvgl">Copper-And-Code/omnipython-lvgl</a> at <code>2e14f26</code> (tag v9.6.3-cac.1): release 9.6.3 with one fix, a constructor that gets NULL from LVGL raises <code>RuntimeError</code> (<code>docs/target.md</code>)</td>
+<td><a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a> by PyDevices, release <a href="https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4">9.6.4</a>, unchanged (<code>docs/target.md</code>)</td>
 </tr>
 <tr>
 <td>2. Firmware</td>
@@ -1409,9 +1409,9 @@ summary of what is there.</p>
   interrupt runs per frame.</li>
 <li><strong>ESP32-S3, <code>modules/esp_rgb</code>.</strong> The RGB panel of the ESP32-4848S040 through ESP-IDF.</li>
 <li><strong>Boards out of tree.</strong> No fork of MicroPython: board definitions, user C modules and a
-  <code>patches/</code> folder applied by the build script, on pinned sources (one patch to omnipython-lvgl,
-  two to MicroPython for the RP2350). The binding is built from the Copper-And-Code fork of
-  omnipython-lvgl, with one fix (layer 3).</li>
+  <code>patches/</code> folder applied by the build script, on pinned sources: patches to MicroPython and to
+  ESP-IDF's NimBLE, and none to the binding since it is omnipython-lvgl 9.6.4 (layer 3). The
+  releases up to v0.1.19 have the binding of our fork, 9.6.3 with a fix that 9.6.4 has too.</li>
 <li><strong>Tests on the board.</strong> <code>tests/hil/</code> runs on the hardware with <code>mpremote</code>: panel, touch,
   performance, a soak test, behaviour when LVGL runs out of memory.</li>
 </ul>
@@ -1438,7 +1438,10 @@ since June 2026, and the series was not submitted there.</p>
 on top of omnipython-lvgl, a binding under active development. One change needed there went
 upstream and was merged:
 <a href="https://github.com/PyDevices/omnipython-lvgl/pull/6">PyDevices/omnipython-lvgl #6</a>, LVGL
-memory pools on ports without <code>multi_heap</code>.</p>
+memory pools on ports without <code>multi_heap</code>. Two more followed in December:
+<a href="https://github.com/PyDevices/omnipython-lvgl/pull/58">#58</a>, a constructor that
+gets NULL from LVGL raises <code>RuntimeError</code>, and
+<a href="https://github.com/PyDevices/omnipython-lvgl/pull/60">#60</a>, the size of the pools with LVGL 9.6.</p>
 <h2 id="layer-4-the-contract">Layer 4: the contract<a class="headerlink" href="#layer-4-the-contract" title="Permanent link">&para;</a></h2>
 <p>The IDE does not know a board's pins. It relies on two things the firmware provides:</p>
 <ul>

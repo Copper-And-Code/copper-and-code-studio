@@ -1332,8 +1332,8 @@
 <p class="admonition-title">In inglese</p>
 <p>Questa pagina non è ancora tradotta in italiano: segue il testo inglese.</p>
 </div>
-<p>Version 0.10.0 is published as a GitHub release, with an AppImage for Linux, the portable package
-for Windows and the kits of the ESP32-4848S040, of the JC1060P470C-I-W-Y, of the STM32H7_CORE and
+<p>Version 0.10.1 is published as a GitHub release, with an AppImage for Linux, the portable package
+for Windows, the archive of the sources of their LGPL and GPL parts, and the kits of the ESP32-4848S040, of the JC1060P470C-I-W-Y, of the STM32H7_CORE and
 of the RP2350-Touch-LCD-4 (the last two drafts). There is no package for macOS, which is
 experimental. This page separates what has been checked from what has only been written.</p>
 <h2 id="read-this-first">Read this first<a class="headerlink" href="#read-this-first" title="Permanent link">&para;</a></h2>
@@ -1586,8 +1586,8 @@ below as an open question, not as a formality.</p>
 <td>Windows</td>
 <td>yes, under Wine, and natively in continuous integration</td>
 <td>yes, on Windows 11 from the portable package and in continuous integration</td>
-<td>the portable package of 0.6.1, the last one started by the author on Windows 11</td>
-<td>boards and builds on Windows</td>
+<td>the portable package of 0.9.10, the last one started by the author on a real Windows, on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3</td>
+<td>the package of 0.10.1; builds on Windows</td>
 </tr>
 <tr>
 <td>MCP server</td>
@@ -1642,8 +1642,8 @@ below as an open question, not as a formality.</p>
 <td>Portable Windows package</td>
 <td></td>
 <td></td>
-<td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing</td>
-<td>the package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.10 is that of 0.9.9. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+<td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing. The package of 0.9.10, started by the author on a real Windows on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3</td>
+<td>the package of 0.10.1, with 109 programs and libraries from a written list and no longer all of Qt: every DLL its files ask for is in it or in a list of those of Windows; not started on a real Windows. The package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
 </tr>
 <tr>
 <td>macOS, experimental: built from the sources (added on 23 December 2026)</td>
@@ -1715,8 +1715,8 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   (language, layout of the panels, recent files and the configuration folder kept, the project
   saved again byte for byte the same); the three commands. Not tried: the lines the IDE reads back
   from a board, now beginning with <code>LMS_</code>, on a real board (only on the virtual board and the boards
-  kept in memory by the tests); the Windows packages under the new name, and the installer over
-  an installation of LVGL MPY Studio; the project website at its new address. See
+  kept in memory by the tests); the Windows packages under the new name; the project website at
+  its new address. See
   <a href="../renamed/">The new name</a>.</li>
 <li><strong>The IDE does not know the pins of a board.</strong> A block takes the pin the user types, a
   number or a name such as <code>PA5</code>, and nothing warns when it is one the display or the memory
@@ -1732,6 +1732,20 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   core, of the runtime and of the IDE, and the self-test. On the Linux machine 72 tests are
   skipped, because they need what is not built there: the launchers of single-file games, the
   WebAssembly runtime, Wine, a browser. Packages are built and checked by hand.</li>
+<li><strong>The smaller packages are new in 0.10.1</strong> (31 December 2026). The AppImage, without the
+  modules of Qt it does not use: the self-test from an empty folder (127 steps passed), and the window
+  opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The first of these packages lacked
+  <code>libQt6Concurrent</code>, which the sound of the simulator needs: silent, with no message, on a computer without
+  Qt. Corrected, and both builds now look for such a library. The package for Windows was not
+  started on Windows. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
+  self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.</li>
+<li><strong>On a Linux computer without <code>libwayland-egl</code> and <code>libwayland-cursor</code> the simulator of the AppImage does not
+  start</strong> (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
+  is missing. The IDE does not open on Wayland either. It is so up to 0.10.0, tried in a container. GTK 3 needs the same
+  two, so a desktop that has GTK has them; for the others, on Ubuntu, <code>sudo apt install libwayland-egl1
+  libwayland-cursor0</code>. Corrected in 0.10.1: the package carries them. On an Ubuntu 24.04 with only the
+  libraries of the screen and one font, in a container, the self-test passes its 127 steps, the IDE runs on X11 and on
+  Wayland, and a note of the simulator arrives at the sound card. Not tried on a real computer of that kind.</li>
 <li><strong>An upload that sends only what changed is tried on one board</strong>, the ESP32-4848S040. Whether
   the firmware of the other boards has the <code>hashlib</code> it needs is not checked: without it every
   file is sent, as before.</li>
@@ -1768,7 +1782,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   ESP32-4848S040, the RP2350 and the JC1060P470C-I-W-Y in December 2026, and not on the V1.0, the
   DEV190806042 and the FK743M5-XIH6. The author installed it on an
   ESP32-4848S040 with the window of Install Firmware on 23 December 2026, and ran a program on it
-  from Studio. The kit of the
+  from Studio. Since 0.10.1 the simulator is on 4e54885, PyDevices' release 9.6.4, and no released
+  firmware is yet: LVGL is the same, and the known difference is a style's transition set to
+  <code>None</code>, which 9.6.4 clears and the earlier binding dies on. The kit of the
   JC1060P470C-I-W-Y gives v0.1.16, tried on the same four boards on 19 December 2026; the other
   kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board. The code of
   Install Firmware, without its window, downloaded v0.1.16 and wrote it on a JC1060P470C-I-W-Y that

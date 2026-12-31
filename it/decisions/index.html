@@ -1636,6 +1636,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#the-binding-is-pydevices-release-again-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The binding is PyDevices' release again (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-packages-carry-is-written-down-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the packages carry is written down (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-notices-are-written-by-the-build-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The notices are written by the build (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2278,6 +2311,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#the-binding-is-pydevices-release-again-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The binding is PyDevices' release again (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-packages-carry-is-written-down-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the packages carry is written down (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-notices-are-written-by-the-build-2026-12-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The notices are written by the build (2026-12-31)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2304,7 +2370,7 @@
 <li>New IDE in Python 3.11+ (3.12+ since 2026-11-14) and PySide6 6.12.0 (LGPL), separate from <code>lvgl-mpy-builder</code>.</li>
 <li>The core (<code>core</code>, <code>gen</code>, <code>build</code>, <code>sim</code>) does not import Qt and is available from the CLI.</li>
 <li>The TypeScript generator was ported to Python, verified with byte-for-byte golden files at commit <code>5c217fa1536d4c78b01d07a2dbfcc9055fb59cdc</code>.</li>
-<li>Native Linux x86-64 target; MicroPython 1.29.0 with omnipython-lvgl <code>2e14f26</code> (v9.6.3-cac.1, LVGL 9.6.0) since 0.9.9, and <code>a3565a4</code> in 0.9.8, see "LVGL 9.6"; <code>a13f5c7</code> (LVGL 9.5.0) in 0.9.7, see "The simulator on omnipython-lvgl"; before, PyDevices lvgl-micropython <code>58d18ce</code> and lvgl-bindings <code>7740c2fae0daa10992f5f8fe54acf670a70e2d3b</code>.</li>
+<li>Native Linux x86-64 target; MicroPython 1.29.0 with omnipython-lvgl <code>4e54885</code> (v9.6.4, LVGL 9.6.0) after 0.10.0, see "The binding is PyDevices' release again"; <code>2e14f26</code> (v9.6.3-cac.1) from 0.9.9 to 0.10.0, and <code>a3565a4</code> in 0.9.8, see "LVGL 9.6"; <code>a13f5c7</code> (LVGL 9.5.0) in 0.9.7, see "The simulator on omnipython-lvgl"; before, PyDevices lvgl-micropython <code>58d18ce</code> and lvgl-bindings <code>7740c2fae0daa10992f5f8fe54acf670a70e2d3b</code>.</li>
 <li>The v2 JSON project keeps the user's Python code; the C target generates stubs and reference comments.</li>
 <li>A single MicroPython unix runtime supports the IDE, SDL and headless backends through <code>lvsim_io</code>.</li>
 <li>RGB565 rendering, 800×480 by default; one resolution per project.</li>
@@ -2737,6 +2803,32 @@
 <li><code>macos.yml</code> runs on pull requests and by hand, with the same tests. It does not run after a merge: the content is the one the pull request has just tried, unless another merge came in between; then it is started by hand.</li>
 <li>The badge speaks of Linux and Windows, the systems with a package.</li>
 <li>A job cancelled for want of a machine is run again, or the author merges without it, knowing it. It is not made to pass: a green sign for tests that did not run would be false.</li>
+</ul>
+<h2 id="the-binding-is-pydevices-release-again-2026-12-31">The binding is PyDevices' release again (2026-12-31)<a class="headerlink" href="#the-binding-is-pydevices-release-again-2026-12-31" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The runtimes of Linux, Windows and the browser, and the C export, are built on omnipython-lvgl <code>4e54885</code>, PyDevices' release v9.6.4, and no longer on the fork's <code>2e14f26</code>. The fix the fork was kept for is in it (<a href="https://github.com/PyDevices/omnipython-lvgl/pull/58">#58</a>), and so is the one the board repository applied as a patch (<a href="https://github.com/PyDevices/omnipython-lvgl/pull/60">#60</a>). The board repository moved on 2026-12-29 and the Linux boards on 2026-12-31. The fork stays only as the place for a future fix that PyDevices has not taken yet.</li>
+<li>The fork was also a copy: on 2026-12-07 two repositories of PyDevices had gone, and a clean checkout could not be built. The build depends on their repository again, as the boards' does. If it moves, the commit can be fetched from any copy: the pin is a hash.</li>
+<li>LVGL is the same commit, <code>d8a4e1d</code>, so the drawing does not change: the reference images of the examples are not made again. <code>runtime/lv_conf.h</code> is the one of v9.6.4; it only lets a build turn LodePNG off, which Studio does not do.</li>
+<li>9.6.4 clears a style's transition when it is set to <code>None</code> (<a href="https://github.com/PyDevices/omnipython-lvgl/pull/63">#63</a>). With the earlier commits the simulator died at the next change of state of the widget. The firmware up to v0.1.19 is built on the same code, so a board can still die where the simulator no longer does; it was not tried on one.</li>
+<li>Install Firmware and the kits keep the firmware they have: no release of the board repository is built on 9.6.4 yet.</li>
+</ul>
+<h2 id="what-the-packages-carry-is-written-down-2026-12-31">What the packages carry is written down (2026-12-31)<a class="headerlink" href="#what-the-packages-carry-is-written-down-2026-12-31" title="Permanent link">&para;</a></h2>
+<p>A look inside the packages of 0.10.0 found about a hundred libraries of Ubuntu that no notice named, two of them from the archive of another distribution, the one on the author's computer, and a whole browser engine for Windows that nothing used.</p>
+<ul>
+<li>The AppImage to give out is built in a container, from Ubuntu 24.04's own packages. With the list of packages in the script, PyInstaller collects there the same files as on the author's computer; with fewer, it warns, goes on, and the package does not start elsewhere.</li>
+<li>Each package has a list of its programs and libraries, with what each comes from, and the build stops when they differ. The list is in the repository, so a library that comes in is seen in a review.</li>
+<li>The modules of Qt that Studio does not import stay out, and so does FFmpeg. The GTK 3 plugin stays, because without it Qt does not know whether the desktop is light or dark, and so does CUPS, for the printers.</li>
+<li>Of the wheels of Qt for Windows, the build takes the files of the list, and not all but some: a new version of PySide6 brings new files, and they must not come in by themselves.</li>
+<li>The <code>.spec</code> for Windows, <code>build_windows.ps1</code> and the Inno Setup installer are removed. The first served the second, the second made the folder for the third, none had run since 0.4, and the portable package never used them. They are in the history, if an installer is wanted again.</li>
+</ul>
+<h2 id="the-notices-are-written-by-the-build-2026-12-31">The notices are written by the build (2026-12-31)<a class="headerlink" href="#the-notices-are-written-by-the-build-2026-12-31" title="Permanent link">&para;</a></h2>
+<p><code>THIRD_PARTY.md</code> was written by hand, and named what the project had chosen: Qt, LVGL, MicroPython, esptool. It did not name what those bring with them.</p>
+<ul>
+<li>The list of the files decides what needs a notice, and the build stops at a file without one. The files are named one by one in <code>notices.toml</code>, with no pattern: a pattern would cover the next library too, without anybody having read its licence.</li>
+<li>The licence of an Ubuntu package is the one of the library, not of the whole source: the copyright file often has a GPL that belongs to a tool or a test the package does not have. Each row says the line it was read at, and the build checks that the line still says it.</li>
+<li>The versions of the Ubuntu packages are asked to the computer that builds, because the container updates them each time. A written version would be false at the next build.</li>
+<li>What Qt holds of others is taken from its own <code>qt_attribution.json</code> files, and is in the repository: the build does not download the sources of Qt for it.</li>
+<li><code>THIRD_PARTY.md</code> and <code>NOTICE.txt</code> stay as summaries, for who reads them on GitHub or opens the package.</li>
 </ul>
 
 
