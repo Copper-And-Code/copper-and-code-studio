@@ -1,0 +1,1042 @@
+{
+ "version": "6.12.0",
+ "entries": [
+  {
+   "id": "python",
+   "name": "Python",
+   "module": "qtforpython",
+   "version": "3.7.0",
+   "licence": "PSF LICENSE AGREEMENT FOR PYTHON 3.7.0",
+   "used": "Used for Qt for Python in the signature extension.",
+   "source": "pyside-setup/sources/shiboken6/libshiboken",
+   "texts": [
+    "python.txt"
+   ]
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "module": "qtforpython",
+   "version": "3.7.0",
+   "licence": "Python-2.0",
+   "used": "Used for Qt for Python in the signature extension.",
+   "source": "pyside-setup/sources/shiboken6/shibokenmodule/files.dir/shibokensupport/signature",
+   "texts": [
+    "python-signature.txt"
+   ]
+  },
+  {
+   "id": "d3d12memoryallocator",
+   "name": "D3D12 Memory Allocator",
+   "module": "qtgui",
+   "version": "v3.1.0",
+   "licence": "MIT",
+   "used": "Memory management for the D3D12 backend of QRhi.",
+   "source": "qtbase/src/3rdparty/D3D12MemoryAllocator",
+   "texts": [
+    "d3d12memoryallocator.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "vulkanmemoryallocator",
+   "name": "Vulkan Memory Allocator",
+   "module": "qtgui",
+   "version": "3.3.0",
+   "licence": "MIT",
+   "used": "Memory management for the Vulkan backend of QRhi.",
+   "source": "qtbase/src/3rdparty/VulkanMemoryAllocator",
+   "texts": [
+    "vulkanmemoryallocator.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "blake2",
+   "name": "BLAKE2 (reference implementation)",
+   "module": "qtcore",
+   "version": "ed1974ea83433eba7b2d95c5dcd9ac33cb847913",
+   "licence": "CC0-1.0 OR Apache-2.0",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/blake2",
+   "texts": [
+    "blake2.txt",
+    "LICENSES/CC0-1.0.txt",
+    "LICENSES/Apache-2.0.txt"
+   ]
+  },
+  {
+   "id": "doubleconversion",
+   "name": "Efficient Binary-Decimal and Decimal-Binary Conversion Routines for IEEE Doubles",
+   "module": "qtcore",
+   "version": "3.4.0",
+   "licence": "BSD-3-Clause",
+   "used": "Used in Qt Core. Configure with -system-doubleconversion or -no-doubleconversion to avoid.",
+   "source": "qtbase/src/3rdparty/double-conversion",
+   "texts": [
+    "doubleconversion.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "easing",
+   "name": "Easing Equations by Robert Penner",
+   "module": "qtcore",
+   "version": "",
+   "licence": "BSD-3-Clause",
+   "used": "Used in Qt Core (QEasingCurve).",
+   "source": "qtbase/src/3rdparty/easing",
+   "texts": [
+    "easing.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "emoji-segmenter",
+   "name": "Emoji Segmenter",
+   "module": "qtgui",
+   "version": "0.4.0",
+   "licence": "Apache-2.0",
+   "used": "Used in QtGui for parsing complex emoji sequences. Can be configured using the -emojisegmenter option.",
+   "source": "qtbase/src/3rdparty/emoji-segmenter",
+   "texts": [
+    "emoji-segmenter.txt",
+    "LICENSES/Apache-2.0.txt"
+   ]
+  },
+  {
+   "id": "forkfd",
+   "name": "forkfd",
+   "module": "qtcore",
+   "version": "",
+   "licence": "MIT",
+   "used": "Used on most Unix platforms in Qt Core.",
+   "source": "qtbase/src/3rdparty/forkfd",
+   "texts": [
+    "forkfd.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "freetype",
+   "name": "Freetype 2",
+   "module": "qtgui",
+   "version": "2.14.3",
+   "licence": "FTL OR GPL-2.0-only",
+   "used": "Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or -system-freetype to avoid.",
+   "source": "qtbase/src/3rdparty/freetype",
+   "texts": [
+    "freetype.txt",
+    "LICENSES/FTL.txt",
+    "LICENSES/GPL-2.0-only.txt"
+   ]
+  },
+  {
+   "id": "freetype-zlib",
+   "name": "Freetype 2 - zlib",
+   "module": "qtgui",
+   "version": "",
+   "licence": "Zlib",
+   "used": "Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or -system-freetype to avoid.",
+   "source": "qtbase/src/3rdparty/freetype",
+   "texts": [
+    "freetype-zlib.txt",
+    "LICENSES/Zlib.txt"
+   ]
+  },
+  {
+   "id": "freetype-bdf",
+   "name": "Freetype 2 - Bitmap Distribution Format (BDF) support",
+   "module": "qtgui",
+   "version": "",
+   "licence": "MIT",
+   "used": "Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or -system-freetype to avoid.",
+   "source": "qtbase/src/3rdparty/freetype",
+   "texts": [
+    "freetype-bdf.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "freetype-pcf",
+   "name": "Freetype 2 - Portable Compiled Format (PCF) support",
+   "module": "qtgui",
+   "version": "",
+   "licence": "MIT AND MIT-open-group",
+   "used": "Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or -system-freetype to avoid.",
+   "source": "qtbase/src/3rdparty/freetype",
+   "texts": [
+    "freetype-pcf.txt",
+    "LICENSES/MIT.txt",
+    "LICENSES/MIT-open-group.txt"
+   ]
+  },
+  {
+   "id": "harfbuzz-ng",
+   "name": "HarfBuzz-NG",
+   "module": "qtgui",
+   "version": "14.5.0",
+   "licence": "MIT",
+   "used": "Optionally used in Qt GUI. Configure with -system-harfbuzz to force the use of the system library, or -qt-harfbuzz to link statically to the library that is bundled with your Qt version.",
+   "source": "qtbase/src/3rdparty/harfbuzz-ng",
+   "texts": [
+    "harfbuzz-ng.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "icc-srgb-color-profile",
+   "name": "sRGB color profile icc file",
+   "module": "qtgui",
+   "version": "",
+   "licence": "LicenseRef-ICC-License",
+   "used": "Used in Qt Gui (Embedded into PDF/A-1b files generated by QPrinter/QPdfWriter).",
+   "source": "qtbase/src/3rdparty/icc",
+   "texts": [
+    "icc-srgb-color-profile.txt",
+    "LICENSES/LicenseRef-ICC-License.txt"
+   ]
+  },
+  {
+   "id": "libjpeg",
+   "name": "LibJPEG-turbo",
+   "module": "qtgui",
+   "version": "3.2.0",
+   "licence": "IJG AND BSD-3-Clause",
+   "used": "Used in the qjpeg image plugin. Configure with -system-libjpeg or -no-libjpeg to avoid.",
+   "source": "qtbase/src/3rdparty/libjpeg",
+   "texts": [
+    "libjpeg.txt",
+    "LICENSES/IJG.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "libpng",
+   "name": "LibPNG",
+   "module": "qtgui",
+   "version": "1.6.58",
+   "licence": "Libpng AND libpng-2.0",
+   "used": "Used in the qpng image plugin. Configure with -system-libpng or -no-libpng to avoid.",
+   "source": "qtbase/src/3rdparty/libpng",
+   "texts": [
+    "libpng.txt",
+    "LICENSES/Libpng.txt",
+    "LICENSES/libpng-2.0.txt"
+   ]
+  },
+  {
+   "id": "psl-data",
+   "name": "The Public Suffix List",
+   "module": "qtnetwork",
+   "version": "2026-05-14_08-35-31_UTC",
+   "licence": "MPL-2.0",
+   "used": "Used in Qt Network to avoid setting \"supercookies\" in the cookie jar supported by Qt (by the QNetworkCookieJar class).",
+   "source": "qtbase/src/3rdparty/libpsl",
+   "texts": [
+    "psl-data.txt",
+    "LICENSES/MPL-2.0.txt"
+   ]
+  },
+  {
+   "id": "libpsl",
+   "name": "libpsl - C library to handle the Public Suffix List",
+   "module": "qtnetwork",
+   "version": "664f3dc85259ec65e30248a61fa1c45b7b0e4c3f",
+   "licence": "BSD-3-Clause",
+   "used": "Used to compress the embedded copy of publicsuffix list and to lookup entries in it.",
+   "source": "qtbase/src/3rdparty/libpsl",
+   "texts": [
+    "libpsl.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "md4",
+   "name": "MD4",
+   "module": "qtcore",
+   "version": "",
+   "licence": "CC0-1.0",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/md4",
+   "texts": [
+    "md4.txt",
+    "LICENSES/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "md4c",
+   "name": "MD4C",
+   "module": "qtgui",
+   "version": "0.5.3",
+   "licence": "MIT",
+   "used": "Optionally used in QTextDocument if configured with textmarkdownreader.",
+   "source": "qtbase/src/3rdparty/md4c",
+   "texts": [
+    "md4c.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "md5",
+   "name": "MD5",
+   "module": "qtcore",
+   "version": "",
+   "licence": "CC0-1.0",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/md5",
+   "texts": [
+    "md5.txt",
+    "LICENSES/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "pcre2",
+   "name": "PCRE2",
+   "module": "qtcore",
+   "version": "10.48",
+   "licence": "LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception",
+   "used": "Used in Qt Core (QRegularExpression).",
+   "source": "qtbase/src/3rdparty/pcre2",
+   "texts": [
+    "pcre2.txt",
+    "LICENSES/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt"
+   ]
+  },
+  {
+   "id": "pcre2-sljit",
+   "name": "PCRE2 - Stack-less Just-In-Time Compiler",
+   "module": "qtcore",
+   "version": "10.48",
+   "licence": "BSD-2-Clause",
+   "used": "Used in Qt Core (QRegularExpression).",
+   "source": "qtbase/src/3rdparty/pcre2",
+   "texts": [
+    "pcre2-sljit.txt",
+    "LICENSES/BSD-2-Clause.txt"
+   ]
+  },
+  {
+   "id": "rfc6234",
+   "name": "Secure Hash Algorithms SHA-384 and SHA-512",
+   "module": "qtcore",
+   "version": "",
+   "licence": "BSD-3-Clause",
+   "used": "Used in Qt Core (QCryptographicHash and QMessageAuthenticationCode)",
+   "source": "qtbase/src/3rdparty/rfc6234",
+   "texts": [
+    "rfc6234.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "sha1",
+   "name": "Secure Hash Algorithm SHA-1",
+   "module": "qtcore",
+   "version": "",
+   "licence": "LicenseRef-SHA1-Public-Domain",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/sha1",
+   "texts": [
+    "sha1.txt",
+    "LICENSES/LicenseRef-SHA1-Public-Domain.txt"
+   ]
+  },
+  {
+   "id": "sha3_endian",
+   "name": "Secure Hash Algorithm SHA-3 - brg_endian",
+   "module": "qtcore",
+   "version": "1.0.0",
+   "licence": "BSD-2-Clause",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/sha3",
+   "texts": [
+    "sha3_endian.txt",
+    "LICENSES/BSD-2-Clause.txt"
+   ]
+  },
+  {
+   "id": "sha3_keccak",
+   "name": "Secure Hash Algorithm SHA-3 - Keccak",
+   "module": "qtcore",
+   "version": "3.2",
+   "licence": "CC0-1.0",
+   "used": "Used in Qt Core (QCryptographicHash).",
+   "source": "qtbase/src/3rdparty/sha3",
+   "texts": [
+    "sha3_keccak.txt",
+    "LICENSES/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "siphash",
+   "name": "SipHash Algorithm",
+   "module": "qtcore",
+   "version": "",
+   "licence": "CC0-1.0",
+   "used": "Used in Qt Core (QHash)",
+   "source": "qtbase/src/3rdparty/siphash",
+   "texts": [
+    "siphash.txt",
+    "LICENSES/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "tinycbor",
+   "name": "TinyCBOR",
+   "module": "qtcore",
+   "version": "7.0",
+   "licence": "MIT",
+   "used": "Used for QCborStreamReader and QCborStreamWriter.",
+   "source": "qtbase/src/3rdparty/tinycbor",
+   "texts": [
+    "tinycbor.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "appmenu",
+   "name": "Wayland KDE DBus Menu Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "LGPL-2.1-or-later",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/appmenu",
+   "texts": [
+    "appmenu.txt",
+    "LICENSES/LGPL-2.1-or-later.txt"
+   ]
+  },
+  {
+   "id": "wayland-color-management-protocol",
+   "name": "Wayland Color Management Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/color-management",
+   "texts": [
+    "wayland-color-management-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "fractional-scale-v1",
+   "name": "Wayland Fractional Scale Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/fractional-scale",
+   "texts": [
+    "fractional-scale-v1.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-fullscreen-protocol",
+   "name": "Wayland Fullscreen Shell Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/fullscreen-shell",
+   "texts": [
+    "wayland-fullscreen-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-pointer-gestures-protocol",
+   "name": "Wayland Pointer Gestures Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1, version 2",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/pointer-gestures",
+   "texts": [
+    "wayland-pointer-gestures-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-pointer-warp-protocol",
+   "name": "Wayland Pointer Warp Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "version 1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/pointer-warp",
+   "texts": [
+    "wayland-pointer-warp-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-tablet-protocol",
+   "name": "Wayland Tablet Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v2, version 1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/tablet",
+   "texts": [
+    "wayland-tablet-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-text-input-unstable-v1",
+   "name": "Wayland Text Input Protocol v1",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/text-input/v1",
+   "texts": [
+    "wayland-text-input-unstable-v1.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-text-input-unstable-v2",
+   "name": "Wayland Text Input Protocol v2",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v2",
+   "licence": "HPND",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/text-input/v2",
+   "texts": [
+    "wayland-text-input-unstable-v2.txt",
+    "LICENSES/HPND.txt"
+   ]
+  },
+  {
+   "id": "wayland-text-input-unstable-v3",
+   "name": "Wayland Text Input Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v3",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/text-input/v3",
+   "texts": [
+    "wayland-text-input-unstable-v3.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-viewporter-protocol",
+   "name": "Wayland Viewporter Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor API",
+   "source": "qtbase/src/3rdparty/wayland/protocols/viewporter",
+   "texts": [
+    "wayland-viewporter-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-protocol",
+   "name": "Wayland Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1.24.0",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/wayland",
+   "texts": [
+    "wayland-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wlr-data-control-unstable-v1-protocol",
+   "name": "Wlr Data Control Unstable V1 Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "2",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/wlr-data-control",
+   "texts": [
+    "wlr-data-control-unstable-v1-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-primary-selection-protocol",
+   "name": "Wayland Primary Selection Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/wp-primary-selection",
+   "texts": [
+    "wayland-primary-selection-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-activation",
+   "name": "Wayland xdg-activation Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1, version 1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-activation",
+   "texts": [
+    "wayland-xdg-activation.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-decoration-protocol",
+   "name": "Wayland xdg-decoration Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1, version 1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor API, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-decoration",
+   "texts": [
+    "wayland-xdg-decoration-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "xdg-dialog-v1",
+   "name": "Wayland Dialog Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-dialog",
+   "texts": [
+    "xdg-dialog-v1.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "xdg-foreign-unstable-v2",
+   "name": "Wayland XDG Foreign Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland platform plugin",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-foreign",
+   "texts": [
+    "xdg-foreign-unstable-v2.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-output-protocol",
+   "name": "Wayland XDG Output Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "unstable v1, version 3",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor API, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-output",
+   "texts": [
+    "wayland-xdg-output-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-shell-protocol",
+   "name": "Wayland XDG Shell Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1.18",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-shell",
+   "texts": [
+    "wayland-xdg-shell-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-system-bell-protocol",
+   "name": "Wayland XDG System Bell Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1.18",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-system-bell",
+   "texts": [
+    "wayland-xdg-system-bell-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wayland-xdg-toplevel-icon-protocol",
+   "name": "Wayland xdg-toplevel-icon Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "version 1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor API, and the Qt Wayland platform plugin.",
+   "source": "qtbase/src/3rdparty/wayland/protocols/xdg-toplevel-icon",
+   "texts": [
+    "wayland-xdg-toplevel-icon-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "wintab",
+   "name": "Wintab API",
+   "module": "qtgui",
+   "version": "",
+   "licence": "LicenseRef-Lcs-Telegraphics",
+   "used": "Used in the Qt platform plugin for Windows. Configure with -no-feature-tabletevent to avoid.",
+   "source": "qtbase/src/3rdparty/wintab",
+   "texts": [
+    "wintab.txt",
+    "LICENSES/LicenseRef-Lcs-Telegraphics.txt"
+   ]
+  },
+  {
+   "id": "xcb-xinput",
+   "name": "XCB-XInput",
+   "module": "qtgui",
+   "version": "",
+   "licence": "MIT",
+   "used": "Used in XCB platform plugin if xcb-xinput was not present on the system during Qt configuration or -bundled-xcb-xinput switch was used. To force using xcb-xinput from the system, pass -no-bundled-xcb-xinput.",
+   "source": "qtbase/src/3rdparty/xcb",
+   "texts": [
+    "xcb-xinput.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "zlib",
+   "name": "Data Compression Library (zlib)",
+   "module": "qtcore",
+   "version": "1.3.2",
+   "licence": "Zlib",
+   "used": "Optionally used in Qt Core and development tools. Configure with -system-zlib to avoid.",
+   "source": "qtbase/src/3rdparty/zlib",
+   "texts": [
+    "zlib.txt",
+    "LICENSES/Zlib.txt"
+   ]
+  },
+  {
+   "id": "tlexpected",
+   "name": "tl::expected",
+   "module": "qtcore",
+   "version": "41d3e1f48d682992a2230b2a715bca38b848b269",
+   "licence": "CC0-1.0",
+   "used": "Available as a private type in all Qt modules",
+   "source": "qtbase/src/corelib/global",
+   "texts": [
+    "tlexpected.txt",
+    "LICENSES/CC0-1.0.txt"
+   ]
+  },
+  {
+   "id": "tika-mimetypes",
+   "name": "Apache Tika MimeType Definitions",
+   "module": "qtcore",
+   "version": "c29724782854bb5a319f4a1940d0828a58ace3f9",
+   "licence": "Apache-2.0",
+   "used": "Qt Core uses a copy of the Apache Tika MimeType Definitions if shared-mime-info isn't installed on the system.",
+   "source": "qtbase/src/corelib/mimetypes/3rdparty",
+   "texts": [
+    "tika-mimetypes.txt",
+    "LICENSES/Apache-2.0.txt"
+   ]
+  },
+  {
+   "id": "unicode-character-database",
+   "name": "Unicode Character Database (UCD)",
+   "module": "qtcore",
+   "version": "36",
+   "licence": "Unicode-3.0",
+   "used": "Qt Core uses data obtained from UCD files for working with characters and strings.",
+   "source": "qtbase/src/corelib/text",
+   "texts": [
+    "unicode-character-database.txt",
+    "LICENSES/Unicode-3.0.txt"
+   ]
+  },
+  {
+   "id": "unicode-cldr",
+   "name": "Unicode Common Locale Data Repository (CLDR)",
+   "module": "qtcore",
+   "version": "v48.2",
+   "licence": "Unicode-3.0",
+   "used": "Used in Qt Core (QTimeZone, QLocale).",
+   "source": "qtbase/src/corelib/text",
+   "texts": [
+    "unicode-cldr.txt",
+    "LICENSES/Unicode-3.0.txt"
+   ]
+  },
+  {
+   "id": "libdbus-1-headers",
+   "name": "libdbus-1 headers",
+   "module": "qtdbus",
+   "version": "1.13.12",
+   "licence": "AFL-2.1 OR GPL-2.0-or-later",
+   "used": "Qt D-Bus uses constants and typedefs from libdbus-1 headers.",
+   "source": "qtbase/src/dbus",
+   "texts": [
+    "libdbus-1-headers.txt",
+    "LICENSES/AFL-2.1.txt",
+    "LICENSES/GPL-2.0-or-later.txt"
+   ]
+  },
+  {
+   "id": "opengl-headers",
+   "name": "OpenGL Headers",
+   "module": "qtgui",
+   "version": "Revision 27684",
+   "licence": "MIT",
+   "used": "Used on Windows and Linux in the OpenGL related headers of Qt GUI.",
+   "source": "qtbase/src/gui/opengl",
+   "texts": [
+    "opengl-headers.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "opengl-es2-headers",
+   "name": "OpenGL ES 2 Headers",
+   "module": "qtgui",
+   "version": "Revision 27673",
+   "licence": "MIT",
+   "used": "Used on Windows and Linux in the OpenGL related headers of Qt GUI.",
+   "source": "qtbase/src/gui/opengl",
+   "texts": [
+    "opengl-es2-headers.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "grayraster",
+   "name": "Anti-aliasing rasterizer from FreeType 2",
+   "module": "qtgui",
+   "version": "",
+   "licence": "FTL OR GPL-2.0-only",
+   "used": "Used in Qt GUI.",
+   "source": "qtbase/src/gui/painting",
+   "texts": [
+    "grayraster.txt",
+    "LICENSES/FTL.txt",
+    "LICENSES/GPL-2.0-only.txt"
+   ]
+  },
+  {
+   "id": "smooth-scaling-algorithm",
+   "name": "Smooth Scaling Algorithm",
+   "module": "qtgui",
+   "version": "",
+   "licence": "BSD-2-Clause AND Imlib2",
+   "used": "Used in Qt Gui (QImage::transformed() functions).",
+   "source": "qtbase/src/gui/painting",
+   "texts": [
+    "smooth-scaling-algorithm.txt",
+    "LICENSES/BSD-2-Clause.txt",
+    "LICENSES/Imlib2.txt"
+   ]
+  },
+  {
+   "id": "xserverhelper",
+   "name": "X Server helper",
+   "module": "qtgui",
+   "version": "",
+   "licence": "X11 AND HPND",
+   "used": "Used in Qt GUI (QRegion).",
+   "source": "qtbase/src/gui/painting",
+   "texts": [
+    "xserverhelper.txt",
+    "LICENSES/X11.txt",
+    "LICENSES/HPND.txt"
+   ]
+  },
+  {
+   "id": "rhi-miniengine-d3d12-mipmap",
+   "name": "Mipmap generator for D3D12",
+   "module": "qtgui",
+   "version": "0aa79bad78992da0b6a8279ddb9002c1753cb849",
+   "licence": "MIT",
+   "used": "Compute shader for mipmap generation with Direct 3D 12",
+   "source": "qtbase/src/gui/rhi",
+   "texts": [
+    "rhi-miniengine-d3d12-mipmap.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "aglfn",
+   "name": "Adobe Glyph List For New Fonts",
+   "module": "qtgui",
+   "version": "1.7",
+   "licence": "BSD-3-Clause",
+   "used": "Used by PDF generator to make it easier for reader applications to resolve the original contents of rendered text.",
+   "source": "qtbase/src/gui/text",
+   "texts": [
+    "aglfn.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "xsvg",
+   "name": "XSVG",
+   "module": "qtsvg",
+   "version": "",
+   "licence": "HPND-sell-variant",
+   "used": "Used in the Qt GUI library.",
+   "source": "qtbase/src/gui/util",
+   "texts": [
+    "xsvg.txt",
+    "LICENSES/HPND-sell-variant.txt"
+   ]
+  },
+  {
+   "id": "vulkan-xml-spec",
+   "name": "Vulkan API Registry",
+   "module": "qtgui",
+   "version": "1.4.308",
+   "licence": "Apache-2.0 OR MIT",
+   "used": "Used to dynamically generate the sources for the QVulkan(Device)Functions classes.",
+   "source": "qtbase/src/gui/vulkan",
+   "texts": [
+    "vulkan-xml-spec.txt",
+    "LICENSES/Apache-2.0.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "catch2",
+   "name": "Catch2",
+   "module": "qttestlib",
+   "version": "2.13.10",
+   "licence": "BSL-1.0",
+   "used": "Used for testing of the Qt Test module.",
+   "source": "qtbase/src/testlib/3rdparty/catch2",
+   "texts": [
+    "catch2.txt",
+    "LICENSES/BSL-1.0.txt"
+   ]
+  },
+  {
+   "id": "cycle",
+   "name": "Cycle",
+   "module": "qttestlib",
+   "version": "3.3.11",
+   "licence": "MIT",
+   "used": "Used in the Qt Test module.",
+   "source": "qtbase/src/testlib/3rdparty/cycle",
+   "texts": [
+    "cycle.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "linuxperf",
+   "name": "Linux Performance Events",
+   "module": "qttestlib",
+   "version": "7.0",
+   "licence": "GPL-2.0-only WITH Linux-syscall-note",
+   "used": "Used on Linux and Android in the Qt Test module.",
+   "source": "qtbase/src/testlib/3rdparty/linux",
+   "texts": [
+    "linuxperf.txt",
+    "LICENSES/GPL-2.0-only.txt",
+    "LICENSES/Linux-syscall-note.txt"
+   ]
+  },
+  {
+   "id": "valgrind",
+   "name": "Valgrind",
+   "module": "qttestlib",
+   "version": "3.25.1",
+   "licence": "BSD-4-Clause",
+   "used": "Used on Linux ond MacOS in the Qt Test module.",
+   "source": "qtbase/src/testlib/3rdparty/valgrind",
+   "texts": [
+    "valgrind.txt",
+    "LICENSES/BSD-4-Clause.txt"
+   ]
+  },
+  {
+   "id": "webgradients",
+   "name": "WebGradients",
+   "module": "qtgui",
+   "version": "",
+   "licence": "MIT",
+   "used": "Used in Qt GUI to provide presets for QGradient.",
+   "source": "qtbase/util/gradientgen",
+   "texts": [
+    "webgradients.txt",
+    "LICENSES/MIT.txt"
+   ]
+  },
+  {
+   "id": "libtiff",
+   "name": "TIFF Software Distribution (libtiff)",
+   "module": "qtimageformats",
+   "version": "4.7.2",
+   "licence": "libtiff",
+   "used": "Used in the qtiff image plugin if no system libtiff is found.",
+   "source": "qtimageformats/src/3rdparty/libtiff",
+   "texts": [
+    "libtiff.txt",
+    "LICENSES/libtiff.txt"
+   ]
+  },
+  {
+   "id": "libwebp",
+   "name": "WebP (libwebp)",
+   "module": "qtimageformats",
+   "version": "1.6.0",
+   "licence": "BSD-3-Clause",
+   "used": "Used in the qwebp image plugin if no system libwebp is found.",
+   "source": "qtimageformats/src/3rdparty/libwebp",
+   "texts": [
+    "libwebp.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "dr_libs",
+   "name": "DR Libs",
+   "module": "qtmultimedia",
+   "version": "0.14.6-snapshot-ee937527",
+   "licence": "Unlicense OR MIT-0",
+   "used": "Wave file decoder for QSoundEffect",
+   "source": "qtmultimedia/src/3rdparty/dr_libs",
+   "texts": [
+    "dr_libs.txt",
+    "LICENSES/Unlicense.txt",
+    "LICENSES/MIT-0.txt"
+   ]
+  },
+  {
+   "id": "tlsf",
+   "name": "Two-Level Segregated Fit",
+   "module": "qtmultimedia",
+   "version": "v3.1",
+   "licence": "BSD-3-Clause",
+   "used": "Used in the QSoundEffect player.",
+   "source": "qtmultimedia/src/3rdparty/tlsf",
+   "texts": [
+    "tlsf.txt",
+    "LICENSES/BSD-3-Clause.txt"
+   ]
+  },
+  {
+   "id": "wayland-ivi-extension-protocol",
+   "name": "Wayland IVI Extension Protocol",
+   "module": "qtwaylandcompositor",
+   "version": "1.9.1",
+   "licence": "MIT",
+   "used": "Used in the Qt Wayland Compositor, and the Qt Wayland platform plugin.",
+   "source": "qtwayland/src/3rdparty/protocol/ivi",
+   "texts": [
+    "wayland-ivi-extension-protocol.txt",
+    "LICENSES/MIT.txt"
+   ]
+  }
+ ]
+}

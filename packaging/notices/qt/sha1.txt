@@ -1,0 +1,7 @@
+Secure Hash Algorithm SHA-1
+Licence: Public Domain (LicenseRef-SHA1-Public-Domain)
+In the sources of Qt 6.12.0: qtbase/src/3rdparty/sha1
+Home page: http://www.dominik-reichl.de/projects/csha1/
+
+Copyright (C) Dominik Reichl <dominik.reichl@t-online.de>
+Copyright (C) 2016 The Qt Company Ltd

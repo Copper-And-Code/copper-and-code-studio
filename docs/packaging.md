@@ -165,6 +165,61 @@ the 3D and chart modules, the virtual keyboard, FFmpeg and, on Windows, the soft
 (`opengl32sw.dll`). Code that starts to use one of them works from the sources and not from a
 package: put it in the list first.
 
+## The notices
+
+Each package carries the list of what it holds of others: every program and library of its list of
+files, with the version, the licence, where the licence was read, the text and the sources. It is
+`LIST.md` in `licenses/third-party/` for Windows, and in
+`share/doc/copper-and-code-studio/licenses/third-party/` inside `_internal` for the AppImage.
+`packaging/notices.py` writes it in both builds, right after the check of the files. `THIRD_PARTY.md`
+and `packaging/NOTICE.txt` are summaries of it. It gathers facts from the files, and is not legal advice.
+
+What it says comes from three places:
+
+- **the computer that builds**: the versions of the Ubuntu packages, asked to `dpkg-query`, and their
+  `/usr/share/doc/<package>/copyright` files, copied. `build_in_container.sh` updates Ubuntu before
+  building, so these change by themselves. The versions and the texts of the Python packages come from
+  their metadata, and the one of the Visual C++ runtime from its DLLs;
+- **`packaging/notices.toml`**: what a person read. For an Ubuntu package, the licence of the library and
+  the line of the copyright file that says it, with the text of that line. For the rest, version,
+  licence, sources and files, written one by one;
+- **`packaging/notices/`**: the texts that do not come with the packages, and in `qt/` what the sources
+  of Qt list in their `qt_attribution.json` files, for the modules of the packages.
+
+The build stops, and says what to do, when:
+
+- a file of the lists has no notice: read its licence, then add it to `notices.toml`;
+- the line of a copyright file no longer has the text written in `notices.toml`: Ubuntu changed the file.
+  Read it again, then correct the line, and the licence if it changed;
+- a file does not hold the version written in `notices.toml`: a new Python, SDL2 or AppImage runtime.
+  Correct the version, and take its text again;
+- a Python package has no notice, or its metadata names another licence.
+
+Each version says how it was found, and `LIST.md` keeps the two kinds apart. In `notices.toml` a part has
+`version_read` when the package says it: `dpkg-query`, the metadata of a wheel, a text in the file. It has
+`version_rebuilt` when somebody worked it out from something else, such as the build script of Python for
+libffi, or the analysis of a file whose build log is gone. Do not write `version_read` for what the file
+does not say.
+
+Qt calls some of its parts optional: a build can be without them, or use the library of the system.
+`[qt.seen.linux]` and `[qt.seen.windows]` say what of each one is in the file of the package: a text, the
+bytes of a table of its sources, or the name of the library Qt asks for instead. The build looks for it
+again, and stops if it is not there. An optional part without a line there is not left out: `LIST.md` puts
+it in a section of its own, “not verified whether in this build”.
+
+After a new version of PySide6: extract the sources of the modules in `[qt.sources]` of `notices.toml`
+and of pyside-setup side by side in a folder, each in a folder with the name of its module, then:
+
+```bash
+packaging/notices.py qt <that folder>
+```
+
+It writes `packaging/notices/qt/` again. Look at what changed with `git diff`: an entry that is for
+Windows or Linux alone goes in `[qt.only]`, and one that is in neither package in `[qt.left_out]`, with
+the reason. Then look for the optional parts in the new libraries, and correct `[qt.seen]`.
+
+When `APPIMAGE_RUNTIME` changes, everything inside it is to be looked at again.
+
 ## Checking a package
 
 A package is not done until it has run.

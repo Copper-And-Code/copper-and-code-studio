@@ -1,0 +1,6 @@
+Emoji Segmenter 0.4.0
+Licence: Apache License 2.0 (Apache-2.0)
+In the sources of Qt 6.12.0: qtbase/src/3rdparty/emoji-segmenter
+Home page: https://github.com/google/emoji-segmenter
+
+Copyright 2019 Google LLC

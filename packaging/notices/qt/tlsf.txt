@@ -1,0 +1,6 @@
+Two-Level Segregated Fit v3.1
+Licence: BSD 3-Clause "New" or "Revised" License (BSD-3-Clause)
+In the sources of Qt 6.12.0: qtmultimedia/src/3rdparty/tlsf
+Home page: https://github.com/mattconte/tlsf
+
+Copyright (c) 2006-2016, Matthew Conte

@@ -1,0 +1,622 @@
+# What packaging/notices.py says of each component of the two packages. Written by hand, from the files.
+# A file of linux-files.txt or windows-files.txt that nothing here covers stops the build.
+
+# The packages of Ubuntu. "licence" is the one of the library, not of the whole source, whose tools and tests
+# often have others. "line" is where the package's copyright file says it, and "text" what that line holds:
+# if it holds something else, the file has changed and is to be read again.
+[ubuntu]
+"libapparmor1"           = { licence = "LGPL-2.1+", line = 26, text = "License: LGPL-2.1+" }
+"libasound2t64"          = { licence = "LGPL-2.1+", line = 12, text = "License: LPGL-2.1+", note = "the file writes “LPGL-2.1+”" }
+"libasyncns0"            = { licence = "LGPL-2.1+", line = 8, text = "License: LGPL-2.1+" }
+"libatk1.0-0t64"         = { licence = "LGPL-2+", line = 16, text = "License: LGPL-2+" }
+"libatk-bridge2.0-0t64"  = { licence = "LGPL-2.1+", line = 79, text = "License: LGPL-2.1+" }
+"libatspi2.0-0t64"       = { licence = "LGPL-2.1+", line = 133, text = "License: LGPL-2.1+", note = "some files: AFL-2.1 or GPL-2+" }
+"libavahi-client3"       = { licence = "LGPL-2+", line = 21, text = "This library is free software; you can redistribute it and/or" }
+"libavahi-common3"       = { licence = "LGPL-2+", line = 21, text = "This library is free software; you can redistribute it and/or" }
+"libblkid1"              = { licence = "LGPL-2.1+", line = 207, text = "License: LGPL-2.1+" }
+"libbrotli1"             = { licence = "MIT", line = 7, text = "License: MIT" }
+"libbz2-1.0"             = { licence = "BSD-variant", line = 7, text = "License: BSD-variant" }
+"libcairo-gobject2"      = { licence = "LGPL-2.1 or MPL-1.1", line = 43, text = "redistributed and/or modified under the terms of either the GNU Lesser" }
+"libcairo2"              = { licence = "LGPL-2.1 or MPL-1.1", line = 43, text = "redistributed and/or modified under the terms of either the GNU Lesser" }
+"libcap2"                = { licence = "BSD-3-clause or GPL-2", line = 8, text = "License: BSD-3-clause or GPL-2" }
+"libcom-err2"            = { licence = "MIT style (M.I.T. Student Information Processing Board) and BSD-3-clause", line = 12, text = "License: GPL-2", note = "the file says GPL-2 of the whole source, “for simplification” (13-14), and has no section for lib/et. The five sources of the library carry an M.I.T. text, or a BSD-3-clause text of KTH in com_right.c, and NOTICE of e2fsprogs 1.47.0 says “an MIT-style license”", texts = ["libcom_err-1.47.0.txt"] }
+"libssl3t64"             = { licence = "Apache-2.0", line = 37, text = "License: Apache-2.0" }
+"libcups2t64"            = { licence = "Apache-2.0 with GPL2-LGPL2 exception", line = 14, text = "License: Apache-2.0-with-GPL2-LGPL2-Exception" }
+"libdatrie1"             = { licence = "LGPL-2.1+", line = 8, text = "License: LGPL-2.1+" }
+"libdbus-1-3"            = { licence = "GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish", line = 56, text = "License: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish" }
+"libdecor-0-0"           = { licence = "Expat", line = 11, text = "License:   Expat" }
+"libepoxy0"              = { licence = "Expat", line = 7, text = "License: Expat" }
+"libexpat1"              = { licence = "MIT", line = 11, text = "License: MIT" }
+"libffi8"                = { licence = "Expat", line = 57, text = "License: Expat" }
+"libflac12t64"           = { licence = "BSD-3-clause", line = 71, text = "License: BSD-3-clause", note = "md5.c: public domain" }
+"libfontconfig1"         = { licence = "MIT / X11 style", line = 12, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libfreetype6"           = { licence = "FTL", line = 11, text = "License: FTL", note = "some files have other licences, all in the file" }
+"libfribidi0"            = { licence = "LGPL-2.1+", line = 10, text = "License: LGPL-2.1+" }
+"libgbm1"                = { licence = "MIT", line = 106, text = "License: MIT" }
+"libgcc-s1"              = { licence = "GPL-3+ with GCC Runtime Library Exception 3.1", line = 98, text = "The following runtime libraries are licensed under the terms of the" }
+"libgcrypt20"            = { licence = "LGPL-2.1+", line = 24, text = "License (library): LGPLv2.1+" }
+"libgtk-3-0t64"          = { licence = "LGPL-2+ and LGPL-2.1+ and Expat", line = 93, text = "License: LGPL-2+ and LGPL-2.1+ and Expat" }
+"libgdk-pixbuf-2.0-0"    = { licence = "LGPL-2+ and LGPL-2.1+ and CC0-1.0", line = 54, text = "License: LGPL-2+ and LGPL-2.1+ and CC0-1.0" }
+"libglib2.0-0t64"        = { licence = "LGPL-2.1+", line = 222, text = "License: LGPL-2.1+", note = "some files have other licences, all in the file" }
+"libgmp10"               = { licence = "GPL-2+ or LGPL-3+", line = 16, text = "License: GPL-2+ or LGPL-3+" }
+"libgnutls30t64"         = { licence = "LGPL-2.1+", line = 268, text = "License: The main library is licensed under GNU Lesser" }
+"libgpg-error0"          = { licence = "LGPL-2.1+", line = 8, text = "License: LGPL-2.1+" }
+"libgraphite2-3"         = { licence = "LGPL-2.1+ or MPL-1.1 or GPL-2+", line = 7, text = "License: LGPL-2.1+ or MPL-1.1 or GPL-2+" }
+"libgssapi-krb5-2"       = { licence = "MIT style (Kerberos) and BSD parts", line = 18, text = "Redistribution and use in source and binary forms, with or without" }
+"libharfbuzz0b"          = { licence = "MIT", line = 27, text = "License: MIT" }
+"libhogweed6t64"         = { licence = "LGPL-3+ or GPL-2+", line = 155, text = "License: LGPL-3+ or GPL-2+" }
+"libidn2-0"              = { licence = "LGPL-3+ or GPL-2+", line = 12, text = "License: LGPL-3+ or GPL-2+", note = "the section lib/* (14-16) says GPL-3+; the headers of its files say LGPL-3+ or GPL-2+" }
+"libjpeg-turbo8"         = { licence = "BSD-BY-LC-NE and Zlib and BSD-3-clause", line = 218, text = "License: BSD-BY-LC-NE", note = "BSD-BY-LC-NE is the licence of the Independent JPEG Group; the SIMD files are Zlib" }
+"libk5crypto3"           = { licence = "MIT style (Kerberos) and BSD parts", line = 18, text = "Redistribution and use in source and binary forms, with or without" }
+"libkeyutils1"           = { licence = "LGPL-2+", line = 12, text = "License: LGPL-2+" }
+"libkrb5-3"              = { licence = "MIT style (Kerberos) and BSD parts", line = 18, text = "Redistribution and use in source and binary forms, with or without" }
+"libkrb5support0"        = { licence = "MIT style (Kerberos) and BSD parts", line = 18, text = "Redistribution and use in source and binary forms, with or without" }
+"liblz4-1"               = { licence = "BSD-2-clause", line = 7, text = "License: BSD-2-clause" }
+"liblzma5"               = { licence = "public domain", line = 89, text = "License: PD", note = "PD in the file" }
+"libmount1"              = { licence = "LGPL-2.1+", line = 221, text = "License: LGPL-2.1+" }
+"libmp3lame0"            = { licence = "LGPL-2+", line = 28, text = "License: LGPL-2+", note = "libmp3lame/fft.c: GPL-1+ (105)" }
+"libmpg123-0t64"         = { licence = "LGPL-2.1", line = 14, text = "License: LGPL-2.1" }
+"libnettle8t64"          = { licence = "LGPL-3+ or GPL-2+", line = 155, text = "License: LGPL-3+ or GPL-2+" }
+"libogg0"                = { licence = "BSD-3-clause", line = 9, text = "License: BSD-3-clause" }
+"libopus0"               = { licence = "BSD-3-clause", line = 17, text = "License: BSD-3-clause" }
+"libp11-kit0"            = { licence = "BSD-3-clause", line = 7, text = "License: BSD-3-clause" }
+"libpango-1.0-0"         = { licence = "LGPL-2+ and LGPL-2.1+", line = 40, text = "License: LGPL-2+ and LGPL-2.1+" }
+"libpangocairo-1.0-0"    = { licence = "LGPL-2+ and LGPL-2.1+", line = 40, text = "License: LGPL-2+ and LGPL-2.1+" }
+"libpangoft2-1.0-0"      = { licence = "LGPL-2+ and LGPL-2.1+", line = 40, text = "License: LGPL-2+ and LGPL-2.1+" }
+"libpcre2-8-0"           = { licence = "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception", line = 7, text = "License: BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception" }
+"libpixman-1-0"          = { licence = "MIT / X11 style", line = 29, text = "* Permission is hereby granted, free of charge, to any person obtaining a" }
+"libpng16-16t64"         = { licence = "libpng", line = 9, text = "License: libpng" }
+"libpulse0"              = { licence = "LGPL-2.1+", line = 10, text = "License: LGPL-2.1+" }
+"libsamplerate0"         = { licence = "BSD-2-clause", line = 8, text = "License: BSD-2-clause" }
+"libsdl2-2.0-0"          = { licence = "zlib/libpng and zlib-libpng-like-permissive", line = 25, text = "License: zlib/libpng and zlib-libpng-like-permissive" }
+"libselinux1"            = { licence = "public domain", line = 11, text = "License: public-domain" }
+"libsndfile1"            = { licence = "LGPL-2.1+", line = 11, text = "License: LGPL-2.1+", note = "some files: Apache-2.0, gsm, sun, BSD-3-clause, LGPL-2+" }
+"libstdc++6"             = { licence = "GPL-3+ with GCC Runtime Library Exception 3.1", line = 98, text = "The following runtime libraries are licensed under the terms of the" }
+"libsystemd0"            = { licence = "LGPL-2.1+", line = 33, text = "License: LGPL-2.1+", note = "kernel headers in src/basic/linux: GPL-2 with Linux-syscall-note" }
+"libtasn1-6"             = { licence = "LGPL-2.1+", line = 14, text = "The library itself is licensed as LGPLv2.1+, the build system, test-suite and" }
+"libthai0"               = { licence = "LGPL-2.1+", line = 12, text = "License: LGPL-2.1+" }
+"libunistring5"          = { licence = "LGPL-3+ or GPL-2+", line = 8, text = "License: LGPL-3+ or GPL-2+" }
+"libvorbis0a"            = { licence = "BSD-3-Clause", line = 8, text = "License: BSD-3-Clause" }
+"libvorbisenc2"          = { licence = "BSD-3-Clause", line = 8, text = "License: BSD-3-Clause" }
+"libx11-xcb1"            = { licence = "MIT / X11 style", line = 22, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libx11-6"               = { licence = "MIT / X11 style", line = 22, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libxcb-cursor0"         = { licence = "MIT/X", line = 8, text = "License: MIT/X" }
+"libxcb-glx0"            = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-icccm4"          = { licence = "MIT/X Consortium License", line = 9, text = "License: MIT/X Consortium License" }
+"libxcb-image0"          = { licence = "MIT/X11", line = 10, text = "License: MIT/X11" }
+"libxcb-keysyms1"        = { licence = "MIT/X11", line = 11, text = "License: MIT/X11" }
+"libxcb-randr0"          = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-render-util0"    = { licence = "MIT/X Consortium License", line = 10, text = "License: MIT/X Consortium License" }
+"libxcb-render0"         = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-shape0"          = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-shm0"            = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-sync1"           = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-util1"           = { licence = "MIT", line = 11, text = "License: MIT" }
+"libxcb-xfixes0"         = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcb-xkb1"            = { licence = "MIT / X11 style", line = 16, text = "Permission is hereby granted, free of charge, to any person" }
+"libxcomposite1"         = { licence = "MIT / X11 style", line = 6, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxcursor1"            = { licence = "MIT / X11 style", line = 13, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxdamage1"            = { licence = "MIT / X11 style", line = 7, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxext6"               = { licence = "MIT / X11 style", line = 6, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxfixes3"             = { licence = "MIT / X11 style", line = 7, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxi6"                 = { licence = "MIT / X11 style", line = 6, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxinerama1"           = { licence = "MIT / X11 style", line = 6, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libxkbcommon-x11-0"     = { licence = "MIT / X11 style", line = 6, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libxkbcommon0"          = { licence = "MIT / X11 style", line = 6, text = "Permission is hereby granted, free of charge, to any person obtaining a" }
+"libxrandr2"             = { licence = "MIT / X11 style", line = 7, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxrender1"            = { licence = "MIT / X11 style", line = 6, text = "Permission to use, copy, modify, distribute, and sell this software and its" }
+"libxss1"                = { licence = "MIT / X11 style", line = 6, text = "Permission is hereby granted, free of charge, to any person obtaining a copy" }
+"zlib1g"                 = { licence = "Zlib", line = 41, text = "License: Zlib" }
+"libzstd1"               = { licence = "BSD-3-clause or GPL-2", line = 21, text = "License: BSD-3-clause or GPL-2" }
+"libpython3.12t64"       = { licence = "PSF-2.0", line = 87, text = "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2", note = "the file also has the licences of the software incorporated in Python" }
+"libpython3.12-stdlib"   = { licence = "PSF-2.0", line = 87, text = "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2", note = "the file also has the licences of the software incorporated in Python" }
+"libpython3.12-minimal"  = { licence = "PSF-2.0", line = 87, text = "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2", note = "the file also has the licences of the software incorporated in Python" }
+
+# The Python packages, with the licence their metadata declares. Their texts come with them.
+[python]
+argcomplete  = { licence = "Apache-2.0" }  # in the AppImage only: esptool uses it if it finds it
+esptool      = { licence = "GPL-2.0-or-later", note = "the programs in targets/stub_flasher/2: Apache-2.0 or MIT, texts next to them" }
+intelhex     = { licence = "BSD-3-Clause" }
+mpremote     = { licence = "MIT" }
+packaging    = { licence = "Apache-2.0 OR BSD-2-Clause" }
+platformdirs = { licence = "MIT" }
+pyserial     = { licence = "BSD-3-Clause", texts = ["pyserial.txt"] }  # its wheel has no text
+qtawesome    = { licence = "MIT", note = "the icon font is Material Design Icons: see THIRD_PARTY.md" }
+qtpy         = { licence = "MIT" }
+
+# Everything else. "files" are the names in the two lists, written one by one: {a,b} stands for a and b, and there
+# is no "every file of this folder", so that a new library is never covered by chance. A part without them comes
+# from a tool of the build: "only" says if from PyInstaller or from the runtime of the AppImage. "holds" is a text
+# that a file of the part has inside: it proves the version, and stops the build when the file is another one.
+# Each part says how its version was found: "version_read", when the package says it, or "version_rebuilt", when
+# somebody worked it out from something else. LIST.md keeps them apart. {holds} is the text above.
+[[part]]
+name = "Qt"
+version = "6.12.0"
+holds = "Qt 6.12.0 (x86_64"
+wheel = "PySide6_Essentials"
+version_read = "metadata of the wheel, and in Qt6Core: “{holds}”"
+licence = "LGPL-3.0-only"
+read = "SPDX headers of the sources: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only"
+source = "https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/"
+note = "separate libraries, which can be replaced. What they hold of others is under “Inside Qt and PySide6”, with the link to each source"
+texts = ["LGPL-3.0.txt", "GPL-3.0.txt"]
+files = [
+    "PySide6/Qt/lib/libQt6{Core,DBus,Gui,Multimedia,Network,OpenGL,PrintSupport,Svg,Test,WaylandClient,Widgets,WlShellIntegration,XcbQpa}.so.6",
+    "PySide6/Qt/plugins/iconengines/libqsvgicon.so",
+    "PySide6/Qt/plugins/imageformats/libq{gif,icns,ico,jpeg,svg,tga,tiff,wbmp,webp}.so",
+    "PySide6/Qt/plugins/platforminputcontexts/lib{compose,ibus}platforminputcontextplugin.so",
+    "PySide6/Qt/plugins/platforms/libq{offscreen,wayland,xcb}.so",
+    "PySide6/Qt/plugins/platformthemes/libq{gtk3,xdgdesktopportal}.so",
+    "PySide6/Qt/plugins/printsupport/libcupsprintersupport.so",
+    "PySide6/Qt/plugins/tls/libq{certonly,openssl}backend.so",
+    "PySide6/Qt/plugins/wayland-decoration-client/lib{adwaita,bradient}.so",
+    "PySide6/Qt/plugins/wayland-graphics-integration-client/lib{dmabuf-server,drm-egl-server,qt-plugin-wayland-egl,shm-emulation-server,vulkan-server}.so",
+    "PySide6/Qt/plugins/wayland-shell-integration/lib{fullscreen-shell-v1,ivi-shell,qt-shell,wl-shell-plugin,xdg-shell}.so",
+    "PySide6/Qt/plugins/xcbglintegrations/libqxcb-{egl,glx}-integration.so",
+    "python/Lib/site-packages/PySide6/Qt6{Core,Gui,Multimedia,Network,PrintSupport,Svg,Test,Widgets}.dll",
+    "python/Lib/site-packages/PySide6/plugins/iconengines/qsvgicon.dll",
+    "python/Lib/site-packages/PySide6/plugins/imageformats/q{gif,icns,ico,jpeg,svg,tga,tiff,wbmp,webp}.dll",
+    "python/Lib/site-packages/PySide6/plugins/multimedia/windowsmediaplugin.dll",
+    "python/Lib/site-packages/PySide6/plugins/platforms/q{offscreen,windows}.dll",
+    "python/Lib/site-packages/PySide6/plugins/styles/qmodernwindowsstyle.dll",
+    "python/Lib/site-packages/PySide6/plugins/tls/q{certonly,openssl,schannel}backend.dll",
+    "python/Lib/site-packages/PySide6/translations/qtbase_it.qm",
+]
+
+[[part]]
+name = "PySide6 and Shiboken"
+version = "6.12.0"
+wheel = "PySide6_Essentials"
+version_read = "metadata of the wheel"
+licence = "LGPL-3.0-only"
+read = "SPDX headers of the sources: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only"
+source = "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/pyside-setup-everywhere-src-6.12.0.tar.xz"
+texts = ["LGPL-3.0.txt", "GPL-3.0.txt"]
+files = [
+    "PySide6/libpyside6.abi3.so.6.12",
+    "PySide6/Qt{Core,DBus,Gui,Multimedia,Network,PrintSupport,Test,Widgets}.abi3.so",
+    "shiboken6/{libshiboken6.abi3.so.6.12,Shiboken.abi3.so}",
+    "python/Lib/site-packages/PySide6/{__init__,_config,_git_pyside_version}.py",
+    "python/Lib/site-packages/PySide6/support/{__init__,auto_property_helper,deprecated,generate_pyi,qml_component_helper}.py",
+    "python/Lib/site-packages/PySide6/pyside6.abi3.dll",
+    "python/Lib/site-packages/PySide6/Qt{Core,Gui,Multimedia,Network,PrintSupport,Test,Widgets}.pyd",
+    "python/Lib/site-packages/shiboken6/{__init__,_config,_git_shiboken_module_version}.py",
+    "python/Lib/site-packages/shiboken6/{Shiboken.pyd,shiboken6.abi3.dll}",
+]
+
+[[part]]
+name = "ICU"
+version = "73.2"
+version_read = "given by the library itself, whose u_getVersion() answers 73.2.0.0; the build checks “{holds}”"
+licence = "Unicode License Agreement - Data Files and Software, and the notices in the text"
+read = "icu4c/LICENSE at release-73-2"
+source = "https://github.com/unicode-org/icu/tree/release-73-2"
+note = "comes with the wheel of PySide6. The package for Windows has none: Qt uses the ICU of Windows"
+texts = ["icu-73.2.txt"]
+files = [
+    "PySide6/Qt/lib/libicu{data,i18n,uc}.so.73",
+]
+holds = "icudt73"
+
+[[part]]
+name = "Python"
+version = "3.12.10"
+version_read = "in every file: “{holds}”"
+licence = "PSF-2.0"
+read = "python/LICENSE.txt of the package"
+source = "https://www.python.org/ftp/python/3.12.10/"
+note = "the second text is Doc/license.rst of the same version: the software incorporated in Python"
+texts = ["Python-PSF.txt", "python-3.12.10-incorporated.txt"]
+files = [
+    "python/{python,pythonw}.exe",
+    "python/{python3,python312}.dll",
+    "python/{_asyncio,_bz2,_ctypes,_decimal,_elementtree,_hashlib,_lzma,_msi,_multiprocessing,_overlapped,_queue,_socket,_sqlite3,_ssl,_uuid,_wmi,_zoneinfo}.pyd",
+    "python/{pyexpat,select,unicodedata,winsound}.pyd",
+]
+holds = "3.12.10"
+
+[[part]]
+name = "OpenSSL"
+version = "3.0.16"
+version_read = "in libcrypto-3.dll: “OpenSSL 3.0.16”"
+licence = "Apache-2.0"
+read = "LICENSE.txt at openssl-3.0.16"
+source = "https://github.com/openssl/openssl/tree/openssl-3.0.16"
+texts = ["openssl-3.0.16.txt"]
+files = [
+    "python/lib{crypto,ssl}-3.dll",
+]
+holds = "OpenSSL 3.0.16 "
+
+[[part]]
+name = "libffi"
+version = "3.4.4"
+version_rebuilt = "PCbuild/get_externals.bat of Python 3.12.10, the script that fetches it for the build. The file does not say it"
+licence = "MIT"
+read = "LICENSE at v3.4.4"
+source = "https://github.com/libffi/libffi/tree/v3.4.4"
+texts = ["libffi-3.4.4.txt"]
+files = ["python/libffi-8.dll"]
+
+[[part]]
+name = "SQLite"
+version = "3.49.1"
+version_read = "in the file, the identifier of the sources of that version: “{holds}”"
+licence = "public domain"
+read = "header of sqlite3.h"
+source = "https://github.com/python/cpython-source-deps/tree/sqlite-3.49.1.0"
+texts = ["sqlite-3.49.1.txt"]
+files = ["python/sqlite3.dll"]
+holds = "2025-02-18 13:38:58 873d4e274b4988d260ba8354a9718324a1c26187a4ab4c1cc0227c03d0f10e70"
+
+[[part]]
+name = "zlib"
+version = "1.3.1"
+version_read = "in the file: “{holds}”"
+licence = "Zlib"
+read = "LICENSE at v1.3.1"
+source = "https://github.com/madler/zlib/tree/v1.3.1"
+note = "inside Python"
+texts = ["zlib-1.3.1.txt"]
+files = ["python/python312.dll"]
+holds = "1.3.1"
+
+[[part]]
+name = "XZ Utils (liblzma)"
+version = "5.2.5"
+version_rebuilt = "PCbuild/get_externals.bat of Python 3.12.10, the script that fetches it for the build. The file does not say it"
+licence = "public domain"
+read = "COPYING, lines 9-11"
+source = "https://github.com/python/cpython-source-deps/tree/xz-5.2.5"
+note = "inside Python"
+texts = ["xz-5.2.5.txt"]
+files = ["python/_lzma.pyd"]
+
+[[part]]
+name = "bzip2"
+version = "1.0.8"
+version_read = "in the file: “{holds}”"
+licence = "bzip2-1.0.6"
+read = "LICENSE at 1.0.8"
+source = "https://github.com/python/cpython-source-deps/tree/bzip2-1.0.8"
+note = "inside Python"
+texts = ["bzip2-1.0.8.txt"]
+files = ["python/_bz2.pyd"]
+holds = "1.0.8, 13-Jul-2019"
+
+[[part]]
+name = "Expat"
+version = "2.7.1"
+version_read = "in the file: “{holds}”"
+licence = "MIT"
+read = "Modules/expat/COPYING of Python 3.12.10"
+source = "https://github.com/python/cpython/tree/v3.12.10/Modules/expat"
+note = "inside Python"
+texts = ["expat-2.7.1.txt"]
+files = ["python/pyexpat.pyd"]
+holds = "expat_2.7.1"
+
+[[part]]
+name = "mpdecimal (libmpdec)"
+version = "2.5.1"
+version_read = "in the file: “{holds}”"
+licence = "BSD-2-Clause"
+read = "header of Modules/_decimal/libmpdec/mpdecimal.h of Python 3.12.10"
+source = "https://github.com/python/cpython/tree/v3.12.10/Modules/_decimal/libmpdec"
+note = "inside Python"
+texts = ["mpdecimal-2.5.1.txt"]
+files = ["python/_decimal.pyd"]
+holds = "2.5.1"
+
+[[part]]
+name = "Microsoft Visual C++ 2015-2022 runtime"
+version_of = "python/msvcp140.dll"
+version_read = "in msvcp140.dll, where Windows shows it"
+licence = "Microsoft Software License Terms, in the text"
+read = "license.rtf inside vc_redist.x64.exe"
+source = "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"
+note = "Python and the wheels of PySide6 bring copies of some of these files; python/LICENSE.txt has the conditions for the Microsoft code inside Python"
+texts = ["microsoft-visual-cpp-runtime.rtf"]
+files = [
+    "python/{concrt140,msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,msvcp140_codecvt_ids}.dll",
+    "python/{vcamp140,vccorlib140,vcomp140,vcruntime140,vcruntime140_1,vcruntime140_threads}.dll",
+    "python/Lib/site-packages/PySide6/{msvcp140,msvcp140_1,msvcp140_2,vcruntime140,vcruntime140_1}.dll",
+    "python/Lib/site-packages/shiboken6/{msvcp140,vcruntime140,vcruntime140_1}.dll",
+]
+
+[[part]]
+name = "Copper and Code Studio"
+version_of = "studio"
+version_read = "copper_and_code_studio/__init__.py"
+licence = "GPL-3.0-or-later; the runtimes of the projects MIT"
+read = "LICENSE and LICENSING.md"
+source = "https://github.com/Copper-And-Code/copper-and-code-studio/tree/v{version}"
+files = [
+    "Copper_and_Code_Studio.exe",
+    "runtime/out/lvsim-{onefile,runtime}",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out-web/micropython.wasm",
+]
+
+[[part]]
+name = "MicroPython"
+version = "1.29.0"
+version_read = "in every program: “{holds}”"
+licence = "MIT"
+read = "LICENSE at v1.29.0"
+source = "https://github.com/micropython/micropython/tree/v1.29.0"
+texts = ["MicroPython.txt"]
+files = [
+    "runtime/out/lvsim-{onefile,runtime}",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out/mpy-cross",
+    "runtime/out-win64/mpy-cross.exe",
+    "runtime/out-web/micropython.wasm",
+]
+holds = "v1.29.0"
+
+[[part]]
+name = "LVGL"
+version = "9.6.0"
+version_rebuilt = "the commit the programs are built from, named in docs/target.md, whose lv_version.h says 9.6.0. No text of the files says it; the runtime for Linux, asked with lv.version_info, answers 9.6.0"
+licence = "MIT"
+read = "LICENCE.txt of the submodule of omnipython-lvgl 9.6.4"
+source = "https://github.com/lvgl/lvgl/tree/d8a4e1dfb7e9ff0d81956fbab601969f682beb28"
+note = "COPYRIGHTS.md of LVGL, on what it holds of others, is in the package with its sources"
+texts = ["LVGL.txt"]
+files = [
+    "runtime/out/lvsim-{onefile,runtime}",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out-win64/liblvgl.a",
+    "runtime/out-web/micropython.wasm",
+]
+
+[[part]]
+name = "omnipython-lvgl"
+version = "9.6.4"
+version_rebuilt = "the commit the programs are built from, named in docs/target.md. No text of the files says it"
+licence = "MIT"
+read = "LICENSE at v9.6.4"
+source = "https://github.com/PyDevices/omnipython-lvgl/tree/v9.6.4"
+texts = ["omnipython-lvgl.txt"]
+files = [
+    "runtime/out/lvsim-{onefile,runtime}",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out-web/micropython.wasm",
+]
+
+[[part]]
+name = "SDL2"
+version = "2.30.9"
+version_read = "in SDL2.dll, libSDL2.a and the two lvsim-onefile: “{holds}”. The other three libraries come from the same archive"
+licence = "Zlib"
+read = "LICENSE.txt of SDL2-devel-2.30.9-mingw.tar.gz"
+source = "https://github.com/libsdl-org/SDL/tree/release-2.30.9"
+note = "SDL2.dll and the libraries come from the package of its authors; it is inside lvsim-onefile, for Windows and for Linux"
+texts = ["SDL2.txt"]
+files = [
+    "runtime/out-win64/SDL2.dll",
+    "runtime/out-win64/SDL2/lib/{libSDL2.a,libSDL2.dll.a,libSDL2_test.a,libSDL2main.a}",
+    "runtime/out/lvsim-onefile",
+    "runtime/out-win64/lvsim-onefile.exe",
+]
+holds = "2.30.9"
+
+[[part]]
+name = "SDL2, the port of Emscripten"
+version = "2.32.10"
+version_read = "in the file: “{holds}”"
+licence = "Zlib"
+read = "the same text as SDL2"
+source = "https://github.com/libsdl-org/SDL/tree/release-2.32.10"
+texts = ["SDL2.txt"]
+files = ["runtime/out-web/micropython.wasm"]
+holds = "SDL-release-2.32.10"
+
+[[part]]
+name = "Emscripten"
+version = "7.0.0"
+version_rebuilt = "the version installed on the computer that builds the runtime. What it puts inside, from the map of a trial link of the same objects, with other options than the real one: libemcc, its C library, which is musl, and dlmalloc"
+licence = "MIT or University of Illinois/NCSA; musl 1.2.6 MIT; dlmalloc 2.8.6 public domain"
+read = "LICENSE, system/lib/libc/musl/COPYRIGHT and the header of system/lib/dlmalloc.c"
+source = "https://github.com/emscripten-core/emscripten/tree/7.0.0"
+texts = ["emscripten-7.0.0.txt", "musl-1.2.6-emscripten.txt"]
+files = ["runtime/out-web/micropython.wasm"]
+
+[[part]]
+name = "MinGW-w64 runtime"
+version = "11.0.1"
+version_rebuilt = "Ubuntu's mingw-w64 11.0.1-3build1, on the computer that builds the programs. That it is inside is read in the files: “{holds}”"
+licence = "ZPL-2.1, and the other notices in the text"
+read = "COPYING.MinGW-w64-runtime.txt at v11.0.1"
+source = "https://github.com/mingw-w64/mingw-w64/tree/v11.0.1"
+note = "libmingw32 and libmingwex, linked inside. No winpthreads: the maps of the linker, from links made again, name no file of it. SDL2.dll has this runtime inside too, in the version its authors used, which the file does not say"
+texts = ["mingw-w64-runtime-11.0.1.txt"]
+files = [
+    "Copper_and_Code_Studio.exe",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out-win64/mpy-cross.exe",
+    "runtime/out-win64/SDL2.dll",
+]
+holds = "Mingw-w64 runtime failure"
+
+[[part]]
+name = "libgcc"
+version = "13.2.0"
+version_rebuilt = "Ubuntu's gcc-mingw-w64 13.2.0-6ubuntu1+26.1, on the computer that builds the programs, and the maps of the linker, from links made again"
+licence = "GPL-3.0-or-later WITH GCC-exception-3.1"
+read = "COPYING.RUNTIME at releases/gcc-13.2.0"
+source = "https://gcc.gnu.org/pub/gcc/releases/gcc-13.2.0/"
+note = "linked inside; SDL2.dll, built by its authors, says only GCC 13"
+texts = ["gcc-runtime-exception-3.1.txt", "GPL-3.0.txt"]
+files = [
+    "Copper_and_Code_Studio.exe",
+    "runtime/out-win64/lvsim-{onefile,runtime,standalone}.exe",
+    "runtime/out-win64/mpy-cross.exe",
+    "runtime/out-win64/SDL2.dll",
+]
+
+[[part]]
+name = "PyInstaller, its bootloader and runtime hooks"
+version_of = "pyinstaller"
+version_read = "metadata of the wheel"
+licence = "GPL-2.0-or-later with the Bootloader Exception; the hooks Apache-2.0"
+read = "COPYING.txt of the wheel"
+source = "https://github.com/pyinstaller/pyinstaller/tree/v{version}"
+note = "the program copper-and-code-studio of the AppImage"
+only = "pyinstaller"
+
+# The runtime of the AppImage, the program at its head: packaging/build.sh gives the file. The libraries are
+# linked statically, and what they are was reconstructed from the file.
+[[part]]
+name = "type2-runtime, the runtime of the AppImage"
+version = "20251108"
+version_read = "the file is the one of that release: packaging/build.sh checks its SHA-256"
+licence = "MIT"
+read = "LICENSE at 20251108"
+source = "https://github.com/AppImage/type2-runtime/tree/20251108"
+texts = ["type2-runtime-20251108.txt"]
+only = "appimage"
+
+[[part]]
+name = "libfuse"
+version = "3.15.0"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: it has the text “{holds}”, and scripts/common/install-dependencies.sh of type2-runtime fetches this version"
+licence = "LGPL-2.1"
+read = "LICENSE at fuse-3.15.0: include/ and lib/"
+source = "https://github.com/libfuse/libfuse/tree/fuse-3.15.0"
+note = "linked statically in the runtime of the AppImage, with patches/libfuse/mount.c.diff of type2-runtime"
+texts = ["libfuse-3.15.0.txt"]
+only = "appimage"
+holds = "3.15.0"
+
+[[part]]
+name = "squashfuse"
+version = "0.5.2"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: it has the text “{holds}”"
+licence = "BSD-2-Clause"
+read = "LICENSE at 0.5.2"
+source = "https://github.com/vasi/squashfuse/tree/0.5.2"
+note = "in the runtime of the AppImage"
+texts = ["squashfuse-0.5.2.txt"]
+only = "appimage"
+holds = "squashfuse 0.5.2"
+
+[[part]]
+name = "Zstandard"
+version = "1.5.6"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: it has the text “{holds}”, and Alpine 3.21, where it was built, had this version"
+licence = "BSD-3-Clause"
+read = "LICENSE at v1.5.6"
+source = "https://github.com/facebook/zstd/tree/v1.5.6"
+note = "in the runtime of the AppImage"
+texts = ["zstd-1.5.6.txt"]
+only = "appimage"
+holds = "1.5.6"
+
+[[part]]
+name = "zlib"
+version = "1.3.1"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: it has the text “inflate 1.3.1”, and Alpine 3.21, where it was built, had this version"
+licence = "Zlib"
+read = "LICENSE at v1.3.1"
+source = "https://github.com/madler/zlib/tree/v1.3.1"
+note = "in the runtime of the AppImage"
+texts = ["zlib-1.3.1.txt"]
+only = "appimage"
+holds = " inflate 1.3.1 "
+
+[[part]]
+name = "mimalloc"
+version = "2.1.7"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: its functions are those of Alpine 3.21's libmimalloc 2.1.7-r0"
+licence = "MIT"
+read = "LICENSE at v2.1.7"
+source = "https://github.com/microsoft/mimalloc/tree/v2.1.7"
+note = "in the runtime of the AppImage. The LICENSE of type2-runtime does not name it; its Makefile links it"
+texts = ["mimalloc-2.1.7.txt"]
+only = "appimage"
+
+[[part]]
+name = "musl"
+version = "1.2.5"
+version_rebuilt = "analysis of the file, because the log of its build no longer exists: a path in its debug file, and Alpine 3.21, where it was built, had this version"
+licence = "MIT"
+read = "COPYRIGHT of musl-1.2.5.tar.gz"
+source = "https://musl.libc.org/releases/musl-1.2.5.tar.gz"
+note = "in the runtime of the AppImage"
+texts = ["musl-1.2.5.txt"]
+only = "appimage"
+
+# The modules of the sources of Qt that each package has something of. qttranslations: the .qm files.
+[qt.sources]
+linux = ["qtbase", "qtimageformats", "qtmultimedia", "qtsvg", "qttranslations", "qtwayland"]
+windows = ["qtbase", "qtimageformats", "qtmultimedia", "qtsvg", "qttranslations"]
+
+# Of what those sources list in their qt_attribution.json files, the entries that are in only one of the packages.
+[qt.only]
+d3d12memoryallocator = "windows"
+rhi-miniengine-d3d12-mipmap = "windows"
+wintab = "windows"
+forkfd = "linux"
+linuxperf = "linux"
+valgrind = "linux"
+xcb-xinput = "linux"
+
+# What Qt calls optional in its own sentence, looked for in the libraries. "holds" or "bytes" is something of that
+# part the file has inside: "what" says what the bytes are, a table of its sources. "uses" is the name of another
+# library's file or function the file asks for instead: then Qt has no copy of its own, and the part is told apart.
+# An optional part without a line here goes in a section of LIST.md that says it was not verified.
+[qt.seen.linux]
+doubleconversion  = { file = "PySide6/Qt/lib/libQt6Core.so.6", bytes = "88021c08a0d58ffa3cfba4fe", what = "the first numbers of its table kCachedPowers" }
+emoji-segmenter   = { file = "PySide6/Qt/lib/libQt6Gui.so.6", bytes = "000d0e0f000d090c0a0c0a0a040c040c0606090c0808080a090e", what = "its table of transitions" }
+md4c              = { file = "PySide6/Qt/lib/libQt6Gui.so.6", bytes = "210000402f0000803a000040400000805b000040600000807b0000407e000080", what = "its table PUNCT_MAP" }
+harfbuzz-ng       = { file = "PySide6/Qt/lib/libQt6Gui.so.6", holds = "14.5.0" }
+libpng            = { file = "PySide6/Qt/lib/libQt6Gui.so.6", holds = "1.6.58" }
+libjpeg           = { file = "PySide6/Qt/plugins/imageformats/libqjpeg.so", holds = "libjpeg-turbo version 3.2.0" }
+libtiff           = { file = "PySide6/Qt/plugins/imageformats/libqtiff.so", holds = "LIBTIFF, Version 4.7.2" }
+libwebp           = { file = "PySide6/Qt/plugins/imageformats/libqwebp.so", bytes = "0405060708090a0a0b0c0d0e0f1011111213141415151616", what = "its table kDcTable" }
+tika-mimetypes    = { file = "PySide6/Qt/lib/libQt6Core.so.6", bytes = "28b52ffd04686422027a0bbe5a42106986d30680", what = "the start of the compressed database, which names Tika once expanded" }
+xcb-xinput        = { file = "PySide6/Qt/lib/libQt6XcbQpa.so.6", holds = "XInputExtension" }
+freetype          = { file = "PySide6/Qt/lib/libQt6Gui.so.6", uses = "libfreetype.so.6" }
+freetype-zlib     = { file = "PySide6/Qt/lib/libQt6Gui.so.6", uses = "libfreetype.so.6" }
+freetype-bdf      = { file = "PySide6/Qt/lib/libQt6Gui.so.6", uses = "libfreetype.so.6" }
+freetype-pcf      = { file = "PySide6/Qt/lib/libQt6Gui.so.6", uses = "libfreetype.so.6" }
+zlib              = { file = "PySide6/Qt/lib/libQt6Core.so.6", uses = "libz.so.1" }
+
+[qt.seen.windows]
+doubleconversion  = { file = "python/Lib/site-packages/PySide6/Qt6Core.dll", bytes = "88021c08a0d58ffa3cfba4fe", what = "the first numbers of its table kCachedPowers" }
+emoji-segmenter   = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", bytes = "000d0e0f000d090c0a0c0a0a040c040c0606090c0808080a090e", what = "its table of transitions" }
+md4c              = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", bytes = "210000402f0000803a000040400000805b000040600000807b0000407e000080", what = "its table PUNCT_MAP" }
+harfbuzz-ng       = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", holds = "HB_SHAPER_LIST" }
+libpng            = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", holds = "1.6.58" }
+libjpeg           = { file = "python/Lib/site-packages/PySide6/plugins/imageformats/qjpeg.dll", holds = "libjpeg-turbo version 3.2.0" }
+libtiff           = { file = "python/Lib/site-packages/PySide6/plugins/imageformats/qtiff.dll", holds = "LIBTIFF_STRILE_ARRAY_MAX_RESIZE_COUNT" }
+libwebp           = { file = "python/Lib/site-packages/PySide6/plugins/imageformats/qwebp.dll", bytes = "0405060708090a0a0b0c0d0e0f1011111213141415151616", what = "its table kDcTable" }
+tika-mimetypes    = { file = "python/Lib/site-packages/PySide6/Qt6Core.dll", bytes = "1f8b0800624eb76a0203ecbd6b7b23b79128fc7d", what = "the start of the compressed database, which names Tika once expanded" }
+wintab            = { file = "python/Lib/site-packages/PySide6/plugins/platforms/qwindows.dll", holds = "WTPacketsGet" }
+zlib              = { file = "python/Lib/site-packages/PySide6/Qt6Core.dll", holds = "invalid distance too far back" }
+freetype          = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", holds = "FREETYPE_PROPERTIES" }
+freetype-bdf      = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", bytes = "0062646600", what = "the name of its module, bdf" }
+freetype-pcf      = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", bytes = "0070636600", what = "the name of its module, pcf" }
+freetype-zlib     = { file = "python/Lib/site-packages/PySide6/Qt6Gui.dll", uses = "z_inflate", of = "Qt6Core.dll: the FreeType of Qt is built to use the zlib of Qt and not its own (FT_CONFIG_OPTION_SYSTEM_ZLIB)" }
+
+# And those that are in none, with the reason. A new version of Qt: packaging/notices.py qt reads the files again.
+[qt.left_out]
+android-native-style = "Android"
+dejayvu = "WebAssembly"
+qeventdispatcher_cf = "macOS"
+cocoa-platform-plugin = "macOS"
+pixman = "ARM NEON: both packages are for x86-64"
+ffmpeg = "FFmpeg is not in the packages"
+ffmpeg-libjpeg = "FFmpeg is not in the packages"
+ffmpeg-zlib = "FFmpeg is not in the packages"
+ffmpeg-boost = "FFmpeg is not in the packages"
+signalsmith-stretch = "in the FFmpeg plugin, which is not in the packages"
+wayland-linux-dmabuf-v1 = "of the compositor: no library of the package names its interfaces"
+wayland-linux-dmabuf-unstable-v1 = "of the compositor: no library of the package names its interfaces"
+"presentation-time.xml" = "of the compositor: no library of the package names its interfaces"
+wayland-scaler-protocol = "of the compositor: no library of the package names its interfaces"
+wayland-eglstream-controller = "of the compositor: no library of the package names its interfaces"
+wayland-session-management-protocol = "no library of the package names its interfaces"

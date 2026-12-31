@@ -466,3 +466,13 @@ A look inside the packages of 0.10.0 found about a hundred libraries of Ubuntu t
 - The modules of Qt that Studio does not import stay out, and so does FFmpeg. The GTK 3 plugin stays, because without it Qt does not know whether the desktop is light or dark, and so does CUPS, for the printers.
 - Of the wheels of Qt for Windows, the build takes the files of the list, and not all but some: a new version of PySide6 brings new files, and they must not come in by themselves.
 - The `.spec` for Windows, `build_windows.ps1` and the Inno Setup installer are removed. The first served the second, the second made the folder for the third, none had run since 0.4, and the portable package never used them. They are in the history, if an installer is wanted again.
+
+## The notices are written by the build (2026-12-31)
+
+`THIRD_PARTY.md` was written by hand, and named what the project had chosen: Qt, LVGL, MicroPython, esptool. It did not name what those bring with them.
+
+- The list of the files decides what needs a notice, and the build stops at a file without one. The files are named one by one in `notices.toml`, with no pattern: a pattern would cover the next library too, without anybody having read its licence.
+- The licence of an Ubuntu package is the one of the library, not of the whole source: the copyright file often has a GPL that belongs to a tool or a test the package does not have. Each row says the line it was read at, and the build checks that the line still says it.
+- The versions of the Ubuntu packages are asked to the computer that builds, because the container updates them each time. A written version would be false at the next build.
+- What Qt holds of others is taken from its own `qt_attribution.json` files, and is in the repository: the build does not download the sources of Qt for it.
+- `THIRD_PARTY.md` and `NOTICE.txt` stay as summaries, for who reads them on GitHub or opens the package.

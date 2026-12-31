@@ -1,0 +1,6 @@
+Unicode Common Locale Data Repository (CLDR) v48.2
+Licence: Unicode License v3 (Unicode-3.0)
+In the sources of Qt 6.12.0: qtbase/src/corelib/text
+Home page: https://cldr.unicode.org/
+
+Copyright (C) 2004-2025 Unicode, Inc.

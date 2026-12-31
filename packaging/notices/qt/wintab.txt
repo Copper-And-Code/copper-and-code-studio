@@ -1,0 +1,6 @@
+Wintab API
+Licence: LCS-Telegraphics License (LicenseRef-Lcs-Telegraphics)
+In the sources of Qt 6.12.0: qtbase/src/3rdparty/wintab
+Home page: -
+
+Copyright 1991-1998 by LCS/Telegraphics.
