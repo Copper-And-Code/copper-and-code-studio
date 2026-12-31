@@ -1,13 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.10.1 — 2026-12-31
+
+Smaller packages, which say what they hold of others and come with the sources of the LGPL and GPL parts; and a simulator that starts also on a Linux computer without GTK.
 
 ### Changed
 
 - **The simulator, the browser's runtime and the C export are on omnipython-lvgl 9.6.4**, PyDevices' own release, and no longer on the fork of Copper and Code: our fixes are in it (contributor: [#6](https://github.com/PyDevices/omnipython-lvgl/pull/6), [#58](https://github.com/PyDevices/omnipython-lvgl/pull/58), [#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)). LVGL is the same, 9.6.0.
 - **The packages are smaller.** The AppImage goes from 97 to 76 MB, the portable package for Windows from 284 to 52 MB, and from 774 to 145 MB once extracted. They carried modules of Qt that Studio does not use: WebEngine, which is a whole browser, Quick and QML, PDF, 3D and charts, the virtual keyboard, the Designer; and FFmpeg and a software OpenGL. The sound of the simulator does not need FFmpeg.
 - **The AppImage is built in a clean Ubuntu 24.04**, no longer with the libraries of the author's computer, and each package is compared with a written list of its files: a library that is not in the list, or one that is missing, stops the build. The tool that makes the AppImage and the small program at its head have a fixed version, checked by its SHA-256: before, they were the newest of the day.
-
 - **Each package says what it holds of others**: the list of every program and library, with its version, its licence, the text and the sources, in `licenses/third-party/LIST.md` on Windows and in `share/doc/copper-and-code-studio/licenses/third-party/LIST.md` in the AppImage. The build writes it, and stops if a library has no notice. It says how each version was found, read in the package or reconstructed. Until now the notices did not name the libraries of Ubuntu in the AppImage, ICU, what Qt and Python have inside, the runtime of the AppImage, and three Python packages: argcomplete, packaging and platformdirs.
 - **The sources of the parts under the LGPL and the GPL are in one archive**, `Copper_and_Code_Studio-<version>-sources.tar`, in each release from this one on: Qt and PySide6, esptool, the libraries of Ubuntu in the AppImage, in the versions it has, and the runtime of the AppImage. The build of the AppImage makes it, and checks each file by its SHA-256. `NOTICE.txt` and `LIST.md` say where it is, and the new `packaging/release.py`, which makes the release, makes none without it.
 
