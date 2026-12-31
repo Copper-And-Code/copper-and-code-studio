@@ -160,9 +160,16 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   modules of Qt it does not use: the self-test from an empty folder (127 steps passed), and the window
   opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The first of these packages lacked
   `libQt6Concurrent`, which the sound of the simulator needs: silent, with no message, on a computer without
-  Qt. Corrected, and the build now looks for such a library. The package for Windows was not
+  Qt. Corrected, and both builds now look for such a library. The package for Windows was not
   started on Windows. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
   self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.
+- **On a Linux computer without `libwayland-egl` and `libwayland-cursor` the simulator of the AppImage does not
+  start** (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
+  is missing. The IDE does not open on Wayland either. It is so in 0.10.0, tried in a container. GTK 3 needs the same
+  two, so a desktop that has GTK has them; for the others, on Ubuntu, `sudo apt install libwayland-egl1
+  libwayland-cursor0`. Corrected, in no release yet: the package carries them. On an Ubuntu 24.04 with only the
+  libraries of the screen and one font, in a container, the self-test passes its 127 steps, the IDE runs on X11 and on
+  Wayland, and a note of the simulator arrives at the sound card. Not tried on a real computer of that kind.
 - **An upload that sends only what changed is tried on one board**, the ESP32-4848S040. Whether
   the firmware of the other boards has the `hashlib` it needs is not checked: without it every
   file is sent, as before.

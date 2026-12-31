@@ -3,6 +3,7 @@ import re
 import shutil
 import sys
 
+from PyInstaller.depend.bindepend import resolve_library_path
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 root = Path(SPECPATH).parent
@@ -83,6 +84,10 @@ unused = re.compile(r"""(^|/)(
 )$""", re.VERBOSE)
 analysis.binaries = [item for item in analysis.binaries if not unused.search(item[0])]
 analysis.datas = [item for item in analysis.datas if not unused.search(item[0])]
+# PyInstaller leaves the whole of libwayland to the system. The client has to be the system's, because it goes with
+# the graphics driver. These two only help SDL2, GTK and Qt, and a computer can be without them: there the simulator
+# did not start, nor the IDE on Wayland.
+analysis.binaries += [(name, resolve_library_path(name), "BINARY") for name in ("libwayland-cursor.so.0", "libwayland-egl.so.1")]
 pyz = PYZ(analysis.pure)
 exe = EXE(pyz, analysis.scripts, [], exclude_binaries=True, name="copper-and-code-studio", console=False)
 collection = COLLECT(exe, analysis.binaries, analysis.datas, name="copper-and-code-studio")

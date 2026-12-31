@@ -17,6 +17,7 @@
 
 ### Fixed
 
+- **The simulator of the AppImage did not start on a Linux computer without GTK**, and the IDE did not open there on Wayland: two small libraries of Wayland, which SDL2 needs, were left to the system. The package carries them now. A new check runs the AppImage on an Ubuntu with next to nothing installed.
 - **`set_style_transition(None)` and `set_transition(None)` stopped the simulator** at the next change of state of the widget. They now remove the transition. A board needs a firmware built on 9.6.4 for this, and the releases up to v0.1.19 are not.
 
 ## 0.10.0 — 2026-12-23

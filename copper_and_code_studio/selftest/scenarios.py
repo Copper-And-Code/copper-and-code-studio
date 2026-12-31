@@ -2,6 +2,7 @@
 """The scenarios of the self-test. Each one starts from a new window and an empty folder."""
 
 import shutil
+import sys
 
 from PySide6.QtCore import Qt
 
@@ -364,6 +365,8 @@ def modules(ide):
 
 @scenario("components", "Components: Timer and Buzzer")
 def components(ide):
+    from .driver import sleep
+
     with ide.step("Create a new project with a button, a Timer and a Buzzer"):
         ide.choose(ide.window.new_action)
         button = placed_button(ide, "Beep")
@@ -390,11 +393,12 @@ def components(ide):
     with ide.step("Touch the button: the Buzzer plays the note"):
         touch_runs(ide, 140, 70, "SELFTEST beep", "the button")
         ide.wait(lambda: (880, 50) in tones, f"the tone 880 Hz for 50 ms from the simulator (heard: {tones})")
+        # The IDE goes on in silence when Qt's module of the sound does not load, as in a package without one of its libraries.
+        ide.check("PySide6.QtMultimedia" in sys.modules, "the simulator has no sound: PySide6.QtMultimedia does not load")
+        sleep(300)  # the note gets to the sound card before Stop
         ide.check(not ide.errors(), f"the Errors panel says: {ide.errors()}")
         ide.stop()
     with ide.step("After Stop the Timer no longer ticks"):
-        from .driver import sleep
-
         ticks = ide.output().count("SELFTEST tick")
         sleep(600)
         ide.equal(ide.output().count("SELFTEST tick"), ticks, "ticks after Stop")
