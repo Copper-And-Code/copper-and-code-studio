@@ -36,7 +36,8 @@ def compile_python(directory, mpy_cross=None):
     executable = Path(mpy_cross).resolve() if mpy_cross else default_mpy_cross()
     errors = []
     for path in sorted(directory.glob("*.py")):
-        result = subprocess.run(mpy_cross_command(executable, path), capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=directory, creationflags=CREATE_NO_WINDOW)
+        # -s: without it the bytecode holds the whole path of the source, which goes out with an exported app.
+        result = subprocess.run(mpy_cross_command(executable, "-s", path.name, path), capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=directory, creationflags=CREATE_NO_WINDOW)
         if result.returncode:
             errors.extend(parse_compiler_errors(result.stderr + result.stdout, directory))
     if errors:
