@@ -57,22 +57,20 @@ def test_third_party_license_texts_are_shipped():
 
 
 def test_packages_include_the_license_folders():
-    for name in ("copper-and-code-studio.spec", "copper-and-code-studio-windows.spec"):
-        spec = (ROOT / "packaging" / name).read_text(encoding="utf-8")
-        assert "packaging/licenses" in spec and "copper_and_code_studio/gen/output/licenses" in spec and "LICENSE" in spec
+    for name in ("copper-and-code-studio.spec", "build_windows_portable.sh"):
+        source = (ROOT / "packaging" / name).read_text(encoding="utf-8")
+        assert "packaging/licenses" in source and "copper_and_code_studio/gen/output/licenses" in source and "LICENSE" in source
 
 
 def test_packages_carry_only_the_licensed_icon_font():
-    for name in ("copper-and-code-studio.spec", "copper-and-code-studio-windows.spec"):
-        spec = (ROOT / "packaging" / name).read_text(encoding="utf-8")
-        assert '"materialdesignicons6" in item[0]' in spec and "analysis.datas = " in spec
+    spec = (ROOT / "packaging/copper-and-code-studio.spec").read_text(encoding="utf-8")
+    assert '"materialdesignicons6" in item[0]' in spec and "analysis.datas = " in spec
     portable = (ROOT / "packaging/build_windows_portable.sh").read_text(encoding="utf-8")
     assert "qtawesome==1.4.2" in portable and "! -name 'materialdesignicons6*' -delete" in portable
     assert "Pictogrammers Free License" in (ROOT / "packaging/licenses/MaterialDesignIcons.txt").read_text(encoding="utf-8")
 
 
 def test_packages_keep_the_lvgl_license_but_not_its_tests():
-    for name in ("copper-and-code-studio.spec", "copper-and-code-studio-windows.spec"):
-        spec = (ROOT / "packaging" / name).read_text(encoding="utf-8")
-        assert '"LICENCE.txt"' in spec and '"COPYRIGHTS.md"' in spec
-        assert 'omnipython-lvgl/lvgl"), ".reference' not in spec
+    spec = (ROOT / "packaging/copper-and-code-studio.spec").read_text(encoding="utf-8")
+    assert '"LICENCE.txt"' in spec and '"COPYRIGHTS.md"' in spec
+    assert 'omnipython-lvgl/lvgl"), ".reference' not in spec

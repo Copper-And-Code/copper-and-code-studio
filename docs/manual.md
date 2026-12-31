@@ -43,8 +43,6 @@ Extract the **whole** folder `Copper_and_Code_Studio-<version>-portable-win64.zi
 
 The executables are not signed: at the first start Windows SmartScreen may show a warning. Choose **More info → Run anyway**.
 
-There is also an installer (`Copper_and_Code_Studio-<version>-Setup-win64.exe`) that installs to `%LOCALAPPDATA%` without administrator rights.
-
 ### Language and theme
 
 The IDE starts in English and is also available in Italian: **Settings → Language**. The theme follows the system, light or dark.

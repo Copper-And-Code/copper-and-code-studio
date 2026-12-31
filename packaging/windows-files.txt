@@ -1,0 +1,122 @@
+# The files inside the portable package for Windows, and what each one comes from.
+# packaging/package_files.py takes these files, and no others, out of the wheels of Qt, and stops the build when
+# a program or a library of the package is not here, or a file of this list is not in the package.
+
+# Python 3.12.10, the embeddable package: its libraries are OpenSSL, libffi and SQLite
+python/_asyncio.pyd          Python
+python/_bz2.pyd              Python
+python/_ctypes.pyd           Python
+python/_decimal.pyd          Python
+python/_elementtree.pyd      Python
+python/_hashlib.pyd          Python
+python/_lzma.pyd             Python
+python/_msi.pyd              Python
+python/_multiprocessing.pyd  Python
+python/_overlapped.pyd       Python
+python/_queue.pyd            Python
+python/_socket.pyd           Python
+python/_sqlite3.pyd          Python
+python/_ssl.pyd              Python
+python/_uuid.pyd             Python
+python/_wmi.pyd              Python
+python/_zoneinfo.pyd         Python
+python/libcrypto-3.dll       Python
+python/libffi-8.dll          Python
+python/libssl-3.dll          Python
+python/pyexpat.pyd           Python
+python/python.exe            Python
+python/python3.dll           Python
+python/python312.dll         Python
+python/pythonw.exe           Python
+python/select.pyd            Python
+python/sqlite3.dll           Python
+python/unicodedata.pyd       Python
+python/winsound.pyd          Python
+
+# The Visual C++ runtime of Microsoft, for Python and for Qt
+python/concrt140.dll             Visual C++ runtime
+python/msvcp140.dll              Visual C++ runtime
+python/msvcp140_1.dll            Visual C++ runtime
+python/msvcp140_2.dll            Visual C++ runtime
+python/msvcp140_atomic_wait.dll  Visual C++ runtime
+python/msvcp140_codecvt_ids.dll  Visual C++ runtime
+python/vcamp140.dll              Visual C++ runtime
+python/vccorlib140.dll           Visual C++ runtime
+python/vcomp140.dll              Visual C++ runtime
+python/vcruntime140.dll          Visual C++ runtime
+python/vcruntime140_1.dll        Visual C++ runtime
+python/vcruntime140_threads.dll  Visual C++ runtime
+
+# Qt and its bindings, from the wheels of PySide6 6.12.0: only the modules and the plugins Studio uses
+python/Lib/site-packages/PySide6/__init__.py                                PySide6_Essentials
+python/Lib/site-packages/PySide6/_config.py                                 PySide6_Essentials
+python/Lib/site-packages/PySide6/_git_pyside_version.py                     PySide6_Essentials
+python/Lib/site-packages/PySide6/msvcp140.dll                               PySide6_Essentials
+python/Lib/site-packages/PySide6/msvcp140_1.dll                             PySide6_Essentials
+python/Lib/site-packages/PySide6/msvcp140_2.dll                             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/iconengines/qsvgicon.dll           PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qgif.dll              PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qicns.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qico.dll              PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qjpeg.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qsvg.dll              PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qtga.dll              PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qtiff.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qwbmp.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/imageformats/qwebp.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/multimedia/windowsmediaplugin.dll  PySide6_Addons
+python/Lib/site-packages/PySide6/plugins/platforms/qoffscreen.dll           PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/platforms/qwindows.dll             PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/styles/qmodernwindowsstyle.dll     PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/tls/qcertonlybackend.dll           PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/tls/qopensslbackend.dll            PySide6_Essentials
+python/Lib/site-packages/PySide6/plugins/tls/qschannelbackend.dll           PySide6_Essentials
+python/Lib/site-packages/PySide6/pyside6.abi3.dll                           PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Core.dll                                PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Gui.dll                                 PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Multimedia.dll                          PySide6_Addons
+python/Lib/site-packages/PySide6/Qt6Network.dll                             PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6PrintSupport.dll                        PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Svg.dll                                 PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Test.dll                                PySide6_Essentials
+python/Lib/site-packages/PySide6/Qt6Widgets.dll                             PySide6_Essentials
+python/Lib/site-packages/PySide6/QtCore.pyd                                 PySide6_Essentials
+python/Lib/site-packages/PySide6/QtGui.pyd                                  PySide6_Essentials
+python/Lib/site-packages/PySide6/QtMultimedia.pyd                           PySide6_Addons
+python/Lib/site-packages/PySide6/QtNetwork.pyd                              PySide6_Essentials
+python/Lib/site-packages/PySide6/QtPrintSupport.pyd                         PySide6_Essentials
+python/Lib/site-packages/PySide6/QtTest.pyd                                 PySide6_Essentials
+python/Lib/site-packages/PySide6/QtWidgets.pyd                              PySide6_Essentials
+python/Lib/site-packages/PySide6/support/__init__.py                        PySide6_Essentials
+python/Lib/site-packages/PySide6/support/auto_property_helper.py            PySide6_Essentials
+python/Lib/site-packages/PySide6/support/deprecated.py                      PySide6_Essentials
+python/Lib/site-packages/PySide6/support/generate_pyi.py                    PySide6_Essentials
+python/Lib/site-packages/PySide6/support/qml_component_helper.py            PySide6_Essentials
+python/Lib/site-packages/PySide6/translations/qtbase_it.qm                  PySide6_Essentials
+python/Lib/site-packages/PySide6/vcruntime140.dll                           PySide6_Essentials
+python/Lib/site-packages/PySide6/vcruntime140_1.dll                         PySide6_Essentials
+python/Lib/site-packages/shiboken6/__init__.py                              shiboken6
+python/Lib/site-packages/shiboken6/_config.py                               shiboken6
+python/Lib/site-packages/shiboken6/_git_shiboken_module_version.py          shiboken6
+python/Lib/site-packages/shiboken6/msvcp140.dll                             shiboken6
+python/Lib/site-packages/shiboken6/Shiboken.pyd                             shiboken6
+python/Lib/site-packages/shiboken6/shiboken6.abi3.dll                       shiboken6
+python/Lib/site-packages/shiboken6/vcruntime140.dll                         shiboken6
+python/Lib/site-packages/shiboken6/vcruntime140_1.dll                       shiboken6
+
+# SDL2, from the package of its authors for MinGW: the simulator, and the C export, which links it
+runtime/out-win64/SDL2.dll                 SDL2 2.30.9
+runtime/out-win64/SDL2/lib/libSDL2.a       SDL2 2.30.9
+runtime/out-win64/SDL2/lib/libSDL2.dll.a   SDL2 2.30.9
+runtime/out-win64/SDL2/lib/libSDL2_test.a  SDL2 2.30.9
+runtime/out-win64/SDL2/lib/libSDL2main.a   SDL2 2.30.9
+
+# Built here: see docs/packaging.md. MinGW's runtime is linked inside: there is no DLL of its own
+Copper_and_Code_Studio.exe              Studio
+runtime/out-web/micropython.wasm        Studio
+runtime/out-win64/liblvgl.a             Studio
+runtime/out-win64/lvsim-onefile.exe     Studio
+runtime/out-win64/lvsim-runtime.exe     Studio
+runtime/out-win64/lvsim-standalone.exe  Studio
+runtime/out-win64/mpy-cross.exe         Studio
+runtime/out/lvsim-onefile               Studio

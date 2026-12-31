@@ -139,8 +139,8 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   (language, layout of the panels, recent files and the configuration folder kept, the project
   saved again byte for byte the same); the three commands. Not tried: the lines the IDE reads back
   from a board, now beginning with `LMS_`, on a real board (only on the virtual board and the boards
-  kept in memory by the tests); the Windows packages under the new name, and the installer over
-  an installation of LVGL MPY Studio; the project website at its new address. See
+  kept in memory by the tests); the Windows packages under the new name; the project website at
+  its new address. See
   [The new name](renamed.md).
 - **The IDE does not know the pins of a board.** A block takes the pin the user types, a
   number or a name such as `PA5`, and nothing warns when it is one the display or the memory
@@ -156,6 +156,11 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   core, of the runtime and of the IDE, and the self-test. On the Linux machine 72 tests are
   skipped, because they need what is not built there: the launchers of single-file games, the
   WebAssembly runtime, Wine, a browser. Packages are built and checked by hand.
+- **The smaller packages are in no release yet** (since 31 December 2026). The AppImage, without the
+  modules of Qt it does not use: the self-test from an empty folder (127 steps passed), and the window
+  opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The package for Windows was not
+  started on Windows. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
+  self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.
 - **An upload that sends only what changed is tried on one board**, the ESP32-4848S040. Whether
   the firmware of the other boards has the `hashlib` it needs is not checked: without it every
   file is sent, as before.

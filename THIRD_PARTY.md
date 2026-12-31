@@ -3,7 +3,6 @@
 The notices distributed with the application are in `packaging/NOTICE.txt`.
 
 - **Qt and PySide6**: LGPL-3.0-only for the modules used; separate DLLs in the `_internal` folder. Sources: <https://code.qt.io/cgit/qt/> and <https://code.qt.io/cgit/pyside/pyside-setup.git/>. LGPL text: <https://www.gnu.org/licenses/lgpl-3.0.txt>.
-- **FFmpeg**: LGPL-2.1 or later, included with Qt Multimedia for simulator sound; separate libraries in the package. Sources: <https://ffmpeg.org>.
 - **SDL2**: zlib, <https://www.libsdl.org>.
 - **LVGL**: MIT, <https://github.com/lvgl/lvgl>.
 - **MicroPython**: MIT, <https://github.com/micropython/micropython>.
