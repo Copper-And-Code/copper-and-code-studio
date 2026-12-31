@@ -1,7 +1,7 @@
 # Pinned targets
 
 - MicroPython: `v1.29.0`, `unix` port on Linux x86-64 and `windows` port on Windows x86-64.
-- omnipython-lvgl: `2e14f26` (tag v9.6.3-cac.1), LVGL 9.6.0, from the branch `cac/9.6.3` of the fork [Copper-And-Code/omnipython-lvgl](https://github.com/Copper-And-Code/omnipython-lvgl): PyDevices' 9.6.3 with one fix, a constructor that gets NULL from LVGL raises `RuntimeError`; the same commit as the firmware v0.1.12 of the boards.
+- omnipython-lvgl: `4e54885` (release [v9.6.4](https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4)), LVGL 9.6.0, from PyDevices' repository, unchanged. The board repository builds its firmware on the same commit since 2026-12-29; its releases from v0.1.12 to v0.1.19 have `2e14f26`, our fork's 9.6.3 with a fix that 9.6.4 has too.
 - SDL2 MinGW: `2.30.9`, official package `SDL2-devel-2.30.9-mingw.tar.gz`, SHA-256 `b188d165dc4a0372042bff3d0c18e9bb90772581e92a7b8b47b521b47714f75c`.
 - PySide6: `6.12.0`, found with `python3 -m pip index versions PySide6`.
 - pyserial: `3.5`, for the STM32H7 UART transport.

@@ -812,8 +812,11 @@ extern void mp_lv_deinit_gc(void);
     #define LV_FS_ARDUINO_ESP_LITTLEFS_LETTER '\0'     /*Set an upper cased letter on which the drive will accessible (e.g. 'A')*/
 #endif
 
-/*LODEPNG decoder library*/
-#define LV_USE_LODEPNG 1
+/*LODEPNG decoder library. Defaults to 1; a MicroPython build with pngio sets
+ *LV_USE_LODEPNG=0 so pngio is the firmware's one PNG decoder.*/
+#ifndef LV_USE_LODEPNG
+    #define LV_USE_LODEPNG 1
+#endif
 
 /*PNG decoder(libpng) library*/
 #define LV_USE_LIBPNG 0

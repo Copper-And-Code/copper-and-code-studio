@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The simulator, the browser's runtime and the C export are on omnipython-lvgl 9.6.4**, PyDevices' own release, and no longer on the fork of Copper and Code: our fixes are in it (contributor: [#6](https://github.com/PyDevices/omnipython-lvgl/pull/6), [#58](https://github.com/PyDevices/omnipython-lvgl/pull/58), [#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)). LVGL is the same, 9.6.0.
+
+### Fixed
+
+- **`set_style_transition(None)` and `set_transition(None)` stopped the simulator** at the next change of state of the widget. They now remove the transition. A board needs a firmware built on 9.6.4 for this, and the releases up to v0.1.19 are not.
+
 ## 0.10.0 — 2026-12-23
 
 The IDE follows an AI agent that works on the project open in it, and the two take turns; a new board, the JC1060P470C-I-W-Y with an ESP32-P4; and macOS, as an experiment, built from the sources.

@@ -192,7 +192,9 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   ESP32-4848S040, the RP2350 and the JC1060P470C-I-W-Y in December 2026, and not on the V1.0, the
   DEV190806042 and the FK743M5-XIH6. The author installed it on an
   ESP32-4848S040 with the window of Install Firmware on 23 December 2026, and ran a program on it
-  from Studio. The kit of the
+  from Studio. After 0.10.0 the simulator is on 4e54885, PyDevices' release 9.6.4, and no released
+  firmware is yet: LVGL is the same, and the known difference is a style's transition set to
+  `None`, which 9.6.4 clears and the earlier binding dies on. The kit of the
   JC1060P470C-I-W-Y gives v0.1.16, tried on the same four boards on 19 December 2026; the other
   kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board. The code of
   Install Firmware, without its window, downloaded v0.1.16 and wrote it on a JC1060P470C-I-W-Y that
