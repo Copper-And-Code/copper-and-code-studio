@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The AppImage to give out, built in a clean Ubuntu 24.04. PyInstaller copies into the package the
 # libraries of the system it runs on: here they are Ubuntu's own, up to date, whoever builds it.
+# It makes the archive of the sources too, for the release: see packaging/sources.py.
 # Needs Docker and the runtimes already built; with sudo the files produced still go back to the user.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -25,6 +26,7 @@ case "${1:-}" in
     ;;
 --install)  # in the container, as root
     export DEBIAN_FRONTEND=noninteractive
+    sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources  # for sources.py
     apt-get update -qq
     apt-get upgrade -yqq > /dev/null  # the libraries of the image, as they are today
     apt-get install -yqq --no-install-recommends "${PACKAGES[@]}" > /dev/null
@@ -41,6 +43,8 @@ project = tomllib.load(open("pyproject.toml", "rb"))["project"]
 print(*project["dependencies"], *project["optional-dependencies"]["packaging"], sep="\n")' > /tmp/build/requirements.txt
     /tmp/build/venv/bin/pip install --quiet -r /tmp/build/requirements.txt
     PYTHON=/tmp/build/venv/bin/python ./packaging/build.sh
+    # Here and not in build.sh: the sources are those of the versions this container has.
+    /tmp/build/venv/bin/python ./packaging/sources.py cache/sources dist
     ;;
 *)
     echo "Usage: $0" >&2

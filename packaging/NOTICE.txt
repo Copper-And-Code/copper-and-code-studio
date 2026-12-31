@@ -16,6 +16,10 @@ This is a summary. The whole list, with the version, the licence, the text and t
 and library of this package, is third-party/LIST.md in the licenses folder: licenses/third-party/LIST.md in the
 package for Windows, share/doc/copper-and-code-studio/licenses/third-party/LIST.md in the AppImage.
 
+The sources of the parts under the LGPL and the GPL are in one archive, attached to the release of the same
+version: Copper_and_Code_Studio-<version>-sources.tar, at
+https://github.com/Copper-And-Code/copper-and-code-studio/releases
+
 PySide6 and Qt 6.12.0 are distributed as separate shared libraries in the package: LGPL-3.0-only for the
 modules used. They can be replaced and the application restarted: in the AppImage they are in _internal/PySide6,
 in the package for Windows in python/Lib/site-packages/PySide6.

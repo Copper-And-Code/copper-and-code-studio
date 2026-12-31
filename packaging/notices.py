@@ -20,7 +20,6 @@ from pathlib import Path
 import re
 import shutil
 import struct
-import subprocess
 import sys
 import tomllib
 
@@ -28,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from package_files import LISTS, read_list  # noqa: E402
+from sources import RELEASES, SOURCES, archive_name, is_wanted, studio_version, ubuntu_source  # noqa: E402
 
 NOTICES = tomllib.loads((HERE / "notices.toml").read_text(encoding="utf-8"))
 TEXTS = HERE / "notices"
@@ -102,21 +102,22 @@ def ubuntu_rows(listed, target):
     rows, common = [], set()
     for package in sorted({origin for origin in listed.values() if origin in NOTICES["ubuntu"]}):
         notice = NOTICES["ubuntu"][package]
-        answer = subprocess.run(["dpkg-query", "-W", "-f", "${Version}", package], capture_output=True, text=True)
-        source = UBUNTU_DOC / package / "copyright"
-        if answer.returncode or not source.is_file():
-            raise SystemExit(f"{package}: this computer does not have the package, or its copyright file")
-        text = source.read_text(encoding="utf-8", errors="replace")
+        version, *source = ubuntu_source(package)
+        copyright_ = UBUNTU_DOC / package / "copyright"
+        if not copyright_.is_file():
+            raise SystemExit(f"{package}: this computer does not have its copyright file")
+        text = copyright_.read_text(encoding="utf-8", errors="replace")
         lines = [line.strip() for line in text.splitlines()]
         if lines[notice["line"] - 1 : notice["line"]] != [notice["text"]]:
             found = [number for number, line in enumerate(lines, 1) if line == notice["text"]]
             raise SystemExit(f"{package}: line {notice['line']} of its copyright file is no longer “{notice['text']}”, now at {found or 'no line'}. Read it again and correct notices.toml")
         (target / "ubuntu" / package).mkdir(parents=True)
-        shutil.copyfile(source, target / "ubuntu" / package / "copyright")
+        shutil.copyfile(copyright_, target / "ubuntu" / package / "copyright")
         common.update(name.rstrip(".") for name in re.findall(r"/usr/share/common-licenses/([\w.-]+)", text))
         names = [Path(name).name for name, origin in listed.items() if origin == package]
         note = "; ".join([*filter(None, [notice.get("note")]), *(f"text: {name}" for name in copy_texts(notice, target))])
-        rows.append((package, answer.stdout, names, notice["licence"], f"line {notice['line']}: “{notice['text']}”", note))
+        origin = " ".join(source) + ", in the archive" * is_wanted(package)
+        rows.append((package, version, names, notice["licence"], f"line {notice['line']}: “{notice['text']}”", note, origin))
     # The copyright files give the long licences as files of Debian and Ubuntu, which another system does not have.
     for name in sorted(common):
         if (COMMON_LICENSES / name).is_file():
@@ -150,7 +151,7 @@ def distribution_rows(distributions, target):
         if not texts:
             raise SystemExit(f"{distribution.name}: its wheel has no licence text, and notices.toml names none")
         licence = "; ".join(notice[key] for key in ("licence", "note") if key in notice)
-        rows.append((name, distribution.version, licence, texts, f"https://pypi.org/project/{name}/{distribution.version}/"))
+        rows.append((name, distribution.version, licence, texts, f"https://pypi.org/project/{name}/{distribution.version}/" + ", and the archive of the sources" * is_archived({"name": name})))
     return rows
 
 
@@ -174,6 +175,12 @@ def distributions_in_appimage(toc):
     return [importlib.metadata.distribution(name) for name in {owner for module in others for owner in owners[module]}]
 
 
+def is_archived(part):
+    """If the source of a component is in the archive of the release. The zlib of Python has the name of another's."""
+    folders = {source["folder"] for source in SOURCES["source"] if source["part"] == part["name"]}
+    return bool(folders) and ("appimage-runtime" not in folders or part.get("only") == "appimage")
+
+
 def part_rows(system, folder, listed, target, given):
     """One row for each component of notices.toml that is in this package."""
     rows = []
@@ -191,7 +198,7 @@ def part_rows(system, folder, listed, target, given):
             case None:
                 version = part["version"]
             case "studio":
-                version = re.search(r'__version__ = "([^"]+)"', (ROOT / "copper_and_code_studio/__init__.py").read_text(encoding="utf-8")).group(1)
+                version = studio_version()
             case "pyinstaller":
                 distribution = importlib.metadata.distribution("pyinstaller")
                 version, texts = distribution.version, distribution_texts(distribution, target)
@@ -199,7 +206,7 @@ def part_rows(system, folder, listed, target, given):
                 version = file_version(folder / name)
         where = names or [{"pyinstaller": "the program copper-and-code-studio", "appimage": "the head of the AppImage"}[part["only"]]]
         found = f"Version read: {part['version_read']}" if "version_read" in part else f"Version reconstructed: {part['version_rebuilt']}"
-        rows.append((part["name"], version, found.replace("{holds}", part.get("holds", "")), where, part["licence"], part["read"], part.get("note", ""), texts, part["source"].replace("{version}", version)))
+        rows.append((part["name"], version, found.replace("{holds}", part.get("holds", "")), where, part["licence"], part["read"], part.get("note", ""), texts, part["source"].replace("{version}", version) + ", and the archive of the sources" * is_archived(part)))
     return rows
 
 
@@ -278,6 +285,10 @@ def write(system, folder, distributions, given):
         f"- Written by Qt in the sources of its version {index['version']}: the parts inside Qt and PySide6.",
         f"- Reconstructed: the package does not say it, or not enough, and the line “Version reconstructed” says what it was worked out from. They are {', '.join(f'{part[0]} {part[1]}' for part in parts if 'reconstructed' in part[2].partition(':')[0])}.",
         "",
+        "## Where the sources are",
+        "",
+        f"The sources of the parts under the LGPL and the GPL are in {archive_name(studio_version())}, which the build of the AppImage makes. The release of a version has it next to the packages, and packaging/release.py makes no release without it: {RELEASES}/tag/v{studio_version()}. A package built for a trial is in no release: whoever gives it out gives the archive of its build too. In this list they are the ones that name the archive. Out of it are the parts whose licence offers another one, or has an exception for who uses them, such as the libraries of GCC.",
+        "",
         "## Components",
         *(line for part in parts for line in section(*part)),
         "",
@@ -307,7 +318,7 @@ def write(system, folder, distributions, given):
             "",
             "The licence is the one of the library: its source often has tools and tests under others, all in the package's copyright file, which is ubuntu/<package>/copyright here. “Read in” is a line of that file. The long licences the files refer to are in ubuntu/common-licenses.",
             "",
-            *table(("Package", "Version", "Files", "Licence of the library", "Read in", "Note"), ubuntu),
+            *table(("Package", "Version", "Files", "Licence of the library", "Read in", "Note", "Source"), ubuntu),
         ]
     (target / "LIST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Notices: {len(parts)} components, {len(python)} Python packages, {len(here)} parts of Qt ({len(unknown)} more not verified, {len(elsewhere)} not in this build), {len(ubuntu)} packages of Ubuntu in {target / 'LIST.md'}")
