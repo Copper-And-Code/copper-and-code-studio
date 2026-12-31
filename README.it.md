@@ -49,7 +49,7 @@ Queste pagine sono in inglese.
 - **Disegno.** Un designer con trascinamento che mostra la pagina come la disegna LVGL, alla risoluzione della board, con annulla, allineamenti e un cambio di risoluzione che adatta il layout.
 - **Codice.** Gestori e moduli in Python, con completamento, azioni in chiaro che inseriscono la chiamata LVGL esatta, ed errori che portano al gestore e alla riga, anche quando avvengono sulla board.
 - **Esecuzione.** Un simulatore con touch, tastiera e suono; caricamento sulla board in bytecode; modifiche grafiche mostrate sulla board in esecuzione poco dopo averle fatte.
-- **Board.** Board ESP32-S3, RP2350 e STM32H743 con pannelli RGB, con il firmware costruito in [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards); le board Linux hanno il loro in [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards). Le [board senza LVGL](docs/boards.it.md#board-senza-lvgl) eseguono programmi, non pagine: provate su una Raspberry Pi Pico.
+- **Board.** Board ESP32-S3, RP2350 e STM32H743 con pannelli RGB, e una ESP32-P4 con pannello MIPI-DSI, con il firmware costruito in [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards); le board Linux hanno il loro in [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards). Le [board senza LVGL](docs/boards.it.md#board-senza-lvgl) eseguono programmi, non pagine: provate su una Raspberry Pi Pico.
 - **Blocchi hardware.** Componenti come Uscita digitale e Ingresso digitale, descritti da una cartella di dati e codice MicroPython che [chiunque può scrivere](docs/blocks.md).
 - **Risorse.** Immagini e font TrueType conservati nel progetto e convertiti per LVGL dall'IDE, kerning compreso, senza strumenti esterni.
 - **Distribuzione.** Eseguibili a file unico per Linux e Windows, una versione che gira nel browser in WebAssembly, e sorgenti C portabili.
@@ -93,7 +93,7 @@ Questo IDE è uno dei progetti di Copper and Code: [la pagina di presentazione](
 
 | Repository | Cos'è |
 |---|---|
-| [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) | Firmware MicroPython + LVGL per board ESP32-S3, RP2350 e STM32 |
+| [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) | Firmware MicroPython + LVGL per board ESP32-S3, ESP32-P4, RP2350 e STM32 |
 | [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards) | Lo stesso per board Linux |
 | [copper-and-code-studio](https://github.com/Copper-And-Code/copper-and-code-studio) | Questo repository: il costruttore visuale di interfacce, con simulatore e server MCP |
 | [copper-and-code-studio-web](https://github.com/Copper-And-Code/copper-and-code-studio-web) | Il costruttore di interfacce nel browser |
