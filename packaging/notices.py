@@ -36,7 +36,7 @@ UBUNTU_DOC = Path("/usr/share/doc")
 COMMON_LICENSES = Path("/usr/share/common-licenses")
 # The libraries of Qt, by the name in their file, and the module qt_attribution.json calls them. None: it lists nothing.
 QT_MODULES = {
-    "Core": "qtcore", "DBus": "qtdbus", "Gui": "qtgui", "Multimedia": "qtmultimedia", "Network": "qtnetwork", "OpenGL": None, "PrintSupport": None,
+    "Concurrent": None, "Core": "qtcore", "DBus": "qtdbus", "Gui": "qtgui", "Multimedia": "qtmultimedia", "Network": "qtnetwork", "OpenGL": None, "PrintSupport": None,
     "Svg": "qtsvg", "Test": "qttestlib", "WaylandClient": "qtwaylandcompositor", "Widgets": None, "WlShellIntegration": None, "XcbQpa": None,
 }  # fmt: skip
 QT_SOURCES = "https://download.qt.io/official_releases/qt/{minor}/{version}/submodules/{module}-everywhere-src-{version}.tar.xz"
