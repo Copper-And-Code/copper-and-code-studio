@@ -10,7 +10,7 @@ says in which repository each layer lives.
 | 6. IDE | Designer, code editor, generators, board upload | this repository |
 | 5. Simulator | The same MicroPython and LVGL on the PC, and in the browser as WebAssembly | this repository, `native/lvsim`, `runtime/` |
 | 4. Contract | What an application may assume of a board: `display_driver`, the board profile | this repository and the board repositories |
-| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) by PyDevices, built from the fork [Copper-And-Code/omnipython-lvgl](https://github.com/Copper-And-Code/omnipython-lvgl) at `2e14f26` (tag v9.6.3-cac.1): release 9.6.3 with one fix, a constructor that gets NULL from LVGL raises `RuntimeError` (`docs/target.md`) |
+| 3. Binding | `import lvgl as lv` in MicroPython, generated from LVGL's headers | [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) by PyDevices, release [9.6.4](https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4), unchanged (`docs/target.md`) |
 | 2. Firmware | MicroPython boards built out of tree, with frozen drivers | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards) |
 | 1. Display drivers | C modules that put pixels on an RGB panel | [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards), `modules/` |
 
@@ -57,9 +57,9 @@ summary of what is there.
   interrupt runs per frame.
 - **ESP32-S3, `modules/esp_rgb`.** The RGB panel of the ESP32-4848S040 through ESP-IDF.
 - **Boards out of tree.** No fork of MicroPython: board definitions, user C modules and a
-  `patches/` folder applied by the build script, on pinned sources (one patch to omnipython-lvgl,
-  two to MicroPython for the RP2350). The binding is built from the Copper-And-Code fork of
-  omnipython-lvgl, with one fix (layer 3).
+  `patches/` folder applied by the build script, on pinned sources: patches to MicroPython and to
+  ESP-IDF's NimBLE, and none to the binding since it is omnipython-lvgl 9.6.4 (layer 3). The
+  releases up to v0.1.19 have the binding of our fork, 9.6.3 with a fix that 9.6.4 has too.
 - **Tests on the board.** `tests/hil/` runs on the hardware with `mpremote`: panel, touch,
   performance, a soak test, behaviour when LVGL runs out of memory.
 
@@ -89,7 +89,10 @@ In November 2026 the code was ported, with the help of AI agents, to a repositor
 on top of omnipython-lvgl, a binding under active development. One change needed there went
 upstream and was merged:
 [PyDevices/omnipython-lvgl #6](https://github.com/PyDevices/omnipython-lvgl/pull/6), LVGL
-memory pools on ports without `multi_heap`.
+memory pools on ports without `multi_heap`. Two more followed in December:
+[#58](https://github.com/PyDevices/omnipython-lvgl/pull/58), a constructor that
+gets NULL from LVGL raises `RuntimeError`, and
+[#60](https://github.com/PyDevices/omnipython-lvgl/pull/60), the size of the pools with LVGL 9.6.
 
 ## Layer 4: the contract
 

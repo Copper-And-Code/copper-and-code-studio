@@ -249,8 +249,29 @@ def test_sourcemap_points_to_user_handler(tmp_path):
 
 def test_an_object_made_before_the_display_raises_instead_of_crashing():
     # LVGL 9.6 gives NULL for a screen with no display, where 9.5 asserted; the binding read the
-    # None it made of it as an object and the runtime died (omnipython-lvgl v9.6.3-cac.1 fixes it).
+    # None it made of it as an object and the runtime died (omnipython-lvgl v9.6.3-cac.1 fixes it, and PyDevices' 9.6.4).
     code = "import lvgl as lv\nlv.init()\ntry:\n    lv.obj()\nexcept RuntimeError as e:\n    print('raised', e)\n"
     result = subprocess.run([str(RUNTIME), "-c", code], capture_output=True, encoding="utf-8", errors="replace", timeout=15)
     assert result.returncode == 0, result.stderr
     assert "raised LVGL could not create the object" in result.stdout
+
+
+def test_a_transition_set_to_none_is_removed_instead_of_crashing():
+    # Up to omnipython-lvgl 9.6.3 LVGL stored the NULL, and read it at the next change of state of a drawn widget.
+    code = """
+import lvgl as lv
+lv.init()
+display = lv.display_create(100, 100)
+buffer = bytearray(100 * 100 * 2)
+display.set_buffers(buffer, None, len(buffer), lv.DISPLAY_RENDER_MODE.FULL)
+display.set_flush_cb(lambda d, area, pixels: d.flush_ready())
+switch = lv.switch(lv.screen_active())
+switch.set_style_transition(None, 0)
+lv.refr_now(display)
+switch.add_state(lv.STATE.CHECKED)
+lv.refr_now(display)
+print("alive", switch.has_state(lv.STATE.CHECKED))
+"""
+    result = subprocess.run([str(RUNTIME), "-c", code], capture_output=True, encoding="utf-8", errors="replace", timeout=15)
+    assert result.returncode == 0, (result.returncode, result.stderr)
+    assert "alive True" in result.stdout
