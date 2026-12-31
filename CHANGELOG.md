@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **A game exported to a single file, or for the browser, no longer holds the path of the folder it was built in.** The bytecode kept the whole path of each source file, such as `/home/<name>/…/main.py`, so whoever received the game could read in it the user name of whoever made it. Now it keeps the file name only, as the files uploaded to a board already did. Games exported with 0.10.1 or earlier still have the path: export them again to remove it.
+
 ## 0.10.1 — 2026-12-31
 
 Smaller packages, which say what they hold of others and come with the sources of the LGPL and GPL parts; and a simulator that starts also on a Linux computer without GTK.

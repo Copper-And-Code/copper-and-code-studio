@@ -196,6 +196,20 @@ def test_compile_error_in_a_module_keeps_file_and_line(tmp_path):
     assert found and found[0]["line"] == 3
 
 
+def test_bytecode_does_not_hold_the_folder_it_was_compiled_in(tmp_path):
+    """An exported game carries the bytecode: with the whole path of the source, whoever got it read the user's name in it."""
+    if not default_mpy_cross().exists():
+        pytest.skip("mpy-cross not built")
+    folder = tmp_path / "home-of-somebody"
+    generate_project(modular_project(), folder)
+    compile_python(folder)
+    compiled = {path.stem: path.read_bytes() for path in folder.glob("*.mpy")}
+    assert {"main", "ui", "app_events", "helpers", "utils"} <= set(compiled)
+    for name, content in compiled.items():
+        assert b"home-of-somebody" not in content, name
+        assert f"{name}.py".encode() in content  # a traceback names the file by it
+
+
 def test_simulator_console_errors_name_the_module(qtbot, tmp_path):
     from copper_and_code_studio.ui.main_window import MainWindow
 
@@ -289,6 +303,7 @@ def test_single_file_contains_the_modules(tmp_path):
     from copper_and_code_studio.build.release import build_single_file
 
     executable = build_single_file(modular_project(), tmp_path / "dist")
+    assert str(tmp_path).encode() not in executable.read_bytes()
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
     (elsewhere / "helpers.py").write_text("VALUE = 'FAKE accanto al gioco'\n", encoding="utf-8")  # the ROMFS must win
