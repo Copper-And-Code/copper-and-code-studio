@@ -20,7 +20,7 @@ Firmware Components
 
 These third party libraries can be included into the application (firmware) produced by ESP-IDF.
 
-* Newlib (newlib) is licensed under the BSD License, with copyright held by the respective parties, as described in COPYING.NEWLIB (newlib/COPYING.NEWLIB). If CONFIG_LIBC_PICOLIBC (CONFIG_LIBC_PICOLIBC) is enabled, see also COPYING.picolibc (newlib/COPYING.picolibc).
+* Newlib (newlib) is licensed under the BSD License, with copyright held by the respective parties, as described in COPYING.NEWLIB (newlib/COPYING.NEWLIB). If CONFIG_LIBC_PICOLIBC is enabled, see also COPYING.picolibc (newlib/COPYING.picolibc).
 
 Picolibc (newlib) is licensed under the BSD License, with copyright held by the respective parties, as described in COPYING.picolibc (newlib/COPYING.NEWLIB).
 

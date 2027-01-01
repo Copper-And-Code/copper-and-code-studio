@@ -145,7 +145,7 @@ Text is drawn with Montserrat, the font built into LVGL, in the sizes the target
 
 Components are not visible on the page: they appear in the **Components** panel at the bottom.
 
-- **Buzzer**: it sounds on the board and in the simulator, through the computer speaker.
+- **Buzzer**: it sounds on the board, in the simulator, through the computer speaker, and in the browser. Apps exported for Linux and Windows have no sound.
   - `ui.buzzer1.beep(880, 60)` plays 880 Hz for 60 milliseconds.
   - `ui.buzzer1.tone(440)` plays until you call `ui.buzzer1.off()`.
   - On a board the sound goes where the profile says: a pin, or a speaker. If the profile has no buzzer, the calls do nothing.
@@ -378,6 +378,8 @@ RAM is measured in the simulator, which is 64-bit: on 32-bit boards real use is 
 
 ## 12. Distributing and exporting
 
+The Buzzer sounds on the board and in the browser version. Apps exported for Linux and Windows, as a folder or as a single file, have no sound: its calls do nothing.
+
 ### Folder executable
 
 **Run → Build Executable…** creates in `dist/<project>-x86_64/` (or `-win64` on Windows) a folder with the game, the runtime and the licences. On Linux it starts with `run.sh`, on Windows with the `.exe`.
@@ -388,7 +390,7 @@ RAM is measured in the simulator, which is 64-bit: on 32-bit boards real use is 
 
 - On Linux it starts on Ubuntu 22.04, Debian 12, Fedora 35, Mint 21 and later.
 - On Windows it uses only system libraries. It has no console: messages and errors go to `<project>.log`, next to the game.
-- `--licenses` shows the licences of the included components, `--selftest` draws a frame without opening the window.
+- `--licenses` shows the licences of the included components, `--selftest` draws a frame without opening the window. On Windows the program has no console, so the licences go to `<project>.log`, next to the game, in place of what was there.
 - From the command line you can build the file for the other system: `--for windows` builds the `.exe` on Linux, `--for linux` builds the Linux file on Windows. On Windows the Linux file comes as `<project>.tar.gz`, because Windows has no execute permission: extract it and start it.
 
 ### Browser version

@@ -8,7 +8,8 @@ firmware comes from [copper-and-code-mcu-boards](https://github.com/Copper-And-C
 In Italian: [LEGGIMI.md](LEGGIMI.md).
 
 The kit was put on a board from scratch as this guide says, on 16 December 2026, and brought up to
-date with the firmware v0.1.16 on 19 December 2026.
+date with the firmware v0.1.16 on 19 December 2026. The firmware it has now, v0.1.20, was tried on
+this board on its own on 29 December 2026; the kit with it has not been put on a board.
 
 | Folder | What it is | Where it goes |
 |---|---|---|
@@ -36,7 +37,7 @@ copy it first (16 MB, a few minutes).
 pip install esptool
 esptool.py --chip esp32p4 -p PORT read_flash 0 0x1000000 factory.bin      # only to keep the demo
 esptool.py --chip esp32p4 -p PORT erase_flash
-esptool.py --chip esp32p4 -p PORT -b 921600 write_flash 0x2000 firmware/JC1060P470-v0.1.16.bin
+esptool.py --chip esp32p4 -p PORT -b 921600 write_flash 0x2000 firmware/JC1060P470-v0.1.20.bin
 ```
 
 The address is `0x2000`, not `0x0`: on the ESP32-P4 that is where the file starts. (With a recent

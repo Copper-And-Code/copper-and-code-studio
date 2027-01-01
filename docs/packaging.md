@@ -360,7 +360,10 @@ and the script is what keeps it true. It makes no release when:
 It does not compare the sources of Qt, esptool and the runtime of the AppImage with the packages, which the tests do
 with the lists they are made from, and it does not start the packages.
 
-Then build the site again and publish it with `tools/publish_site.sh`: its home page names the version.
+Then build the site again, from the clone at the tag, with `tools/build_site.py`, and publish it with
+`tools/publish_site.sh`: its home page names the version, and its demos are exports made by that version. The build
+stops when a `.mpy` of a demo holds `/opt/`, `/home/` or the folder of the build, and when `demos/licenses/` lacks one
+of the texts an export for the browser has.
 
 ## The files for the IDE in the browser
 

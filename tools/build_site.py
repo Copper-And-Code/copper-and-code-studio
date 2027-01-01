@@ -15,16 +15,18 @@ from urllib.parse import unquote, urlsplit
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage
 
-from copper_and_code_studio.build.budget import measure_budget
-from copper_and_code_studio.build.preview import prepare_page, render_with_log
-from copper_and_code_studio.build.release import THIRD_PARTY_LICENSES
-from copper_and_code_studio.build.visual import rgb565_to_rgb, write_png
-from copper_and_code_studio.build.program import prepare_program, program_board
-from copper_and_code_studio.build.web import RUNTIME_FILES, build_web, copy_program_files, copy_program_runtime, web_runtime, web_template
-from copper_and_code_studio.core.model import Project
-from copper_and_code_studio.platform import RUNTIME_ENTRY, runtime_environment, runtime_path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # the Studio of this tree: the demos are its exports, also when another one is installed
 
-ROOT = Path(__file__).parents[1]
+from copper_and_code_studio.build.budget import measure_budget  # noqa: E402
+from copper_and_code_studio.build.preview import prepare_page, render_with_log  # noqa: E402
+from copper_and_code_studio.build.release import THIRD_PARTY_LICENSES  # noqa: E402
+from copper_and_code_studio.build.visual import rgb565_to_rgb, write_png  # noqa: E402
+from copper_and_code_studio.build.program import prepare_program, program_board  # noqa: E402
+from copper_and_code_studio.build.web import RUNTIME_FILES, build_web, copy_program_files, copy_program_runtime, web_runtime, web_template  # noqa: E402
+from copper_and_code_studio.core.model import Project  # noqa: E402
+from copper_and_code_studio.platform import RUNTIME_ENTRY, runtime_environment, runtime_path  # noqa: E402
+
 REPOSITORY = "https://github.com/Copper-And-Code/copper-and-code-studio"
 FIELDS = {"id", "name", "description", "kind", "page", "prompt", "prompt_note", "order"}
 PROGRAM_FIELDS = FIELDS | {"entry"}  # a program without pages: the file to run, in the same folder
@@ -555,6 +557,22 @@ def check_internal_links(output):
         raise RuntimeError("Broken internal links:\n" + "\n".join(problems))
 
 
+def check_demos(output):
+    """What is given to who opens a demo: no compiled file holds a folder of the computer that built it, and every licence text is there."""
+    folders = (b"/opt/", b"/home/", os.fsencode(ROOT))
+    compiled = sorted(output.glob("demos/**/*.mpy"))
+    problems = [] if compiled else ["demos: no .mpy file to look at"]
+    for path in compiled:
+        data = path.read_bytes()
+        problems += [f"{path.relative_to(output).as_posix()}: holds {os.fsdecode(folder)}" for folder in folders if folder in data]
+    for text in sorted(THIRD_PARTY_LICENSES.iterdir()):
+        copy = output / "demos/licenses" / text.name
+        if not copy.is_file() or copy.read_bytes() != text.read_bytes():
+            problems.append(f"demos/licenses/{text.name}: missing, or not the text of this version")
+    if problems:
+        raise RuntimeError("The demos cannot be published:\n" + "\n".join(problems))
+
+
 def main():
     root = ROOT
     runtime = web_runtime()
@@ -617,6 +635,7 @@ def main():
     shutil.copytree(staging / "demos", output / "demos", dirs_exist_ok=True)
     (output / ".nojekyll").write_bytes(b"")
     check_internal_links(output)
+    check_demos(output)
     total = sum(path.stat().st_size for path in output.rglob("*") if path.is_file())
     print(f"Built {len(built)} demos: {', '.join(metadata['id'] for metadata, _project, _budget in built)}")
     print(f"Site: {output} ({total} bytes, {total / 1024 / 1024:.2f} MiB)")

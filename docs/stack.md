@@ -59,7 +59,8 @@ summary of what is there.
 - **Boards out of tree.** No fork of MicroPython: board definitions, user C modules and a
   `patches/` folder applied by the build script, on pinned sources: patches to MicroPython and to
   ESP-IDF's NimBLE, and none to the binding since it is omnipython-lvgl 9.6.4 (layer 3). The
-  releases up to v0.1.19 have the binding of our fork, 9.6.3 with a fix that 9.6.4 has too.
+  releases up to v0.1.19 have the binding of our fork, 9.6.3 with a fix that 9.6.4 has too; v0.1.20
+  is the first on 9.6.4.
 - **Tests on the board.** `tests/hil/` runs on the hardware with `mpremote`: panel, touch,
   performance, a soak test, behaviour when LVGL runs out of memory.
 

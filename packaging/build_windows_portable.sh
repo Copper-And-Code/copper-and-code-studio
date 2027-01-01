@@ -10,7 +10,8 @@ PYTHON_ARCHIVE="$CACHE/python-$PYTHON_VERSION-embed-amd64.zip"
 VC_REDIST="$CACHE/vc_redist.x64.exe"
 VC_URL="https://aka.ms/vs/17/release/vc_redist.x64.exe"
 HOST_PYTHON=${PYTHON:-"$ROOT/.venv/bin/python"}
-IDE_VERSION=$("$HOST_PYTHON" -c 'from copper_and_code_studio import __version__; print(__version__)' | tail -n 1)
+# From $ROOT: the version of this tree, not that of the Studio installed in the Python or of the folder it is run from.
+IDE_VERSION=$(cd "$ROOT" && "$HOST_PYTHON" -c 'from copper_and_code_studio import __version__; print(__version__)' | tail -n 1)
 
 mkdir -p "$WHEELS"
 if [ ! -f "$PYTHON_ARCHIVE" ]; then

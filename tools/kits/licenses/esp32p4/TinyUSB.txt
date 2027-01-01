@@ -1,4 +1,4 @@
-Source: espressif/tinyusb at e4c0ec3, from https://github.com/micropython/tinyusb-espressif.git (MicroPython v1.29.0's dependencies.lock.esp32p4), LICENSE (MIT)
+Source: espressif/tinyusb at e4c0ec3, from https://github.com/micropython/tinyusb-espressif.git (boards/esp32/JC1060P470/dependencies.lock), LICENSE (MIT)
 
 The MIT License (MIT)
 

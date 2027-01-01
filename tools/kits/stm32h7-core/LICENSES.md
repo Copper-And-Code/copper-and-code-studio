@@ -3,11 +3,11 @@
 The texts of the licenses of what this kit holds. Keep this folder with the kit, or with the
 firmware, when you pass them on.
 
-## The firmware: `firmware/STM32H7_CORE-V10-v0.1.15.dfu` and `-V13-`
+## The firmware: `firmware/STM32H7_CORE-V10-v0.1.20.dfu` and `-V13-`
 
 Built by [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)
-v0.1.15 from MicroPython v1.29.0 and omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0. What it
-links, read from the linker's map of that build:
+v0.1.20 from MicroPython v1.29.0 and omnipython-lvgl 4e54885 (v9.6.4) with LVGL v9.6.0. What it
+links, read from the linker's map of a build of the same sources:
 
 | Part | License | Text |
 |---|---|---|

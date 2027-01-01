@@ -18,8 +18,8 @@
   },
   "kit": {
     "firmware": {
-      "release": "v0.1.15",
-      "file": "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.15.uf2"
+      "release": "v0.1.20",
+      "file": "WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.20.uf2"
     },
     "cardFolders": [],
     "texts": [

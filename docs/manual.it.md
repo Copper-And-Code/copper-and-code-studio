@@ -145,7 +145,7 @@ Il testo è disegnato con Montserrat, il font incluso in LVGL, nelle misure che 
 
 I componenti non si vedono sulla pagina: compaiono nel pannello **Componenti** in basso.
 
-- **Buzzer**: suona sulla board e nel simulatore, con l'altoparlante del computer.
+- **Buzzer**: suona sulla board, nel simulatore, con l'altoparlante del computer, e nel browser. Le app esportate per Linux e Windows non hanno suono.
   - `ui.buzzer1.beep(880, 60)` suona 880 Hz per 60 millisecondi.
   - `ui.buzzer1.tone(440)` suona finché non chiami `ui.buzzer1.off()`.
   - Su una board il suono va dove indica il profilo: un pin, oppure un altoparlante. Se il profilo non ha un buzzer, le chiamate non fanno nulla.
@@ -378,6 +378,8 @@ La RAM è misurata nel simulatore, che è a 64 bit: sulle board a 32 bit l'uso r
 
 ## 12. Distribuire ed esportare
 
+Il Buzzer suona sulla board e nella versione per il browser. Le app esportate per Linux e Windows, a cartella o a file unico, non hanno suono: le sue chiamate non fanno nulla.
+
 ### Eseguibile a cartella
 
 **Esegui → Crea eseguibile…** crea in `dist/<progetto>-x86_64/` (o `-win64` su Windows) una cartella con il gioco, il runtime e le licenze. Su Linux si avvia con `run.sh`, su Windows con il `.exe`.
@@ -388,7 +390,7 @@ La RAM è misurata nel simulatore, che è a 64 bit: sulle board a 32 bit l'uso r
 
 - Su Linux parte su Ubuntu 22.04, Debian 12, Fedora 35, Mint 21 e successive.
 - Su Windows usa solo le librerie di sistema. Non ha console: messaggi ed errori vanno in `<progetto>.log`, accanto al gioco.
-- `--licenses` mostra le licenze dei componenti inclusi, `--selftest` disegna un frame senza aprire la finestra.
+- `--licenses` mostra le licenze dei componenti inclusi, `--selftest` disegna un frame senza aprire la finestra. Su Windows il programma non ha una console, quindi le licenze vanno in `<progetto>.log`, accanto al gioco, al posto di quello che c'era.
 - Dalla riga di comando puoi creare il file per l'altro sistema: `--for windows` crea il `.exe` da Linux, `--for linux` crea il file Linux da Windows. Da Windows il file Linux arriva come `<progetto>.tar.gz`, perché Windows non conosce il permesso di esecuzione: estrailo e avvialo.
 
 ### Versione per il browser

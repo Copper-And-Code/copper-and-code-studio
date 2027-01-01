@@ -3,13 +3,12 @@
 The texts of the licenses of what this kit holds. Keep this folder with the kit, or with the
 firmware, when you pass them on.
 
-## The firmware: `firmware/JC1060P470-v0.1.16.bin`
+## The firmware: `firmware/JC1060P470-v0.1.20.bin`
 
 Built by [copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards)
-v0.1.16 from MicroPython v1.29.0, omnipython-lvgl 2e14f26 (v9.6.3-cac.1) with LVGL v9.6.0, and
-ESP-IDF v5.5.5. What it links, read from the linker's map of a build of 2026-12-17 and
-checked against the licenses of the release: no binary library of Espressif, as Wi-Fi and Bluetooth run
-on the board's ESP32-C6, in its own firmware.
+v0.1.20 from MicroPython v1.29.0, omnipython-lvgl 4e54885 (v9.6.4) with LVGL v9.6.0, and
+ESP-IDF v5.5.5. What it links, read from the linker's map of a build of the same sources:
+no binary library of Espressif, as Wi-Fi and Bluetooth run on the board's ESP32-C6, in its own firmware.
 
 | Part | License | Text |
 |---|---|---|

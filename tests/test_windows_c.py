@@ -9,9 +9,11 @@ from copper_and_code_studio import platform
 from copper_and_code_studio.build import c_compiler
 from copper_and_code_studio.build.c_compiler import compile_c, parse_c_errors
 from copper_and_code_studio.build.compiler import compile_python
+from copper_and_code_studio.build.release import make_windows_gui
 from copper_and_code_studio.core.model import Project, widget_definitions
 from copper_and_code_studio.gen.gen_c import generate_c
 from copper_and_code_studio.gen.project_gen import generate_project
+from windows_start import log_of, run_without_output
 
 ROOT = Path(__file__).parents[1]
 CROSS_CC = shutil.which("x86_64-w64-mingw32-gcc") or ROOT / "cache/w0-mingw/sysroot/usr/bin/x86_64-w64-mingw32-gcc"
@@ -55,10 +57,15 @@ def test_windows_c_error_path_and_missing_toolchain(monkeypatch, tmp_path):
         compile_c(tmp_path)
 
 
-def build_windows_c(directory, monkeypatch=None):
+def build_windows_c(directory, monkeypatch=None, extra=None):
     if monkeypatch:
         monkeypatch.setattr(platform, "IS_WINDOWS", True)
     generate_c(make_project(), directory)
+    if extra:  # C code to run once, after the page is made
+        main = directory / "main.c"
+        source = main.read_text(encoding="utf-8")
+        assert source.count("    ui_create();\n") == 1
+        main.write_text(source.replace("    ui_create();\n", f"    ui_create();\n    {extra}\n"), encoding="utf-8", newline="\n")
     if os.name == "nt":
         executable = compile_c(directory, jobs=4)
     else:
@@ -92,6 +99,15 @@ def test_windows_c_selftest_unicode_path(tmp_path, monkeypatch):
     assert result.returncode == 0, result.stdout + result.stderr
     assert (output / "selftest.raw").stat().st_size == 800 * 480 * 2
     assert executable.with_suffix(".log").exists()
+
+
+@pytest.mark.skipif(not windows_c_available(), reason="runtime, liblvgl or Windows cross-compiler not available")
+def test_windows_c_started_without_a_console_writes_its_log(tmp_path, monkeypatch):
+    executable = build_windows_c(tmp_path / "c", monkeypatch, 'printf("PRINTED IN C\\n");')
+    make_windows_gui(executable)
+    assert run_without_output(executable, "--selftest") == 0
+    assert (executable.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
+    assert "PRINTED IN C" in log_of(executable)
 
 
 @pytest.mark.skipif(not windows_c_available(), reason="runtime, liblvgl or Windows cross-compiler not available")
