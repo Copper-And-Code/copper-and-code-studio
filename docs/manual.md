@@ -145,7 +145,7 @@ Text is drawn with Montserrat, the font built into LVGL, in the sizes the target
 
 Components are not visible on the page: they appear in the **Components** panel at the bottom.
 
-- **Buzzer**: it sounds on the board, in the simulator, through the computer speaker, and in the browser. Apps exported for Linux and Windows have no sound.
+- **Buzzer**: it sounds on the board, in the simulator, through the computer speaker, in the browser and in the apps exported for Linux and Windows. Apps exported in C do not have it.
   - `ui.buzzer1.beep(880, 60)` plays 880 Hz for 60 milliseconds.
   - `ui.buzzer1.tone(440)` plays until you call `ui.buzzer1.off()`.
   - On a board the sound goes where the profile says: a pin, or a speaker. If the profile has no buzzer, the calls do nothing.
@@ -378,7 +378,7 @@ RAM is measured in the simulator, which is 64-bit: on 32-bit boards real use is 
 
 ## 12. Distributing and exporting
 
-The Buzzer sounds on the board and in the browser version. Apps exported for Linux and Windows, as a folder or as a single file, have no sound: its calls do nothing.
+The Buzzer sounds on the board, in the browser version and in the apps exported for Linux and Windows, as a folder or as a single file. On a computer without a sound card the app is silent and goes on. An app exported with Studio 0.10.2 or earlier has no sound: export it again. Apps exported in C do not have the Buzzer.
 
 ### Folder executable
 

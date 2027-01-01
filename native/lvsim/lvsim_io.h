@@ -13,6 +13,11 @@ void lvsim_present(void);
 int lvsim_poll(lvsim_input_t *in);
 int lvsim_wait(int timeout_ms);
 int lvsim_stop_requested(void);
+#ifndef __EMSCRIPTEN__
+// A square wave for that many milliseconds; with 0, until the next note, a frequency of 0 or the end of the
+// app. Silent under the IDE, without a window and without a sound card. Never waits.
+void lvsim_tone(int frequency, int milliseconds);
+#endif
 void lvsim_close(void);
 
 #endif

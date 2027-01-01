@@ -16,7 +16,7 @@ mkdir -p "$BUILD/frozen"
 cp "$ROOT/runtime/onefile/lms_boot.py" "$ROOT/runtime/onefile/manifest.py" "$BUILD/frozen/"
 python3 - "$ROOT/copper_and_code_studio/gen/output/licenses" "$ROOT/copper_and_code_studio/gen/output/licenses-windows" "$BUILD/frozen/lms_licenses.py" <<'PY'
 import pathlib, sys
-paths = [path for folder in sys.argv[1:3] for path in pathlib.Path(folder).glob("*.txt") if path.name not in ("Emscripten.txt", "musl.txt")]  # these two: in the browser only
+paths = [path for folder in sys.argv[1:3] for path in pathlib.Path(folder).glob("*.txt") if path.name not in ("Emscripten.txt", "musl.txt", "SunPro-libm.txt")]  # the first two: in the browser only; the last: in SDL2.dll, not here
 texts = [f"===== {path.stem} =====\n{path.read_text(encoding='utf-8')}" for path in sorted(paths, key=lambda path: path.name)]
 pathlib.Path(sys.argv[3]).write_text(f"print({chr(10).join(texts)!r})\n", encoding="utf-8")
 PY
@@ -30,7 +30,7 @@ make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     FROZEN_MANIFEST="$BUILD/frozen/manifest.py" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \
     SDL2_LIBS="-L$SDL_DIR/lib -Wl,-Bstatic -lSDL2 -Wl,-Bdynamic -lm -lkernel32 -luser32 -lgdi32 -lwinmm -limm32 -lole32 -loleaut32 -lversion -luuid -ladvapi32 -lsetupapi -lshell32 -ldinput8" \
-    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DLVSIM_ONEFILE=1 -DSDL_MAIN_HANDLED -DMICROPY_VFS_ROM=1" \
+    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DLVSIM_ONEFILE=1 -DSDL_MAIN_HANDLED -DMICROPY_VFS_ROM=1 -ffile-prefix-map=$ROOT=." \
     LDFLAGS_EXTRA="-static" \
     BUILD="$BUILD"
 cp "$BUILD/micropython.exe" "$OUT/lvsim-onefile.exe"

@@ -73,6 +73,15 @@ static mp_obj_t lvsim_close_py(void) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(lvsim_close_py_obj, lvsim_close_py);
 
+#ifndef __EMSCRIPTEN__
+// tone(frequency, milliseconds): the Buzzer of an app exported for a PC; 0 ms is until another note or tone(0, 0).
+static mp_obj_t lvsim_tone_py(mp_obj_t frequency_obj, mp_obj_t milliseconds_obj) {
+    lvsim_tone(mp_obj_get_int(frequency_obj), mp_obj_get_int(milliseconds_obj));
+    return mp_const_none;
+}
+static MP_DEFINE_CONST_FUN_OBJ_2(lvsim_tone_py_obj, lvsim_tone_py);
+#endif
+
 // ---- Programs without pages: the board's timer and serial port ----
 //
 // On a board a hardware timer schedules the LVGL task, which runs in the main thread
@@ -317,6 +326,9 @@ static const mp_rom_map_elem_t lvsim_globals_table[] = {
     { MP_ROM_QSTR(MP_QSTR_wait), MP_ROM_PTR(&lvsim_wait_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_ticks_ms), MP_ROM_PTR(&lvsim_ticks_ms_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_close), MP_ROM_PTR(&lvsim_close_py_obj) },
+    #ifndef __EMSCRIPTEN__
+    { MP_ROM_QSTR(MP_QSTR_tone), MP_ROM_PTR(&lvsim_tone_py_obj) },
+    #endif
     #ifdef LVSIM_SERVICE
     { MP_ROM_QSTR(MP_QSTR_service), MP_ROM_PTR(&lvsim_service_py_obj) },
     { MP_ROM_QSTR(MP_QSTR_keys), MP_ROM_PTR(&lvsim_keys_py_obj) },

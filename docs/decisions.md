@@ -476,3 +476,13 @@ A look inside the packages of 0.10.0 found about a hundred libraries of Ubuntu t
 - The versions of the Ubuntu packages are asked to the computer that builds, because the container updates them each time. A written version would be false at the next build.
 - What Qt holds of others is taken from its own `qt_attribution.json` files, and is in the repository: the build does not download the sources of Qt for it.
 - `THIRD_PARTY.md` and `NOTICE.txt` stay as summaries, for who reads them on GitHub or opens the package.
+
+## The sound of the apps exported for a PC (2027-01-01)
+
+- The engine makes the note: `lvsim.tone(frequency, milliseconds)`, a square wave that SDL asks for while it plays. SDL was already in the launchers with its sound drivers, so an app needs no other library and grows by 4 kB at most. Under the IDE and in the browser the Buzzer still writes its line, and they play it: one app, one place that sounds.
+- `tone()` has no limit of its own: it lasts until `off()`, another note or the end of the app, as on a board and in the browser.
+- **A thread of its own opens the sound card, when the app starts, if it has a Buzzer.** Opening takes 50 to 65 ms on the author's Linux, and at first it was done at the first note, which was heard late. With a sound server that accepts the connection and never answers SDL waits for ever: the app never waits for the card. The same thread closes it, because SDL wants that on Windows, and the end of the app waits for it 0.3 s at most. An app without a Buzzer opens no card. Studio loads Qt's sound when it starts the simulator, for the same reason: 64 of the 98 ms of its first note.
+- The card is tried once. Without one the app is silent, and nothing is written: ALSA's own errors, eight lines in the terminal, are turned off.
+- The simulator of Studio plays by the same rule, and a test compares the bytes of the two. A phase that goes round gives the frequency asked, on average over the periods; half periods of whole samples, as Studio made them, were up to a semitone high. Studio made 3 seconds of wave beforehand and stopped there: now it makes the wave while Qt asks for it.
+- The buffer is of 256 samples, 11.6 ms. A smaller one gains little: with half of it the sound server of the author's computer adds the same 10 to 15 ms of its own.
+- The tests read the sound from a file, written by SDL's driver for that, so they need no card and make no noise. What they cannot say is how it sounds: that is for a person.

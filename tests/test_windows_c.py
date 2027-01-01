@@ -103,11 +103,11 @@ def test_windows_c_selftest_unicode_path(tmp_path, monkeypatch):
 
 @pytest.mark.skipif(not windows_c_available(), reason="runtime, liblvgl or Windows cross-compiler not available")
 def test_windows_c_started_without_a_console_writes_its_log(tmp_path, monkeypatch):
-    executable = build_windows_c(tmp_path / "c", monkeypatch, 'printf("PRINTED IN C\\n");')
+    executable = build_windows_c(tmp_path / "c", monkeypatch, 'printf("PRINTED IN C\\n"); fprintf(stderr, "AN ERROR IN C\\n"); printf("PRINTED AFTER\\n");')
     make_windows_gui(executable)
     assert run_without_output(executable, "--selftest") == 0
     assert (executable.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
-    assert "PRINTED IN C" in log_of(executable)
+    assert [line for line in log_of(executable).splitlines() if " C" in line or "AFTER" in line] == ["PRINTED IN C", "AN ERROR IN C", "PRINTED AFTER"]
 
 
 @pytest.mark.skipif(not windows_c_available(), reason="runtime, liblvgl or Windows cross-compiler not available")

@@ -34,6 +34,9 @@ static struct {
     SDL_Renderer *renderer;
     SDL_Texture *texture;
 } state;
+#ifndef __EMSCRIPTEN__
+static int tone_asked;       // the app has a Buzzer: its card opens with the window
+#endif
 
 static void put16(uint8_t *p, uint16_t value) {
     p[0] = (uint8_t)value;
@@ -222,6 +225,9 @@ int lvsim_open(int width, int height, int color_format, const char *title) {
     state.opened = 1;
     lvsim_time_open();
     state.time_opened = 1;
+    #ifndef __EMSCRIPTEN__
+    if (tone_asked) lvsim_tone(0, 0);
+    #endif
     return 0;
 }
 
@@ -300,7 +306,135 @@ int lvsim_stop_requested(void) {
     return requested;
 }
 
+// ---- The sound of the Buzzer, in an app that has a window of its own ----
+//
+// Under the IDE and in the browser the Buzzer writes a line instead, and they play it: see
+// copper_and_code_studio/blocks/buzzer/simulator.py. The wave is made while it plays, with the rule of
+// square_wave() in copper_and_code_studio/ui/sim_audio.py: the two must give the same bytes.
+//
+// The card is opened by a thread of its own at the first call, which the Buzzer makes when the app starts:
+// opening takes some tens of milliseconds, by which the first note would be late. That call comes before the
+// window is there, and lvsim_open() does it again. And a sound server that does not answer would hold it, and the game, for ever. The same thread closes it,
+// as SDL asks on Windows. It is tried once: without a card the app is silent.
+#ifndef __EMSCRIPTEN__
+#define TONE_RATE 22050
+#define TONE_SILENCE 128
+#define TONE_LEVEL 40
+#define TONE_SAMPLES 256       // 11.6 ms: a note waits at most this for its turn
+#define TONE_CLOSE_MS 300      // how long the end of the app waits for the card
+
+static struct {
+    SDL_Thread *thread;
+    SDL_mutex *lock;           // of the note below, which the game writes and the callback reads
+    SDL_sem *stop, *closed;
+    uint32_t frequency, phase; // the phase goes from 0 to TONE_RATE - 1 in a period
+    int64_t left;              // samples still to play; -1: until it is stopped
+    int ended;
+} tone;
+
+static void SDLCALL tone_fill(void *unused, Uint8 *samples, int size) {
+    (void)unused;
+    SDL_LockMutex(tone.lock);
+    for (int index = 0; index < size; index++) {
+        if (tone.left == 0) {
+            samples[index] = TONE_SILENCE;
+            continue;
+        }
+        samples[index] = tone.phase * 2 < TONE_RATE ? TONE_SILENCE + TONE_LEVEL : TONE_SILENCE - TONE_LEVEL;
+        tone.phase = (tone.phase + tone.frequency) % TONE_RATE;
+        if (tone.left > 0) tone.left--;
+    }
+    SDL_UnlockMutex(tone.lock);
+}
+
+#ifdef __linux__
+static void alsa_quiet(const char *file, int line, const char *function, int error, const char *format, ...) {
+    (void)file, (void)line, (void)function, (void)error, (void)format;
+}
+
+// On a computer without a card ALSA writes eight lines of errors in the terminal.
+static void silence_alsa(void) {
+    typedef void (*handler_t)(const char *, int, const char *, int, const char *, ...);
+    void *alsa = SDL_LoadObject("libasound.so.2");  // never unloaded: SDL uses the same copy
+    int (*set_handler)(handler_t) = alsa ? (int (*)(handler_t))SDL_LoadFunction(alsa, "snd_lib_error_set_handler") : NULL;
+    if (set_handler) set_handler(alsa_quiet);
+}
+#endif
+
+static int SDLCALL tone_card(void *unused) {
+    (void)unused;
+    #ifdef __linux__
+    silence_alsa();
+    #endif
+    if (SDL_InitSubSystem(SDL_INIT_AUDIO) == 0) {
+        SDL_AudioSpec wanted;
+        memset(&wanted, 0, sizeof(wanted));
+        wanted.freq = TONE_RATE;
+        wanted.format = AUDIO_U8;
+        wanted.channels = 1;
+        wanted.samples = TONE_SAMPLES;
+        wanted.callback = tone_fill;
+        SDL_AudioDeviceID card = SDL_OpenAudioDevice(NULL, 0, &wanted, NULL, 0);
+        if (card) {
+            SDL_PauseAudioDevice(card, 0);
+            SDL_SemWait(tone.stop);
+            SDL_CloseAudioDevice(card);
+        }
+        SDL_QuitSubSystem(SDL_INIT_AUDIO);
+    }
+    SDL_SemPost(tone.closed);
+    return 0;
+}
+
+static void tone_close(void) {
+    if (!tone.thread || tone.ended) return;
+    lvsim_tone(0, 0);
+    SDL_SemPost(tone.stop);
+    if (SDL_SemWaitTimeout(tone.closed, TONE_CLOSE_MS) != 0) {
+        // Still waiting for the sound server: it is left to the end of the process, with what it uses.
+        SDL_DetachThread(tone.thread);
+        tone.ended = 1;
+        return;
+    }
+    SDL_WaitThread(tone.thread, NULL);
+    SDL_DestroySemaphore(tone.closed);
+    SDL_DestroySemaphore(tone.stop);
+    SDL_DestroyMutex(tone.lock);
+    memset(&tone, 0, sizeof(tone));
+}
+
+void lvsim_tone(int frequency, int milliseconds) {
+    static int at_exit;
+    tone_asked = 1;
+    if (!state.opened || state.backend != BACKEND_SDL || tone.ended) return;
+    if (!tone.lock) {
+        tone.lock = SDL_CreateMutex();
+        tone.stop = SDL_CreateSemaphore(0);
+        tone.closed = SDL_CreateSemaphore(0);
+    }
+    SDL_LockMutex(tone.lock);
+    if (frequency > 0) {
+        if (tone.left == 0) tone.phase = 0;  // a note that takes the place of another goes on from its phase
+        tone.frequency = frequency < TONE_RATE / 2 ? (uint32_t)frequency : TONE_RATE / 2;
+        tone.left = milliseconds > 0 ? (int64_t)milliseconds * TONE_RATE / 1000 : -1;
+    } else {
+        tone.left = 0;
+    }
+    SDL_UnlockMutex(tone.lock);
+    if (!tone.thread) {
+        // The main loop of an app ends with the program, without lvsim_close().
+        if (!at_exit) at_exit = atexit(tone_close) == 0;
+        tone.thread = SDL_CreateThread(tone_card, "lvsim tone", NULL);
+        tone.ended = !tone.thread;
+    }
+}
+#endif
+
 void lvsim_close(void) {
+    #ifndef __EMSCRIPTEN__
+    tone_close();
+    tone_asked = 0;
+    #endif
     if (state.texture) SDL_DestroyTexture(state.texture);
     if (state.renderer) SDL_DestroyRenderer(state.renderer);
     if (state.window) SDL_DestroyWindow(state.window);

@@ -393,11 +393,11 @@ files = [
 name = "SDL2"
 version = "2.30.9"
 version_read = "in SDL2.dll, libSDL2.a and the two lvsim-onefile: “{holds}”. The other three libraries come from the same archive"
-licence = "Zlib; inside it yuv2rgb BSD-3-Clause"
-read = "LICENSE.txt of SDL2-devel-2.30.9-mingw.tar.gz, and src/video/yuv2rgb/LICENSE"
+licence = "Zlib; inside it yuv2rgb BSD-3-Clause; in SDL2.dll also the mathematical functions of Sun Microsystems, freely granted with their notice; in lvsim-onefile for Linux also imKStoUCS.c and edid-parse.c, MIT, and code from the headers of PipeWire 0.3.48, MIT, and from the Wayland protocols, MIT and, for one of them, HPND"
+read = "LICENSE.txt of SDL2-devel-2.30.9-mingw.tar.gz, src/video/yuv2rgb/LICENSE, the heads of src/libm, src/events/imKStoUCS.c and src/video/x11/edid-parse.c, the <copyright> of each file of wayland-protocols/, and the headers of libspa-0.2-dev, libpipewire-0.3-dev and libwayland-dev of Ubuntu 22.04, where lvsim-onefile for Linux is built"
 source = "https://github.com/libsdl-org/SDL/tree/release-2.30.9"
-note = "SDL2.dll and the libraries come from the package of its authors; it is inside lvsim-onefile, for Windows and for Linux"
-texts = ["SDL2.txt", "yuv2rgb.txt"]
+note = "SDL2.dll and the libraries come from the package of its authors; it is inside lvsim-onefile, for Windows and for Linux. What each one holds: from the map of the linker for Linux, and for Windows from the bytes of each object of libSDL2.a, looked for in the program"
+texts = ["SDL2.txt", "yuv2rgb.txt", "SunPro-libm.txt", "imKStoUCS.txt", "edid-parse.txt", "PipeWire.txt", "Wayland.txt"]
 files = [
     "runtime/out-win64/SDL2.dll",
     "runtime/out-win64/SDL2/lib/{libSDL2.a,libSDL2.dll.a,libSDL2_test.a,libSDL2main.a}",

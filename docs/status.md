@@ -52,7 +52,7 @@ below as an open question, not as a formality.
 | Files panel and file tabs | yes, with a board simulated in memory; the board's files also on a virtual board with the real `mpremote` | yes: folder, tabs, New File and Rename from the menu; the files of a board kept in memory | the board's files: the service on the STM32H7_CORE V1.3 (USB) and the ESP32-4848S040 (list, read, write, rename, folder, delete), and the panel driven through the IDE on the ESP32-4848S040 (list, open, edit, save, restore; Run on the Board with the shell: upload, start, `pwd`, `exit` in 38 s), 13 November 2026 | used by a person; the panel on the STM32H7 |
 | Board definitions from a file (import, export, delete) | yes: the store, the Board Profile Manager, the command line and MCP, with a made-up board and an adapter the IDE has no code for; a project whose board was deleted | | a board that is not built in, by the owner, 17 November 2026: imported from the Board Profile Manager, connected, a project uploaded and run on it | Export and Delete used by a person; the command line and MCP on hardware |
 | Upload progress window | yes | | RP2350: the figures it shows | the window itself, watched by a person |
-| Buzzer | yes | yes, in the simulator | heard by the author in the simulator, with the example Bricks, on Windows 11 23H2 in a virtual machine, 1 January 2027 | on a board |
+| Buzzer | yes; in the apps exported for Linux and Windows too, folder and single file, with the sound written to a file instead of the card: the notes, no card, a sound server that does not answer (Windows under Wine) | yes, in the simulator | heard by the author in the simulator, with the example Bricks, on Windows 11 23H2 in a virtual machine, and in the exported apps, on Linux and on Windows in VirtualBox, 1 January 2027 | on a board; the exported apps on a Windows that is not in a virtual machine |
 | Block: Digital Output | yes, with a fake `machine` | yes, in the simulator | STM32H7_CORE: the two LEDs of the board on pins `B0` and `B1`, driven from a Timer, the pin levels read back and the LEDs seen by the author | other boards |
 | Block: Digital Input | yes, with a fake `machine` | yes, in the simulator | STM32H7_CORE: the two keys of the board on pins `A0` and `A1`; the author saw the LEDs follow the keys | other boards; the debounce, which was not measured |
 | Block Manager, blocks from other people | yes | | | used by a person; a block written by someone else |
@@ -181,8 +181,8 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   a program without a console does not have; the tests gave it one, so they did not see it. Corrected in 0.10.2. The
   author tried the corrected launcher on the same Windows: `--licenses` fills the log, and an app that prints while it
   starts opens and writes its log; with the earlier launcher it does not open. The tests now start the exports
-  without a console, on Windows in continuous integration and under Wine. In an app exported in C `printf` reaches the log and
-  what goes to `stderr` does not: work for the next version.
+  without a console, on Windows in continuous integration and under Wine. Up to 0.10.2, in an app exported
+  in C `printf` reached the log and what goes to `stderr` did not. Corrected after 0.10.2, tried under Wine.
 - **On a Linux computer without `libwayland-egl` and `libwayland-cursor` the simulator of the AppImage does not
   start** (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
   is missing. The IDE does not open on Wayland either. It is so up to 0.10.0, tried in a container. GTK 3 needs the same
