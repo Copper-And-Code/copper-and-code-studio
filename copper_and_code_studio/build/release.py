@@ -16,13 +16,17 @@ from copper_and_code_studio.gen.project_gen import app_modules, generate_project
 
 THIRD_PARTY_LICENSES = Path(__file__).parents[1] / "gen" / "output" / "licenses"  # of what an exported app holds, all of it in the browser
 WEB_LICENSES = ("Emscripten.txt", "musl.txt")  # in the browser only
+SINGLE_FILE_LICENSES = ("edid-parse.txt", "imKStoUCS.txt", "PipeWire.txt", "Wayland.txt")  # of the SDL2 inside the single file for Linux: in a folder the app uses the one of the system
 
 
 def copy_licenses(target, system=None):
-    """The licence texts of what an app exported for a computer holds. "unix" and "windows" have some of their own."""
+    """The licence texts of what an app exported in a folder holds. "unix" and "windows" have some of their own.
+
+    Those of a single file are inside its launcher: runtime/build_onefile.sh and build_onefile_windows.sh.
+    """
     shutil.copytree(THIRD_PARTY_LICENSES, target, ignore=shutil.ignore_patterns(*WEB_LICENSES), dirs_exist_ok=True)
     if system:
-        shutil.copytree(THIRD_PARTY_LICENSES.with_name(f"licenses-{system}"), target, dirs_exist_ok=True)
+        shutil.copytree(THIRD_PARTY_LICENSES.with_name(f"licenses-{system}"), target, ignore=shutil.ignore_patterns(*SINGLE_FILE_LICENSES), dirs_exist_ok=True)
 
 
 RUN_SH = '''#!/bin/sh
@@ -93,7 +97,7 @@ def _frozen_runtime(generated):
         command = [
             "make", "-C", str(root / ".reference/micropython/ports/unix"), f"-j{os.cpu_count() or 2}",
             "USER_C_MODULES=" + " ".join(str(path) for path in modules),
-            f"BUILD={build}", f"FROZEN_MANIFEST={manifest}",
+            f"BUILD={build}", f"FROZEN_MANIFEST={manifest}", f"CFLAGS_EXTRA=-ffile-prefix-map={root}=.",  # no folder of this computer in the app
         ]
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=CREATE_NO_WINDOW)
         if result.returncode:

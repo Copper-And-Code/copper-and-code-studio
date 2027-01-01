@@ -204,3 +204,49 @@ def test_the_general_code_can_create_a_timer_as_on_a_board(qtbot, tmp_path):
             pass
     finally:
         panel.shutdown()
+
+
+class SilentSink:
+    """In place of the sink of Qt: says whether it would be sounding, and makes no noise."""
+    def __init__(self):
+        self.sounding = None
+
+    def start(self, note):
+        self.sounding = len(note.read(4 * 22050)) == 4 * 22050  # a note without an end has always more to give
+
+    def reset(self):
+        self.sounding = False
+
+    def deleteLater(self):
+        pass
+
+
+@pytest.mark.parametrize("end", ["by itself", "by an error", "killed", "stopped"])
+def test_a_note_ends_with_the_app_however_it_ends(qtbot, tmp_path, end):
+    project = Project("note")
+    project.add_widget(project.pages[0], "buzzer")
+    last = {"by itself": "lambda: False", "by an error": "lambda: 1 // 0"}.get(end)
+    project.code.module = "import display_driver\nlv.timer_create(lambda timer: (timer.delete(), ui.buzzer1.tone(440)), 50, None)\n"
+    if last:
+        project.code.module += f"def end(timer):\n    display_driver.poll = {last}\nlv.timer_create(end, 600, None)\n"
+    output = tmp_path / "generated"
+    generate_project(project, output)
+    compile_python(output)
+    panel = SimPanel()
+    qtbot.addWidget(panel)
+    sinks = []
+    panel.tone_player._prepared = True
+    panel.tone_player._create_sink = lambda: sinks.append(SilentSink()) or sinks[-1]
+    try:
+        with qtbot.waitSignal(panel.stopped, timeout=8000) as stopped:
+            panel.start(output)
+            qtbot.waitUntil(lambda: bool(sinks and sinks[0].sounding), timeout=5000)
+            if end == "killed":
+                panel.process.kill()
+            elif end == "stopped":
+                panel.stop()
+                assert not sinks[0].sounding  # at once, and not when the app has ended
+        assert end == "stopped" or (stopped.args == [0]) == (end == "by itself")
+        assert [sink.sounding for sink in sinks] == [False]
+    finally:
+        panel.shutdown()

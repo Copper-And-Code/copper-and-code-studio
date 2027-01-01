@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **The Buzzer sounds in the apps exported for Linux and Windows**, as a folder and as a single file: until now only on a board, in the simulator and in the browser. Projects do not change, but **an app you have already exported stays silent until you export it again**. Without a sound card the app is silent and goes on. Apps exported in C do not have the Buzzer, as before.
+
+### Fixed
+
+- **The notes of the Buzzer in the simulator have the frequency asked.** Many of those above 600 Hz were too high, by up to a semitone: 880 Hz sounded at 919. **High notes in the simulator are now lower than before**, and the same as on a board, in the browser and in an exported app: if you chose them by ear in Studio, listen to them again.
+- **`tone()` sounds in the simulator until `off()`**, as the manual says and as on a board and in the browser. It stopped by itself after 3 seconds. A note also ends when the app ends, for any reason, and when you press Stop.
+- On Windows, what an app exported in C writes to `stderr` reaches `<project>.log`, as what it writes with `printf` already did. Export the app again to have it.
+- An exported app no longer holds the name of the folder in which its launcher was built.
+- The licence texts of an exported app include those of the other parts inside its SDL2: `imKStoUCS`, `edid-parse`, PipeWire and Wayland in the single file for Linux, the mathematical functions of Sun Microsystems beside `SDL2.dll` on Windows.
+
 ## 0.10.2 — 2027-01-01
 
 **If you have published an app exported with Studio 0.10.1 or earlier, export it again with this version and replace the files you gave out.** There are three reasons:

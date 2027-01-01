@@ -28,7 +28,8 @@ git -C "$DEPS/omnipython-lvgl" submodule update --init --depth=1 lvgl
 make -C "$DEPS/micropython/mpy-cross" -j"$JOBS"
 # os.dupterm, which the unix port leaves out: a program without pages shows its output on the display
 # as on a board (ansiterm.py of copper-and-code-mcu-boards). It changes the VM state: rebuild from clean when it changes.
-FLAGS="-DMICROPY_PY_OS_DUPTERM=1"
+# The folder of this computer is not written in the program, here and in the other builds: rebuild from clean for this too.
+FLAGS="-DMICROPY_PY_OS_DUPTERM=1 -ffile-prefix-map=$ROOT=."
 if [ "$(uname)" = Darwin ]; then
     FLAGS="$FLAGS -include $ROOT/native/lvsim/macos_select.h"  # time.sleep() with the signals of lvsim.service
 fi

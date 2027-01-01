@@ -3,20 +3,28 @@
 import os
 import sys
 
-# In the browser the page plays the markers with Web Audio.
-_active = sys.platform == "webassembly" or getattr(os, "getenv", lambda name: None)("LVSIM_CONNECT") is not None
+# Studio and the page of the browser play the markers; an app exported for a PC plays by itself.
+if sys.platform == "webassembly" or getattr(os, "getenv", lambda name: None)("LVSIM_CONNECT") is not None:
+
+    def _play(freq, ms):
+        print("\x1bLVSIM_TONE %d %d" % (freq, ms))
+
+else:
+    try:
+        from lvsim import tone as _play
+    except ImportError:  # a launcher made before it had sound: silent
+
+        def _play(freq, ms):
+            pass
 
 
 def tone(freq):
-    if _active:
-        print("\x1bLVSIM_TONE %d 0" % freq)
+    _play(max(0, int(freq)), 0)
 
 
 def beep(freq, ms=40):
-    if _active:
-        print("\x1bLVSIM_TONE %d %d" % (freq, ms))
+    _play(max(0, int(freq)), max(1, int(ms)))  # 0 would be a note without an end
 
 
 def off():
-    if _active:
-        print("\x1bLVSIM_TONE 0 0")
+    _play(0, 0)

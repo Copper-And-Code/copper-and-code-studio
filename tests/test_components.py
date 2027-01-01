@@ -1,10 +1,11 @@
+import pytest
 from PySide6.QtCore import QPointF, Qt
 
 from copper_and_code_studio.core.events import events_for
 from copper_and_code_studio.ui.designer.scene import ComponentTray, DesignerView
 from copper_and_code_studio.ui.document import ProjectDocument
 from copper_and_code_studio.ui.main_window import MainWindow
-from copper_and_code_studio.ui.sim_audio import SAMPLE_RATE, TonePlayer, square_wave
+from copper_and_code_studio.ui.sim_audio import SAMPLE_RATE, Note, TonePlayer, square_wave
 from copper_and_code_studio.ui.sim_panel import SimPanel
 
 
@@ -58,11 +59,21 @@ def test_buzzer_completion_lists_its_calls(qtbot):
     window.document.undo_stack.setClean()
 
 
-def test_square_wave_has_the_requested_length_and_frequency():
-    data = square_wave(1000, 100)
-    assert len(data) == SAMPLE_RATE // 10
-    transitions = sum(1 for first, second in zip(data, data[1:]) if first != second)
-    assert 180 <= transitions <= 220
+@pytest.mark.parametrize("frequency", [1, 110, 440, 659, 880, 1047, 2093, 3520, 9000, SAMPLE_RATE // 2])
+def test_a_square_wave_has_the_frequency_asked(frequency):
+    data, phase = square_wave(frequency, SAMPLE_RATE)
+    assert len(data) == SAMPLE_RATE and set(data) == {88, 168} and phase == 0
+    assert sum(1 for before, after in zip(data[-1:] + data, data) if after > before) == frequency  # in one second
+
+
+def test_a_note_is_made_while_it_plays(qapp):
+    short = Note(880, 100)
+    pieces = [short.read(700).data() for _ in range(5)]
+    assert [len(piece) for piece in pieces] == [700, 700, 700, 105, 0]                            # 100 ms, and then nothing
+    assert b"".join(pieces) == square_wave(880, SAMPLE_RATE // 10)[0]
+    endless = Note(440, 0)
+    for _second in range(5):                                                                      # past the 3 seconds of once
+        assert endless.bytesAvailable() > 0 and len(endless.read(SAMPLE_RATE)) == SAMPLE_RATE
 
 
 def test_tone_player_without_device_stays_silent(qapp):

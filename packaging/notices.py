@@ -68,7 +68,7 @@ def text_file(name):
     if name == "GPL-3.0.txt":
         return ROOT / "LICENSE"
     exported = ROOT / "copper_and_code_studio/gen/output"
-    folders = (TEXTS, HERE / "licenses", exported / "licenses", exported / "licenses-unix")
+    folders = (TEXTS, HERE / "licenses", exported / "licenses", exported / "licenses-unix", exported / "licenses-windows")
     return next((folder / name for folder in folders if (folder / name).is_file()), None)
 
 

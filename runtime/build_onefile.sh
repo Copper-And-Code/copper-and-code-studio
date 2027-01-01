@@ -27,7 +27,7 @@ make -C "$DEPS/micropython/ports/unix" -j"$JOBS" "${CROSS[@]}" \
     BUILD="$BUILD" \
     FROZEN_MANIFEST="$BUILD/frozen/manifest.py" \
     LVSIM_STANDALONE="$ROOT/runtime/variant-win64/lvsim_standalone.c" \
-    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DLVSIM_ONEFILE=1" \
+    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DLVSIM_ONEFILE=1 -ffile-prefix-map=$ROOT=." \
     SDL2_CFLAGS="$("$SDL" --cflags)" \
     SDL2_LIBS="$("$SDL" --static-libs)" \
     MICROPY_PY_FFI=0

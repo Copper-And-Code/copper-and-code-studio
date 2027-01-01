@@ -1,6 +1,8 @@
 import copy
 import json
 from pathlib import Path
+import sys
+import types
 
 import pytest
 
@@ -54,6 +56,27 @@ def test_the_buzzer_module_follows_the_board():
     assert silent.endswith("def tone(freq):\n    pass\n\n\ndef beep(freq, ms=40):\n    pass\n\n\ndef off():\n    pass\n")
     compile(silent, "silent", "exec")
     assert "LVSIM_TONE" in buzzer.simulator_source()
+
+
+@pytest.mark.parametrize("variable, engine, printed, played", [
+    ("127.0.0.1:1", "with tone", ["440 0", "0 0", "880 40", "3520 7", "880 1", "0 40", "0 0"], []),       # under the IDE, which plays the lines
+    (None, "with tone", [], [(440, 0), (0, 0), (880, 40), (3520, 7), (880, 1), (0, 40), (0, 0)]),          # an exported app
+    (None, "without", [], []),                                                                             # a launcher made before it had sound
+])
+def test_the_buzzer_off_the_boards(monkeypatch, capsys, variable, engine, printed, played):
+    monkeypatch.delenv("LVSIM_CONNECT", raising=False)
+    if variable:
+        monkeypatch.setenv("LVSIM_CONNECT", variable)
+    notes = []
+    lvsim = types.ModuleType("lvsim")
+    if engine == "with tone":
+        lvsim.tone = lambda *note: notes.append(note)
+    monkeypatch.setitem(sys.modules, "lvsim", lvsim)
+    names = {}
+    exec(compile(standard_blocks()["buzzer"].simulator_source(), "simulator", "exec"), names)
+    names["tone"](440), names["tone"](-1), names["beep"](880), names["beep"](3520.5, 7.9), names["beep"](880, 0), names["beep"](-5), names["off"]()
+    assert notes == played
+    assert capsys.readouterr().out.splitlines() == [f"\x1bLVSIM_TONE {note}" for note in printed]
 
 
 def test_a_block_folder_is_read_without_running_it(tmp_path):

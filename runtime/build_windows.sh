@@ -65,6 +65,7 @@ make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     VARIANT_DIR="$ROOT/runtime/variant-win64" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \
     SDL2_LIBS="-L$SDL_DIR/lib -lSDL2" \
+    CFLAGS_EXTRA="-ffile-prefix-map=$ROOT=." \
     LDFLAGS_EXTRA="$OUT/build/lvsim_version.res -static-libgcc" \
     BUILD="$OUT/build"
 make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
@@ -73,7 +74,7 @@ make -C "$DEPS/micropython/ports/windows" -j"$JOBS" \
     VARIANT_DIR="$ROOT/runtime/variant-win64" \
     SDL2_CFLAGS="-I$SDL_DIR/include/SDL2" \
     SDL2_LIBS="-L$SDL_DIR/lib -lSDL2" \
-    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DSDL_MAIN_HANDLED" \
+    CFLAGS_EXTRA="-Dmain=micropython_main -DLVSIM_STANDALONE=1 -DSDL_MAIN_HANDLED -ffile-prefix-map=$ROOT=." \
     LDFLAGS_EXTRA="$OUT/build/lvsim_version.res -static-libgcc" \
     BUILD="$OUT/build-standalone"
 

@@ -406,6 +406,7 @@ class SimPanel(QWidget):
             return
         if not self.program:                   # a program's terminal shows it, as a board's does
             self._held = {False: "", True: ""}
+        self.tone_player.stop()                # now, and again when the app has ended
         self.status.setText(tr("Stopping simulator…"))
         if not self.display:  # without a window the runtime has no connection that could ask it to end
             self._terminating = True

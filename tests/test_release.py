@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 
-from copper_and_code_studio.build.release import build_c_release, build_micropython_release, copy_licenses, output_name
+from copper_and_code_studio.build.release import SINGLE_FILE_LICENSES, build_c_release, build_micropython_release, copy_licenses, output_name
 from copper_and_code_studio.cli import main
 from copper_and_code_studio.core.model import Project
 
@@ -99,6 +99,15 @@ def test_single_file_does_not_replace_a_folder(tmp_path):
     assert [item.name for item in (tmp_path / "dist").iterdir()] == ["release_test"]
 
 
+@pytest.mark.parametrize("name", ["out/lvsim-runtime", "out/lvsim-onefile", "out-win64/lvsim-runtime.exe", "out-win64/lvsim-standalone.exe", "out-win64/lvsim-onefile.exe"])
+def test_no_launcher_holds_the_folder_it_was_built_in(name):
+    """Every exported app carries one of them, and with it the name of a folder of whoever built it."""
+    launcher = ROOT / "runtime" / name
+    if not launcher.exists():
+        pytest.skip(f"{name} not built")
+    assert set(re.findall(rb"(?:/|[A-Z]:)[\w/\\. +-]+/(?:\.reference|native/lvsim)/", launcher.read_bytes())) == set()
+
+
 @needs_onefile
 def test_single_file_runs_alone(tmp_path):
     path = tmp_path / "project.json"
@@ -115,7 +124,7 @@ def test_single_file_runs_alone(tmp_path):
     assert (elsewhere / "selftest.raw").stat().st_size == 800 * 480 * 2
     licenses = subprocess.run([str(executable), "--licenses"], capture_output=True, text=True, timeout=20).stdout
     copy_licenses(tmp_path / "texts", "unix")
-    texts = {path.stem for path in (tmp_path / "texts").iterdir()}
+    texts = {path.stem for path in (tmp_path / "texts").iterdir()} | {Path(name).stem for name in SINGLE_FILE_LICENSES}
     assert set(re.findall(r"^===== (.+) =====$", licenses, re.MULTILINE)) == texts
     libraries = subprocess.run(["ldd", str(executable)], capture_output=True, text=True).stdout
     assert "libSDL2" not in libraries and "libffi" not in libraries

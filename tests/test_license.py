@@ -1,7 +1,11 @@
+import html
 from pathlib import Path
+import re
 import tomllib
 
-from copper_and_code_studio.build.release import THIRD_PARTY_LICENSES as LICENSES, WEB_LICENSES, copy_licenses
+import pytest
+
+from copper_and_code_studio.build.release import SINGLE_FILE_LICENSES, THIRD_PARTY_LICENSES as LICENSES, WEB_LICENSES, copy_licenses
 from copper_and_code_studio.core.boards import builtin_profiles
 from copper_and_code_studio.core.model import Project
 from copper_and_code_studio.gen.board_gen import generate_board
@@ -69,9 +73,39 @@ def test_third_party_license_texts_are_shipped():
 
 def test_each_export_has_the_texts_of_what_it_holds(tmp_path):
     common = {path.name for path in LICENSES.iterdir()} - set(WEB_LICENSES)
-    for system, own in (("unix", {"berkeley-db.txt", "littlefs.txt", "MbedTLS.txt", "oofatfs.txt"}), ("windows", {"mingw-w64.txt"}), (None, set())):
+    for system, own in (("unix", {"berkeley-db.txt", "littlefs.txt", "MbedTLS.txt", "oofatfs.txt"}), ("windows", {"mingw-w64.txt", "SunPro-libm.txt"}), (None, set())):
         copy_licenses(tmp_path / str(system), system)
         assert {path.name for path in (tmp_path / str(system)).iterdir()} == common | own
+    assert set(SINGLE_FILE_LICENSES) <= {path.name for path in LICENSES.with_name("licenses-unix").iterdir()}
+
+
+def test_the_texts_of_the_parts_of_sdl_are_those_of_its_files():
+    sources = ROOT / ".reference/SDL/src"
+    if not sources.is_dir():
+        pytest.skip("the sources of SDL are not here")
+    unix, windows = LICENSES.with_name("licenses-unix"), LICENSES.with_name("licenses-windows")
+    libm = sorted(path for path in (sources / "libm").glob("*.[ch]") if "Sun Microsystems" in path.read_text(encoding="utf-8", errors="replace"))
+    for text, files in ((unix / "imKStoUCS.txt", [sources / "events/imKStoUCS.c"]), (unix / "edid-parse.txt", [sources / "video/x11/edid-parse.c"]), (windows / "SunPro-libm.txt", libm)):
+        shipped = " ".join(text.read_text(encoding="utf-8").split())
+        assert files
+        for path in files:
+            head = next(comment for comment in re.findall(r"/\*(.*?)\*/", path.read_text(encoding="utf-8", errors="replace"), re.DOTALL) if "Copyright" in comment)
+            assert " ".join(re.sub(r"^ ?\*", "", head, flags=re.MULTILINE).split()) in shipped, path
+    assert ", ".join(path.name for path in libm) in (windows / "SunPro-libm.txt").read_text(encoding="utf-8")
+
+
+def test_the_texts_of_wayland_follow_the_files_of_sdl():
+    """The code made from these files is inside the single-file launcher for Linux: a new SDL can bring others."""
+    protocols = ROOT / ".reference/SDL/wayland-protocols"
+    if not protocols.is_dir():
+        pytest.skip("the sources of SDL are not here")
+    text = (LICENSES.with_name("licenses-unix") / "Wayland.txt").read_text(encoding="utf-8")
+    assert sorted(re.findall(r"^[\w-]+\.xml$", text, re.MULTILINE)) == sorted(path.name for path in protocols.glob("*.xml"))
+    for path in protocols.glob("*.xml"):
+        written = html.unescape(path.read_text(encoding="utf-8").split("<copyright>")[1].split("</copyright>")[0])
+        holders, terms = written.split("Permission", 1)
+        assert all(" ".join(line.split()) in text for line in holders.splitlines()), path.name
+        assert " ".join(("Permission" + terms).split()) in " ".join(text.split()), path.name
 
 
 def test_packages_include_the_license_folders():
