@@ -68,7 +68,8 @@ static void prepare_process(void)
     if (extension == NULL) return;
     wcscpy(extension, L".log");
     if (_wfreopen(path, L"w", stdout) != NULL) {
-        setvbuf(stdout, NULL, _IOLBF, 0);
+        /* Windows has no buffering by lines: with a buffer, what is printed would come after stderr, or be lost in a crash. */
+        setvbuf(stdout, NULL, _IONBF, 0);
         /* Without a console stderr is not open and has no descriptor: open it first, on anything. */
         if (_wfreopen(L"NUL", L"w", stderr) != NULL) {
             _dup2(_fileno(stdout), _fileno(stderr));

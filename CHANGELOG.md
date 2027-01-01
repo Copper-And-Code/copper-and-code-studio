@@ -10,7 +10,7 @@
 
 - **The notes of the Buzzer in the simulator have the frequency asked.** Many of those above 600 Hz were too high, by up to a semitone: 880 Hz sounded at 919. **High notes in the simulator are now lower than before**, and the same as on a board, in the browser and in an exported app: if you chose them by ear in Studio, listen to them again.
 - **`tone()` sounds in the simulator until `off()`**, as the manual says and as on a board and in the browser. It stopped by itself after 3 seconds. A note also ends when the app ends, for any reason, and when you press Stop.
-- On Windows, what an app exported in C writes to `stderr` reaches `<project>.log`, as what it writes with `printf` already did. Export the app again to have it.
+- On Windows, what an app exported in C writes to `stderr` reaches `<project>.log`, as what it writes with `printf` already did, and the lines are in the order in which they are written. Export the app again to have it.
 - An exported app no longer holds the name of the folder in which its launcher was built.
 - The licence texts of an exported app include those of the other parts inside its SDL2: `imKStoUCS`, `edid-parse`, PipeWire and Wayland in the single file for Linux, the mathematical functions of Sun Microsystems beside `SDL2.dll` on Windows.
 

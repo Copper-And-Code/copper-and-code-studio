@@ -105,7 +105,7 @@ def test_no_launcher_holds_the_folder_it_was_built_in(name):
     launcher = ROOT / "runtime" / name
     if not launcher.exists():
         pytest.skip(f"{name} not built")
-    assert set(re.findall(rb"(?:/|[A-Z]:)[\w/\\. +-]+/(?:\.reference|native/lvsim)/", launcher.read_bytes())) == set()
+    assert set(re.findall(rb"(?:/|[A-Z]:)[\w/\\. +-]+[/\\](?:\.reference|native[/\\]lvsim)[/\\]", launcher.read_bytes())) == set()
 
 
 @needs_onefile
