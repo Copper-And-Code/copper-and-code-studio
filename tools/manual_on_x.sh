@@ -53,7 +53,9 @@ fi
 
 status=0
 if [ ${#targets[@]} -eq 0 ]; then
-    .venv/bin/copper-and-code-studio selftest || status=1
+    # As a module, from this folder: the command of .venv starts the Studio installed there, which can be another.
+    .venv/bin/python -m copper_and_code_studio --version
+    .venv/bin/python -m copper_and_code_studio selftest || status=1
     targets=(tests/manual)
 fi
 .venv/bin/pytest -q tests/test_fit_screen.py "${targets[@]}" --manual || status=1
