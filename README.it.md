@@ -109,7 +109,8 @@ macOS è sperimentale: non c'è un pacchetto, Studio si compila dai sorgenti ([c
 
 L'IDE è distribuito con licenza GPL-3.0-or-later. Il codice generato per i tuoi progetti e i componenti che l'IDE vi include sono sotto MIT, quindi i tuoi prodotti non diventano GPL. Vedi [LICENSING.md](LICENSING.md).
 
-Copper and Code Studio è un progetto personale. L'autore lavora in STMicroelectronics;
-il progetto non fa parte di quel lavoro, e ST non lo sponsorizza né lo approva. Non è
-affiliato a LVGL o MicroPython né approvato da loro; i loro nomi appartengono ai
-rispettivi titolari.
+Built on [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) di PyDevices (contributi: [#6](https://github.com/PyDevices/omnipython-lvgl/pull/6), [#58](https://github.com/PyDevices/omnipython-lvgl/pull/58), [#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)).
+
+Copper and Code Studio è un progetto personale. L'autore lavora in STMicroelectronics, che produce i chip di alcune delle schede supportate; il progetto non fa parte di quel lavoro e usa solo documentazione pubblica. Non è sponsorizzato né approvato da ST o da altri produttori delle schede e dei chip nominati qui; i loro nomi servono solo a identificare l'hardware.
+
+Non è affiliato a MicroPython, LVGL o PyDevices né approvato da loro; i loro nomi appartengono ai rispettivi titolari.
