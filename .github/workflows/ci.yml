@@ -44,8 +44,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libffi-dev gcc-mingw-w64-x86-64
       - run: ./runtime/build_windows.sh
+      - run: ./runtime/build_onefile_windows.sh
       - run: ./native/lvsim/tests/run.sh
-      - run: mkdir -p dist/win64-ci && cp runtime/out-win64/lvsim-runtime.exe runtime/out-win64/lvsim-standalone.exe runtime/out-win64/mpy-cross.exe runtime/out-win64/SDL2.dll runtime/out-win64/liblvgl.a dist/win64-ci/ && cp -a runtime/out-win64/SDL2 dist/win64-ci/
+      - run: mkdir -p dist/win64-ci && cp runtime/out-win64/lvsim-runtime.exe runtime/out-win64/lvsim-standalone.exe runtime/out-win64/lvsim-onefile.exe runtime/out-win64/mpy-cross.exe runtime/out-win64/SDL2.dll runtime/out-win64/liblvgl.a dist/win64-ci/ && cp -a runtime/out-win64/SDL2 dist/win64-ci/
       - uses: actions/upload-artifact@v4
         with:
           name: lvsim-runtime-win64
@@ -86,7 +87,7 @@ jobs:
           mingw64: true
           install: mingw-w64-x86_64-toolchain
       - run: python -m pip install --no-deps -e .
-      - run: python -m pip install pytest
+      - run: python -m pip install pytest mpremote==1.29.0  # mpremote writes the image of a single-file app
       - run: python -m pytest -q tests/test_windows_runtime.py tests/test_windows_release.py tests/test_windows_c.py tests/test_windows_packaging.py -k "headless_runtime or protocol or windows"
       - run: .\cache\lvsim-net-tests\net-test.exe
   test-windows-ide:

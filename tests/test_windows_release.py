@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import zipfile
@@ -9,9 +10,11 @@ import pytest
 from copper_and_code_studio.build import release
 from copper_and_code_studio.build.compiler import compile_python
 from copper_and_code_studio.core.model import Project
+from windows_start import log_of, run_without_output
 
 ROOT = Path(__file__).parents[1]
 STANDALONE = ROOT / "runtime/out-win64/lvsim-standalone.exe"
+ONEFILE = ROOT / "runtime/out-win64/lvsim-onefile.exe"
 
 
 def project():
@@ -138,3 +141,27 @@ def test_windows_standalone_no_args_selftest_and_log(tmp_path, monkeypatch):
     result = subprocess.run(command + ["--selftest"], cwd=output, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr
     assert (output / "selftest.raw").stat().st_size == 800 * 480 * 2
+
+
+@pytest.mark.skipif(not STANDALONE.exists(), reason="Windows standalone runtime not built")
+def test_windows_folder_started_without_a_console_writes_its_log(tmp_path, monkeypatch):
+    executable = windows_package(tmp_path, monkeypatch, real=True)
+    compiler = ROOT / "runtime/out-win64/mpy-cross.exe" if os.name == "nt" else ROOT / "runtime/out/mpy-cross"
+    for source, code, text in (('print("PRINTED")', 0, "PRINTED"), ('raise ValueError("BROKEN")', 1, "ValueError: BROKEN")):
+        (executable.parent / "main.py").write_text(f"def main():\n    {source}\n", encoding="utf-8", newline="\n")
+        compile_python(executable.parent, compiler)
+        assert run_without_output(executable) == code
+        assert text in log_of(executable)
+
+
+@pytest.mark.skipif(not ONEFILE.exists() or (os.name != "nt" and shutil.which("wine") is None), reason="single-file Windows launcher or Wine not available")
+def test_windows_single_file_started_without_a_console_writes_its_log(tmp_path):
+    printer = project()
+    printer.code.module = 'print("PRINTED AT THE START")\n'
+    executable = release.build_single_file(printer, tmp_path / "dist", windows=True)
+    assert run_without_output(executable, "--selftest") == 0
+    assert "PRINTED AT THE START" in log_of(executable)
+    assert (executable.parent / "selftest.raw").stat().st_size == 800 * 480 * 2
+    assert run_without_output(executable, "--licenses") == 0
+    for name in ("LVGL", "MicroPython", "mingw-w64"):
+        assert f"===== {name} =====" in log_of(executable)
