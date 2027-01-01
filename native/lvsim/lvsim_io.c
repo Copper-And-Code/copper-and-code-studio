@@ -433,6 +433,7 @@ void lvsim_tone(int frequency, int milliseconds) {
 void lvsim_close(void) {
     #ifndef __EMSCRIPTEN__
     tone_close();
+    tone_asked = 0;
     #endif
     if (state.texture) SDL_DestroyTexture(state.texture);
     if (state.renderer) SDL_DestroyRenderer(state.renderer);

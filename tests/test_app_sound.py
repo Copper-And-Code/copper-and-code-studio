@@ -3,11 +3,13 @@
 SDL writes to a file what it would send to the card (its driver "disk"), ten times faster than it would be
 heard, and opens the window in memory (its driver "dummy").
 """
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import shutil
 import socket
 import subprocess
+import threading
 import time
 
 import pytest
@@ -34,28 +36,25 @@ KINDS = [
 LINUX = KINDS[:2]
 
 # One step every 200 ms; sounded() waits for an amount of sound instead, because the file grows at the
-# speed of the computer. The last step ends the app.
+# speed of the computer: see measuring(). The last step ends the app.
 SCRIPT = '''
 import display_driver
 import os
 
 RATE = %d
-
-def size():
-    try:
-        return os.stat(%r)[6]
-    except OSError:                         # the card is not open yet
-        return 0
-
-since = None
+asked = None
 
 def sounded(samples):
-    global since
-    if since is None:
-        since = size()
-    if size() - since < samples:
+    global asked
+    if asked is None:
+        asked = "wait-%%d" %% samples
+        os.mkdir(asked)
         return "again"
-    since = None
+    try:
+        os.stat(asked)
+        return "again"
+    except OSError:
+        asked = None
 
 def end():
     display_driver.poll = lambda: False     # what it returns when the window is closed
@@ -80,7 +79,7 @@ def export(kind, tmp_path, monkeypatch, *steps, buzzer=True):
     project = Project("sound")
     if buzzer:
         project.add_widget(project.pages[0], "buzzer")
-    project.code.module = SCRIPT % (RATE, SOUND, ", ".join(f"lambda: {step}" for step in steps).replace("b.", "ui.buzzer1."))
+    project.code.module = SCRIPT % (RATE, ", ".join(f"lambda: {step}" for step in steps).replace("b.", "ui.buzzer1."))
     dist = tmp_path / "dist"
     if kind.endswith("single"):
         return release.build_single_file(project, dist, windows=kind.startswith("windows"))
@@ -93,14 +92,46 @@ def export(kind, tmp_path, monkeypatch, *steps, buzzer=True):
     return release.build_micropython_release(project, dist)
 
 
+@contextmanager
+def measuring(folder):
+    """Take away the folder "wait-N" an app makes when N more samples are in its file, or after 8 s.
+
+    The app cannot look by itself: on Windows its stat() gives the size the file had when SDL opened it,
+    and nobody else can open the file. Wine gives the right size.
+    """
+    over, since = threading.Event(), {}
+
+    def watch():
+        while not over.wait(0.01):
+            for asked in folder.glob("wait-*"):
+                try:
+                    size = (folder / SOUND).stat().st_size if (folder / SOUND).exists() else 0
+                    size_then, then = since.setdefault(asked.name, (size, time.monotonic()))
+                    if size - size_then >= int(asked.name[5:]) or time.monotonic() - then > 8:
+                        asked.rmdir()
+                        del since[asked.name]
+                except OSError:                 # the app is looking at it: at the next turn
+                    pass
+
+    watcher = threading.Thread(target=watch)
+    watcher.start()
+    try:
+        yield
+    finally:
+        over.set()
+        watcher.join()
+
+
 def run(executable, **variables):
     """The exit code of the app and what a person would read: in the terminal, or in its log."""
     variables = {"SDL_VIDEODRIVER": "dummy", **variables}
     if executable.suffix == ".exe":
-        code = run_without_output(executable, variables=variables)
+        with measuring(executable.parent):
+            code = run_without_output(executable, variables=variables)
         return code, log_of(executable)
     environment = {name: value for name, value in os.environ.items() if name not in VARIABLES}
-    result = subprocess.run([str(executable)], cwd=executable.parent, env={**environment, **variables}, capture_output=True, text=True, timeout=30)
+    with measuring(executable.parent):
+        result = subprocess.run([str(executable)], cwd=executable.parent, env={**environment, **variables}, capture_output=True, text=True, timeout=30)
     return result.returncode, result.stdout + result.stderr
 
 
