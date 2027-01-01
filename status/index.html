@@ -1328,7 +1328,7 @@
 
 
 <h1 id="status-what-is-verified-and-how">Status: what is verified, and how<a class="headerlink" href="#status-what-is-verified-and-how" title="Permanent link">&para;</a></h1>
-<p>Version 0.10.1 is published as a GitHub release, with an AppImage for Linux, the portable package
+<p>Version 0.10.2 is published as a GitHub release, with an AppImage for Linux, the portable package
 for Windows, the archive of the sources of their LGPL and GPL parts, and the kits of the ESP32-4848S040, of the JC1060P470C-I-W-Y, of the STM32H7_CORE and
 of the RP2350-Touch-LCD-4 (the last two drafts). There is no package for macOS, which is
 experimental. This page separates what has been checked from what has only been written.</p>
@@ -1503,9 +1503,9 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Install Firmware (added on 29 November 2026)</td>
-<td>yes: the files of each board in the release v0.1.18, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
+<td>yes: the files of each board in the release v0.1.20, the download checked against its <code>SHA256SUMS</code>, the check of a chosen file, the commands, and the dialog with stand-ins for esptool, dfu-util and the RP2350 drive; esptool run by the IDE answers</td>
 <td></td>
-<td>on the author's computer: the three firmware files downloaded from the release and checked; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3. ESP32-4848S040, 23 December 2026, by the author, from the trial AppImage of 0.10.0: the window downloaded the firmware v0.1.18 and wrote it, and the board works; then a program with a moving screen, sent and started with Run on the Board, received ten Ctrl-C of ten from Device Console, and the screen never stopped</td>
+<td><strong>the window was tried on the ESP32-4848S040 only</strong>, with v0.1.18 and v0.1.20. On the author's computer: the seven files of v0.1.20 downloaded from the release and checked against its <code>SHA256SUMS</code>, on 1 January 2027; in an AppImage built with these changes, esptool answers and carries its files for the ESP32-S3. ESP32-4848S040, 23 December 2026, by the author, from the trial AppImage of 0.10.0: the window downloaded the firmware v0.1.18 and wrote it, and the board works; then a program with a moving screen, sent and started with Run on the Board, received ten Ctrl-C of ten from Device Console, and the screen never stopped. The same board, 1 January 2027, by the author, from the trial package of 0.10.2: the window installed v0.1.20, then the kit was copied on the board and an example sent with Run on the Board</td>
 <td>the other boards: esptool on the JC1060P470C-I-W-Y from the window, dfu-util on the STM32 boards, the copy to the RP2350 drive, Restart in Bootloader; Windows, where dfu-util needs Zadig, and its package</td>
 </tr>
 <tr>
@@ -1540,7 +1540,7 @@ below as an open question, not as a formality.</p>
 <td>Buzzer</td>
 <td>yes</td>
 <td>yes, in the simulator</td>
-<td></td>
+<td>heard by the author in the simulator, with the example Bricks, on Windows 11 23H2 in a virtual machine, 1 January 2027</td>
 <td>on a board</td>
 </tr>
 <tr>
@@ -1573,17 +1573,17 @@ below as an open question, not as a formality.</p>
 </tr>
 <tr>
 <td>Single-file executables</td>
-<td>yes, on Linux and under Wine</td>
+<td>yes, on Linux, under Wine, and on Windows in continuous integration</td>
 <td></td>
-<td>Linux</td>
-<td>Windows, natively</td>
+<td>Linux; Windows 11 23H2 in a virtual machine, 1 January 2027: Bricks as one <code>.exe</code>, exported by the package with the launcher corrected that day, starts, and <code>--licenses</code> fills <code>Bricks.log</code>; with the same launcher an app that prints starts (see the open points)</td>
+<td></td>
 </tr>
 <tr>
 <td>Windows</td>
 <td>yes, under Wine, and natively in continuous integration</td>
 <td>yes, on Windows 11 from the portable package and in continuous integration</td>
-<td>the portable package of 0.9.10, the last one started by the author on a real Windows, on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3</td>
-<td>the package of 0.10.1; builds on Windows</td>
+<td>the portable package of 0.10.2, built for the trial, started by the author on Windows 11 23H2 in a virtual machine on 1 January 2027, from the program file and from <code>Copper_and_Code_Studio_console.bat</code>: the example Bricks in the simulator, with sound, and exported to a single file, which starts. The package was built again that day with the corrected launcher and tried there by the author: Studio starts, and so does Bricks exported by it. That of 0.9.10, on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3</td>
+<td>with the package of 0.10.2: the self-test and a board; the package of 0.10.1; builds on Windows</td>
 </tr>
 <tr>
 <td>MCP server</td>
@@ -1638,8 +1638,8 @@ below as an open question, not as a formality.</p>
 <td>Portable Windows package</td>
 <td></td>
 <td></td>
-<td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing. The package of 0.9.10, started by the author on a real Windows on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3</td>
-<td>the package of 0.10.1, with 109 programs and libraries from a written list and no longer all of Qt: every DLL its files ask for is in it or in a list of those of Windows; not started on a real Windows. The package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
+<td>the package of 0.6.0: contents inspected (no bundled ICU, the icon in the program file, the blocks) and started by the author on a real Windows. The package of 0.6.1, released: contents inspected, started by the author on Windows, no console windows flashing. The package of 0.9.10, started by the author on a real Windows on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3. The package of 0.10.2, with 109 programs and libraries from a written list and no longer all of Qt: every DLL its files ask for is in it or in a list of those of Windows; started by the author on Windows 11 23H2, in a virtual machine, on 1 January 2027</td>
+<td>the package of 0.10.1, the first made from that list: not started on a real Windows. The package of 0.9.11, released, built on Linux from a clean clone of its tag with the runtimes for Windows, Linux and the browser built again: contents inspected (version 0.9.11, no bundled ICU, the launcher, the runtime for Windows, the bundled examples); not started on a real Windows, nor under Wine. The package of 0.9.9, built the same way from a clean clone of its tag: contents inspected (version 0.9.9, no bundled ICU, the launcher); not started on a real Windows yet. The package of 0.9.8, added to the release on 7 December 2026, built from a clean clone of the tag with the runtimes for Windows, Linux and the browser built again on LVGL 9.6: contents inspected (version 0.9.8, no bundled ICU, the launcher, the headers of LVGL 9.6), and under Wine the runtime for Windows answers LVGL 9.6.0, which reads the version and is not a check. Not started on a real Windows yet. The package of 0.9.0, the first under the new name, added to the release on 24 November 2026, built from a clean clone of the tag with the Windows runtime built again under the new name: contents inspected (version 0.9.0, no bundled ICU, the launcher, the runtime with the new name); under Wine <code>--version</code> answers and the self-test stops at loading Qt, as Wine has no ICU of Windows, so it is not a check. Not started on a real Windows yet, nor were the packages of 0.7.0 and 0.7.1 (0.7.2 and 0.8.0 have no package of their own); the installer, never built</td>
 </tr>
 <tr>
 <td>macOS, experimental: built from the sources (added on 23 December 2026)</td>
@@ -1733,37 +1733,63 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   opened on an Ubuntu 24.04 with no desktop, on X11 and on Wayland. The first of these packages lacked
   <code>libQt6Concurrent</code>, which the sound of the simulator needs: silent, with no message, on a computer without
   Qt. Corrected, and both builds now look for such a library. The package for Windows was not
-  started on Windows. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
+  started on a real Windows; that of 0.10.2 was, on Windows 11 23H2 in a virtual machine, on 1 January 2027. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
   self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.</li>
-<li><strong>On a Linux computer without <code>libwayland-egl</code> and <code>libwayland-cursor</code> the simulator of the AppImage does not
+<li><strong>Two tests run by hand fail on a virtual X display</strong> (<code>tools/manual_on_x.sh</code>, Xvfb without a window manager,
+  1 January 2027), with 0.10.1 as with 0.10.2. Offscreen both pass, with both versions. The cause was not looked
+  for.<ul>
+<li><code>test_big_project.py</code>: with about 2000 widgets, moving all those of a page with an arrow key takes 2.6 to 4.6 s with
+  0.10.2, over the limit of 1.5 s in 5 runs of 5; with 0.10.1 1.9 and 2.5 s, over it in 2 runs of 3. Undo and redo,
+  up to 2.1 and 1.6 s, pass it at times. Offscreen the move takes 0.9 s.</li>
+<li><code>test_every_action.py</code>, the context menus of an example: now and then one of the menus of the project tree does not open,
+  in 2 runs of 6 with 0.10.2 and in 1 of 5 with 0.10.1.</li>
+</ul>
+</li>
+</ul>
+<p>In a run of all the suites in one go six more tests fail: five of <code>test_person_and_agent.py</code> and one of
+  <code>test_sizes_and_docks.py</code>, which pass alone. <code>test_monkey.py</code> presses menus at random and leaves the settings of the
+  window changed for the tests after it, with 0.10.1 as with 0.10.2. Both points are work for the next version.
+- <strong>Up to 0.10.1 each <code>print</code> of an app exported for Windows stopped the function that called it</strong>, with no message, and
+  <code>&lt;project&gt;.log</code> stayed empty (found on 1 January 2027, when <code>--licenses</code> left no text on Windows 11). An app that
+  printed while it starts did not start. The launcher opened the file, but the MicroPython in it wrote to an output that
+  a program without a console does not have; the tests gave it one, so they did not see it. Corrected in 0.10.2. The
+  author tried the corrected launcher on the same Windows: <code>--licenses</code> fills the log, and an app that prints while it
+  starts opens and writes its log; with the earlier launcher it does not open. The tests now start the exports
+  without a console, on Windows in continuous integration and under Wine. In an app exported in C <code>printf</code> reaches the log and
+  what goes to <code>stderr</code> does not: work for the next version.
+- <strong>On a Linux computer without <code>libwayland-egl</code> and <code>libwayland-cursor</code> the simulator of the AppImage does not
   start</strong> (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
   is missing. The IDE does not open on Wayland either. It is so up to 0.10.0, tried in a container. GTK 3 needs the same
   two, so a desktop that has GTK has them; for the others, on Ubuntu, <code>sudo apt install libwayland-egl1
   libwayland-cursor0</code>. Corrected in 0.10.1: the package carries them. On an Ubuntu 24.04 with only the
   libraries of the screen and one font, in a container, the self-test passes its 127 steps, the IDE runs on X11 and on
-  Wayland, and a note of the simulator arrives at the sound card. Not tried on a real computer of that kind.</li>
-<li><strong>An upload that sends only what changed is tried on one board</strong>, the ESP32-4848S040. Whether
+  Wayland, and a note of the simulator arrives at the sound card. Not tried on a real computer of that kind.
+- <strong>An upload that sends only what changed is tried on one board</strong>, the ESP32-4848S040. Whether
   the firmware of the other boards has the <code>hashlib</code> it needs is not checked: without it every
-  file is sent, as before.</li>
-<li><strong>The page of Add photos frames each photo by hand</strong> since 4 December 2026: drag, zoom, quarter
+  file is sent, as before.
+- <strong>The page of Add photos frames each photo by hand</strong> since 4 December 2026: drag, zoom, quarter
   turns, the whole photo. A test runs it in headless Chromium and checks the pixels the board
   gets; dragging and the mouse are tried there. On a phone with an ESP32-4848S040, by the owner
-  on 4 December 2026: pinching with two fingers works.</li>
-<li><strong>The kit of the ESP32-4848S040</strong> is checked by tests (its content, the firmware checked against
+  on 4 December 2026: pinching with two fingers works.
+- <strong>The kit of the ESP32-4848S040</strong> is checked by tests (its content, the firmware checked against
   the release, the same zip twice). Since 4 December 2026 it needs no SD card: the home, its menu
   and the apps are in the flash, and a card holds only the photos. Tried on a new board: firmware
   written by Studio with the flash erased, the kit's <code>flash/</code> copied as its README says, the home
   started. The apps one by one, the WiFi and the photos in the flash are not tried yet on that
-  board; the Photo Frame with a card holding only the photos neither.</li>
-<li><strong>The licenses in the kits</strong> (since 0.9.7): each kit has a <code>licenses/</code> folder with the texts of
+  board; the Photo Frame with a card holding only the photos neither. On 1 January 2027 the author copied
+  the kit of 0.10.2 on an ESP32-4848S040 with its firmware v0.1.20: five changes from an app to another
+  without a restart of the board and with the WiFi connected, and the settings of before kept. The apps one
+  by one are still not tried.
+- <strong>The licenses in the kits</strong> (since 0.9.7): each kit has a <code>licenses/</code> folder with the texts of
   what its firmware links and of its files. Which parts the firmware holds was read from the
   linker's maps of its builds, for v0.1.10 and again for v0.1.11 (the same parts), and each text was copied from those sources;
   for v0.1.14 the parts and the texts are checked against the license files of that release,
   which added the TLSF allocator of LVGL's pools (in the firmware from the start, missing from the
-  kits until then) and more notices of the maths library; a test checks
+  kits until then) and more notices of the maths library; for v0.1.20 the parts are the same, and the texts
+  were compared with those that the release gives for each image; a test checks
   that the README of the folder names every text and the firmware it is about. Not reviewed by a
-  lawyer.</li>
-<li><strong>The simulator and the boards on one binding</strong> (since 0.9.7): the simulator is built on
+  lawyer.
+- <strong>The simulator and the boards on one binding</strong> (since 0.9.7): the simulator is built on
   omnipython-lvgl a13f5c7, the commit of the firmware v0.1.10. On 7 December 2026 Clock and
   Forecast, uploaded by Studio to an ESP32-4848S040 with that firmware, ran as in the simulator.
   Since 0.9.8 both are on LVGL 9.6: omnipython-lvgl a3565a4, the commit of the firmware v0.1.11.
@@ -1773,46 +1799,48 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   before a display: a test of <code>tests/test_runtime.py</code> checks it in the simulator's runtime; the
   firmware v0.1.12 is not tried on a board. The firmware v0.1.14, on the same commit, with the
   sound of the STM32H7_CORE V1.0 and V1.3, passed the hardware tests of the board repository on
-  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. Install Firmware
-  gives v0.1.18, whose code is that of v0.1.17, tried by the board repository on the V1.3, the
-  ESP32-4848S040, the RP2350 and the JC1060P470C-I-W-Y in December 2026, and not on the V1.0, the
-  DEV190806042 and the FK743M5-XIH6. The author installed it on an
-  ESP32-4848S040 with the window of Install Firmware on 23 December 2026, and ran a program on it
-  from Studio. Since 0.10.1 the simulator is on 4e54885, PyDevices' release 9.6.4, and no released
-  firmware is yet: LVGL is the same, and the known difference is a style's transition set to
-  <code>None</code>, which 9.6.4 clears and the earlier binding dies on. The kit of the
-  JC1060P470C-I-W-Y gives v0.1.16, tried on the same four boards on 19 December 2026; the other
-  kits give v0.1.15, built from the same sources as v0.1.14 and not tried on a board. The code of
-  Install Firmware, without its window, downloaded v0.1.16 and wrote it on a JC1060P470C-I-W-Y that
-  day.</li>
-<li><strong>A kit for the JC1060P470C-I-W-Y</strong> (<code>tools/kits/jc1060p470.json</code>), the ESP32-P4 board with a 7"
+  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350 on 11 December 2026. The author
+  installed v0.1.18 on an ESP32-4848S040 with the window of Install Firmware on 23 December 2026,
+  and ran a program on it from Studio. Since 0.10.1 the simulator is on 4e54885, PyDevices' release
+  9.6.4; since 0.10.2 the boards are too: Install Firmware and the four kits give v0.1.20, the next point.
+- <strong>The firmware v0.1.20</strong>, which Install Firmware and the four kits give since 0.10.2. The board
+  repository tried it on 29 December 2026 (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/v0.1.20/docs/log/opl-9.6.4-2026-12-29.md">log</a>):
+  on the ESP32-4848S040, the JC1060P470C-I-W-Y, the RP2350-Touch-LCD-4 at 480×480 and the STM32H7_CORE V1.0,
+  with images that differ from those of the release only by the build date (on the V1.0 the Ctrl-C,
+  the colours and the touch without the last fix, that of the panel's stop); on the STM32H7_CORE V1.3 without
+  that fix. Soft resets, Ctrl-C, 15 minutes with no error, LVGL out of memory, the colours and the touch by
+  hand. <strong>Not tried on a board: the DEV190806042 and the FK743M5-XIH6.</strong> On the
+  ESP32-4848S040, on 1 January 2027, the author installed it from the window of Install Firmware, copied
+  the kit and ran an example from Studio 0.10.2. Not tried with it, on the other boards: that window, their
+  three kits, an app uploaded by Studio 0.10.2. The code of Install Firmware, without its
+  window, downloaded v0.1.16 and wrote it on a JC1060P470C-I-W-Y on 19 December 2026.
+- <strong>A kit for the JC1060P470C-I-W-Y</strong> (<code>tools/kits/jc1060p470.json</code>), the ESP32-P4 board with a 7"
   1024×600 display. Put on a board from scratch on 16 December 2026. On 19 December 2026 the same
   board got the firmware v0.1.16 and the kit's 114 flash files with <code>tools/board_sd.py</code>: its 15
   programs start with no error, and the owner tried Forecast, the menu, Photo Frame, Fifteen and
-  Clock by hand. Not tried: the kit with v0.1.16 on an erased board, and the other apps by hand.</li>
-<li><strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
+  Clock by hand. Not tried: the kit as it is now, with v0.1.20; the one with v0.1.16 on an erased board; the other apps by hand.
+- <strong>A kit for the STM32H7_CORE V1.0 and V1.3</strong> is a draft (<code>tools/kits/stm32h7-core.json</code>):
   the tests check that it builds, with the firmware of both versions. The home for these boards,
   with the Bluetooth keyboard and gamepad of a Copper and Code Link companion, is on the main
   branch of the board repository; Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel are its only apps
-  of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion is not in a release. Tried in the simulator, with a
+  of Studio at 1024×600, with the games Block Drop, Crossword and Fifteen; the firmware with the companion, V13LINK, experimental, is in the releases of the board repository since v0.1.19, and not in the kit. Tried in the simulator, with a
   stand-in for the companion. On a V1.3 with a local build of the V13LINK firmware (the board repository at its release v0.1.14
-  with the companion's code, which is not in a release), 11 and 12 December 2026:
+  with the companion's code), 11 and 12 December 2026:
   the card of the kit, written through the board and used by the owner: the home, the menu, and
   Photo Frame, Forecast and Clock started from it; a scan of the Wi-Fi through the companion found
   the networks. On a V1.0 with the firmware v0.1.14 of the release, 12 December 2026: its card
   formatted by the board (FAT, one partition) and the card of the kit, 114 files from the main
   of the board repository, written through its USB with <code>tools/board_sd.py --port</code>; the home
   started, and the owner used the menu and the apps. That board has no network nor Bluetooth.
-  Not put on a board from scratch as its README says.</li>
-<li><strong>A kit for the Waveshare RP2350-Touch-LCD-4 with a PSRAM</strong> is a draft
+  Not put on a board from scratch as its README says.
+- <strong>A kit for the Waveshare RP2350-Touch-LCD-4 with a PSRAM</strong> is a draft
   (<code>tools/kits/rp2350-touch-lcd-4.json</code>): for a board with an 8 MB PSRAM soldered on U9, with which
   the firmware draws at 480×480; the menu of the ESP32-4848S040's kit, everything in the flash, as
   the firmware does not use the board's SD card; no Wi-Fi nor Bluetooth, so no app starts at
   power-on. The tests check that it builds. On such a board with the firmware v0.1.14 of the
   release, 12 December 2026: the home and its 147 files, from the main of the board repository,
   written through its USB with <code>tools/board_sd.py --port</code>; the home started, and the owner used the
-  menu and the apps. Not put on a board from scratch as its README says.</li>
-</ul>
+  menu and the apps. Not put on a board from scratch as its README says.</p>
 <h2 id="what-is-not-there">What is not there<a class="headerlink" href="#what-is-not-there" title="Permanent link">&para;</a></h2>
 <ul>
 <li>C on boards: only MicroPython is uploaded. The C export is source code for another project.</li>

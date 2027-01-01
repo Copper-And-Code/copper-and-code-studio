@@ -2271,7 +2271,7 @@
 <h3 id="components">Components<a class="headerlink" href="#components" title="Permanent link">&para;</a></h3>
 <p>Components are not visible on the page: they appear in the <strong>Components</strong> panel at the bottom.</p>
 <ul>
-<li><strong>Buzzer</strong>: it sounds on the board and in the simulator, through the computer speaker.</li>
+<li><strong>Buzzer</strong>: it sounds on the board, in the simulator, through the computer speaker, and in the browser. Apps exported for Linux and Windows have no sound.</li>
 <li><code>ui.buzzer1.beep(880, 60)</code> plays 880 Hz for 60 milliseconds.</li>
 <li><code>ui.buzzer1.tone(440)</code> plays until you call <code>ui.buzzer1.off()</code>.</li>
 <li>On a board the sound goes where the profile says: a pin, or a speaker. If the profile has no buzzer, the calls do nothing.</li>
@@ -2453,6 +2453,7 @@
 <p>In the status bar the IDE shows how much <strong>flash</strong> the compiled app takes and how much <strong>RAM</strong> it uses at start-up, updated as you work. With a board chosen, the values turn yellow or red as you get near its limits.</p>
 <p>RAM is measured in the simulator, which is 64-bit: on 32-bit boards real use is lower.</p>
 <h2 id="12-distributing-and-exporting">12. Distributing and exporting<a class="headerlink" href="#12-distributing-and-exporting" title="Permanent link">&para;</a></h2>
+<p>The Buzzer sounds on the board and in the browser version. Apps exported for Linux and Windows, as a folder or as a single file, have no sound: its calls do nothing.</p>
 <h3 id="folder-executable">Folder executable<a class="headerlink" href="#folder-executable" title="Permanent link">&para;</a></h3>
 <p><strong>Run → Build Executable…</strong> creates in <code>dist/&lt;project&gt;-x86_64/</code> (or <code>-win64</code> on Windows) a folder with the game, the runtime and the licences. On Linux it starts with <code>run.sh</code>, on Windows with the <code>.exe</code>.</p>
 <h3 id="single-file-executable">Single-file executable<a class="headerlink" href="#single-file-executable" title="Permanent link">&para;</a></h3>
@@ -2460,7 +2461,7 @@
 <ul>
 <li>On Linux it starts on Ubuntu 22.04, Debian 12, Fedora 35, Mint 21 and later.</li>
 <li>On Windows it uses only system libraries. It has no console: messages and errors go to <code>&lt;project&gt;.log</code>, next to the game.</li>
-<li><code>--licenses</code> shows the licences of the included components, <code>--selftest</code> draws a frame without opening the window.</li>
+<li><code>--licenses</code> shows the licences of the included components, <code>--selftest</code> draws a frame without opening the window. On Windows the program has no console, so the licences go to <code>&lt;project&gt;.log</code>, next to the game, in place of what was there.</li>
 <li>From the command line you can build the file for the other system: <code>--for windows</code> builds the <code>.exe</code> on Linux, <code>--for linux</code> builds the Linux file on Windows. On Windows the Linux file comes as <code>&lt;project&gt;.tar.gz</code>, because Windows has no execute permission: extract it and start it.</li>
 </ul>
 <h3 id="browser-version">Browser version<a class="headerlink" href="#browser-version" title="Permanent link">&para;</a></h3>
