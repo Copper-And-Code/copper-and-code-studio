@@ -12,6 +12,8 @@ if sys.platform == "webassembly" or getattr(os, "getenv", lambda name: None)("LV
 else:
     try:
         from lvsim import tone as _play
+
+        _play(0, 0)  # no note, but the sound card opens now: the first one will not be late
     except ImportError:  # a launcher made before it had sound: silent
 
         def _play(freq, ms):

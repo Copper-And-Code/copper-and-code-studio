@@ -33,9 +33,29 @@ KINDS = [
 ]
 LINUX = KINDS[:2]
 
-# One step every 200 ms: two seconds of sound, at the speed of the file. The last one ends the app.
+# One step every 200 ms; sounded() waits for an amount of sound instead, because the file grows at the
+# speed of the computer. The last step ends the app.
 SCRIPT = '''
 import display_driver
+import os
+
+RATE = %d
+
+def size():
+    try:
+        return os.stat(%r)[6]
+    except OSError:                         # the card is not open yet
+        return 0
+
+since = None
+
+def sounded(samples):
+    global since
+    if since is None:
+        since = size()
+    if size() - since < samples:
+        return "again"
+    since = None
 
 def end():
     display_driver.poll = lambda: False     # what it returns when the window is closed
@@ -46,7 +66,8 @@ def fall():
 steps = [%s]
 
 def step(timer):
-    steps.pop(0)()
+    if steps[0]() != "again":
+        steps.pop(0)
     if not steps:
         timer.delete()
 
@@ -54,11 +75,12 @@ lv.timer_create(step, 200, None)
 '''
 
 
-def export(kind, tmp_path, monkeypatch, *steps):
+def export(kind, tmp_path, monkeypatch, *steps, buzzer=True):
     """An app that does the steps, one by one; `b` is its Buzzer."""
     project = Project("sound")
-    project.add_widget(project.pages[0], "buzzer")
-    project.code.module = SCRIPT % ", ".join(f"lambda: {step}" for step in steps).replace("b.", "ui.buzzer1.")
+    if buzzer:
+        project.add_widget(project.pages[0], "buzzer")
+    project.code.module = SCRIPT % (RATE, SOUND, ", ".join(f"lambda: {step}" for step in steps).replace("b.", "ui.buzzer1."))
     dist = tmp_path / "dist"
     if kind.endswith("single"):
         return release.build_single_file(project, dist, windows=kind.startswith("windows"))
@@ -102,7 +124,7 @@ def frequency(note):
 
 @pytest.mark.parametrize("kind", KINDS)
 def test_the_notes_of_an_exported_app(kind, tmp_path, monkeypatch):
-    app = export(kind, tmp_path, monkeypatch, "b.beep(1000, 200)", "b.tone(440)", "b.off()", "b.beep(3520.5, 50)", "b.beep(880, 0)", "b.off()", "end()")
+    app = export(kind, tmp_path, monkeypatch, "b.beep(1000, 200)", "sounded(RATE // 2)", "b.tone(440)", "sounded(RATE)", "b.off()", "sounded(RATE // 10)", "b.beep(3520.5, 50)", "sounded(RATE // 5)", "b.beep(880, 0)", "b.off()", "end()")
     code, text = run(app, **TO_A_FILE)
     assert code == 0, text
     notes, _data = heard(app)
@@ -128,7 +150,7 @@ def test_studio_and_the_app_play_the_same_bytes(kind, tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("kind", KINDS)
 def test_a_new_note_takes_the_place_of_the_one_before(kind, tmp_path, monkeypatch):
-    app = export(kind, tmp_path, monkeypatch, "b.tone(440)", "b.beep(880, 300)", "end()")
+    app = export(kind, tmp_path, monkeypatch, "b.tone(440)", "sounded(RATE // 2)", "b.beep(880, 300)", "sounded(RATE)", "end()")
     code, text = run(app, **TO_A_FILE)
     assert code == 0, text
     (both,), _data = heard(app)                                        # no silence between the two
@@ -140,14 +162,28 @@ def test_a_new_note_takes_the_place_of_the_one_before(kind, tmp_path, monkeypatc
 @pytest.mark.parametrize("last, code", [("end()", 0), ("fall()", 1)])
 def test_a_note_lasts_until_the_app_ends_and_no_longer(kind, last, code, tmp_path, monkeypatch):
     """tone() has no limit of its own: here it sounds for more than four seconds, and ends with the app."""
-    wait = ["None"] * 3
-    app = export(kind, tmp_path, monkeypatch, "b.tone(660)", *wait, last)
+    app = export(kind, tmp_path, monkeypatch, "b.tone(660)", "sounded(5 * RATE)", last)
     result, text = run(app, **TO_A_FILE)
     assert result == code and ("ZeroDivisionError" in text) == (code == 1), text
     (note,), data = heard(app)
     assert len(note) > 4 * RATE and round(frequency(note)) == 660
     time.sleep(0.2)
     assert (app.parent / SOUND).stat().st_size == len(data)      # nothing goes on writing
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_the_card_is_open_before_the_first_note_of_an_app_with_a_buzzer(kind, tmp_path, monkeypatch):
+    app = export(kind, tmp_path, monkeypatch, "sounded(RATE // 10)", "end()")
+    code, text = run(app, **TO_A_FILE)
+    assert code == 0, text
+    notes, data = heard(app)
+    assert notes == [] and len(data) >= RATE // 10
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_an_app_without_a_buzzer_opens_no_card(kind, tmp_path, monkeypatch):
+    app = export(kind, tmp_path, monkeypatch, "None", "None", "end()", buzzer=False)
+    assert run(app, **TO_A_FILE) == (0, "") and not (app.parent / SOUND).exists()
 
 
 @pytest.mark.parametrize("kind", LINUX)

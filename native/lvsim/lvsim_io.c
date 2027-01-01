@@ -34,6 +34,9 @@ static struct {
     SDL_Renderer *renderer;
     SDL_Texture *texture;
 } state;
+#ifndef __EMSCRIPTEN__
+static int tone_asked;       // the app has a Buzzer: its card opens with the window
+#endif
 
 static void put16(uint8_t *p, uint16_t value) {
     p[0] = (uint8_t)value;
@@ -222,6 +225,9 @@ int lvsim_open(int width, int height, int color_format, const char *title) {
     state.opened = 1;
     lvsim_time_open();
     state.time_opened = 1;
+    #ifndef __EMSCRIPTEN__
+    if (tone_asked) lvsim_tone(0, 0);
+    #endif
     return 0;
 }
 
@@ -306,8 +312,9 @@ int lvsim_stop_requested(void) {
 // copper_and_code_studio/blocks/buzzer/simulator.py. The wave is made while it plays, with the rule of
 // square_wave() in copper_and_code_studio/ui/sim_audio.py: the two must give the same bytes.
 //
-// The card is opened at the first note, by a thread of its own: it takes some tens of milliseconds, and
-// a sound server that does not answer would hold it, and the game, for ever. The same thread closes it,
+// The card is opened by a thread of its own at the first call, which the Buzzer makes when the app starts:
+// opening takes some tens of milliseconds, by which the first note would be late. That call comes before the
+// window is there, and lvsim_open() does it again. And a sound server that does not answer would hold it, and the game, for ever. The same thread closes it,
 // as SDL asks on Windows. It is tried once: without a card the app is silent.
 #ifndef __EMSCRIPTEN__
 #define TONE_RATE 22050
@@ -398,9 +405,9 @@ static void tone_close(void) {
 
 void lvsim_tone(int frequency, int milliseconds) {
     static int at_exit;
+    tone_asked = 1;
     if (!state.opened || state.backend != BACKEND_SDL || tone.ended) return;
     if (!tone.lock) {
-        if (frequency <= 0) return;  // nothing to stop: no card for it
         tone.lock = SDL_CreateMutex();
         tone.stop = SDL_CreateSemaphore(0);
         tone.closed = SDL_CreateSemaphore(0);

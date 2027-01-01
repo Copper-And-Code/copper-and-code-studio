@@ -60,7 +60,7 @@ def test_the_buzzer_module_follows_the_board():
 
 @pytest.mark.parametrize("variable, engine, printed, played", [
     ("127.0.0.1:1", "with tone", ["440 0", "0 0", "880 40", "3520 7", "880 1", "0 40", "0 0"], []),       # under the IDE, which plays the lines
-    (None, "with tone", [], [(440, 0), (0, 0), (880, 40), (3520, 7), (880, 1), (0, 40), (0, 0)]),          # an exported app
+    (None, "with tone", [], [(0, 0), (440, 0), (0, 0), (880, 40), (3520, 7), (880, 1), (0, 40), (0, 0)]),  # an exported app, which opens the card first
     (None, "without", [], []),                                                                             # a launcher made before it had sound
 ])
 def test_the_buzzer_off_the_boards(monkeypatch, capsys, variable, engine, printed, played):

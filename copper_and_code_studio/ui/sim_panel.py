@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QSplitter, QVBoxLa
 
 from copper_and_code_studio.build.program import RESET_EXIT_CODE
 from copper_and_code_studio.core.i18n import tr
+from copper_and_code_studio.gen.components import BUZZER_MODULE
 from copper_and_code_studio.platform import RUNTIME_ENTRY, runtime_environment, runtime_path
 from copper_and_code_studio.ui.sim_audio import TonePlayer
 from copper_and_code_studio.ui.terminal import TerminalView, key_bytes
@@ -233,6 +234,8 @@ class SimPanel(QWidget):
             if not self.display:  # no HELLO and no frame will come
                 self.status.setText(tr("Program running, without a display"))
             self.started.emit()
+            if self.display and any(Path(build_dir).glob(f"{BUZZER_MODULE}.*")):
+                self.tone_player.prepare()     # while the app starts
 
     def _accept_connection(self):
         if self.socket:

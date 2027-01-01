@@ -221,6 +221,26 @@ class SilentSink:
         pass
 
 
+@pytest.mark.parametrize("buzzer", [True, False])
+def test_the_sound_is_ready_before_the_first_note_and_only_for_an_app_with_a_buzzer(qtbot, tmp_path, monkeypatch, buzzer):
+    project = Project("ready")
+    if buzzer:
+        project.add_widget(project.pages[0], "buzzer")
+    generate_project(project, tmp_path)
+    compile_python(tmp_path)
+    panel = SimPanel()
+    qtbot.addWidget(panel)
+    prepared = []
+    monkeypatch.setattr(panel.tone_player, "prepare", lambda: prepared.append(True))
+    try:
+        with qtbot.waitSignal(panel.stopped, timeout=8000):
+            panel.start(tmp_path)
+            assert prepared == [True] * buzzer
+            panel.stop()
+    finally:
+        panel.shutdown()
+
+
 @pytest.mark.parametrize("end", ["by itself", "by an error", "killed", "stopped"])
 def test_a_note_ends_with_the_app_however_it_ends(qtbot, tmp_path, end):
     project = Project("note")

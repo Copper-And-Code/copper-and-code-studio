@@ -51,7 +51,7 @@ class Note(QIODevice):
 class TonePlayer(QObject):
     """Play the buzzer tones; without an audio device it stays silent.
 
-    QtMultimedia loads FFmpeg when it finds it: it is initialised only at the first sound. The
+    QtMultimedia loads FFmpeg when it finds it: it is initialised only for an app with a Buzzer. The
     packages carry no FFmpeg, which QAudioSink does not need; QMediaPlayer would.
     """
 
@@ -62,7 +62,10 @@ class TonePlayer(QObject):
         self._create_sink = None
         self._prepared = False
 
-    def _prepare(self):
+    def prepare(self):
+        """Load QtMultimedia, once: it takes some 60 ms, by which the first note would be late."""
+        if self._prepared:
+            return
         self._prepared = True
         try:
             from PySide6.QtMultimedia import QAudioFormat, QAudioSink, QMediaDevices
@@ -80,8 +83,7 @@ class TonePlayer(QObject):
         self.stop()
         if frequency <= 0:
             return
-        if not self._prepared:
-            self._prepare()
+        self.prepare()
         if self._create_sink is None:
             return
         self._note = Note(frequency, milliseconds, self)
