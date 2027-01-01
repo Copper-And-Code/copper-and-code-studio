@@ -5,7 +5,7 @@
 **If you have published an app exported with Studio 0.10.1 or earlier, export it again with this version and replace the files you gave out.** There are three reasons:
 
 - **The licences.** An exported app holds LVGL, MicroPython and other parts whose licences ask that their text goes with every copy. Up to 0.10.1 the texts of some of them were missing, for the browser, for Linux and for Windows ([#47](https://github.com/Copper-And-Code/copper-and-code-studio/pull/47)). A new export has them all.
-- **Your user name.** An app exported to a single file, for the browser or in debug held the path of the folder it was built in, such as `/home/<name>/…/main.py`: whoever received it could read there your user name ([#46](https://github.com/Copper-And-Code/copper-and-code-studio/pull/46)). A new export holds the file names only.
+- **Your user name.** An app exported to a single file, for the browser or in debug held the path of the folder it was built in, such as `/home/<name>/…/main.py`: whoever received it could read there your user name ([#46](https://github.com/Copper-And-Code/copper-and-code-studio/pull/46)). A new export no longer holds that path.
 - **On Windows, `print`.** In an app exported for Windows a `print` stopped the function that called it, with no message: an app that printed while it starts did not start. Its `<project>.log` stayed empty, also with `--licenses` ([#48](https://github.com/Copper-And-Code/copper-and-code-studio/pull/48)). A new export goes on, and its log has what it prints, its errors and the licence texts.
 
 Apps uploaded to a board and projects are not touched by this.
