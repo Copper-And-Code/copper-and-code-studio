@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 from copper_and_code_studio import __version__
+from copper_and_code_studio.mcp_server import TOOLS
 
 ROOT = Path(__file__).parents[1]
 # The pages a reader meets first: each has a line such as "> **Status: 0.10.0 (".
@@ -26,3 +27,9 @@ def test_every_status_line_names_the_current_version():
 def test_the_status_page_names_the_current_version():
     text = (ROOT / "docs/status.md").read_text(encoding="utf-8")
     assert re.findall(r"^Version (\S+) is published", text, flags=re.MULTILINE) == [__version__]
+
+
+def test_the_two_readmes_say_how_many_tools_the_mcp_server_has():
+    said = {name: re.findall(r"\[(?:MCP server|server MCP)\]\(docs/mcp\.md\) (?:with|con) (\d+) (?:tools|strumenti)", (ROOT / name).read_text(encoding="utf-8")) for name in ("README.md", "README.it.md")}
+    assert said["README.it.md"] == said["README.md"]
+    assert said["README.md"] == [str(len(TOOLS))]  # and the server really has them
