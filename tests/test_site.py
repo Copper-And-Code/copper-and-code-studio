@@ -1,6 +1,7 @@
 import glob
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -8,7 +9,7 @@ import pytest
 
 from copper_and_code_studio.build.web import serve
 from copper_and_code_studio.gen.project_gen import generate_project
-from tools.build_site import check_internal_links, load_demos, translate_anchors
+from tools.build_site import THIRD_PARTY_LICENSES, check_demos, check_internal_links, load_demos, translate_anchors
 
 ROOT = Path(__file__).parents[1]
 CHROME = sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")))
@@ -45,6 +46,27 @@ def test_link_checker_rejects_missing_sections(tmp_path):
     with pytest.raises(RuntimeError) as error:
         check_internal_links(tmp_path)
     assert "missing section #gone" in str(error.value) and "missing section other/#away" in str(error.value)
+
+
+def test_demos_with_the_folder_of_the_build_or_without_a_licence_text_are_not_published(tmp_path):
+    """build_site.py stops on them. The site had both up to 0.10.1."""
+    game, licenses = tmp_path / "demos/orbit/game", tmp_path / "demos/licenses"
+    game.mkdir(parents=True)
+    shutil.copytree(THIRD_PARTY_LICENSES, licenses)
+    with pytest.raises(RuntimeError, match="no .mpy file"):
+        check_demos(tmp_path)
+    (game / "main.mpy").write_bytes(b"M\x06\x00\x1f\x0emain.py")
+    check_demos(tmp_path)
+    for folder in ("/opt/devel/studio", "/home/someone", str(ROOT)):
+        (game / "ui.mpy").write_bytes(b"M\x06\x00\x1f" + os.fsencode(folder) + b"/build/ui.py")
+        with pytest.raises(RuntimeError, match="demos/orbit/game/ui.mpy: holds "):
+            check_demos(tmp_path)
+    (game / "ui.mpy").unlink()
+    (licenses / "musl.txt").unlink()
+    (licenses / "LVGL.txt").write_text("another text", encoding="utf-8")
+    with pytest.raises(RuntimeError) as error:
+        check_demos(tmp_path)
+    assert "musl.txt" in str(error.value) and "LVGL.txt" in str(error.value) and "uzlib.txt" not in str(error.value)
 
 
 def test_links_of_a_translated_page_reach_the_translated_section(tmp_path):

@@ -11,7 +11,7 @@ Apps uploaded to a board and projects are not touched by this.
 
 ### Changed
 
-- **Install Firmware and the four kits give the firmware v0.1.20**, in place of v0.1.18 and of v0.1.15 and v0.1.16. It is the first built on omnipython-lvgl 9.6.4, as the simulator is since 0.10.1: the simulator and the boards have the same binding again. On the STM32 boards it also corrects the panel, which could stay out of sync, or hang the chip, when a program stopped it and started it again ([its notes](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.20)).
+- **Install Firmware and the four kits give the firmware v0.1.20**, in place of v0.1.18 and of v0.1.15 and v0.1.16. It is the first built on omnipython-lvgl 9.6.4, as the simulator is since 0.10.1: the simulator and the boards have the same binding again. On the STM32 boards it also corrects the panel, which could stay out of sync, or hang the chip, when a program stopped it and started it again ([its notes](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.20)). A board keeps the firmware it has until you install the new one, with Device → Install Firmware.
 - **The kits have the home and the shell of the same release.** In those of the ESP32-4848S040, the STM32H7_CORE and the RP2350-Touch-LCD-4, going from an app or the menu to another app no longer restarts the whole board, as already in that of the JC1060P470C-I-W-Y.
 
 ### Fixed
