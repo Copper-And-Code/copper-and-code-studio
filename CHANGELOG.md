@@ -2,10 +2,11 @@
 
 ## 0.10.2 — 2027-01-01
 
-**If you have published an app exported with Studio 0.10.1 or earlier, export it again with this version and replace the files you gave out.** There are two reasons:
+**If you have published an app exported with Studio 0.10.1 or earlier, export it again with this version and replace the files you gave out.** There are three reasons:
 
 - **The licences.** An exported app holds LVGL, MicroPython and other parts whose licences ask that their text goes with every copy. Up to 0.10.1 the texts of some of them were missing, for the browser, for Linux and for Windows ([#47](https://github.com/Copper-And-Code/copper-and-code-studio/pull/47)). A new export has them all.
 - **Your user name.** An app exported to a single file, for the browser or in debug held the path of the folder it was built in, such as `/home/<name>/…/main.py`: whoever received it could read there your user name ([#46](https://github.com/Copper-And-Code/copper-and-code-studio/pull/46)). A new export holds the file names only.
+- **On Windows, `print`.** In an app exported for Windows a `print` stopped the function that called it, with no message: an app that printed while it starts did not start. Its `<project>.log` stayed empty, also with `--licenses` ([#48](https://github.com/Copper-And-Code/copper-and-code-studio/pull/48)). A new export goes on, and its log has what it prints, its errors and the licence texts.
 
 Apps uploaded to a board and projects are not touched by this.
 
@@ -19,6 +20,7 @@ Apps uploaded to a board and projects are not touched by this.
 - **An app exported for the browser has the licence texts of all it contains.** `licenses/` had those of LVGL, MicroPython, omnipython-lvgl and SDL2; now also those of the parts inside them (AnimatedGIF, code128, LodePNG, printf, qrcodegen, the fonts Montserrat and Font Awesome 5, re1.5, uzlib, yuv2rgb) and those of Emscripten and of its C library, musl. The parts inside LVGL, MicroPython and SDL2 are in the exports for Linux and Windows too, and their `licenses/` folder and `--licenses` have these texts as well.
 - **The same for the exports for Linux and Windows.** Those for Linux now also have the texts of the parts that only their MicroPython holds, Berkeley DB, littlefs, Mbed TLS and oofatfs; those for Windows the text of the runtime of MinGW-w64.
 - **A game exported to a single file, or for the browser, no longer holds the path of the folder it was built in.** The bytecode kept the whole path of each source file. Now it keeps the file name only, as the files uploaded to a board already did.
+- **An app exported for Windows prints, and writes its `<project>.log`**, as a folder and as a single file. A program without a console has no output, and the launcher did not send that of MicroPython to the file. It was so since 0.5.0: the tests gave the app an output, and now they start it as a person does, on Windows too.
 
 ## 0.10.1 — 2026-12-31
 

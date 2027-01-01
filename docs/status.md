@@ -57,7 +57,7 @@ below as an open question, not as a formality.
 | Block: Digital Input | yes, with a fake `machine` | yes, in the simulator | STM32H7_CORE: the two keys of the board on pins `A0` and `A1`; the author saw the LEDs follow the keys | other boards; the debounce, which was not measured |
 | Block Manager, blocks from other people | yes | | | used by a person; a block written by someone else |
 | Browser version (WebAssembly) | yes | | Chromium, two resolutions | Firefox, Safari, phones |
-| Single-file executables | yes, on Linux and under Wine | | Linux; Windows 11 23H2 in a virtual machine, 1 January 2027: Bricks as one `.exe` starts, and `--licenses` left no text in `Bricks.log` (see the open points) | |
+| Single-file executables | yes, on Linux, under Wine, and on Windows in continuous integration | | Linux; Windows 11 23H2 in a virtual machine, 1 January 2027: Bricks as one `.exe` starts and, with the launcher corrected that day, `--licenses` fills `Bricks.log` and an app that prints starts (see the open points) | |
 | Windows | yes, under Wine, and natively in continuous integration | yes, on Windows 11 from the portable package and in continuous integration | the portable package of 0.10.2, built for the trial, started by the author on Windows 11 23H2 in a virtual machine on 1 January 2027, from the program file and from `Copper_and_Code_Studio_console.bat`: the example Bricks in the simulator, with sound, and exported to a single file, which starts. That of 0.9.10, on 14 December 2026: an example in the simulator and on an STM32H7_CORE V1.3 | with the package of 0.10.2: the self-test and a board; the package of 0.10.1; builds on Windows |
 | MCP server | yes, and a recorded session | | | the board tools, on hardware |
 | The IDE and an AI agent on the same open project: turns, following changes made outside, showing what changed (added on 21 December 2026) | yes: the turn, the notes of crashed programs, each version as a step of Undo, nothing followed over unsaved changes or during a drag, what changed by id, the borders. By hand, a person and an agent at random, four sessions of ten minutes: nothing lost and no exception, before what changed was shown; one minute each after it. On a virtual board with Live Editing on, no byte sent | | by the author, 21 December 2026, on a copy of Weather, with Claude making the changes through the MCP server from a script: the bar, a refused drag, Take Over, Give Back, an old revision refused; then four changes appearing by themselves, undone, redone and saved. What changed was seen by the author in videos of the IDE with a recorded session played again | the offer to open a project an agent creates, tried only with a real server and a script; Windows, by a person; a real board with Live Editing; an agent that works alone and meets `person_editing`; an older IDE or server beside the new one; a system set to less motion; the dark theme, looked at |
@@ -175,12 +175,14 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   In a run of all the suites in one go six more tests fail: five of `test_person_and_agent.py` and one of
   `test_sizes_and_docks.py`, which pass alone. `test_monkey.py` presses menus at random and leaves the settings of the
   window changed for the tests after it, with 0.10.1 as with 0.10.2. Both points are work for the next version.
-- **An app exported for Windows writes nothing in its `<project>.log`** (found on 1 January 2027 on Windows 11:
-  `--licenses` left no text there). The launcher opens the file, but the MicroPython in it writes elsewhere, to an
-  output that a program without a console does not have. Under Wine, started without one, the file stays empty and
-  **each `print` stops the function that calls it**, with no message: an app that prints while it starts does not
-  start, and one that prints later leaves the rest of that function undone. One that prints nothing, as Bricks, is not
-  touched. It is so for the folder and for the single file, since 0.5.0. The tests gave it an output, so they did not see it.
+- **Up to 0.10.1 each `print` of an app exported for Windows stopped the function that called it**, with no message, and
+  `<project>.log` stayed empty (found on 1 January 2027, when `--licenses` left no text on Windows 11). An app that
+  printed while it starts did not start. The launcher opened the file, but the MicroPython in it wrote to an output that
+  a program without a console does not have; the tests gave it one, so they did not see it. Corrected in 0.10.2. The
+  author tried the corrected launcher on the same Windows: `--licenses` fills the log, and an app that prints while it
+  starts opens and writes its log; with the earlier launcher it does not open. The tests now start the exports
+  without a console, on Windows in continuous integration and under Wine. In an app exported in C `printf` reaches the log and
+  what goes to `stderr` does not: work for the next version.
 - **On a Linux computer without `libwayland-egl` and `libwayland-cursor` the simulator of the AppImage does not
   start** (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
   is missing. The IDE does not open on Wayland either. It is so up to 0.10.0, tried in a container. GTK 3 needs the same

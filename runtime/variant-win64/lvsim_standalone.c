@@ -47,7 +47,10 @@ static void lvsim_redirect_log(void) {
     }
     wcscpy(extension, L".log");
     if (_wfreopen(path, L"w", stdout) != NULL) {
-        _dup2(_fileno(stdout), _fileno(stderr));
+        // MicroPython writes to the descriptors 1 and 2, not to stdout and stderr. Without a console
+        // they go nowhere, and the file above has another number.
+        _dup2(_fileno(stdout), 1);
+        _dup2(_fileno(stdout), 2);
         setvbuf(stdout, NULL, _IOLBF, 0);
     }
     #endif

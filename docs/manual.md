@@ -390,7 +390,7 @@ The Buzzer sounds on the board and in the browser version. Apps exported for Lin
 
 - On Linux it starts on Ubuntu 22.04, Debian 12, Fedora 35, Mint 21 and later.
 - On Windows it uses only system libraries. It has no console: messages and errors go to `<project>.log`, next to the game.
-- `--licenses` shows the licences of the included components, `--selftest` draws a frame without opening the window.
+- `--licenses` shows the licences of the included components, `--selftest` draws a frame without opening the window. On Windows the program has no console, so the licences go to `<project>.log`, next to the game, in place of what was there.
 - From the command line you can build the file for the other system: `--for windows` builds the `.exe` on Linux, `--for linux` builds the Linux file on Windows. On Windows the Linux file comes as `<project>.tar.gz`, because Windows has no execute permission: extract it and start it.
 
 ### Browser version

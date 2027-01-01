@@ -390,7 +390,7 @@ Il Buzzer suona sulla board e nella versione per il browser. Le app esportate pe
 
 - Su Linux parte su Ubuntu 22.04, Debian 12, Fedora 35, Mint 21 e successive.
 - Su Windows usa solo le librerie di sistema. Non ha console: messaggi ed errori vanno in `<progetto>.log`, accanto al gioco.
-- `--licenses` mostra le licenze dei componenti inclusi, `--selftest` disegna un frame senza aprire la finestra.
+- `--licenses` mostra le licenze dei componenti inclusi, `--selftest` disegna un frame senza aprire la finestra. Su Windows il programma non ha una console, quindi le licenze vanno in `<progetto>.log`, accanto al gioco, al posto di quello che c'era.
 - Dalla riga di comando puoi creare il file per l'altro sistema: `--for windows` crea il `.exe` da Linux, `--for linux` crea il file Linux da Windows. Da Windows il file Linux arriva come `<progetto>.tar.gz`, perché Windows non conosce il permesso di esecuzione: estrailo e avvialo.
 
 ### Versione per il browser
