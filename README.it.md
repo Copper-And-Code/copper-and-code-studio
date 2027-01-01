@@ -101,7 +101,7 @@ Questo IDE è uno dei progetti di Copper and Code: [la pagina di presentazione](
 
 ## Limiti
 
-Linux e Windows x86-64, e macOS in via sperimentale. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'ultimo pacchetto avviato da una persona su un Windows vero è quello della 0.9.10, con un esempio nel simulatore e su una board; i pacchetti dalla 0.10.1 in poi, che contengono molti meno file, non sono ancora stati avviati su un Windows vero, e poco altro è stato provato lì. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
+Linux e Windows x86-64, e macOS in via sperimentale. Il codice utente è Python: il C viene esportato come sorgenti, non caricato. Su Windows l'autore ha avviato il pacchetto della 0.10.2 su Windows 11, in una macchina virtuale: un esempio nel simulatore, con il suono, ed esportato in un solo file. L'ultimo usato lì con una board è quello della 0.9.10, e poco altro è stato provato. I due blocchi hardware hanno girato su una sola board. L'elenco completo è nella [pagina dello stato](docs/status.md).
 
 macOS è sperimentale: non c'è un pacchetto, Studio si compila dai sorgenti ([come](docs/development.md#on-a-mac)). Supera i suoi test sui Mac di GitHub con chip Apple, macOS 15 e 27, e nessuno l'ha ancora provato su un Mac vero. Se lo fai, [raccontaci com'è andata](https://github.com/Copper-And-Code/copper-and-code-studio/issues), nel bene e nel male.
 

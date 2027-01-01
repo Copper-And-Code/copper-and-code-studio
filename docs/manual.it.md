@@ -145,7 +145,7 @@ Il testo è disegnato con Montserrat, il font incluso in LVGL, nelle misure che 
 
 I componenti non si vedono sulla pagina: compaiono nel pannello **Componenti** in basso.
 
-- **Buzzer**: suona sulla board e nel simulatore, con l'altoparlante del computer.
+- **Buzzer**: suona sulla board, nel simulatore, con l'altoparlante del computer, e nel browser. Le app esportate per Linux e Windows non hanno suono.
   - `ui.buzzer1.beep(880, 60)` suona 880 Hz per 60 millisecondi.
   - `ui.buzzer1.tone(440)` suona finché non chiami `ui.buzzer1.off()`.
   - Su una board il suono va dove indica il profilo: un pin, oppure un altoparlante. Se il profilo non ha un buzzer, le chiamate non fanno nulla.
@@ -377,6 +377,8 @@ Nella barra di stato l'IDE mostra quanta **flash** occupa l'app compilata e quan
 La RAM è misurata nel simulatore, che è a 64 bit: sulle board a 32 bit l'uso reale è più basso.
 
 ## 12. Distribuire ed esportare
+
+Il Buzzer suona sulla board e nella versione per il browser. Le app esportate per Linux e Windows, a cartella o a file unico, non hanno suono: le sue chiamate non fanno nulla.
 
 ### Eseguibile a cartella
 
