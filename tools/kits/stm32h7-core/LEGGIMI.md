@@ -5,7 +5,8 @@ una pagina per il Bluetooth, Meteo, Orologio, EIM-01, Server FTP, Cornice, Panne
 hanno ancora una pagina per questo schermo. Sulla versione 1.3 con un companion Copper and Code
 Link, una tastiera e un gamepad Bluetooth funzionano accanto al touch: le frecce o la croce
 spostano il focus, Invio o A premono, Esc o B tornano indietro, F12 o il tasto Home del gamepad
-portano al menu. Serve il firmware V13LINK, che non è ancora in una release.
+portano al menu. Serve il firmware V13LINK, sperimentale, che non è in questo kit:
+è nella [release v0.1.20](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.20) del repository delle board.
 
 Tutto quello che serve a una board STM32H7_CORE (una STM32H743 con uno schermo touch da 7"
 1024×600, versione 1.0 o 1.3), in un solo zip. Fatto con
@@ -30,8 +31,8 @@ tieni premuto BOOT0, premi e rilascia RESET, rilascia BOOT0. Poi, con il file de
 versione:
 
 ```bash
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.15.dfu    # versione 1.0
-dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.15.dfu    # versione 1.3
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V10-v0.1.20.dfu    # versione 1.0
+dfu-util --alt 0 -D firmware/STM32H7_CORE-V13-v0.1.20.dfu    # versione 1.3
 ```
 
 Premi RESET quando ha finito. Copper and Code Studio fa lo stesso con **Dispositivo →

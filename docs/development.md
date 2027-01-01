@@ -170,7 +170,7 @@ repository at `14c53f9` and MicroPython's `ports/stm32/main.c`:
 | Flash | `/`, 16 MB | `/flash`, a 16 MB QSPI; `/` is not a folder that can be written; `cac_settings.py` already keeps its file in `/flash` |
 | Connection | serial port of the board | V1.0: its own USB; V1.3: its own USB too, or a USB-serial adapter on UART1 that resets it on DTR and RTS (`mpremote` does not work there, Studio's `stm32h7_uart` adapter does) |
 | Backlight, sound | dimmed, a speaker | on or off (any level above 0 is on); the DAC on PA5 through `audio.py`, to an amplifier |
-| Network | WiFi | V1.3 with the V13LINK firmware: WiFi, a Bluetooth keyboard and gamepad through a Copper and Code Link companion (a Pico W on USART2, whose firmware is not published yet); the firmware freezes `network` and `socket` over the link, so the apps use them as on the ESP32 |
+| Network | WiFi | V1.3 with the V13LINK firmware: WiFi, a Bluetooth keyboard and gamepad through a Copper and Code Link companion (a Pico W on USART2, with the experimental firmware of [its repository](https://github.com/Copper-And-Code/copper-and-code-link)); the firmware freezes `network` and `socket` over the link, so the apps use them as on the ESP32 |
 | Input | touch | touch; on the V1.3 with the companion, a Bluetooth keyboard and gamepad too, in the home and in the apps (`keynav.py` of the home) |
 
 The card is the same for both versions: what Studio generates for the two profiles differs only in
@@ -179,7 +179,7 @@ read. The plan builds it with the V1.3 profile, and the kit carries the firmware
 
 What keeps the kit a draft: the home for these boards (`/flash/home.next`, tiles for 1024 px,
 `keynav.py` for the keyboard and gamepad) is on the `main` of the board repository, but the kit
-was tried on a board only in part (`docs/status.md`); the V13LINK firmware is not in a release, so it is given with `--firmware`;
+was tried on a board only in part (`docs/status.md`); the V13LINK firmware, experimental, is in the releases of the board repository since v0.1.19 but not in the kit: it is given with `--firmware`;
 of Studio's examples only Settings (with a Bluetooth page), Forecast, Clock, EIM-01, FTP Server, Photo Frame and HA Panel, and the games Block
 Drop, Crossword and Fifteen, have a 1024×600 page so far.
 The programs, the shell and the firmware are what was tried on these boards. The card of the kit,

@@ -8,7 +8,9 @@ il firmware viene da [copper-and-code-mcu-boards](https://github.com/Copper-And-
 In inglese: [README.md](README.md).
 
 Il kit è stato messo su una board partendo da zero, come dice questa guida, il 16 dicembre 2026, e
-aggiornato con il firmware v0.1.16 il 19 dicembre 2026.
+aggiornato con il firmware v0.1.16 il 19 dicembre 2026. Il firmware di adesso, v0.1.20, è stato
+provato da solo su questa board il 29 dicembre 2026; il kit con questo firmware non è stato messo su
+una board.
 
 | Cartella | Cos'è | Dove va |
 |---|---|---|
@@ -36,7 +38,7 @@ produttore: per tenerla, copiala prima (16 MB, qualche minuto).
 pip install esptool
 esptool.py --chip esp32p4 -p PORTA read_flash 0 0x1000000 factory.bin      # solo per tenere la demo
 esptool.py --chip esp32p4 -p PORTA erase_flash
-esptool.py --chip esp32p4 -p PORTA -b 921600 write_flash 0x2000 firmware/JC1060P470-v0.1.16.bin
+esptool.py --chip esp32p4 -p PORTA -b 921600 write_flash 0x2000 firmware/JC1060P470-v0.1.20.bin
 ```
 
 L'indirizzo è `0x2000`, non `0x0`: sull'ESP32-P4 il file comincia lì. (Con un esptool recente il

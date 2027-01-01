@@ -1,4 +1,4 @@
-Source: espressif/esp_hosted 2.7.0, a component of the ESP-IDF registry (MicroPython v1.29.0's dependencies.lock.esp32p4), LICENSE (Apache-2.0)
+Source: espressif/esp_hosted 2.7.0, a component of the ESP-IDF registry (boards/esp32/JC1060P470/dependencies.lock), LICENSE (Apache-2.0)
 
 
                                  Apache License

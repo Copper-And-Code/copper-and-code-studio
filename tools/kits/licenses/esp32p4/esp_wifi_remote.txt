@@ -1,4 +1,4 @@
-Source: espressif/esp_wifi_remote 0.15.2, a component of the ESP-IDF registry (MicroPython v1.29.0's dependencies.lock.esp32p4), LICENSE (Apache-2.0)
+Source: espressif/esp_wifi_remote 0.15.2, a component of the ESP-IDF registry (boards/esp32/JC1060P470/dependencies.lock), LICENSE (Apache-2.0)
 
 
                                  Apache License

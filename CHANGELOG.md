@@ -1,12 +1,24 @@
 # Changelog
 
-## Unreleased
+## 0.10.2 — 2027-01-01
+
+**If you have published an app exported with Studio 0.10.1 or earlier, export it again with this version and replace the files you gave out.** There are two reasons:
+
+- **The licences.** An exported app holds LVGL, MicroPython and other parts whose licences ask that their text goes with every copy. Up to 0.10.1 the texts of some of them were missing, for the browser, for Linux and for Windows ([#47](https://github.com/Copper-And-Code/copper-and-code-studio/pull/47)). A new export has them all.
+- **Your user name.** An app exported to a single file, for the browser or in debug held the path of the folder it was built in, such as `/home/<name>/…/main.py`: whoever received it could read there your user name ([#46](https://github.com/Copper-And-Code/copper-and-code-studio/pull/46)). A new export holds the file names only.
+
+Apps uploaded to a board and projects are not touched by this.
+
+### Changed
+
+- **Install Firmware and the four kits give the firmware v0.1.20**, in place of v0.1.18 and of v0.1.15 and v0.1.16. It is the first built on omnipython-lvgl 9.6.4, as the simulator is since 0.10.1: the simulator and the boards have the same binding again. On the STM32 boards it also corrects the panel, which could stay out of sync, or hang the chip, when a program stopped it and started it again ([its notes](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.20)).
+- **The kits have the home and the shell of the same release.** In those of the ESP32-4848S040, the STM32H7_CORE and the RP2350-Touch-LCD-4, going from an app or the menu to another app no longer restarts the whole board, as already in that of the JC1060P470C-I-W-Y.
 
 ### Fixed
 
-- **An app exported for the browser has the licence texts of all it contains.** `licenses/` had those of LVGL, MicroPython, omnipython-lvgl and SDL2; now also those of the parts inside them (AnimatedGIF, code128, LodePNG, printf, qrcodegen, the fonts Montserrat and Font Awesome 5, re1.5, uzlib, yuv2rgb) and those of Emscripten and of its C library, musl. The parts inside LVGL, MicroPython and SDL2 are in the exports for Linux and Windows too, and their `licenses/` folder and `--licenses` have these texts as well. If you published an export of 0.10.1 or earlier, export it again.
+- **An app exported for the browser has the licence texts of all it contains.** `licenses/` had those of LVGL, MicroPython, omnipython-lvgl and SDL2; now also those of the parts inside them (AnimatedGIF, code128, LodePNG, printf, qrcodegen, the fonts Montserrat and Font Awesome 5, re1.5, uzlib, yuv2rgb) and those of Emscripten and of its C library, musl. The parts inside LVGL, MicroPython and SDL2 are in the exports for Linux and Windows too, and their `licenses/` folder and `--licenses` have these texts as well.
 - **The same for the exports for Linux and Windows.** Those for Linux now also have the texts of the parts that only their MicroPython holds, Berkeley DB, littlefs, Mbed TLS and oofatfs; those for Windows the text of the runtime of MinGW-w64.
-- **A game exported to a single file, or for the browser, no longer holds the path of the folder it was built in.** The bytecode kept the whole path of each source file, such as `/home/<name>/…/main.py`, so whoever received the game could read in it the user name of whoever made it. Now it keeps the file name only, as the files uploaded to a board already did. Games exported with 0.10.1 or earlier still have the path: export them again to remove it.
+- **A game exported to a single file, or for the browser, no longer holds the path of the folder it was built in.** The bytecode kept the whole path of each source file. Now it keeps the file name only, as the files uploaded to a board already did.
 
 ## 0.10.1 — 2026-12-31
 

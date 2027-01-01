@@ -18,7 +18,7 @@
     "cac_settings.py": "examples/480x480/settings/cac_settings.py"
   },
   "kit": {
-    "firmware": {"release": "v0.1.16", "file": "JC1060P470-v0.1.16.bin"},
+    "firmware": {"release": "v0.1.20", "file": "JC1060P470-v0.1.20.bin"},
     "cardFolders": ["photos"],
     "texts": ["jc1060p470/README.md", "jc1060p470/LEGGIMI.md"],
     "licenses": {

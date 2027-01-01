@@ -1,7 +1,7 @@
 # Pinned targets
 
 - MicroPython: `v1.29.0`, `unix` port on Linux x86-64 and `windows` port on Windows x86-64.
-- omnipython-lvgl: `4e54885` (release [v9.6.4](https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4)), LVGL 9.6.0, from PyDevices' repository, unchanged. The board repository builds its firmware on the same commit since 2026-12-29; its releases from v0.1.12 to v0.1.19 have `2e14f26`, our fork's 9.6.3 with a fix that 9.6.4 has too.
+- omnipython-lvgl: `4e54885` (release [v9.6.4](https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4)), LVGL 9.6.0, from PyDevices' repository, unchanged. The board repository builds its firmware on the same commit since 2026-12-29, and its release v0.1.20, the one Install Firmware and the kits give, is the first with it; its releases from v0.1.12 to v0.1.19 have `2e14f26`, our fork's 9.6.3 with a fix that 9.6.4 has too.
 - SDL2 MinGW: `2.30.9`, official package `SDL2-devel-2.30.9-mingw.tar.gz`, SHA-256 `b188d165dc4a0372042bff3d0c18e9bb90772581e92a7b8b47b521b47714f75c`.
 - PySide6: `6.12.0`, found with `python3 -m pip index versions PySide6`.
 - pyserial: `3.5`, for the STM32H7 UART transport.
