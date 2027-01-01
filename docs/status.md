@@ -163,6 +163,14 @@ lists what it does not show. The IDE does not start it, and nothing in this repo
   Qt. Corrected, and both builds now look for such a library. The package for Windows was not
   started on a real Windows, nor was that of 0.10.2. Under Wine, which lacks a library Qt needs and got a stand-in for it, the
   self-test goes as with the package of 0.10.0, step by step: 71 passed, and the same 6 failed.
+- **Two tests run by hand fail on a virtual X display** (`tools/manual_on_x.sh`, Xvfb without a window manager,
+  1 January 2027), with 0.10.1 as with 0.10.2. Offscreen both pass, with both versions. The cause was not looked
+  for: work for the next version.
+    - `test_big_project.py`: with about 2000 widgets, moving all those of a page with an arrow key takes 2.6 to 4.6 s with
+      0.10.2, over the limit of 1.5 s in 5 runs of 5; with 0.10.1 1.9 and 2.5 s, over it in 2 runs of 3. Undo and redo,
+      up to 2.1 and 1.6 s, pass it at times. Offscreen the move takes 0.9 s.
+    - `test_every_action.py`, the context menus of an example: now and then one of the project tree does not open,
+      in 2 runs of 6 with 0.10.2 and in 1 of 5 with 0.10.1.
 - **On a Linux computer without `libwayland-egl` and `libwayland-cursor` the simulator of the AppImage does not
   start** (found on 31 December 2026): SDL2, which is in the package, needs them, and the Output panel says which one
   is missing. The IDE does not open on Wayland either. It is so up to 0.10.0, tried in a container. GTK 3 needs the same
