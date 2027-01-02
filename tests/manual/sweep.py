@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import QFile, QPoint, QPointF, Qt, QTimer, QUrl, qInstallMessageHandler
+from PySide6.QtCore import QEvent, QFile, QPoint, QPointF, Qt, QTimer, QUrl, qInstallMessageHandler
 from PySide6.QtGui import QContextMenuEvent, QDesktopServices
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter, QPrintPreviewDialog
 from PySide6.QtWidgets import (
@@ -353,6 +353,9 @@ def wait(condition, seconds):
     end = time.monotonic() + seconds
     while time.monotonic() < end:
         QApplication.processEvents()
+        # processEvents() alone never deletes what deleteLater() was asked for, as the loop of the program
+        # does: the tab bars that Qt had thrown away stayed on the screen, and dragging one crashed Qt.
+        QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
         if condition():
             return True
         time.sleep(0.005)

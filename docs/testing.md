@@ -341,9 +341,11 @@ save. Each step is written to
 `build/manual/monkey-<state>.log` before it is made, so a crash of the process can be followed;
 `LMS_MONKEY_SEED` replays a run. Its first runs found Add Page giving a new page the name of
 one already there, after a deletion; its night runs found a crash when a tab of an old tab bar
-that Qt leaves over the Output panel was dragged. It finds by chance, so it pays to run it long:
-`tools/monkey_night.sh [hours] [steps]` runs it seed after seed, each run in its own process,
-and keeps the output and the steps of the runs that fail in `build/manual/monkey-night/`.
+that Qt leaves over the Output panel was dragged. (That bar was there because the suites never
+let Qt delete what it had thrown away, as the loop of the program does at its first turn; now
+they do.) It finds by chance, so it pays to run it long: `tools/monkey_night.sh [hours]
+[steps]` runs it seed after seed, each run in its own process, and keeps the output and the
+steps of the runs that fail in `build/manual/monkey-night/`.
 
 **Faults.** Each one through the window, as it would happen to a person: the disk full
 during a save (the file on disk and the changes in the window are kept, no temporary file is

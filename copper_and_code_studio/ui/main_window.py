@@ -835,10 +835,11 @@ class MainWindow(DeviceMixin, ProjectTreeMixin, FilesMixin, ExamplesMixin, Edito
         self._hide_stale_tab_bars()
 
     def _hide_stale_tab_bars(self):
-        """Qt 6.12 leaves on the screen an old tab bar of a group of docks when a second group is
-        made: at the start it shows "Output | Errors" over the Output panel, and dragging one of
-        its tabs crashes Qt. A bar whose docks another bar shows all of is hidden, not deleted:
-        Qt keeps it, and shows it again if it uses it."""
+        """While the window is being made Qt throws away the tab bars of older groups of docks, and
+        deletes them at the first turn of the event loop. Until then they are on the screen: at the
+        start "Output | Errors" over the Output panel. A bar whose docks another bar shows all of is
+        hidden. A program that never runs the loop, as a test with processEvents() alone, keeps
+        them, and dragging one of their tabs crashes Qt: see wait() in tests/manual/sweep.py."""
         bars = [bar for bar in self.findChildren(QTabBar) if bar.parent() is self and not bar.isHidden()]
         docks = {bar: {bar.tabData(index) for index in range(bar.count())} for bar in bars}
         for bar in bars:
