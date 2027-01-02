@@ -82,9 +82,13 @@ def _write_runner(directory, command):
 def _frozen_runtime(generated):
     root = root_dir()
     sources = tuple(f"{name}.py" for name in app_modules(generated))
-    digest = hashlib.sha256()
-    for name in sources:
-        digest.update((generated / name).read_bytes())
+    flags = f"-ffile-prefix-map={root}=."  # no folder of this computer in the app
+    digest = hashlib.sha256(flags.encode())
+    # The engine too, as the launcher of the debug profile has it: when that changes, this one is built again.
+    engine = runtime_path()
+    parts = [(name, (generated / name).read_bytes()) for name in sources] + [("engine", engine.read_bytes() if engine.exists() else b"")]
+    for name, content in parts:
+        digest.update(f"{name} {len(content)} ".encode() + content)
     build = cache_root() / "frozen" / digest.hexdigest()[:16]
     executable = build / exe_name("micropython")
     if not executable.exists():
@@ -97,7 +101,7 @@ def _frozen_runtime(generated):
         command = [
             "make", "-C", str(root / ".reference/micropython/ports/unix"), f"-j{os.cpu_count() or 2}",
             "USER_C_MODULES=" + " ".join(str(path) for path in modules),
-            f"BUILD={build}", f"FROZEN_MANIFEST={manifest}", f"CFLAGS_EXTRA=-ffile-prefix-map={root}=.",  # no folder of this computer in the app
+            f"BUILD={build}", f"FROZEN_MANIFEST={manifest}", f"CFLAGS_EXTRA={flags}",
         ]
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=CREATE_NO_WINDOW)
         if result.returncode:
