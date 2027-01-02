@@ -12,7 +12,7 @@
 - **`tone()` sounds in the simulator until `off()`**, as the manual says and as on a board and in the browser. It stopped by itself after 3 seconds. A note also ends when the app ends, for any reason, and when you press Stop.
 - On Windows, what an app exported in C writes to `stderr` reaches `<project>.log`, as what it writes with `printf` already did, and the lines are in the order in which they are written. Export the app again to have it.
 - An exported app no longer holds the name of the folder in which its launcher was built.
-- **A folder exported with the Release profile on Linux has the engine in use.** Studio kept the launcher it had built for an app and used it again as long as the app was the same, also after an update of the engine. It concerns only who runs Studio from its sources, with `build --profile release` or the `build` tool of an agent: the window and the packages do not make this kind of folder.
+- **A folder exported with the Release profile on Linux has the engine in use.** Studio kept the launcher it had built for an app and used it again as long as the app was the same, also after an update of the engine. This concerns only people who run Studio from its sources, with `build --profile release` or the `build` tool of an agent: the window and the packages do not make this kind of folder.
 - The licence texts of an exported app include those of the other parts inside its SDL2: `imKStoUCS`, `edid-parse`, PipeWire and Wayland in the single file for Linux, the mathematical functions of Sun Microsystems beside `SDL2.dll` on Windows.
 
 ## 0.10.2 — 2027-01-01

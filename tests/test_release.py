@@ -98,6 +98,10 @@ def test_a_release_folder_is_built_again_when_the_engine_changes(tmp_path, monke
     (app / "ui.py").write_text("etwo", encoding="utf-8")
     release._frozen_runtime(app)
     assert len(made) == 3
+    (app / "ui.py").rename(app / "gui.py")                     # the same contents, another name
+    (app / "manifest.json").write_text('{"modules": ["main", "gui"], "files": {}}', encoding="utf-8")
+    release._frozen_runtime(app)
+    assert len(made) == 4
 
 
 
