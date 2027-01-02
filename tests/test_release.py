@@ -66,6 +66,40 @@ def test_frozen_build_refuses_missing_runtime_modules(tmp_path, monkeypatch):
         release._frozen_runtime(tmp_path)
 
 
+def test_a_release_folder_is_built_again_when_the_engine_changes(tmp_path, monkeypatch):
+    """The cache looked only at the modules of the app: after an update of the engine it gave the old launcher."""
+    from copper_and_code_studio.build import release
+
+    engine, made = tmp_path / "lvsim-runtime", []
+    for folder in (".reference/omnipython-lvgl/ports/micropython", "native/lvsim", "app"):
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "micropython.mk").write_text("", encoding="utf-8")
+    app = tmp_path / "app"
+    (app / "main.py").write_text("one", encoding="utf-8")
+    (app / "ui.py").write_text("two", encoding="utf-8")
+    (app / "manifest.json").write_text('{"modules": ["main", "ui"], "files": {}}', encoding="utf-8")
+
+    def make(command, **_options):
+        build = Path(next(part for part in command if part.startswith("BUILD="))[6:])
+        build.mkdir(parents=True)
+        (build / release.exe_name("micropython")).write_bytes(engine.read_bytes())
+        made.append(build)
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(release, "root_dir", lambda: tmp_path)
+    monkeypatch.setattr(release, "cache_root", lambda: tmp_path / "cache")
+    monkeypatch.setattr(release, "runtime_path", lambda: engine)
+    monkeypatch.setattr(release.subprocess, "run", make)
+    for content, builds in (("before", 1), ("before", 1), ("after", 2), ("before", 2)):
+        engine.write_text(content, encoding="utf-8")
+        assert release._frozen_runtime(app).read_text(encoding="utf-8") == content
+        assert len(made) == builds, content
+    (app / "main.py").write_text("on", encoding="utf-8")       # the same letters, in other modules
+    (app / "ui.py").write_text("etwo", encoding="utf-8")
+    release._frozen_runtime(app)
+    assert len(made) == 3
+
+
 
 needs_onefile = pytest.mark.skipif(not (ROOT / "runtime/out/lvsim-onefile").exists(), reason="single-file launcher not built: runtime/build_onefile.sh")
 
